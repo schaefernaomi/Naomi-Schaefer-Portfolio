@@ -160,7 +160,7 @@
     .specialties{ padding-top:clamp(16px,3vh,40px); }
   }
   .hero-name{ position:relative; z-index:2; cursor:default; }
-  .hero-name .line{ display:block; font-family:'AmpFix','Fraunces',serif; font-weight:500; font-size:clamp(64px,15vw,190px);
+  .hero-name .line{ display:block; font-family:'AmpFix','Fraunces',serif; font-weight:500; font-size:clamp(52px,12vw,152px);
     line-height:.92; letter-spacing:-.01em; position:relative; color:var(--ink); }
 
   /* ONE signature hero interaction: a holographic finish sits latent beneath the typography.
@@ -238,7 +238,7 @@
      rather than falling back to a flat, always-on shimmer. */
 
   .hero-name-row{ display:flex; align-items:center; justify-content:center; gap:clamp(6px,1.6vw,18px); }
-  .hero-cn-side{ font-family:'Ma Shan Zheng', cursive; font-size:clamp(24px,5.5vw,72px); line-height:1;
+  .hero-cn-side{ font-family:'Ma Shan Zheng', cursive; font-size:clamp(28px,6.2vw,82px); line-height:1;
     color:var(--ink); position:relative; top:0.08em; isolation:isolate; }
   .hero-cn-side .cn-base{ position:relative; }
   /* A paint-like reveal rather than the hero name's soft holographic glow: mostly solid
@@ -324,6 +324,23 @@
     -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; }
   /* Specialty line: a little larger, in title case, so it reads more easily. */
   .hero-focus{ font-size:13px; letter-spacing:.04em; text-transform:none; gap:4px 14px; }
+  /* Name tracked out a little. The negative right margin cancels the space letter-spacing adds
+     after the last letter, so the name stays exactly centred. */
+  .hero-name .line{ letter-spacing:.03em; margin-right:-.03em; }
+  /* Name colour has three levels: lighter at rest; a little richer as the cursor gets close
+     (--near goes 0 to 1, set by the script from the cursor's distance to the name); and the full,
+     brightest colour right under the cursor (the existing cursor-tracked holo layer). */
+  .hero-name .line-sheen{ opacity:calc(.31 + .31 * var(--near, 0)); }
+  /* The bright holo layer: hidden far away, fades in with --near, and its glow area (--hr)
+     opens up from a circle round the cursor to the whole name once the cursor is on it. */
+  .hero-name .line-holo{ opacity:calc(.62 * var(--near, 0)); /* full effect toned down to ~60% */
+    -webkit-mask-image:radial-gradient(circle var(--hr,240px) at var(--mx,50%) var(--my,50%), #000 0%, transparent 70%);
+    mask-image:radial-gradient(circle var(--hr,240px) at var(--mx,50%) var(--my,50%), #000 0%, transparent 70%); }
+  /* Second brush stroke, between About and Contact: the same brush, straightened into a gentle
+     slant (less curved than the top one), ink rising out of the light section. */
+  .foot-brush{ position:relative; height:calc(100vw * 247 / 2560); min-height:40px; margin-top:-1px; background:var(--paper);
+    background-image:url(assets/naomi-brush-flat-dark.png); background-repeat:no-repeat; background-position:center bottom; background-size:100% auto; }
+  .foot-brush + .contact{ margin-top:-1px; }
   /* Desktop: the brush stroke starts a little higher so there's less empty black under the header. */
   @media (min-width:701px){
     .hero{ padding-bottom:clamp(24px,3vh,44px); }
@@ -1414,6 +1431,12 @@
   /* Montserrat has no true small caps (the browser faked them, which looked off), so the footer uses clean
      uppercase set small with open letter-spacing: the same small-caps look, drawn properly. */
   .foot, .foot span, .foot a{ font-family:'Montserrat','Inter',sans-serif; font-weight:400; text-transform:uppercase; font-variant-caps:normal; letter-spacing:.08em; font-size:10.5px; line-height:1.9; }
+  /* Footer: sentence case and normal spacing (easier to read than tracked caps), small and quiet. */
+  .foot, .foot span, .foot a{ font-family:'Inter',sans-serif; text-transform:none; letter-spacing:0; font-size:12.5px; line-height:1.6; }
+  .foot{ gap:6px; }
+  .foot .foot-c{ color:rgba(247,246,244,.72); }
+  .foot .foot-legal{ color:rgba(247,246,244,.45); max-width:52ch; text-wrap:balance; }
+  .foot a{ margin-top:6px !important; }
 
   @media (max-width:860px){
     .about, .contact-grid{ grid-template-columns:1fr; }
@@ -1809,6 +1832,7 @@
   </div>
 </section>
 
+<div class="foot-brush" aria-hidden="true"></div>
 <section class="contact" id="contact">
   <h2 class="contact-title serif holo-title"><span class="ct-base">Let's build something...</span><span class="ct-holo" aria-hidden="true">Let's build something...</span><span class="ct-sheen" aria-hidden="true">Let's build something...</span></h2>
   <p class="contact-sub mono">Open to freelance, full-time, and collaboration</p>
@@ -1816,7 +1840,7 @@
     <button type="button" class="c-btn solid" data-open-contact aria-haspopup="dialog">Contact</button>
     <a class="c-btn" href="https://www.linkedin.com/in/naomi-schaefer/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a>
   </div>
-  <div class="foot mono"><span>© 2026 Naomi Schaefer. naomischaefer.com. All rights reserved. Licensed images remain the property of their respective owners. Portfolio work may not be reproduced or used without permission.</span><span><a href="privacy-policy.html" style="color:#a9a9a9; text-decoration:underline; text-underline-offset:2px; display:inline-block; padding:8px 6px; margin:-8px -6px;">Privacy Policy</a></span></div>
+  <div class="foot mono"><span class="foot-c">© 2026 Naomi Schaefer. All rights reserved.</span><span class="foot-legal">Licensed images remain the property of their respective owners. Portfolio work may not be reproduced or used without permission.</span><span><a href="privacy-policy.html" style="color:#a9a9a9; text-decoration:underline; text-underline-offset:2px; display:inline-block; padding:8px 6px; margin:-8px -6px;">Privacy Policy</a></span></div>
 </section>
 
 <div class="cp-scrim" id="cpScrim"></div>
@@ -2099,6 +2123,34 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     check();
+  })();
+
+  // Name colour follows the cursor's distance: 50% strength at rest, rising as the cursor gets
+  // close (--near 0..1), and the whole name at full brightness while the cursor is on it (--hr, the
+  // bright layer's glow radius, eases open to cover the full name). Touch: full while touching.
+  (function(){
+    const name = document.getElementById('heroName'); if (!name) return;
+    const RANGE = 320;
+    let ex = -9999, ey = -9999, near = 0, nearT = 0, hr = 240, hrT = 240, raf = 0;
+    const set = () => { name.style.setProperty('--near', near.toFixed(3)); name.style.setProperty('--hr', hr.toFixed(0) + 'px'); };
+    const target = () => { const r = name.getBoundingClientRect();
+      const dx = Math.max(r.left - ex, 0, ex - r.right), dy = Math.max(r.top - ey, 0, ey - r.bottom), d = Math.hypot(dx, dy);
+      const k = Math.max(0, 1 - d / RANGE); nearT = k * k * (3 - 2 * k);
+      hrT = d === 0 ? Math.hypot(r.width, r.height) * 1.6 : 240;
+      name.style.setProperty('--mx', ((ex - r.left) / r.width * 100) + '%');
+      name.style.setProperty('--my', ((ey - r.top) / r.height * 100) + '%'); };
+    const tick = () => { raf = 0;
+      near += (nearT - near) * .12; hr += (hrT - hr) * .1; set();
+      if (Math.abs(nearT - near) > .002 || Math.abs(hrT - hr) > 1) raf = requestAnimationFrame(tick); };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    if (window.matchMedia('(hover:hover)').matches) {
+      window.addEventListener('mousemove', (e) => { ex = e.clientX; ey = e.clientY; target(); kick(); }, { passive: true });
+      document.addEventListener('mouseleave', () => { nearT = 0; hrT = 240; kick(); });
+      window.addEventListener('scroll', () => { if (ex > -9999) { target(); kick(); } }, { passive: true });
+    }
+    name.addEventListener('touchstart', () => { nearT = 1; hrT = 240; kick(); }, { passive: true });
+    name.addEventListener('touchend', () => { nearT = 0; kick(); }, { passive: true });
+    set();
   })();
 
   // Single hero interaction: the holo layer's mask follows the cursor across the whole name.
