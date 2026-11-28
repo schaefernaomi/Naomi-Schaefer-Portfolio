@@ -287,6 +287,68 @@
   @media (max-width:700px){ .hero-hint{ display:flex; bottom:44px; } .hero-peek{ display:flex; } }
   @keyframes peekBounce{ 0%,100%{ transform:translateX(-50%) translateY(0); } 50%{ transform:translateX(-50%) translateY(4px); } }
 
+  /* ---------- BLACK HERO (Nov 2026) ----------
+     Same layout as before (薛 NAOMI 雯 / SCHAEFER), now white on black. The name keeps its
+     gradient finish, using the brighter colour set the dark sections (Campaigns, Contact)
+     already use for their white titles. 薛雯 are solid red. Naomi's own brush stroke curves
+     from the black hero into the light Specialties section. */
+  .hero{ background:var(--ink); }
+  .hero-name .line:not(.line-holo):not(.line-sheen):not(.line-sweep){ color:#f2f0ec; }
+  .hero-name .line-holo{ background-image:linear-gradient(115deg,#ff6fd8 0%,#6fa8ff 20%,#5cf2c9 40%,#ffe45c 60%,#ff8a5c 80%,#ff6fd8 100%); }
+  .hero-name .line-sheen{ --c1:#e58fd0; --c2:#8fb4ec; --c3:#7fdcc0; --c4:#e8cd78; --c5:#eba087; }
+  .hero-cn-side{ color:var(--red); }
+  .hero-cn-side .cn-holo{ display:none; }
+  .hero-sub{ color:#f2f0ec; }
+  .hero-focus{ color:rgba(247,246,244,.62); }
+  .hero-statement{ color:rgba(247,246,244,.5); }
+  .hero-hint{ color:rgba(247,246,244,.55); }
+  .hero-hint .dot{ background:var(--paper); }
+  .hero .hero-peek{ display:none; }
+  /* Brush divider. Height follows the artwork's own proportions (2560×476) so the stroke is
+     never stretched; mirrored so the stroke rises toward the right. */
+  .hero-brush{ position:relative; height:calc(100vw * 476 / 2560); min-height:70px; margin-top:-1px; background:var(--ink); }
+  .hero-brush::after{ content:''; position:absolute; inset:0; background:url(assets/naomi-brush-light.png) center bottom / 100% auto no-repeat; transform:scaleX(-1); }
+  .hero-brush + .specialties{ margin-top:-1px; }
+  /* Nav goes dark while it sits over the black hero, then back to its usual light look. */
+  .nav{ transition:background-color .35s ease, color .35s ease, border-color .35s ease; }
+  .nav.on-dark{ background:rgba(11,11,12,.6); color:var(--paper); border-bottom-color:rgba(255,255,255,.07); }
+  .nav.on-dark .nav-dropdown{ color:var(--ink); }
+  /* NS logo in the nav (replaces the 薛雯 + name text). Drawn as a mask filled with the nav's
+     text colour, so it's white over the black hero and black over the light sections. */
+  .nav-mark .ns-logo{ display:block; height:28px; aspect-ratio:271/150; background:currentColor;
+    -webkit-mask:url(assets/ns-logo.png) left center / contain no-repeat; mask:url(assets/ns-logo.png) left center / contain no-repeat; }
+  @media (max-width:700px){ .nav-mark .ns-logo{ height:24px; } }
+  .hero-hint .dot{ background:var(--red); }
+  /* "Graphic Designer" hover: small red dabs painted along the cursor's path (see the script). */
+  .hero-sub-word .cn-holo{ -webkit-mask-image:linear-gradient(transparent,transparent); mask-image:linear-gradient(transparent,transparent);
+    -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; }
+  /* Specialty line: a little larger, in title case, so it reads more easily. */
+  .hero-focus{ font-size:13px; letter-spacing:.04em; text-transform:none; gap:4px 14px; }
+  /* Desktop: the brush stroke starts a little higher so there's less empty black under the header. */
+  @media (min-width:701px){
+    .hero{ padding-bottom:clamp(24px,3vh,44px); }
+    .hero-brush{ margin-top:calc(-.22 * 100vw * 476 / 2560); }
+  }
+  /* Phones: the header is only as tall as its content (no more empty black screen), with the
+     Scroll hint just above the brush. */
+  @media (max-width:700px){
+    .hero{ height:auto; min-height:0; padding-top:calc(68px + 15vh); padding-bottom:calc(8vh + 56px); }
+    .hero-hint{ bottom:22px; }
+  }
+  /* One light sweep on load: a narrow foil band passes across the name once, like tilting a
+     card, then the name settles back to its usual gradient. */
+  .hero-name .line-sweep{ position:absolute; inset:0; pointer-events:none; -webkit-user-select:none; user-select:none;
+    background-image:linear-gradient(105deg, transparent 38%, #ff6fd8 44%, #6fa8ff 48%, #5cf2c9 52%, #ffe45c 56%, transparent 62%);
+    background-size:300% 100%; background-position:100% 0; background-repeat:no-repeat;
+    -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero.loaded .hero-name .line-sweep{ animation:heroSweep 1.7s cubic-bezier(.45,.05,.25,1) 1.05s both; }
+  .hero.loaded .hero-name > .stack .line-sweep{ animation-delay:1.25s; }
+  @keyframes heroSweep{ from{ background-position:100% 0; } to{ background-position:0% 0; } }
+  @media (prefers-reduced-motion: reduce){ .hero-name .line-sweep{ display:none; } }
+  @media (max-width:640px){ .hero-focus{ font-size:12px; letter-spacing:.03em; gap:4px 9px; } }
+  @media (hover:none){ .hero-sub-word .cn-holo{ display:none; } }
+  .nav.on-dark .nav-links .nav-li:focus-visible, .nav.on-dark .nav-links .nav-contact:focus-visible{ outline-color:var(--paper); }
+
 
 
   /* ---------- SECTION RAIL (right gutter) ----------
@@ -1493,7 +1555,7 @@
 </div>
 
 <nav class="nav">
-  <div class="nav-mark" id="navMark" role="link" tabindex="0" aria-label="Back to top" style="cursor:pointer"><span class="zh">薛雯</span><span class="en">Naomi Schaefer</span></div>
+  <div class="nav-mark" id="navMark" role="link" tabindex="0" aria-label="Naomi Schaefer, back to top" style="cursor:pointer"><span class="ns-logo" aria-hidden="true"></span></div>
   <div class="nav-links mono">
     <div class="nav-item has-dropdown">
       <span data-scroll-to="work">Work</span>
@@ -1529,6 +1591,7 @@
         <span class="line">NAOMI</span>
         <span class="line line-holo" aria-hidden="true">NAOMI</span>
         <span class="line line-sheen" aria-hidden="true">NAOMI</span>
+        <span class="line line-sweep" aria-hidden="true">NAOMI</span>
       </div>
       <span class="hero-cn-side"><span class="cn-base">雯</span><span class="cn-holo" aria-hidden="true">雯</span></span>
     </div>
@@ -1536,14 +1599,15 @@
       <span class="line">SCHAEFER</span>
       <span class="line line-holo" aria-hidden="true">SCHAEFER</span>
       <span class="line line-sheen" aria-hidden="true">SCHAEFER</span>
+      <span class="line line-sweep" aria-hidden="true">SCHAEFER</span>
     </div>
   </div>
   <p class="hero-sub"><span class="hero-sub-word"><span class="cn-base">Graphic Designer</span><span class="cn-holo" aria-hidden="true">Graphic Designer</span></span></p>
   <p class="hero-focus mono"><span>Sports &amp; Entertainment</span><i aria-hidden="true">·</i><span>Campaigns</span><i aria-hidden="true">·</i><span>Motion</span></p>
-  <p class="hero-statement">Designing across collectibles, print, campaigns, and digital media.</p>
   <div class="hero-hint mono"><span class="dot"></span>Scroll</div>
   <div class="hero-peek"><span class="chev"></span></div>
 </section>
+<div class="hero-brush" aria-hidden="true"></div>
 
 <section class="specialties" id="specialties" aria-labelledby="specialtiesLabel">
   <div class="specialties-inner">
@@ -1994,6 +2058,49 @@
     setTimeout(() => { if (p < 100) tick(); }, 1800);
   })();
 
+  // "Graphic Designer" paint: the cursor leaves a trail of small, firm-edged red dabs on the
+  // letters, like a fine brush. Built as a list of small CSS radial masks on the red copy of the
+  // word (no canvas or images, so Safari and Chrome both repaint it smoothly). The red stays while
+  // the cursor is on the word, then fades back to white when it leaves.
+  (function(){
+    const word = document.querySelector('.hero-sub-word');
+    if (!word || !window.matchMedia('(hover:hover)').matches) return;
+    const red = word.querySelector('.cn-holo');
+    const MAX = 140, STEP = 4;
+    let pts = [], last = null, alpha = 1, fading = false, raf = 0;
+    const draw = () => {
+      raf = 0;
+      if (fading) { alpha -= 0.06; if (alpha <= 0) { pts = []; alpha = 1; fading = false; red.style.webkitMaskImage = red.style.maskImage = ''; return; } }
+      const h = word.offsetHeight, a = alpha.toFixed(3);
+      const m = pts.map(p => `radial-gradient(${(h * p.r).toFixed(1)}px ${(h * p.r * .8).toFixed(1)}px at ${p.x.toFixed(1)}px ${p.y.toFixed(1)}px, rgba(0,0,0,${a}) 0%, rgba(0,0,0,${a}) 62%, rgba(0,0,0,0) 88%)`).join(',');
+      red.style.webkitMaskImage = m; red.style.maskImage = m;
+      if (fading) raf = requestAnimationFrame(draw);
+    };
+    const add = (x, y) => { pts.push({ x: x + (Math.random() - .5) * 2, y: y + (Math.random() - .5) * 2.5, r: .34 + Math.random() * .1 }); if (pts.length > MAX) pts.shift(); };
+    word.addEventListener('mouseenter', () => { fading = false; alpha = 1; last = null; });
+    word.addEventListener('mousemove', (e) => {
+      const r = word.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      if (last) { const dx = x - last.x, dy = y - last.y, n = Math.max(1, Math.floor(Math.hypot(dx, dy) / STEP));
+        for (let i = 1; i <= n; i++) add(last.x + dx * i / n, last.y + dy * i / n); } else add(x, y);
+      last = { x, y }; if (!raf) raf = requestAnimationFrame(draw);
+    });
+    word.addEventListener('mouseleave', () => { last = null; fading = true; if (!raf) raf = requestAnimationFrame(draw); });
+  })();
+
+  // Nav turns dark while it's over the black hero (until the brush stroke passes under it).
+  (function(){
+    const nav = document.querySelector('.nav'), brush = document.querySelector('.hero-brush');
+    if (!nav || !brush) return;
+    let ticking = false;
+    const check = () => { ticking = false;
+      const r = brush.getBoundingClientRect();
+      nav.classList.toggle('on-dark', r.top + r.height * 0.45 > nav.offsetHeight); };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    check();
+  })();
+
   // Single hero interaction: the holo layer's mask follows the cursor across the whole name.
   // Touch gets the same treatment via touchstart/touchmove — swiping a finger across the
   // letters moves the mask exactly like dragging a mouse would. Not passive-locked to
@@ -2015,7 +2122,7 @@
   // (in real pixels, not percent) rather than the hero name's much larger coordinate
   // space — otherwise the red spot doesn't line up with the cursor.
   (function(){
-    document.querySelectorAll('.hero-cn-side, .hero-sub-word').forEach((el) => {
+    document.querySelectorAll('.hero-cn-side').forEach((el) => {
       el.addEventListener('mousemove', (e) => {
         const r = el.getBoundingClientRect();
         el.style.setProperty('--cnx', (e.clientX - r.left) + 'px');
@@ -2711,7 +2818,10 @@
       secs.forEach((s,i) => { if (s && s.getBoundingClientRect().top <= mid) cur = i; });
       links.forEach((a,i) => { a.classList.toggle('active', i === cur); if (i === cur) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
       const s = secs[cur];
-      rail.classList.toggle('on-dark', !!s && (s.classList.contains('dark') || s.id === 'contact'));
+      // also dark while the rail sits over the black hero (above the middle of the brush stroke)
+      const br = document.querySelector('.hero-brush'), bb = br && br.getBoundingClientRect();
+      const overHero = !!bb && window.innerHeight / 2 < bb.top + bb.height * 0.55;
+      rail.classList.toggle('on-dark', overHero || (!!s && (s.classList.contains('dark') || s.id === 'contact')));
     }
     window.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive:true });
     window.addEventListener('resize', update);
