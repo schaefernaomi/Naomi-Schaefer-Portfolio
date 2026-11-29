@@ -1064,11 +1064,18 @@
      the neighbouring card's own artwork ratio, so nothing is ever cropped. */
   #vaultStage{ position:relative; width:100%; }
   .slab-side.ss-wait{ opacity:0 !important; transition:none; }   /* neighbours appear only once their art is drawn */
-  .vault-frame .vt-ghost{ position:absolute; left:50%; top:50%; pointer-events:none; transform-origin:50% 50%; will-change:transform, opacity; }
-  .vt-ghost img, .vt-ghost i{ position:absolute; inset:0; width:100%; height:100%; display:block; }
-  .vt-ghost img{ object-fit:fill; }
-  .vt-ghost i{ background:#000; -webkit-mask-size:100% 100%; mask-size:100% 100%; }
-  .vault-stage.vt-flying .slab, .vault-stage.vt-flying .slab-side{ visibility:hidden; animation-play-state:paused; }
+  .vt-track{ position:absolute; inset:0; pointer-events:none; -webkit-perspective:1700px; perspective:1700px; }
+  .vt-card{ position:absolute; left:50%; top:50%; pointer-events:auto; cursor:pointer; transform-origin:50% 50%;
+    transition:transform 1.05s cubic-bezier(.45,.05,.2,1), opacity .8s cubic-bezier(.4,0,.3,1); will-change:transform, opacity;
+    -webkit-backface-visibility:hidden; backface-visibility:hidden; }
+  .vt-card[data-slot="0"]{ cursor:default; }
+  .vt-card img, .vt-card i{ position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; }
+  .vt-card i{ background:#000; opacity:var(--veil,0); -webkit-mask-size:100% 100%; mask-size:100% 100%; transition:opacity 1.05s cubic-bezier(.45,.05,.2,1); }
+  .vt-card.is-side:hover i{ opacity:.12; transition-duration:.3s; }
+  .vt-card.vt-under{ visibility:hidden; }   /* the interactive slab sits exactly here */
+  .slab.vt-hide{ visibility:hidden; }
+  /* the old neighbour cards only measure the side slots now; the track draws them */
+  .vault-frame .slab-side{ visibility:hidden !important; pointer-events:none !important; animation:none !important; }
   .vault-stage{ position:relative; }
   .slab-side{ transition:opacity .5s ease-out; }
   .slab-side{ position:absolute; left:50%; top:50%; z-index:1; cursor:pointer; filter:brightness(.8);
@@ -1095,9 +1102,9 @@
   .slab-side.has-slab-img:hover .ss-shade{ opacity:.08; }
   .slab-side .slab-label{ pointer-events:none; }
   @keyframes slabBob{ 0%,100%{ translate:0 0; } 50%{ translate:0 -10px; } }
-  .vault-frame .slab, .slab-side{ animation:slabBob 6s ease-in-out infinite; }
+  .vault-frame{ animation:slabBob 6s ease-in-out infinite; }   /* the whole row floats together, so nothing drifts apart */
   .slab-side.left{ animation-delay:-2s; } .slab-side.right{ animation-delay:-4s; }
-  @media (prefers-reduced-motion: reduce){ .vault-frame .slab, .slab-side{ animation:none; } }
+  @media (prefers-reduced-motion: reduce){ .vault-frame{ animation:none; } }
   /* chevron arrows, edge of the stage, with a real border + drop shadow so they read on photo */
   #vaultStage .vault-arrow{ position:absolute; top:50%; margin-top:-24px; z-index:6; width:48px; height:48px;
     color:#fff; border:2px solid #fff; background:rgba(14,14,16,.55);
@@ -2876,6 +2883,7 @@
       ctaArm();
       glowBtn.classList.toggle('show', !!(card.slab && card.glow));
       if (lentBox) lentBox.classList.toggle('show', !!(card.slab && card.lenticular));
+      { const sl = card.slab; turnReady = !(sl && sl.turn && sl.turn.front && sl.turn.back && !card.lenticular); }   // a turnable slab reports in when its images are decoded
       applySlabImages(card);
       if (!card.slab) applyCardAspect(artF.querySelector('img'));
       counter.textContent = c.cards.length + (c.cards.length === 1 ? ' card' : ' cards') + ' · ' + String(ki + 1).padStart(2, '0') + ' / ' + String(c.cards.length).padStart(2, '0');
@@ -2883,6 +2891,7 @@
       prevBtn.style.visibility = multi ? 'visible' : 'hidden';
       nextBtn.style.visibility = multi ? 'visible' : 'hidden';
       renderSides();
+      void slab.offsetWidth; placeTrack();
     }
 
 
@@ -2896,92 +2905,87 @@
       else if (j < 0) { i = (i - 1 + collections.length) % collections.length; j = collections[i].cards.length - 1; }
       return { ci:i, ki:j, c:collections[i], card:collections[i].cards[j] };
     }
-    // Card changes glide like the poster carousel. Stand-ins of the cards on screen move from their old
-    // places to their new ones inside the same 3D space as the neighbours (same perspective, same tilt),
-    // so a card landing in a side slot lands exactly where — and at exactly the angle — the real
-    // neighbour sits. The real slab is only hidden with visibility (never faded): an opacity change on
-    // the turnable slab makes Safari flatten it and lose its edge thickness.
+    // ---- Card track (built the same way as the poster carousel, which runs smoothly everywhere) ----
+    // Every card on screen is one persistent picture that glides between slots with a CSS transition:
+    // the centre card steps aside, the neighbour takes the centre, a newcomer drifts in from the edge.
+    // Nothing is copied, swapped or faked mid-move. The interactive slab (drag to turn) only takes over
+    // the centre once the glide has settled and its images are ready; it never moves itself.
     const vtStage = document.getElementById('vaultStage');
-    let flight = null;
-    const flatOf = (card, centre) => { if (!card) return ''; const sl = card.slab;
-      if (sl) return (centre && sl.turn && sl.turn.front) || sl.front || '';
+    const track = document.createElement('div'); track.className = 'vt-track'; track.setAttribute('aria-hidden', 'true');
+    vaultFrame.insertBefore(track, vaultFrame.firstChild);
+    const tCards = new Map();   // card -> { el, ar }
+    const D_GLIDE = 1050;
+    const flatOf = (card) => { if (!card) return ''; const sl = card.slab;
+      if (sl) return (sl.turn && sl.turn.front) || sl.front || '';
       const m = /src="([^"]+)"/.exec(card.front || ''); return m ? m[1] : ''; };
-    // a slot = box size + position written as the SAME list of transform steps for every slot
-    // (translate3d · rotateY · scale). Safari only animates reliably between identical lists; mixing a
-    // plain 2D move with the neighbours' 3D matrix made it drop the stand-ins entirely mid-glide.
-    function slotOf(el, centre){
-      if (!el || el.style.display === 'none' || !el.offsetWidth) return null;
-      if (centre) { const r = el.getBoundingClientRect(), f = vaultFrame.getBoundingClientRect();
-        return { w: el.offsetWidth, h: el.offsetHeight, x: (r.left + r.width / 2) - (f.left + f.width / 2), y: (r.top + r.height / 2) - (f.top + f.height / 2), z: 0, r: 0, s: r.width / el.offsetWidth }; }
-      const cs = getComputedStyle(el), tr = (cs.translate && cs.translate !== 'none') ? cs.translate.split(' ') : [];
-      return { w: el.offsetWidth, h: el.offsetHeight, x: (parseFloat(el.style.getPropertyValue('--ox')) || 0) + (parseFloat(tr[0]) || 0), y: parseFloat(tr[1]) || 0,
-               z: -170, r: parseFloat(cs.getPropertyValue('--rot')) || 0, s: .9 };
+    function nth(k){ let i = ci, j = ki; const st = k > 0 ? 1 : -1;
+      for (let n = 0; n < Math.abs(k); n++) { j += st;
+        if (j >= collections[i].cards.length) { i = (i + 1) % collections.length; j = 0; }
+        else if (j < 0) { i = (i - 1 + collections.length) % collections.length; j = collections[i].cards.length - 1; } }
+      return collections[i].cards[j]; }
+    function tCard(card){
+      let t = tCards.get(card); if (t) return t;
+      const src = flatOf(card), el = document.createElement('div'); el.className = 'vt-card';
+      el.innerHTML = src ? '<img alt="" draggable="false" decoding="async" src="' + src + '"><i style="-webkit-mask-image:url(&quot;' + src + '&quot;);mask-image:url(&quot;' + src + '&quot;)"></i>' : '<i></i>';
+      el.addEventListener('click', () => { const d = Number(el.dataset.slot); if (d === 1 || d === -1) step(d); });
+      t = { el }; tCards.set(card, t); return t;
     }
-    const toBox = (sl, W, H, dx) => `translate3d(${(sl.x + (dx || 0)).toFixed(2)}px,${sl.y.toFixed(2)}px,${sl.z}px) rotateY(${sl.r}deg) scale(${(sl.s * sl.w / W).toFixed(4)},${(sl.s * sl.h / H).toFixed(4)})`;
-    function playSlide(){ if (flight) flight.ready(); }   // the turnable slab calls this once its images are decoded
-    function endFlight(){ if (!flight) return; const f = flight; flight = null; f.reveal(true); }
-    function step(dir){
-      endFlight();
+    const BASE = 300;   // every picture is laid out at 300px wide and scaled into its slot
+    // a slot as one fixed list of steps: translate3d · rotateY · scale (identical for every slot, so the
+    // browser just eases the numbers — the same thing the poster carousel does)
+    function slot(d, card){
+      if (d === 0) { const r = slab.getBoundingClientRect(), f = vaultFrame.getBoundingClientRect();
+        return { x: (r.left + r.width / 2) - (f.left + f.width / 2), y: (r.top + r.height / 2) - (f.top + f.height / 2), z: 0, r: 0, w: slab.offsetWidth, h: slab.offsetHeight, s: 1, o: 1, v: 0 }; }
+      const side = d < 0 ? sideL : sideR, sg = Math.sign(d);
+      if (side.style.display === 'none') return null;
+      const cs = getComputedStyle(side);
+      const base = { x: parseFloat(side.style.getPropertyValue('--ox')) || 0, y: 0, z: -170, r: parseFloat(cs.getPropertyValue('--rot')) || 0,
+                     w: parseFloat(side.style.getPropertyValue('--sw')) || side.offsetWidth, h: parseFloat(side.style.getPropertyValue('--sh')) || side.offsetHeight, s: .9, o: 1, v: .5 };
+      if (Math.abs(d) === 1) return base;
+      return { ...base, x: base.x + sg * base.w * 1.1, z: -260, o: 0, v: .7 };   // just beyond, faded out
+    }
+    const tf = (sl, ar) => `translate3d(${sl.x.toFixed(1)}px,${sl.y.toFixed(1)}px,${sl.z}px) rotateY(${sl.r}deg) scale(${(sl.s * sl.w / BASE).toFixed(4)},${(sl.s * sl.h / (BASE / ar)).toFixed(4)})`;
+    let glideDir = 0, settleT = 0, turnReady = true;
+    function showReal(on){ slab.classList.toggle('vt-hide', !on); const c = tCards.get(nth(0)); if (c) c.el.classList.toggle('vt-under', on); }
+    function placeTrack(){
+      const dir = glideDir; glideDir = 0;
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const oC = slotOf(slab, true), oL = slotOf(sideL), oR = slotOf(sideR);
-      const cardC = collections[ci].cards[ki], cardL = neighbour(-1).card, cardR = neighbour(1).card;
+      const keep = new Set(), want = [-2, -1, 0, 1, 2];
+      want.forEach(d => {
+        const card = nth(d), sl = slot(d, card); if (!sl) return;
+        if (keep.has(tCard(card))) return;   // tiny collections: a card can't be in two places
+        const t = tCard(card); keep.add(t);
+        const ar = sl.w / sl.h;
+        if (!t.el.isConnected) {   // newcomer: start one slot further out, invisible, then glide in
+          const pre = slot(d + (dir ? Math.sign(d || dir) : 0), card) || sl;
+          t.el.style.transition = 'none'; t.el.style.width = BASE + 'px'; t.el.style.height = (BASE / ar) + 'px';
+          t.el.style.marginLeft = -BASE / 2 + 'px'; t.el.style.marginTop = -(BASE / ar) / 2 + 'px';
+          t.el.style.transform = tf({ ...pre, o: 0 }, ar); t.el.style.opacity = 0; t.ar = ar;
+          track.appendChild(t.el); void t.el.offsetWidth; t.el.style.transition = '';
+        }
+        if (!dir || reduce) t.el.style.transition = 'none';
+        t.el.style.transform = tf(sl, t.ar); t.el.style.opacity = sl.o; t.el.style.setProperty('--veil', sl.v);
+        t.el.style.zIndex = d === 0 ? 3 : Math.abs(d) === 1 ? 2 : 1; t.el.dataset.slot = d;
+        t.el.classList.toggle('is-side', Math.abs(d) === 1);
+        if (!dir || reduce) { void t.el.offsetWidth; t.el.style.transition = ''; }
+      });
+      tCards.forEach((t) => { if (!keep.has(t) && t.el.isConnected) { t.el.style.opacity = 0; t.el.dataset.slot = 'x';
+        setTimeout(() => { if (t.el.dataset.slot === 'x') t.el.remove(); }, dir ? D_GLIDE + 100 : 0); } });
+      // the interactive slab: hidden while gliding, back once settled and ready
+      clearTimeout(settleT);
+      if (dir && !reduce) { showReal(false); settleT = setTimeout(() => { settleT = 0; if (turnReady) showReal(true); }, D_GLIDE); }
+      else if (turnReady) showReal(true);
+    }
+    function playSlide(){ turnReady = true; if (!settleT) showReal(true); }   // the turnable slab calls this once its images are decoded
+    function step(dir){
       const nb = neighbour(dir), changed = nb.ci !== ci;
+      showReal(false);   // the centre picture is the same card, so this swap is invisible
       ci = nb.ci; ki = nb.ki; slab.classList.remove('flipped');
       if (changed) renderTabs();
-      vtStage.classList.add('vt-flying');
-      // jump straight to the new sizes (a landscape card used to ease its width over .35s, so the neighbours
-      // were measured mid-resize and then snapped after the hand-off)
-      slab.style.transition = vaultFrame.style.transition = 'none';
+      glideDir = dir;
+      slab.style.transition = vaultFrame.style.transition = 'none';   // final sizes at once, so the slots are right
       renderCard(); gridView.refresh();
-      void slab.offsetWidth; layoutSides();
       requestAnimationFrame(() => requestAnimationFrame(() => { slab.style.transition = vaultFrame.style.transition = ''; }));
-      if (reduce || !oC) { vtStage.classList.remove('vt-flying'); return; }
-      const nC = slotOf(slab, true), nL = slotOf(sideL), nR = slotOf(sideR), gap = (oC.w || 300) * 1.5;
-      const cardEdge = neighbour(dir).card, D = 1050, EASE = 'cubic-bezier(.45,.05,.2,1)', SH = .5;
-      // [image, from slot, from offset, to slot, to offset, opacity from/to, shade from/to, centre?]
-      const plan = dir > 0
-        ? [ [flatOf(cardL), oL, 0, oL, -gap, 1, 0, SH, SH],
-            [flatOf(cardC, true), oC, 0, nL, 0, 1, 1, 0, SH],
-            [flatOf(cardR), oR, 0, nC, 0, 1, 1, SH, 0, true],
-            [flatOf(cardEdge), nR, gap, nR, 0, 0, 1, SH, SH] ]
-        : [ [flatOf(cardR), oR, 0, oR, gap, 1, 0, SH, SH],
-            [flatOf(cardC, true), oC, 0, nR, 0, 1, 1, 0, SH],
-            [flatOf(cardL), oL, 0, nC, 0, 1, 1, SH, 0, true],
-            [flatOf(cardEdge), nL, -gap, nL, 0, 0, 1, SH, SH] ];
-      const ghosts = [];
-      plan.forEach(([src, from, fdx, to, tdx, o0, o1, s0, s1, centre]) => {
-        if (!src || !from || !to) return;
-        const W = to.w, H = to.h, g = document.createElement('div'); g.className = 'vt-ghost'; g.setAttribute('aria-hidden', 'true');
-        g.innerHTML = '<img alt="" src="' + src + '"><i></i>';
-        const sh = g.querySelector('i'); sh.style.webkitMaskImage = sh.style.maskImage = `url("${src}")`;
-        Object.assign(g.style, { width: W + 'px', height: H + 'px', marginLeft: -W / 2 + 'px', marginTop: -H / 2 + 'px', zIndex: centre ? 5 : 2 });
-        vaultFrame.appendChild(g); g._centre = !!centre; g._side = to === nL ? sideL : to === nR ? sideR : null;
-        g._move = g.animate([{ transform: toBox(from, W, H, fdx) }, { transform: toBox(to, W, H, tdx) }], { duration: D, easing: EASE, fill: 'forwards' });
-        // the card leaving is gone before the next one reaches its spot, and the newcomer only fades in once
-        // that spot is clear, so two cards never overlap on one side
-        const fade = o1 === 0 ? [{ opacity: 1 }, { opacity: 0, offset: .3 }, { opacity: 0 }]
-                   : o0 === 0 ? [{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: 1 }] : null;
-        if (fade) g.animate(fade, { duration: D, easing: 'linear', fill: 'forwards' });
-        sh.animate([{ opacity: s0 }, { opacity: s1 }], { duration: D, easing: EASE, fill: 'forwards' });
-        ghosts.push(g);
-      });
-      let landed = false, turnReady = !slab.classList.contains('is-turn');
-      const f = flight = { ghosts,
-        ready(){ turnReady = true; if (landed) f.reveal(); },
-        reveal(now){
-          if (f.done) return; f.done = true; if (flight === f) flight = null;
-          if (window.__vtProbe) window.__vtProbe(ghosts.filter(g => +getComputedStyle(g).opacity > .5));
-          vtStage.classList.remove('vt-flying');   // the real slab and neighbours are back, under their stand-ins
-          ghosts.forEach(g => { if (now) { g.remove(); return; }
-            const out = () => { g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: g._centre ? 260 : 420, easing: 'ease-out', fill: 'forwards' }).onfinish = () => g.remove(); };
-            // a neighbour whose art is still loading stays covered by its stand-in until it's drawn
-            if (g._side && g._side.classList.contains('ss-wait')) { const t0 = Date.now(), iv = setInterval(() => { if (!g._side.classList.contains('ss-wait') || Date.now() - t0 > 2500 || !g.isConnected) { clearInterval(iv); out(); } }, 50); }
-            else out(); });
-        } };
-      // hand over only when the glide has truly finished (a timer fires a few frames early, which left the
-      // stand-ins short of their spot and showed as a doubled card for an instant)
-      Promise.all(ghosts.map(g => g._move.finished.catch(() => {}))).then(() => { landed = true; if (turnReady) f.reveal(); });
-      setTimeout(() => f.reveal(), D + 1800);   // never wait forever on a slow image
     }
     // Draw a neighbour's slab small on a canvas (that's the soft blur) + a black silhouette over it (that's the dim).
     function loadSide(el, url){
