@@ -770,6 +770,41 @@
      has real thickness. Cards without a "slab" block keep the CSS slab above, untouched. */
   .sl-img{ position:absolute; inset:0; display:none; pointer-events:none; z-index:2; }
   .slab.has-slab-img .sl-img{ display:block; }
+
+  /* ---- 360° turnable slab ---- */
+  .slab.is-turn .sl-img{ pointer-events:auto; }
+  .slab.is-turn{ cursor:default; }
+  .slab.is-turn .sl-cta{ display:none; }
+  .t3{ position:absolute; inset:0; -webkit-perspective:1800px; perspective:1800px; touch-action:pan-y; cursor:grab;
+    -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+  .t3.dragging{ cursor:grabbing; }
+  .t3-slab{ position:absolute; inset:0; transform-style:preserve-3d; will-change:transform; }
+  .t3-face{ position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; isolation:isolate; }
+  .t3-face > img{ display:block; width:100%; height:100%; pointer-events:none; -webkit-user-drag:none; }
+  .t3-face.f{ transform:translateZ(calc(var(--th,12px) / 2)); }
+  .t3-face.b{ transform:rotateY(180deg) translateZ(calc(var(--th,12px) / 2)); }
+  .t3-fx, .t3-dim{ position:absolute; inset:0; pointer-events:none; -webkit-mask-size:100% 100%; mask-size:100% 100%; }
+  .t3-fx.env{ mix-blend-mode:screen; background:linear-gradient(100deg,
+      rgba(255,255,255,0) 26%, rgba(255,255,255,.05) 31%, rgba(255,255,255,.34) 34%, rgba(255,255,255,.62) 34.7%, rgba(255,255,255,.30) 35.3%, rgba(255,255,255,.06) 37.5%, rgba(255,255,255,0) 41%,
+      rgba(255,255,255,0) 57%, rgba(255,255,255,.22) 59.4%, rgba(255,255,255,.04) 60.5%, rgba(255,255,255,0) 62%) no-repeat; background-size:320% 100%; }
+  .t3-fx.spec{ mix-blend-mode:overlay; } .t3-fx.spec2{ mix-blend-mode:screen; }
+  .t3-bevel{ position:absolute; border-radius:5.8% / 3.7%; pointer-events:none; transition:opacity 1s ease;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.75), inset 0 0 0 2.5px rgba(120,120,118,.26), inset 0 0 0 3.5px rgba(255,255,255,.18),
+               inset 6px 8px 18px rgba(255,255,255,.10), inset -6px -8px 18px rgba(200,200,196,.08); }
+  .t3-walls{ position:absolute; transform-style:preserve-3d; pointer-events:none; }
+  .t3-wall{ position:absolute; box-sizing:border-box; pointer-events:none; transform-origin:50% 50%; backface-visibility:visible; -webkit-backface-visibility:visible; }
+  .t3-wall i{ position:absolute; inset:0; display:block; transition:opacity 1s ease;
+    background:linear-gradient(to bottom, rgba(255,255,255,.95) 0, rgba(248,248,246,.36) 14%, rgba(228,228,225,.20) 50%, rgba(248,248,246,.36) 86%, rgba(255,255,255,.95) 100%); }
+  .t3-wall b{ position:absolute; inset:0; display:block; opacity:0;
+    background:linear-gradient(to bottom, rgba(255,255,255,0) 8%, rgba(255,255,255,.55) 40%, rgba(255,255,255,.55) 60%, rgba(255,255,255,0) 92%); }
+  .t3-floor{ position:absolute; bottom:1%; height:4%; border-radius:50%; pointer-events:none; background:radial-gradient(closest-side, rgba(0,0,0,.5), rgba(0,0,0,0)); }
+  .t3-hint{ position:absolute; left:50%; bottom:7.5%; transform:translateX(-50%); white-space:nowrap; pointer-events:none; z-index:2;
+    padding:5px 11px; border-radius:999px; background:rgba(10,10,12,.62); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+    font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.85); transition:opacity .6s; }
+  .t3-hint.gone{ opacity:0; }
+  .t3-dim{ background:#000; opacity:0; transition:opacity 1s ease; }
+  .slab.glow-on .t3-dim{ opacity:.8; }
+  .slab.glow-on .t3-wall i{ opacity:.22; } .slab.glow-on .t3-bevel{ opacity:.3; }
   .slab.has-slab-img .slab-inner, .slab.has-slab-img .slab-label{ visibility:hidden; }
   .slab.has-slab-img::after{ display:none; }
   .sl-tilt, .sl-flip{ position:absolute; inset:0; -webkit-transform-style:preserve-3d; transform-style:preserve-3d; }
@@ -2551,7 +2586,140 @@
         lentRaf = requestAnimationFrame(tick);
       });
     }
+    // ---- 360° turnable slab (cards whose slab has a "turn" pair of cleaned images) ----
+    // Drag sideways to turn it all the way round, flick to spin, tap to flip; hover tilts it toward the cursor.
+    // Clear acrylic edges, studio reflections that glide as it turns, and the glow mode all carry over.
+    let turnStop = null;
+    function mountTurn(sl, card, glowHtml){
+      const T = sl.turn, px = v => (v / sl.width * 100) + '%', py = v => (v / sl.height * 100) + '%';
+      const bx = SLAB_PAD.x, by = SLAB_PAD.t, bw = sl.width - 2 * SLAB_PAD.x, bh = sl.height - 140;
+      const body = `left:${px(bx)};top:${py(by)};width:${bw / sl.width * 100}%;height:${bh / sl.height * 100}%`;
+      const m = u => `-webkit-mask-image:url('${u}');mask-image:url('${u}')`;
+      const alt = ((card.title || '') + (card.num ? ' · ' + card.num : '')).replace(/"/g, '&quot;');
+      const face = (u, k) => `<div class="t3-face ${k}"><img src="${u}" alt="${k === 'f' ? alt : ''}" draggable="false">` +
+        (k === 'f' ? glowHtml : `<span class="t3-dim" style="${m(u)}"></span>`) +
+        `<span class="t3-fx env" style="${m(u)}"></span><span class="t3-fx spec" style="${m(u)}"></span><span class="t3-fx spec2" style="${m(u)}"></span>` +
+        `<span class="t3-bevel" style="${body}"></span></div>`;
+      slImg.innerHTML = `<div class="t3" id="t3" aria-label="${alt}. Drag sideways to turn it; tap to flip."><div class="t3-slab">` +
+        `<div class="t3-walls" style="${body}"></div>` + face(T.front, 'f') + face(T.back, 'b') +
+        `</div><span class="t3-floor" style="left:${px(bx)};width:${bw / sl.width * 100}%"></span><span class="t3-hint mono">Drag to turn</span></div>`;
+      const root = slImg.querySelector('.t3'), sEl = root.querySelector('.t3-slab'), wallsEl = root.querySelector('.t3-walls'), floor = root.querySelector('.t3-floor'), hint = root.querySelector('.t3-hint');
+      const faces = Array.from(root.querySelectorAll('.t3-face')).map(f => ({ env: f.querySelector('.env'), spec: f.querySelector('.spec'), spec2: f.querySelector('.spec2') }));
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let alive = true, walls = [];
+      function buildWalls(){
+        wallsEl.innerHTML = ''; walls = [];
+        const W = wallsEl.offsetWidth, H = wallsEl.offsetHeight; if (!W) return;
+        const Th = H * .032, r = W * (SLAB_R / bw), SEG = 7, segs = [];
+        root.style.setProperty('--th', Th + 'px');
+        const line = (x1, y1, x2, y2, nx, ny) => segs.push([(x1 + x2) / 2, (y1 + y2) / 2, Math.hypot(x2 - x1, y2 - y1) + .8, Math.atan2(y2 - y1, x2 - x1), nx, ny]);
+        line(r, 0, W - r, 0, 0, -1); line(W, r, W, H - r, 1, 0); line(W - r, H, r, H, 0, 1); line(0, H - r, 0, r, -1, 0);
+        [[W - r, r, -90], [W - r, H - r, 0], [r, H - r, 90], [r, r, 180]].forEach(([cx, cy, a0]) => {
+          for (let k = 0; k < SEG; k++) { const t1 = (a0 + 90 * k / SEG) * Math.PI / 180, t2 = (a0 + 90 * (k + 1) / SEG) * Math.PI / 180, tm = (t1 + t2) / 2;
+            line(cx + r * Math.cos(t1), cy + r * Math.sin(t1), cx + r * Math.cos(t2), cy + r * Math.sin(t2), Math.cos(tm), Math.sin(tm)); }
+        });
+        segs.forEach(([x, y, L, ang, nx, ny]) => {
+          const el = document.createElement('span'); el.className = 't3-wall';
+          el.style.cssText = `left:${x - L / 2}px;top:${y - Th / 2}px;width:${L}px;height:${Th}px;transform:rotateZ(${ang.toFixed(4)}rad) rotateX(90deg)`;
+          el.appendChild(document.createElement('i')); const g = document.createElement('b'); el.appendChild(g);
+          wallsEl.appendChild(el); walls.push({ el, g, nx, ny: -ny });
+        });
+      }
+      const Lv = (() => { const v = [-.42, .5, .76], n = Math.hypot(...v); return v.map(x => x / n); })();
+      const rotN = (nx, ny, nz, ay, ax) => { const cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax); const x1 = nx * cy + nz * sy, z1 = -nx * sy + nz * cy; return [x1, ny * cx - z1 * sx, ny * sx + z1 * cx]; };
+      const lit = (n) => { const d = n[0] * Lv[0] + n[1] * Lv[1] + n[2] * Lv[2]; return { d: Math.max(0, d), rx: 2 * d * n[0] - Lv[0], ry: 2 * d * n[1] - Lv[1], rz: 2 * d * n[2] - Lv[2] }; };
+      let angle = 0, vel = 0, tiltX = 0, tiltY = 0, tgtTX = 0, tgtTY = 0, ptrX = .5, ptrY = .35;
+      let mode = 'idle', target = 0, raf = 0, lastX = 0, startX = 0, startY = 0, startT = 0, lastT = 0, moved = 0, pid = null, axis = '';
+      const DEG_PER_PX = .55;
+      const lightK = () => slab.classList.contains('glow-on') ? .14 : 1;
+      function paint(){
+        sEl.style.transform = 'rotateX(' + tiltX.toFixed(2) + 'deg) rotateY(' + (angle + tiltY).toFixed(2) + 'deg)';
+        const ay = (angle + tiltY) * Math.PI / 180, ax = -tiltX * Math.PI / 180, lk = lightK();
+        [[0, 0, 1], [0, 0, -1]].forEach((n0, k) => {
+          const f = faces[k], n = rotN(n0[0], n0[1], n0[2], ay, ax), facing = Math.max(0, n[2]);
+          if (facing <= .001) return;
+          const l = lit(n), fres = .22 + .78 * Math.pow(1 - facing, 2.2), side = k ? -1 : 1;
+          const hx = 50 + side * (l.rx * -95) + (ptrX - .5) * 30, hy = 50 - l.ry * 95 + (ptrY - .5) * 24, hot = Math.pow(Math.max(0, l.rz), 6);
+          f.spec.style.background = 'radial-gradient(farthest-corner circle at ' + hx.toFixed(1) + '% ' + hy.toFixed(1) + '%, rgba(255,255,255,.75) 0%, rgba(255,255,255,.28) 22%, rgba(0,0,0,.22) 85%)';
+          f.spec.style.opacity = ((.18 + .55 * hot) * lk).toFixed(3);
+          f.spec2.style.background = 'radial-gradient(circle at ' + hx.toFixed(1) + '% ' + hy.toFixed(1) + '%, rgba(255,255,255,.55) 0%, rgba(255,255,255,.12) 16%, rgba(255,255,255,0) 34%)';
+          f.spec2.style.opacity = (Math.min(.9, .05 + .9 * Math.pow(Math.max(0, l.rz), 18)) * lk).toFixed(3);
+          f.env.style.backgroundPosition = (60 - side * Math.sin(ay) * 70 + (ptrX - .5) * 20).toFixed(1) + '% 0';
+          f.env.style.opacity = (Math.min(1, fres * 1.25) * Math.max(lk, .2)).toFixed(3);
+        });
+        const lk2 = lightK();
+        for (const w of walls) { const n = rotN(w.nx, w.ny, 0, ay, ax), l = lit(n), g = Math.pow(Math.max(0, l.rz), 10), a = .16 + .26 * l.d + .55 * g;
+          w.el.style.backgroundColor = lk2 < 1 ? 'rgba(52,56,54,' + Math.min(.85, .35 + a * .3).toFixed(3) + ')' : 'rgba(236,236,233,' + Math.min(.85, a).toFixed(3) + ')';
+          w.g.style.opacity = (Math.min(.6, Math.pow(Math.max(0, l.rz), 6) * .7) * lk2).toFixed(3); }
+        floor.style.transform = 'scaleX(' + (.35 + .65 * Math.abs(Math.cos(angle * Math.PI / 180))).toFixed(3) + ')';
+      }
+      function loop(t){
+        raf = 0; if (!alive) return;
+        const dt = Math.min(40, t - (loop.t || t)); loop.t = t;
+        tiltX += (tgtTX - tiltX) * .12; tiltY += (tgtTY - tiltY) * .12;
+        let busy = Math.abs(tgtTX - tiltX) > .02 || Math.abs(tgtTY - tiltY) > .02;
+        if (mode === 'coast') { angle += vel * dt; vel *= Math.pow(.9935, dt); if (Math.abs(vel) < .06) { mode = 'settle'; target = Math.round(angle / 180) * 180; } busy = true; }
+        else if (mode === 'settle') { const d = target - angle; vel = vel * Math.pow(.86, dt / 16) + d * .0028 * dt; angle += vel * dt / 16;
+          if (Math.abs(d) < .05 && Math.abs(vel) < .01) { angle = target; vel = 0; mode = 'idle'; } else busy = true; }
+        else if (mode === 'drag') busy = true;
+        paint();
+        if (busy) raf = requestAnimationFrame(loop); else loop.t = 0;
+      }
+      const kick = () => { if (!raf && alive) raf = requestAnimationFrame(loop); };
+      const flipTo = () => { target = Math.round(angle / 180) * 180 + 180; vel = 0; mode = 'settle'; arenaEl.classList.add('flip-learned'); kick(); };
+      const setPtr = (e) => { const r = root.getBoundingClientRect(); ptrX = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); ptrY = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)); };
+      const on = (el, ev, fn, o) => { el.addEventListener(ev, fn, o); cleanups.push(() => el.removeEventListener(ev, fn, o)); };
+      const cleanups = [];
+      on(root, 'pointerdown', (e) => {
+        if (e.button && e.button !== 0) return;
+        pid = e.pointerId; setPtr(e); axis = e.pointerType === 'mouse' ? 'x' : '';
+        mode = 'drag'; vel = 0; lastX = startX = e.clientX; startY = e.clientY; startT = lastT = performance.now(); moved = 0;
+        if (axis) { try { root.setPointerCapture(pid); } catch (_) {} root.classList.add('dragging'); }
+        kick();
+      });
+      on(root, 'pointermove', (e) => {
+        setPtr(e);
+        if (mode === 'drag' && e.pointerId === pid) {
+          // touch: decide once whether this is a sideways turn or a vertical page scroll
+          if (!axis) { const ddx = Math.abs(e.clientX - startX), ddy = Math.abs(e.clientY - startY);
+            if (ddx < 6 && ddy < 6) return;
+            if (ddy > ddx) { mode = 'idle'; pid = null; return; }
+            axis = 'x'; try { root.setPointerCapture(pid); } catch (_) {} root.classList.add('dragging'); }
+          const now = performance.now(), dx = e.clientX - lastX; lastX = e.clientX;
+          moved = Math.max(moved, Math.abs(e.clientX - startX));
+          angle += dx * DEG_PER_PX; const dt = Math.max(1, now - lastT); lastT = now;
+          vel = vel * .6 + (dx * DEG_PER_PX / dt) * .4;
+          tgtTX = -(ptrY - .5) * 8; tgtTY = 0;
+          if (moved > 8) hint.classList.add('gone');
+        } else if (e.pointerType === 'mouse') { tgtTX = -(ptrY - .5) * 12; tgtTY = (ptrX - .5) * 16; }
+        kick();
+      });
+      const release = (e) => {
+        if (mode !== 'drag' || (e && e.pointerId !== pid)) return;
+        root.classList.remove('dragging'); pid = null; tgtTX = 0;
+        if (moved < 6 && performance.now() - startT < 320) { flipTo(); return; }
+        if (performance.now() - lastT > 90) { vel = 0; mode = 'settle'; target = Math.round(angle / 180) * 180; }
+        else mode = 'coast';
+        if (reduce) { angle = Math.round(angle / 180) * 180; vel = 0; mode = 'idle'; paint(); }
+        kick();
+      };
+      on(root, 'pointerup', release); on(root, 'pointercancel', release);
+      on(root, 'pointerleave', (e) => { if (e.pointerType === 'mouse' && mode !== 'drag') { tgtTX = 0; tgtTY = 0; ptrX = .5; ptrY = .35; kick(); } });
+      // the vault's own click-to-flip and swipe-to-change-card stay out of it while the finger / mouse is on the slab
+      on(slab, 'click', (e) => { if (root.contains(e.target)) { e.stopImmediatePropagation(); } }, true);
+      on(slab, 'keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopImmediatePropagation(); flipTo(); } }, true);
+      ['touchstart', 'touchend'].forEach(ev => on(root, ev, (e) => { if (axis === 'x' || ev === 'touchstart') e.stopPropagation(); }, { passive: true }));
+      const ro = new ResizeObserver(() => { buildWalls(); paint(); }); ro.observe(wallsEl);
+      const gl = new MutationObserver(() => kick()); gl.observe(slab, { attributes: true, attributeFilter: ['class'] });
+      slab.classList.add('is-turn');
+      buildWalls(); paint();
+      // a small turn on arrival, so it's obvious the slab moves
+      if (!reduce) setTimeout(() => { if (alive && mode === 'idle') { vel = .5; mode = 'coast'; kick(); setTimeout(() => { if (alive && mode === 'coast') { mode = 'settle'; target = 0; } }, 300); } }, 900);
+      return () => { alive = false; cancelAnimationFrame(raf); ro.disconnect(); gl.disconnect(); cleanups.forEach(f => f()); slab.classList.remove('is-turn'); };
+    }
+
     function applySlabImages(card){
+      if (turnStop) { turnStop(); turnStop = null; }
       const sl = card.slab; centreSl = sl || null;
       if (!sl) {
         slab.classList.remove('has-slab-img');
@@ -2576,6 +2744,10 @@
       const glowHtml = g ? `<div class="sl-glow" style="left:${px(g.x)};top:${py(g.y)};width:${g.w / sl.width * 100}%;height:${g.h / sl.height * 100}%"><div class="sl-dim"></div><img class="sl-lum" src="${g.src}" alt="" draggable="false"></div>` : '';
       const L = card.lenticular;
       const lentHtml = L ? `<canvas class="sl-lent" id="slLent" style="left:${px(L.x)};top:${py(L.y)};width:${L.w / sl.width * 100}%;height:${L.h / sl.height * 100}%" aria-hidden="true"></canvas>` : '';
+      if (sl.turn && sl.turn.front && sl.turn.back && !L) {
+        slab.classList.remove('no-flip'); slTilt = null; lentStop();
+        turnStop = mountTurn(sl, card, glowHtml); updateSlabThickness(); return;
+      }
       slab.classList.toggle('no-flip', !sl.back);
       slImg.innerHTML =
         `<div class="sl-tilt" id="slTilt"><div class="sl-flip">` +

@@ -4328,7 +4328,11 @@
         "front": "assets/collectibles/parkhurst/slabs/ryan-leonard-nuclear-fusion-glow-front.webp",
         "back": "assets/collectibles/parkhurst/slabs/ryan-leonard-nuclear-fusion-glow-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/parkhurst/slabs/ryan-leonard-nuclear-fusion-glow-front-3d.webp",
+          "back": "assets/collectibles/parkhurst/slabs/ryan-leonard-nuclear-fusion-glow-back-3d.webp"
+        }
       },
       "specs": [
         "Glow-in-the-dark"
