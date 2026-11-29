@@ -312,7 +312,7 @@
   /* Brush scaled down: 55% of its natural height, so the stroke is lower and its texture finer —
      a quiet texture rather than the main feature. */
   .hero-brush{ position:relative; height:calc(100vw * 476 / 2560 * .55); min-height:44px; margin-top:-1px; background:var(--ink); }
-  .hero-brush::after{ content:''; position:absolute; inset:0; background:url(assets/naomi-brush-light.png) center bottom / 100% 100% no-repeat; transform:scaleX(-1); }
+  .hero-brush::after{ content:''; position:absolute; inset:0; background:url(assets/naomi-brush-light.webp) center bottom / 100% 100% no-repeat; transform:scaleX(-1); }
   .hero-brush + .specialties{ margin-top:-1px; }
   /* Nav goes dark while it sits over the black hero, then back to its usual light look. */
   .nav{ transition:background-color .35s ease, color .35s ease, border-color .35s ease; }
@@ -351,7 +351,7 @@
   /* Bottom brush: shorter (60%) so it's a quiet texture; ink background with the paper stroke on
      top, so the Contact koi can rise from under the stroke's edge. */
   .foot-brush{ position:relative; height:calc(100vw * 249 / 2560 * .6); min-height:30px; margin-top:-1px; background:var(--ink); }
-  .foot-brush::after{ content:''; position:absolute; inset:0; background:url(assets/naomi-brush-flat-light.png) center top / 100% 100% no-repeat; }
+  .foot-brush::after{ content:''; position:absolute; inset:0; background:url(assets/naomi-brush-flat-light.webp) center top / 100% 100% no-repeat; }
   .foot-brush + .contact{ margin-top:-1px; }
   /* Desktop: the brush stroke starts a little higher so there's less empty black under the header. */
   @media (min-width:701px){
@@ -774,7 +774,7 @@
   .slab.has-slab-img::after{ display:none; }
   .sl-tilt, .sl-flip{ position:absolute; inset:0; -webkit-transform-style:preserve-3d; transform-style:preserve-3d; }
   .sl-tilt{ transition:transform .5s var(--ease); will-change:transform; }
-  .slab.is-tracking .sl-tilt{ transition:transform .16s cubic-bezier(.2,.7,.3,1); }
+  .slab.is-tracking .sl-tilt{ transition:none; } /* eased in JS instead */
   .sl-flip{ transition:transform .85s cubic-bezier(.22,.7,.2,1); }
   .slab.flipped .sl-flip{ -webkit-transform:rotateY(180deg); transform:rotateY(180deg); }
   .sl-face{ position:absolute; inset:0; -webkit-backface-visibility:hidden; backface-visibility:hidden; }
@@ -1020,7 +1020,10 @@
   #vaultStage{ position:relative; width:100%; }
   .slab-side{ position:absolute; left:50%; top:50%; z-index:1; cursor:pointer; filter:brightness(.8);
     width:var(--sw,300px); height:var(--sh,420px);
-    transform:translate(-50%,-50%) translateX(var(--ox,0px)) translateZ(-170px) rotateY(var(--rot,0deg)) scale(.9);
+    /* centred with pixel margins, not translate(-50%): Safari keeps a stale % offset when the size changes,
+       which pushed horizontal neighbours up and vertical ones down */
+    margin-left:calc(var(--sw,300px) / -2); margin-top:calc(var(--sh,420px) / -2);
+    transform:translateX(var(--ox,0px)) translateZ(-170px) rotateY(var(--rot,0deg)) scale(.9);
     transition:filter .3s ease, opacity .3s ease; }
   .slab-side.left{ --rot:30deg; } .slab-side.right{ --rot:-30deg; }
   .slab-side:hover{ filter:brightness(.98); }
@@ -1238,6 +1241,39 @@
   .gallery-counter{ text-align:center; margin-top:clamp(6px,1vh,12px); font-family:'IBM Plex Mono',monospace; font-size:12px;
     letter-spacing:.08em; color:#fff; opacity:.8; }
   #galleryViewAllBtn{ margin-top:clamp(14px,2.4vh,26px); }
+
+  /* ---- Poster carousel (rebuilt Nov 2026): persistent cards that glide between slots ---- */
+  .gallery-frame{ height:auto; transition:none; }
+  .gc-track{ position:absolute; inset:0; -webkit-perspective:1700px; perspective:1700px; pointer-events:none; }
+  .gc-card{ position:absolute; left:50%; top:50%; pointer-events:auto; cursor:pointer; transform-origin:50% 50%;
+    transition:transform .9s cubic-bezier(.22,.8,.24,1), opacity .7s ease; will-change:transform, opacity;
+    -webkit-backface-visibility:hidden; backface-visibility:hidden; }
+  .gc-card.is-centre{ cursor:default; }
+  .gc-in{ position:relative; width:100%; height:100%; transition:transform .5s cubic-bezier(.22,.8,.24,1); }
+  .gc-card.is-centre .gc-in{ transition:transform .12s ease-out; }
+  .gc-in > img{ display:block; width:100%; height:100%; object-fit:contain; border-radius:2px; -webkit-user-drag:none; user-select:none;
+    box-shadow:0 40px 80px -24px rgba(0,0,0,.6), 0 14px 26px -10px rgba(0,0,0,.45); }
+  .gc-frame{ position:relative; width:100%; height:100%; box-sizing:border-box; padding:var(--fp,12px); border-radius:3px;
+    background:linear-gradient(150deg,#3a332c,#18150f 60%,#241f18);
+    box-shadow:0 50px 100px -24px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.05); --frame-pad:var(--fp,12px); }
+  .gc-frame.frame-black{ background:linear-gradient(150deg,#232323,#050505 60%,#161616); box-shadow:0 50px 100px -24px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.07); }
+  .gc-mat{ width:100%; height:100%; box-sizing:border-box; padding:var(--mp,16px); background:#eeece6; box-shadow:inset 0 0 12px rgba(0,0,0,.18); }
+  .gc-mat img{ display:block; width:100%; height:100%; object-fit:fill; box-shadow:0 2px 8px rgba(0,0,0,.3); -webkit-user-drag:none; user-select:none; }
+  .gc-card .art-slot.placeholder-fallback{ width:100%; height:100%; }
+  .gc-card .p3d{ width:100%; height:100%; aspect-ratio:auto; }
+  .gc-card .p3d img.p3d-fb{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; visibility:visible; }
+  .gc-card .p3d.p3d-live img.p3d-fb{ visibility:hidden; }
+  /* side posters sit "in the background" under a dark veil (no blur filter: that's what flickered) */
+  .gc-veil{ position:absolute; inset:-1px; background:#0d0d0e; opacity:var(--veil,0); pointer-events:none; border-radius:3px;
+    transition:opacity .6s ease; }
+  @media (hover:hover){ .gc-card:not(.is-centre):hover .gc-veil{ opacity:calc(var(--veil,0) * .45); } }
+  .gc-card:focus-visible{ outline:none; } .gc-card:focus-visible .gc-veil{ opacity:.15; }
+  .gc-sheen{ position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .4s ease; mix-blend-mode:overlay; border-radius:2px;
+    background:radial-gradient(60% 80% at var(--sx,50%) 30%, rgba(255,255,255,.22), transparent 70%); }
+  @media (hover:hover){ .gc-card.is-centre:hover .gc-sheen{ opacity:1; } }
+  .gc-card:has(.p3d) .gc-sheen{ display:none; }
+  @media (prefers-reduced-motion: reduce){ .gc-card, .gc-in, .gc-veil{ transition:none; } }
+  @media (max-width:700px){ .gallery-frame{ animation:none; } }
   @media (max-width:860px){
     .gallery-stage{ gap:12px; }
     .gallery-frame{ height:58vh; }
@@ -1964,7 +2000,7 @@
     document.addEventListener('mouseleave', () => dot.classList.remove('visible'));
     document.addEventListener('mouseenter', () => dot.classList.add('visible'));
 
-    const HOVER_SELECTOR = 'a, button, input, textarea, select, [role="button"], .slab, .sc-cover, .pv-video, .sp-link, .grid-tile, .poster-art, .logo-mark, .vault-tab, .nav-links span, .hero-sub-word';
+    const HOVER_SELECTOR = 'a, button, input, textarea, select, [role="button"], .slab, .sc-cover, .pv-video, .sp-link, .grid-tile, .poster-art, .gc-card, .logo-mark, .vault-tab, .nav-links span, .hero-sub-word';
     document.addEventListener('mouseover', (e) => {
       dot.classList.toggle('hovering', !!e.target.closest(HOVER_SELECTOR));
     });
@@ -2684,6 +2720,10 @@
       const hO = Math.max(0, faceEl.offsetWidth - artEl.offsetWidth), vO = Math.max(0, faceEl.offsetHeight - artEl.offsetHeight);
       const aW = Math.max(1, cw - hO), aH = Math.max(1, ch - vO);
       const arenaW = arenaEl.clientWidth, phone = phoneMQ.matches;
+      // keep the stage as tall as it is for a vertical card, so a horizontal card in the centre doesn't make the page jump
+      const stg = document.getElementById('vaultStage');
+      if (stg) { const vw = window.innerWidth + 'x' + window.innerHeight; if (stg._vw !== vw) { stg._vw = vw; stg._mh = 0; stg.style.minHeight = ''; }
+        const hh = stg.offsetHeight; if (hh > (stg._mh || 0)) { stg._mh = hh; stg.style.minHeight = hh + 'px'; } }   // only ever grows (reset on resize)
       [[sideL,-1],[sideR,1]].forEach(([el,dir]) => {
         if (el.style.display === 'none') return;
         if (el._sl) {
@@ -2759,7 +2799,7 @@
       if (!tiltEnabled) return; // CSS class rule alone handles the flip here
       if (slTilt && slab.classList.contains('has-slab-img')) {
         // image slab: tilt on its own wrapper; the flip itself is the CSS class on .sl-flip
-        slTilt.style.transform = 'rotateX(' + (lastRx * 2.3) + 'deg) rotateY(' + (lastRy * 2.7) + 'deg) scale(1.035)';
+        slTilt.style.transform = 'rotateX(' + lastRx.toFixed(2) + 'deg) rotateY(' + lastRy.toFixed(2) + 'deg) scale(1.03)';
         return;
       }
       const flipOffset = slab.classList.contains('flipped') ? 180 : 0;
@@ -2787,13 +2827,21 @@
       }
     });
 
+    let tgtRx = 0, tgtRy = 0, tiltRaf = 0;
+    function tiltStep(){
+      tiltRaf = 0;
+      lastRx += (tgtRx - lastRx) * .18; lastRy += (tgtRy - lastRy) * .18;
+      applyFlipTransform();
+      if (slab.classList.contains('is-tracking') && (Math.abs(tgtRx - lastRx) > .02 || Math.abs(tgtRy - lastRy) > .02)) tiltRaf = requestAnimationFrame(tiltStep);
+    }
     if (tiltEnabled) {
       slab.addEventListener('mousemove', (e) => {
         slab.classList.add('is-tracking');
         const r = slab.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-        lastRx = (0.5 - py) * 10; lastRy = (px - 0.5) * 10;
-        applyFlipTransform();
+        const px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+        // the corner under the cursor lifts toward the viewer; gentle angles, eased each frame
+        tgtRx = (py - 0.5) * 9; tgtRy = (0.5 - px) * 12;
+        if (!tiltRaf) tiltRaf = requestAnimationFrame(tiltStep);
         slImg.style.setProperty('--gx', (px * 100) + '%'); slImg.style.setProperty('--gxb', ((1 - px) * 100) + '%'); slImg.style.setProperty('--gy', (py * 100) + '%');
         slab.querySelectorAll('.slab-sheen').forEach(s => {
           s.style.backgroundPosition = (px * 160) + '% ' + (py * 100) + '%';
@@ -2803,7 +2851,8 @@
         // "settle" — ease back to neutral rather than snapping; clearing the inline
         // transform lets the CSS flip rule (front/back) take back over cleanly.
         slab.classList.remove('is-tracking');
-        lastRx = 0; lastRy = 0;
+        if (tiltRaf) { cancelAnimationFrame(tiltRaf); tiltRaf = 0; }
+        lastRx = 0; lastRy = 0; tgtRx = 0; tgtRy = 0;
         slabInner.style.transform = '';
         if (slabLabel) slabLabel.style.transform = '';
         if (slTilt) slTilt.style.transform = '';
@@ -3417,169 +3466,237 @@
     }
 
 
-    // ---- 3-up neighbours ----
-    const bodyEl = frameEl.parentElement;
-    const sideEls = ['left', 'right'].map(dir => {
-      const el = document.createElement('div');
-      el.className = 'poster-side ' + dir; el.setAttribute('role', 'button'); el.tabIndex = 0;
-      el.setAttribute('aria-label', dir === 'left' ? 'Previous poster' : 'Next poster');
-      bodyEl.appendChild(el); return el;
-    });
+    // ---- Poster carousel (rebuilt Nov 2026) ----
+    // Every poster is built ONCE as its own card (image decoded ahead of time) and then only
+    // glides between positions: centre, the two angled neighbours, and hidden "wings" just
+    // beyond them. Nothing is re-created or swapped mid-move, so there is no flicker, and only
+    // transform/opacity animate (GPU work, smooth on Safari and phones).
+    if (sheenEl) sheenEl.style.display = 'none';
+    artEl.style.display = 'none';
+    const bodyEl = frameEl.parentElement, stageEl = document.getElementById('galleryStage');
+    const track = document.createElement('div'); track.className = 'gc-track'; frameEl.appendChild(track);
     const phoneMQ = window.matchMedia('(max-width:700px)');
-    function renderSides(){
-      const n = posters.length;
-      sideEls.forEach((el, k) => {
-        const dir = k === 0 ? -1 : 1;
-        const show = n > 1 && !(n === 2 && dir === -1);
-        el.style.display = show ? '' : 'none';
-        if (!show) return;
-        const p = posters[(pi + dir + n) % n];
-        const img = (p.img || '').replace(' loading="lazy"', '').replace(/ onerror="[^"]*"/, '');
-        const framed = p.treatment === 'framed';
-        el.dataset.framed = framed ? '1' : '';
-        el.innerHTML = framed
-          ? '<div class="ps-frame' + (p.frameColor === 'black' ? ' frame-black' : '') + '"><div class="ps-mat">' + img + '</div></div>'
-          : (img ? img.replace('<img ', '<img class="ps-img" ') : '');
-        const im = el.querySelector('img');
-        if (im && !im.complete) im.addEventListener('load', layoutSides, { once: true });
-      });
-      layoutSides();
+    const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const cards = new Map();     // poster -> { el, inner, img, ar, framed }
+    let H = 500, CW = 640;       // stage height and centre box width (px)
+    const esc = (s) => String(s || '').replace(/"/g, '&quot;');
+
+    function measure(){
+      const sw = stageEl.clientWidth, vh = window.innerHeight;
+      if (phoneMQ.matches) { CW = sw * .8; H = Math.round(Math.min(vh * .56, CW * 1.4)); }
+      else { CW = Math.min(sw * .58, 1100); H = Math.round(Math.max(380, Math.min(vh * .74, vh - 290, 840))); }
+      frameEl.style.height = H + 'px';
     }
-    // Each neighbour is sized from its OWN artwork ratio, fitted inside a box a bit smaller
-    // than the centre piece's box — a wide "The Show" beside a tall portrait just works.
-    function layoutSides(){
-      const contentEl = artEl.querySelector('.poster-frame') || artEl.querySelector('img');
-      if (!contentEl || !contentEl.offsetWidth) return;
-      const cw = contentEl.offsetWidth;
-      const W = document.getElementById('galleryStage').clientWidth, phone = phoneMQ.matches;
-      const boxW = phone ? bodyEl.clientWidth * .9 : bodyEl.clientWidth * .74;
-      const boxH = frameEl.clientHeight * (phone ? .75 : .72);
-      sideEls.forEach((el, k) => {
-        if (el.style.display === 'none') return;
-        const im = el.querySelector('img');
-        const framed = el.dataset.framed === '1';
-        const fp = framed ? Math.max(10, Math.min(24, W * .018)) : 0;
-        el.style.setProperty('--fp', fp + 'px');
-        const r = (im && im.naturalWidth && im.naturalHeight) ? im.naturalWidth / im.naturalHeight : 0.8;
-        let iw = boxW - 2 * fp, ih = iw / r;
-        if (ih > boxH - 2 * fp) { ih = boxH - 2 * fp; iw = ih * r; }
-        const sw = iw + 2 * fp, sh = ih + 2 * fp;
-        el.style.setProperty('--sw', sw + 'px'); el.style.setProperty('--sh', sh + 'px');
-        const dir = k === 0 ? -1 : 1;
-        const off = phone ? (cw + sw) / 2 - 6 : Math.max(cw * .6, Math.min((cw + sw) / 2 * 1.06, W / 2 - sw * .43 - 64));
-        el.style.setProperty('--ox', (dir * off) + 'px');
-      });
+    // fit a card (and its frame + mat, which stay a slim, even border) into the centre box
+    function sizeCard(c){
+      let ar = c.ar || .8;
+      if (c.framed) {
+        const fp = Math.round(Math.max(8, Math.min(14, CW * .012)));
+        let w = CW, h = H, mp = 16;
+        for (let k = 0; k < 2; k++) {
+          let iw = CW - 2 * (fp + mp), ih = iw / ar;
+          if (ih > H - 2 * (fp + mp)) { ih = H - 2 * (fp + mp); iw = ih * ar; }
+          mp = Math.round(Math.max(8, Math.min(20, Math.min(iw, ih) * .04)));
+          w = iw + 2 * (fp + mp); h = ih + 2 * (fp + mp);
+        }
+        c.el.style.setProperty('--fp', fp + 'px'); c.el.style.setProperty('--mp', mp + 'px');
+        c.w = w; c.h = h;
+      } else {
+        let w = CW, h = w / ar; if (h > H) { h = H; w = h * ar; }
+        c.w = w; c.h = h;
+      }
+      c.el.style.width = Math.round(c.w) + 'px'; c.el.style.height = Math.round(c.h) + 'px';
+      c.el.style.marginLeft = -Math.round(c.w / 2) + 'px'; c.el.style.marginTop = -Math.round(c.h / 2) + 'px';
     }
-    if (window.ResizeObserver) new ResizeObserver(layoutSides).observe(frameEl);
-    window.addEventListener('resize', layoutSides);
-    // Generous hit area: a click on the empty stage to the left / right of the centre poster
-    // (including the faded neighbours' blurred edges and the strip beside the arrows) pages too.
-    const stageEl = prevBtn.parentElement;
-    if (stageEl) stageEl.addEventListener('click', (e) => {
-      if (e.target.closest('button, a, .poster-art, .poster-frame, .poster-side, .gallery-frame img, .gallery-frame .art-slot')) return;
+    function getCard(p){
+      let c = cards.get(p); if (c) return c;
+      const el = document.createElement('div'); el.className = 'gc-card';
+      const framed = p.treatment === 'framed' && !p.model3d;
+      c = { el, framed, ar: p.model3d ? 1.6 : 0 };
+      let content;
+      if (p.model3d) {
+        content = '<div class="p3d"><img class="p3d-fb" src="' + esc(p.imgSrc) + '" alt="' + esc(p.title) + ', 3D curve display" decoding="async"><div class="p3d-hint mono">Drag to turn the display</div></div>';
+      } else if (p.imgSrc) {
+        const im = '<img src="' + esc(p.imgSrc) + '" alt="' + esc(p.title) + '" decoding="async" draggable="false">';
+        content = framed ? '<div class="gc-frame' + (p.frameColor === 'black' ? ' frame-black' : '') + '"><div class="gc-mat">' + im + '</div><div class="poster-glass"></div></div>' : im;
+      } else {
+        content = '<div class="art-slot placeholder-fallback"><p class="slot-note mono">' + (p.note || 'Poster artwork') + '</p></div>';
+      }
+      el.innerHTML = '<div class="gc-in">' + content + '<div class="gc-sheen"></div></div><div class="gc-veil"></div>';
+      c.inner = el.firstChild;
+      const img = el.querySelector('img');
+      c.ready = new Promise((res) => {
+        if (!img) return res();
+        const done = () => { if (!p.model3d && img.naturalWidth) { c.ar = img.naturalWidth / img.naturalHeight; sizeCard(c); place(false, true); } res(); };
+        img.addEventListener('error', () => { img.remove(); res(); }, { once: true });
+        if (img.complete && img.naturalWidth) done();
+        else img.addEventListener('load', () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(done), { once: true });
+      });
+      el.addEventListener('click', () => { const d = Number(el.dataset.slot); if (d) { go(d > 0 ? 1 : -1); } });
+      cards.set(p, c); sizeCard(c);
+      return c;
+    }
+    // which poster sits in which slot (-2..2), no duplicates when there are only a few posters
+    function slotsFor(i){
+      const n = posters.length, out = [], used = new Set();
+      [0, 1, -1, 2, -2].forEach(d => { if (n < 2 && d) return; if (n === 2 && d < 0) return; const k = ((i + d) % n + n) % n; if (used.has(k)) return; used.add(k); out.push([k, d]); });
+      return out;
+    }
+    function slotStyle(c, d, centre){
+      const phone = phoneMQ.matches, sw = stageEl.clientWidth;
+      if (!d) return { t: 'translate3d(0,0,0) rotateY(0deg) scale(1)', o: 1, v: 0, z: 3 };
+      const k = Math.min(phone ? .7 : .62, (CW * (phone ? .72 : .6)) / c.w, (H * (phone ? .72 : .7)) / c.h);
+      const sideW = c.w * k, cw = centre ? centre.w : CW, s = Math.sign(d);
+      let off = phone ? (cw + sideW) / 2 + 14 : Math.max(cw * .6, Math.min((cw + sideW) / 2 * 1.04, sw / 2 - sideW * .4 - 56));
+      const far = Math.abs(d) > 1;
+      if (far) off += sideW * .9 + 60;
+      const rot = phone ? 0 : -s * (far ? 34 : 24);
+      return { t: 'translate3d(' + (s * off).toFixed(1) + 'px,0,' + (far ? -220 : -120) + 'px) rotateY(' + rot + 'deg) scale(' + (far ? k * .9 : k).toFixed(3) + ')', o: far ? 0 : 1, v: far ? 1 : (phone ? .5 : .52), z: far ? 1 : 2 };
+    }
+    let p3dDispose = null, p3dTimer = 0, token3d = 0;
+    function stop3d(){ clearTimeout(p3dTimer); token3d++; if (p3dDispose) { p3dDispose(); p3dDispose = null; } track.querySelectorAll('.p3d').forEach(h => { h.removeAttribute('id'); h.classList.remove('p3d-live', 'p3d-flat', 'p3d-used'); }); }
+    function start3d(c, p){
+      const host = c.el.querySelector('.p3d'); if (!host) return;
+      host.id = 'p3d'; const my = ++token3d;
+      loadThree().then(() => {
+        if (my !== token3d || !host.isConnected) return;
+        const dispose = mountCurveDisplay(host, p.model3d.print, () => host.classList.add('p3d-flat'));
+        if (dispose) { p3dDispose = dispose; host.classList.add('p3d-live'); } else host.classList.add('p3d-flat');
+        host.addEventListener('pointerdown', () => host.classList.add('p3d-used'), { once: true });
+      }).catch(() => host.classList.add('p3d-flat'));
+    }
+    // lay every card out in its slot; animate = glide there, otherwise jump
+    let placing = false;
+    function place(animate, silent){
+      if (placing) return; placing = true; try { placeInner(animate, silent); } finally { placing = false; }
+    }
+    function placeInner(animate, silent){
+      measure();
+      const want = slotsFor(pi), keep = new Set();
+      const centre = getCard(posters[pi]);
+      want.forEach(([k, d]) => {
+        const c = getCard(posters[k]); keep.add(c);
+        if (!c.el.isConnected) {   // new card: appear at its slot (or beyond it) without a transition
+          const st = slotStyle(c, d + (animate && d ? Math.sign(d) : 0), centre);
+          c.el.style.transition = 'none'; c.el.style.transform = st.t; c.el.style.opacity = 0;
+          track.appendChild(c.el); void c.el.offsetWidth; c.el.style.transition = '';
+        }
+        const st = slotStyle(c, d, centre);
+        if (!animate || reduceMQ.matches) { c.el.style.transition = 'none'; }
+        c.el.style.transform = st.t; c.el.style.opacity = st.o; c.el.style.zIndex = st.z;
+        c.el.style.setProperty('--veil', st.v); c.el.dataset.slot = d;
+        c.el.classList.toggle('is-centre', !d); c.el.setAttribute('aria-hidden', Math.abs(d) > 1 ? 'true' : 'false');
+        if (d) { c.el.setAttribute('role', 'button'); c.el.tabIndex = Math.abs(d) > 1 ? -1 : 0; c.el.setAttribute('aria-label', (d < 0 ? 'Previous poster: ' : 'Next poster: ') + posters[k].title); }
+        else { c.el.removeAttribute('role'); c.el.removeAttribute('tabindex'); c.el.removeAttribute('aria-label'); }
+        if (!animate || reduceMQ.matches) { void c.el.offsetWidth; c.el.style.transition = ''; }
+      });
+      // cards that dropped out: slide further out and leave
+      cards.forEach((c) => {
+        if (keep.has(c) || !c.el.isConnected) return;
+        const d = Number(c.el.dataset.slot) || 0;
+        if (animate && !reduceMQ.matches) {
+          const st = slotStyle(c, d + (d >= 0 ? 1 : -1) * 1, centre);
+          c.el.style.transform = st.t; c.el.style.opacity = 0; c.el.dataset.slot = 9;
+          setTimeout(() => { if (c.el.dataset.slot === '9') c.el.remove(); }, 950);
+        } else c.el.remove();
+      });
+      if (silent) return;
+      // warm up the next few images so they're decoded before they come into view
+      for (let d = 3; d <= 4; d++) { const n = posters.length; if (n > 5) { getCard(posters[(pi + d) % n]); getCard(posters[((pi - d) % n + n) % n]); } }
+      stop3d();
+      const p = posters[pi];
+      if (p.model3d) p3dTimer = setTimeout(() => start3d(centre, p), animate ? 900 : 0);
+    }
+    function caption(animate){
+      const p = posters[pi], multi = posters.length > 1;
+      const set = () => {
+        titleEl.textContent = p.title; metaEl.innerHTML = p.meta;
+        counterEl.style.display = multi ? '' : 'none';
+        counterEl.textContent = String(pi + 1).padStart(2, '0') + ' / ' + String(posters.length).padStart(2, '0');
+      };
+      prevBtn.style.visibility = multi ? 'visible' : 'hidden'; nextBtn.style.visibility = multi ? 'visible' : 'hidden';
+      const cap = document.querySelector('#campaigns .poster-caption');
+      if (!animate || !cap || reduceMQ.matches) { set(); return; }
+      cap.getAnimations().forEach(a => a.cancel());
+      cap.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-in', fill: 'forwards' }).finished.then(() => {
+        set(); cap.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' });
+      }).catch(set);
+    }
+    let autoOn = false;   // true while the slideshow is driving
+    function render(){    // jump straight to posters[pi] (tabs, grid, first load)
+      if (!autoOn) armPosterView();
+      track.style.transition = 'none'; track.style.opacity = 0;
+      cards.forEach(c => c.el.remove());
+      place(false); caption(false);
+      void track.offsetWidth; track.style.transition = 'opacity .45s ease'; track.style.opacity = 1;
+    }
+    function go(dir, fromAuto){
       if (posters.length < 2) return;
-      const r = stageEl.getBoundingClientRect();
-      (e.clientX < r.left + r.width / 2 ? prevBtn : nextBtn).click();
-    });
-    sideEls[0].addEventListener('click', () => prevBtn.click());
-    sideEls[1].addEventListener('click', () => nextBtn.click());
-    sideEls.forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } }));
-
-    // wide banner pieces (e.g. 46x20 "The Show") get the full phone width instead of a thumbnail
-    function markWide(){
-      const im = artEl.querySelector('img');
-      const apply = () => { frameEl.classList.toggle('is-wide', !!(im && im.naturalWidth && im.naturalWidth / im.naturalHeight > 1.7)); fitFrame(); };
-      frameEl.classList.remove('is-wide');
-      if (!im) { fitFrame(); return; }
-      if (im.complete) apply(); else im.addEventListener('load', () => { apply(); syncPosterSheen(); layoutSides(); }, { once:true });
+      pi = (pi + dir + posters.length) % posters.length;
+      if (!fromAuto && !autoOn) armPosterView();
+      place(true); caption(true); gridView.refresh();
     }
-    // Size the poster stage to the current poster's shape (desktop/tablet): the frame is as tall as the poster needs, up to the usual cap.
-    function fitFrame(){
-      const im = artEl.querySelector('img');
-      if (phoneMQ.matches || !im || !im.naturalWidth) { frameEl.style.removeProperty('--gh'); return; }
-      const ar = im.naturalWidth / im.naturalHeight, bw = bodyEl.clientWidth;
-      const cap = Math.min(760, Math.max(300, Math.min(window.innerHeight * .74, window.innerHeight - 380)));
-      const e = artEl.querySelector('.poster-frame') ? 30 : 0;      // frame + mat add a little on every side
-      const h = autoOn ? cap : Math.max(260, Math.min(cap, (bw - e) / ar + e));   // slideshow: one steady height, so the page below doesn't jump
-      frameEl.style.setProperty('--gh', Math.round(h) + 'px');
-    }
-    window.addEventListener('resize', () => requestAnimationFrame(fitFrame), { passive:true });
-
     function armPosterView(){
       const p = posters[pi]; if (!p) return;
       nsView('posters', 'poster:' + (p.id || p.title), 2500, { n:'poster-view', d:{ section:'posters', set:p.collection || 'ALL', project:p.title, project_id:p.id } });
     }
     nsArm.posters = armPosterView;
-    let cur3d = null, token3d = 0;
-    function start3d(p){
-      const my = ++token3d, host = document.getElementById('p3d');
-      if (!host) return;
-      loadThree().then(() => {
-        if (my !== token3d || !host.isConnected) return;
-        const dispose = mountCurveDisplay(host, p.model3d.print, () => host.classList.add('p3d-flat'));
-        if (dispose) { cur3d = dispose; host.classList.add('p3d-live'); }
-        else host.classList.add('p3d-flat');
-        host.addEventListener('pointerdown', () => host.classList.add('p3d-used'), { once:true });
-      }).catch(() => host.classList.add('p3d-flat'));
+    let rz = 0;
+    window.addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { cards.forEach(sizeCard); place(false, true); }); }, { passive: true });
+
+    // gentle tilt on the centre poster under the mouse
+    if (matchMedia('(hover:hover)').matches && !reduceMQ.matches) {
+      let tr = 0, rx = 0, ry = 0, tgt = null;
+      track.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const card = e.target.closest('.gc-card.is-centre'); if (!card || card.querySelector('.p3d')) return;
+        const r = card.getBoundingClientRect(); tgt = card.firstChild;
+        ry = (.5 - (e.clientX - r.left) / r.width) * 6; rx = ((e.clientY - r.top) / r.height - .5) * 5;
+        tgt.style.setProperty('--sx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+        if (!tr) tr = requestAnimationFrame(() => { tr = 0; if (tgt) tgt.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)'; });
+      });
+      track.addEventListener('pointerout', (e) => {
+        const card = e.target.closest('.gc-card'); if (!card || card.contains(e.relatedTarget)) return;
+        card.firstChild.style.transform = ''; if (tgt === card.firstChild) tgt = null;
+      });
     }
-    let autoOn = false;                       // true while the slideshow is driving
-    function render(){
-      const p = posters[pi];
-      if (!autoOn) armPosterView();             // don't log "views" for posters the slideshow flips past
-      const isFramed = p.treatment === 'framed';
-      const frameClass = 'poster-frame' + (p.frameColor === 'black' ? ' frame-black' : '');
-      if (cur3d) { cur3d(); cur3d = null; }
-      const inner = p.model3d ? '<div class="p3d" id="p3d"><img class="p3d-fb" src="' + p.imgSrc + '" alt="' + (p.title || '').replace(/"/g, '&quot;') + ', 3D curve display"><div class="p3d-hint mono">Drag to turn the display</div></div>' : (p.img || '<div class="art-slot placeholder-fallback"><p class="slot-note mono">' + (p.note || 'Poster artwork') + '</p></div>');
-      // "framed" wraps the untouched artwork in a physical mat+frame; standard stays flat.
-      // frameColor "black" swaps in a sleeker black-frame variant; anything else (or unset)
-      // keeps the default warm wood-tone frame.
-      artEl.innerHTML = isFramed ? '<div class="' + frameClass + '"><div class="poster-mat">' + inner + '</div><div class="poster-glass"></div></div>' : inner;
-      artEl.classList.toggle('is-framed', isFramed);
-      artEl.classList.toggle('is-3d', !!p.model3d);
-      if (p.model3d) start3d(p);
-      titleEl.textContent = p.title;
-      metaEl.innerHTML = p.meta;
-      const multi = posters.length > 1;
-      counterEl.style.display = multi ? '' : 'none';
-      counterEl.textContent = String(pi + 1).padStart(2, '0') + ' / ' + String(posters.length).padStart(2, '0');
-      prevBtn.style.visibility = multi ? 'visible' : 'hidden';
-      nextBtn.style.visibility = multi ? 'visible' : 'hidden';
-      const newImg = artEl.querySelector('img');
-      if (newImg && !newImg.complete) {
-        // 'load' covers the normal case; 'error' covers a broken image (imgTag's onerror
-        // removes it and falls back to the frame/mat or the placeholder slot) — either way,
-        // re-measure once the real, final content box is in the DOM.
-        newImg.addEventListener('load', syncPosterSheen, { once: true });
-        newImg.addEventListener('error', syncPosterSheen, { once: true });
-      }
-      markWide();
-      renderSides();
-      requestAnimationFrame(() => { syncPosterSheen(); layoutSides(); });
-    }
+    // clicking the empty stage left / right of the centre poster pages too
+    stageEl.addEventListener('click', (e) => {
+      if (e.target.closest('button, a, .gc-card')) return;
+      if (posters.length < 2) return;
+      const r = stageEl.getBoundingClientRect();
+      (e.clientX < r.left + r.width / 2 ? prevBtn : nextBtn).click();
+    });
+    track.addEventListener('keydown', (e) => { const c = e.target.closest('.gc-card'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); c.click(); } });
+    // arrow keys while the posters are on screen
+    let galVisible = false;
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { galVisible = es[0].isIntersecting; }, { threshold: .5 }).observe(frameEl);
+    document.addEventListener('keydown', (e) => {
+      if (!galVisible || e.target.closest('input, textarea, select, [contenteditable]')) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); nextBtn.click(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); prevBtn.click(); }
+    });
     let gTouchX = null, gTouchY = 0;
     frameEl.addEventListener('touchstart', (e) => { gTouchX = (e.target.closest && e.target.closest('.p3d')) ? null : e.touches[0].clientX; gTouchY = e.touches[0].clientY; }, { passive:true });
     frameEl.addEventListener('touchend', (e) => {
       if (gTouchX === null) return;
       const dx = e.changedTouches[0].clientX - gTouchX, dy = e.changedTouches[0].clientY - gTouchY; gTouchX = null;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && posters.length > 1) (dx < 0 ? nextBtn : prevBtn).click();   // sideways swipes only
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && posters.length > 1) (dx < 0 ? nextBtn : prevBtn).click();
     });
-    prevBtn.addEventListener('click', () => { pi = (pi - 1 + posters.length) % posters.length; render(); gridView.refresh(); });
-    nextBtn.addEventListener('click', () => { pi = (pi + 1) % posters.length; render(); gridView.refresh(); });
+    prevBtn.addEventListener('click', () => go(-1));
+    nextBtn.addEventListener('click', () => go(1));
 
     // ---- Slideshow: posters cycle on their own until the viewer takes over ----
-    // Starts counting only while the stage is on screen; pauses on mouse hover, when scrolled away or the
-    // tab is hidden, and via the pause button. Any arrow / swipe / tab / poster / keyboard use ends it for good.
+    // Counts only while the stage is on screen; pauses on mouse hover, when scrolled away, when the tab is hidden
+    // and via the pause button. Any arrow / swipe / tab / poster / keyboard use ends it for good.
     (function(){
       const box = document.getElementById('galAuto'), bar = document.getElementById('galAutoBar'), btn = document.getElementById('galAutoBtn');
-      const section = document.getElementById('campaigns'), stage = document.getElementById('galleryStage');
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-      if (!box || !section || !stage || reduce.matches) return;
-      const DUR = 1500, DUR_3D = 3000, SLIDE = 700;   // each poster stays 1.5s (the 3D display a little longer), then slides
-      let elapsed = 0, last = 0, raf = 0, onScreen = false, hover = false, userPaused = false, fading = false, ghost = null;
+      const section = document.getElementById('campaigns');
+      if (!box || !section || reduceMQ.matches) return;
+      const DUR = 1500, DUR_3D = 3000, SLIDE = 900;   // each poster stays 1.5s (the 3D display longer), then glides
+      let elapsed = 0, last = 0, raf = 0, onScreen = false, hover = false, userPaused = false, moving = false;
       autoOn = true;
       const dur = () => (posters[pi] && posters[pi].model3d) ? DUR_3D : DUR;
-      function show(){ box.hidden = posters.length < 2; section.classList.add('ga-on'); fitFrame(); }
-      function paused(){ return !onScreen || hover || userPaused || fading || document.hidden; }
+      function paused(){ return !onScreen || hover || userPaused || moving || document.hidden; }
       function tick(t){
         raf = 0; if (!autoOn) return;
         if (paused()) { last = 0; return; }
@@ -3590,94 +3707,27 @@
         raf = requestAnimationFrame(tick);
       }
       function kick(){ if (autoOn && !raf && !paused()) { last = 0; raf = requestAnimationFrame(tick); } }
-      // Next poster slides in from the right (from where its blurred preview sits) while the current one slides out
-      // to the left and becomes the left preview. Nothing is swapped until the incoming images are fully decoded,
-      // so there is no empty frame ("blink"); the side previews move with the slide instead of fading.
-      const srcOf = (p) => p ? (p.imgSrc || ((p.img || '').match(/src="([^"]+)"/) || [])[1] || '') : '';
-      const decoded = {};
-      function decode(src){
-        if (!src) return Promise.resolve();
-        if (!decoded[src]) {
-          const im = new Image(); im.decoding = 'async'; im.src = src;
-          decoded[src] = (im.decode ? im.decode() : new Promise(r => { im.onload = im.onerror = r; })).catch(() => {});
-          decoded[src].img = im;   // keep a reference so the decoded bitmap stays cached
-        }
-        return decoded[src];
-      }
-      function useDecoded(container, p){
-        const d = decoded[srcOf(p)], fresh = container.querySelector('img');
-        if (!d || !d.img || !fresh || !d.img.complete || fresh === d.img) return;
-        const im = d.img;
-        if (im.isConnected) return;                                  // already shown somewhere else on the page
-        Array.from(im.attributes).forEach(a => { if (a.name !== 'src') im.removeAttribute(a.name); });
-        Array.from(fresh.attributes).forEach(a => { if (a.name !== 'src' && a.name !== 'loading') im.setAttribute(a.name, a.value); });
-        fresh.replaceWith(im);
-      }
-      function prefetchAhead(){ const n = posters.length; for (let k = 1; k <= 3; k++) decode(srcOf(posters[(pi + k) % n])); }
       async function advance(){
-        if (posters.length < 2) return;
-        fading = true;
-        const n = posters.length;
-        const ready = Promise.all([decode(srcOf(posters[(pi + 1) % n])), decode(srcOf(posters[(pi + 2) % n]))]);
-        await Promise.race([ready, new Promise(r => setTimeout(r, 1500))]);
-        if (!autoOn) { fading = false; return; }
-        const ease = 'cubic-bezier(.65,0,.35,1)';
-        const ox = Math.abs(parseFloat(sideEls[1].style.getPropertyValue('--ox'))) || bodyEl.clientWidth * .62;
-        // outgoing: a copy of the current poster, built BEFORE anything changes and left sitting under the real one
-        // until Safari has drawn it (it can take a couple of frames to draw a new layer — that was the blink).
-        // Every piece is locked at its current pixel size so it can't collapse when the poster area switches to the
-        // next poster's settings (wide posters collapsed into a tiny box on iPhone).
-        const pick = (root) => [root.querySelector('.poster-frame'), root.querySelector('.poster-mat'), ...root.querySelectorAll('img')].filter(Boolean);
-        const sizes = pick(artEl).map(el => [el.offsetWidth, el.offsetHeight]);
-        ghost = document.createElement('div');
-        ghost.className = 'poster-art ga-ghost';
-        ghost.style.left = artEl.offsetLeft + 'px'; ghost.style.top = artEl.offsetTop + 'px';
-        ghost.style.width = artEl.offsetWidth + 'px'; ghost.style.height = artEl.offsetHeight + 'px';
-        ghost.style.display = 'flex'; ghost.style.alignItems = 'center'; ghost.style.justifyContent = 'center';
-        Array.from(artEl.childNodes).forEach(c => ghost.appendChild(c.cloneNode(true)));
-        ghost.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
-        pick(ghost).forEach((el, k) => { const sz = sizes[k]; if (sz && sz[0] && sz[1]) { el.style.width = sz[0] + 'px'; el.style.height = sz[1] + 'px'; el.style.maxWidth = 'none'; el.style.maxHeight = 'none'; el.style.flex = 'none'; } });
-        frameEl.appendChild(ghost);                                    // z-index below the real poster: hidden for now
-        const gImgs = Array.from(ghost.querySelectorAll('img'));
-        await Promise.race([Promise.all(gImgs.map(im => im.decode ? im.decode().catch(() => {}) : null)), new Promise(r => setTimeout(r, 500))]);
-        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))));
-        if (!autoOn) { if (ghost) { ghost.remove(); ghost = null; } fading = false; return; }
-        pi = (pi + 1) % n; render(); gridView.refresh();
-        // incoming centre + new right preview: swap in the very <img> objects that were decoded ahead of time
-        useDecoded(artEl, posters[pi]);
-        if (sideEls[1].style.display !== 'none') { useDecoded(sideEls[1], posters[(pi + 1) % n]); layoutSides(); }
+        moving = true;
+        const n = posters.length, next = getCard(posters[(pi + 1) % n]), after = getCard(posters[(pi + 2) % n]);
+        await Promise.race([Promise.all([next.ready, after.ready]), new Promise(r => setTimeout(r, 1500))]);
+        if (!autoOn) { moving = false; return; }
         elapsed = 0; bar.style.transform = 'scaleX(0)';
-        const opts = { duration:SLIDE, easing:ease };
-        // incoming: starts at the right preview's spot, already visible (it *is* that preview), grows to centre
-        artEl.animate([{ transform:'translateX(' + ox + 'px) scale(.78)', opacity:.7 }, { transform:'none', opacity:1 }], opts);
-        // outgoing: glides to the left preview's spot and hands over to it in the last third
-        ghost.animate([{ transform:'none', opacity:1, offset:0 }, { transform:'translateX(' + (-ox * .8) + 'px) scale(.82)', opacity:1, offset:.7 },
-                       { transform:'translateX(' + (-ox) + 'px) scale(.78)', opacity:0, offset:1 }], Object.assign({ fill:'forwards' }, opts));
-        // left preview (now the old poster): hidden until the outgoing poster arrives, then cross-fades in
-        if (sideEls[0].style.display !== 'none')
-          sideEls[0].animate([{ opacity:0 }, { opacity:0, offset:.65 }, { opacity:1 }], opts);
-        // right preview (a new poster): glides in from beyond the edge
-        if (sideEls[1].style.display !== 'none')
-          sideEls[1].animate([{ translate:(ox * .7) + 'px 0', opacity:0 }, { translate:'0 0', opacity:1 }], opts);
-        const cap = document.querySelector('#campaigns .poster-caption');
-        if (cap) cap.animate([{ opacity:.35, transform:'translateX(14px)' }, { opacity:1, transform:'none' }], { duration:SLIDE * .7, easing:'ease-out' });
-        setTimeout(() => { if (ghost) { ghost.remove(); ghost = null; } fading = false; syncPosterSheen(); prefetchAhead(); kick(); }, SLIDE + 20);
+        go(1, true);
+        setTimeout(() => { moving = false; kick(); }, SLIDE);
       }
       function stop(){
         if (!autoOn) return;
-        autoOn = false; cancelAnimationFrame(raf); raf = 0; fading = false;
-        if (ghost) { ghost.remove(); ghost = null; }
-        box.hidden = true; section.classList.remove('ga-on'); fitFrame(); armPosterView();
+        autoOn = false; cancelAnimationFrame(raf); raf = 0; moving = false;
+        box.hidden = true; section.classList.remove('ga-on'); armPosterView();
       }
-      // the viewer takes over
-      prevBtn.addEventListener('click', stop); nextBtn.addEventListener('click', stop);
-      tabsEl.addEventListener('click', stop);
-      // taps/clicks (not scroll gestures — a finger scrolling past on a phone must not end it); swipes arrive as arrow clicks
+      prevBtn.addEventListener('click', stop, true); nextBtn.addEventListener('click', stop, true);
+      tabsEl.addEventListener('click', stop, true);
       section.addEventListener('click', (e) => { if (!e.target.closest('#galAuto')) stop(); }, true);
       section.addEventListener('keydown', (e) => { if (!e.target.closest('#galAuto')) stop(); }, true);
-      frameEl.addEventListener('pointerdown', (e) => { if (e.target.closest('.p3d')) stop(); });   // grabbing the 3D display
-      // temporary pauses
-      frameEl.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; } });
+      document.addEventListener('keydown', (e) => { if (galVisible && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) stop(); }, true);
+      frameEl.addEventListener('pointerdown', (e) => { if (e.target.closest('.p3d')) stop(); });
+      frameEl.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
       frameEl.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hover = false; kick(); } });
       document.addEventListener('visibilitychange', kick);
       btn.addEventListener('click', () => {
@@ -3687,8 +3737,8 @@
         kick();
       });
       if ('IntersectionObserver' in window) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; kick(); }, { threshold:.3 }).observe(frameEl);
-      else { onScreen = true; }
-      show(); prefetchAhead(); kick();
+      else onScreen = true;
+      box.hidden = posters.length < 2; section.classList.add('ga-on'); kick();
     })();
 
     // "View all" grid — shows every poster in the currently active collection filter;
@@ -3707,7 +3757,12 @@
     );
 
     renderTabs();
-    render();
+    // build the carousel only when the visitor gets near it, so its posters don't compete with the top of the page
+    let galStarted = false;
+    const startGal = () => { if (galStarted) return; galStarted = true; render(); };
+    if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); startGal(); } }, { rootMargin: '900px 0px' }); io.observe(frameEl); }
+    else startGal();
+    measure();
   });
 
   // ---------- Top nav links — plain spans with pure JS scroll, same as the rail.
@@ -4230,8 +4285,12 @@
         if (!els.length) return roam(p, k, t, 110, (p.H - p.secH) + 70);
         const x0 = Math.min(...els.map(r => r.x)), y0 = Math.min(...els.map(r => r.y)), x1 = Math.max(...els.map(r => r.x + r.w)), y1 = Math.max(...els.map(r => r.y + r.h));
         const cxb = (x0 + x1) / 2, cyb = (y0 + y1) / 2, outer = k.patt === 'black';
-        const rx = Math.min((x1 - x0) / 2 + (outer ? 120 : 60), p.W / 2 - 24);
-        const ry = Math.max(40, Math.min((y1 - y0) / 2 + (outer ? 70 : 38), cyb - 70, p.secH + (p.H - p.secH) * .2 - cyb));
+        // the loops breathe slowly in size, so the fish sweep out into the empty black on both
+        // sides of the name and back in, instead of tracing the same tight ring
+        const breathe = .5 + .5 * Math.sin(t * .00011 + (outer ? 2.1 : 0));
+        const tight = (x1 - x0) / 2 + (outer ? 110 : 55), wide = p.W * (outer ? .44 : .38);
+        const rx = Math.min(tight + (wide - tight) * (outer ? .55 + .45 * breathe : .25 + .55 * breathe), p.W / 2 - 30);
+        const ry = Math.max(40, Math.min((y1 - y0) / 2 + (outer ? 80 : 42), cyb - 80, p.secH + (p.H - p.secH) * .2 - cyb));
         return orbitHeading(k, cxb, cyb, rx, ry);
       } });
     // arrival: one from the top-left, one from the bottom-right; they meet and circle each other
