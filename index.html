@@ -105,7 +105,7 @@
 
   /* ---------- NAV — quiet, almost invisible ---------- */
   .nav{ position:fixed; top:0; left:0; right:0; z-index:100; display:flex; justify-content:space-between; align-items:center;
-    padding:22px 5vw; background:rgba(247,246,244,.82); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    padding:15px 5vw; background:rgba(247,246,244,.82); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
     border-bottom:1px solid rgba(0,0,0,.06); color:var(--ink); }
   .nav-mark{ display:flex; align-items:baseline; gap:10px; opacity:.9; }
   .nav-mark .zh{ font-family:'Ma Shan Zheng', cursive; font-size:22px; line-height:1; }
@@ -315,7 +315,12 @@
   .hero-brush::after{ content:''; position:absolute; inset:0; background:url(assets/naomi-brush-light.webp) center bottom / 100% 100% no-repeat; transform:scaleX(-1); }
   .hero-brush + .specialties{ margin-top:-1px; }
   /* Nav goes dark while it sits over the black hero, then back to its usual light look. */
-  .nav{ transition:background-color .35s ease, color .35s ease, border-color .35s ease; }
+  .nav{ transition:background-color .35s ease, color .35s ease, border-color .35s ease, padding .35s ease; }
+  /* slimmer bar once the visitor scrolls past the top */
+  .nav.compact{ padding-top:11px; padding-bottom:11px; }
+  .nav-mark .ns-logo{ transition:height .35s ease; }
+  .nav.compact .nav-mark .ns-logo{ height:24px; }
+  @media (max-width:700px){ .nav.compact .nav-mark .ns-logo{ height:21px; } }
   .nav.on-dark{ background:rgba(11,11,12,.6); color:var(--paper); border-bottom-color:rgba(255,255,255,.07); }
   .nav.on-dark .nav-dropdown{ color:var(--ink); }
   /* NS logo in the nav (replaces the 薛雯 + name text). Drawn as a mask filled with the nav's
@@ -629,7 +634,7 @@
   .dark .vault-tab.active{ color:#fff; background:var(--red); border-color:var(--red); }
   /* Sticky just under the nav, so the tabs (ALL, NBA, ...) are always reachable and can never
      end up hidden behind the fixed nav bar while you scroll through the posters. */
-  #galleryTabs{ justify-content:center; gap:8px; margin-bottom:5vh; position:sticky; top:68px; z-index:20;
+  #galleryTabs{ justify-content:center; gap:8px; margin-bottom:5vh; position:sticky; top:56px; z-index:20;
     padding:10px 12px; background:rgba(10,10,12,.78); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-radius:999px; width:fit-content; max-width:100%; margin-left:auto; margin-right:auto; }
   #galleryTabs .vault-tab{ padding:6px 14px; font-size:11px; letter-spacing:.06em; }
   @media (max-width:700px){
@@ -2198,6 +2203,13 @@
     word.addEventListener('mouseleave', () => { last = null; fading = true; if (!raf) raf = requestAnimationFrame(draw); });
   })();
 
+  // Slimmer nav after the first bit of scrolling (listens in capture so it also hears inner scrollers)
+  (function(){
+    const nav = document.querySelector('.nav'); if (!nav) return; let t = 0;
+    const chk = () => { t = 0; const y = Math.max(window.scrollY || 0, document.scrollingElement ? document.scrollingElement.scrollTop : 0); nav.classList.toggle('compact', y > 40); };
+    window.addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(chk); }, { passive: true, capture: true }); chk();
+  })();
+
   // Nav turns dark while it's over the black hero (until the brush stroke passes under it).
   (function(){
     const nav = document.querySelector('.nav'), brush = document.querySelector('.hero-brush');
@@ -2672,6 +2684,7 @@
       const cleanups = [];
       on(root, 'pointerdown', (e) => {
         if (e.button && e.button !== 0) return;
+        if (e.pointerType === 'mouse') e.preventDefault();   // no text selection / image drag starting under the mouse
         pid = e.pointerId; setPtr(e); axis = e.pointerType === 'mouse' ? 'x' : '';
         mode = 'drag'; vel = 0; lastX = startX = e.clientX; startY = e.clientY; startT = lastT = performance.now(); moved = 0;
         if (axis) { try { root.setPointerCapture(pid); } catch (_) {} root.classList.add('dragging'); }
@@ -2679,6 +2692,8 @@
       });
       on(root, 'pointermove', (e) => {
         setPtr(e);
+        // the mouse button was let go somewhere we didn't hear about: let go of the slab now
+        if (mode === 'drag' && e.pointerType === 'mouse' && e.buttons === 0) { release(e); return; }
         if (mode === 'drag' && e.pointerId === pid) {
           // touch: decide once whether this is a sideways turn or a vertical page scroll
           if (!axis) { const ddx = Math.abs(e.clientX - startX), ddy = Math.abs(e.clientY - startY);
@@ -2694,16 +2709,20 @@
         } else if (e.pointerType === 'mouse') { tgtTX = -(ptrY - .5) * 12; tgtTY = (ptrX - .5) * 16; }
         kick();
       });
-      const release = (e) => {
-        if (mode !== 'drag' || (e && e.pointerId !== pid)) return;
+      function release(e){
+        if (mode !== 'drag' || (e && pid !== null && e.pointerId !== pid)) return;
+        try { if (pid !== null && root.hasPointerCapture && root.hasPointerCapture(pid)) root.releasePointerCapture(pid); } catch (_) {}
         root.classList.remove('dragging'); pid = null; tgtTX = 0;
         if (moved < 6 && performance.now() - startT < 320) { flipTo(); return; }
         if (performance.now() - lastT > 90) { vel = 0; mode = 'settle'; target = Math.round(angle / 180) * 180; }
         else mode = 'coast';
         if (reduce) { angle = Math.round(angle / 180) * 180; vel = 0; mode = 'idle'; paint(); }
         kick();
-      };
-      on(root, 'pointerup', release); on(root, 'pointercancel', release);
+      }
+      // let go wherever the button is released (even outside the slab or the window), or if the browser drops the grab
+      on(root, 'pointerup', release); on(root, 'pointercancel', release); on(root, 'lostpointercapture', release);
+      on(window, 'pointerup', release); on(window, 'blur', () => release(null));
+      on(root, 'dragstart', (e) => e.preventDefault());
       on(root, 'pointerleave', (e) => { if (e.pointerType === 'mouse' && mode !== 'drag') { tgtTX = 0; tgtTY = 0; ptrX = .5; ptrY = .35; kick(); } });
       // the vault's own click-to-flip and swipe-to-change-card stay out of it while the finger / mouse is on the slab
       on(slab, 'click', (e) => { if (root.contains(e.target)) { e.stopImmediatePropagation(); } }, true);

@@ -36,7 +36,11 @@
         "front": "assets/collectibles/pwhl/slabs/jesse-compher-dazzlers-pink-front.webp",
         "back": "assets/collectibles/pwhl/slabs/jesse-compher-dazzlers-pink-back.webp",
         "width": 1140,
-        "height": 1726
+        "height": 1726,
+        "turn": {
+          "front": "assets/collectibles/pwhl/slabs/jesse-compher-dazzlers-pink-front-3d.webp",
+          "back": "assets/collectibles/pwhl/slabs/jesse-compher-dazzlers-pink-back-3d.webp"
+        }
       },
       "specs": [
         "Foilboard",
@@ -633,7 +637,11 @@
         "front": "assets/collectibles/pwhl/slabs/denisa-krizova-dazzlers-purple-front.webp",
         "back": "assets/collectibles/pwhl/slabs/denisa-krizova-dazzlers-purple-back.webp",
         "width": 1140,
-        "height": 1687
+        "height": 1687,
+        "turn": {
+          "front": "assets/collectibles/pwhl/slabs/denisa-krizova-dazzlers-purple-front-3d.webp",
+          "back": "assets/collectibles/pwhl/slabs/denisa-krizova-dazzlers-purple-back-3d.webp"
+        }
       },
       "specs": [
         "Foilboard",
@@ -676,7 +684,11 @@
         "front": "assets/collectibles/pwhl/slabs/aerin-frankel-spotlight-pink-spectrum-front.webp",
         "back": "assets/collectibles/pwhl/slabs/aerin-frankel-spotlight-pink-spectrum-back.webp",
         "width": 1140,
-        "height": 1695
+        "height": 1695,
+        "turn": {
+          "front": "assets/collectibles/pwhl/slabs/aerin-frankel-spotlight-pink-spectrum-front-3d.webp",
+          "back": "assets/collectibles/pwhl/slabs/aerin-frankel-spotlight-pink-spectrum-back-3d.webp"
+        }
       },
       "specs": [
         "Deco foil",
@@ -720,7 +732,11 @@
         "front": "assets/collectibles/pwhl/slabs/maddie-rooney-postseason-standouts-ud-exclusives-front.webp",
         "back": "assets/collectibles/pwhl/slabs/maddie-rooney-postseason-standouts-ud-exclusives-back.webp",
         "width": 1140,
-        "height": 1707
+        "height": 1707,
+        "turn": {
+          "front": "assets/collectibles/pwhl/slabs/maddie-rooney-postseason-standouts-ud-exclusives-front-3d.webp",
+          "back": "assets/collectibles/pwhl/slabs/maddie-rooney-postseason-standouts-ud-exclusives-back-3d.webp"
+        }
       },
       "specs": []
     },
@@ -759,7 +775,11 @@
         "front": "assets/collectibles/pwhl/slabs/brianne-jenner-postseason-standouts-deluxe-front.webp",
         "back": "assets/collectibles/pwhl/slabs/brianne-jenner-postseason-standouts-deluxe-back.webp",
         "width": 1140,
-        "height": 1698
+        "height": 1698,
+        "turn": {
+          "front": "assets/collectibles/pwhl/slabs/brianne-jenner-postseason-standouts-deluxe-front-3d.webp",
+          "back": "assets/collectibles/pwhl/slabs/brianne-jenner-postseason-standouts-deluxe-back-3d.webp"
+        }
       },
       "specs": []
     },
@@ -798,7 +818,11 @@
         "front": "assets/collectibles/pwhl/slabs/emily-clark-spotlight-b-w-gold-spectrum-front.webp",
         "back": "assets/collectibles/pwhl/slabs/emily-clark-spotlight-b-w-gold-spectrum-back.webp",
         "width": 1140,
-        "height": 1705
+        "height": 1705,
+        "turn": {
+          "front": "assets/collectibles/pwhl/slabs/emily-clark-spotlight-b-w-gold-spectrum-front-3d.webp",
+          "back": "assets/collectibles/pwhl/slabs/emily-clark-spotlight-b-w-gold-spectrum-back-3d.webp"
+        }
       },
       "specs": [
         "Deco foil",
@@ -842,7 +866,11 @@
         "front": "assets/collectibles/pwhl/slabs/nicole-hensley-dazzlers-blue-front.webp",
         "back": "assets/collectibles/pwhl/slabs/nicole-hensley-dazzlers-blue-back.webp",
         "width": 1140,
-        "height": 1705
+        "height": 1705,
+        "turn": {
+          "front": "assets/collectibles/pwhl/slabs/nicole-hensley-dazzlers-blue-front-3d.webp",
+          "back": "assets/collectibles/pwhl/slabs/nicole-hensley-dazzlers-blue-back-3d.webp"
+        }
       },
       "specs": [
         "Foilboard",
@@ -885,7 +913,11 @@
         "front": "assets/collectibles/pwhl/slabs/natalie-spooner-magnifique-front.webp",
         "back": "assets/collectibles/pwhl/slabs/natalie-spooner-magnifique-back.webp",
         "width": 1140,
-        "height": 1679
+        "height": 1679,
+        "turn": {
+          "front": "assets/collectibles/pwhl/slabs/natalie-spooner-magnifique-front-3d.webp",
+          "back": "assets/collectibles/pwhl/slabs/natalie-spooner-magnifique-back-3d.webp"
+        }
       },
       "specs": []
     },
@@ -924,7 +956,11 @@
         "front": "assets/collectibles/parkhurst/slabs/ivan-demidov-art-deco-front.webp",
         "back": "assets/collectibles/parkhurst/slabs/ivan-demidov-art-deco-back.webp",
         "width": 1140,
-        "height": 1679
+        "height": 1679,
+        "turn": {
+          "front": "assets/collectibles/parkhurst/slabs/ivan-demidov-art-deco-front-3d.webp",
+          "back": "assets/collectibles/parkhurst/slabs/ivan-demidov-art-deco-back-3d.webp"
+        }
       },
       "specs": [
         "Uncoated cardstock"
@@ -966,7 +1002,11 @@
         "front": "assets/collectibles/parkhurst/slabs/demidov-prominent-prospects-front.webp",
         "back": "assets/collectibles/parkhurst/slabs/demidov-prominent-prospects-back.webp",
         "width": 1380,
-        "height": 1380
+        "height": 1380,
+        "turn": {
+          "front": "assets/collectibles/parkhurst/slabs/demidov-prominent-prospects-front-3d.webp",
+          "back": "assets/collectibles/parkhurst/slabs/demidov-prominent-prospects-back-3d.webp"
+        }
       },
       "specs": [
         "Uncoated cardstock"
@@ -1007,7 +1047,11 @@
         "front": "assets/collectibles/parkhurst/slabs/connor-mcdavid-franchise-facts-front.webp",
         "back": "assets/collectibles/parkhurst/slabs/connor-mcdavid-franchise-facts-back.webp",
         "width": 1140,
-        "height": 1678
+        "height": 1678,
+        "turn": {
+          "front": "assets/collectibles/parkhurst/slabs/connor-mcdavid-franchise-facts-front-3d.webp",
+          "back": "assets/collectibles/parkhurst/slabs/connor-mcdavid-franchise-facts-back-3d.webp"
+        }
       },
       "specs": [
         "Uncoated cardstock"
@@ -1048,7 +1092,11 @@
         "front": "assets/collectibles/parkhurst/slabs/connor-mcdavid-take-it-outside-front.webp",
         "back": "assets/collectibles/parkhurst/slabs/connor-mcdavid-take-it-outside-back.webp",
         "width": 1140,
-        "height": 1678
+        "height": 1678,
+        "turn": {
+          "front": "assets/collectibles/parkhurst/slabs/connor-mcdavid-take-it-outside-front-3d.webp",
+          "back": "assets/collectibles/parkhurst/slabs/connor-mcdavid-take-it-outside-back-3d.webp"
+        }
       },
       "specs": [
         "Uncoated cardstock"
@@ -2139,7 +2187,11 @@
         "front": "assets/collectibles/ice/slabs/connor-bedard-breaking-the-ice-front.webp",
         "back": "assets/collectibles/ice/slabs/connor-bedard-breaking-the-ice-back.webp",
         "width": 1380,
-        "height": 1383
+        "height": 1383,
+        "turn": {
+          "front": "assets/collectibles/ice/slabs/connor-bedard-breaking-the-ice-front-3d.webp",
+          "back": "assets/collectibles/ice/slabs/connor-bedard-breaking-the-ice-back-3d.webp"
+        }
       },
       "specs": [
         "Acetate substrate",
@@ -2183,7 +2235,11 @@
         "front": "assets/collectibles/ice/slabs/matthew-knies-signature-swatches-front.webp",
         "back": "assets/collectibles/ice/slabs/matthew-knies-signature-swatches-back.webp",
         "width": 1380,
-        "height": 1383
+        "height": 1383,
+        "turn": {
+          "front": "assets/collectibles/ice/slabs/matthew-knies-signature-swatches-front-3d.webp",
+          "back": "assets/collectibles/ice/slabs/matthew-knies-signature-swatches-back-3d.webp"
+        }
       },
       "specs": [
         "Autograph",
@@ -2230,7 +2286,11 @@
         "front": "assets/collectibles/ice/slabs/matthew-schaefer-premieres-front.webp",
         "back": "assets/collectibles/ice/slabs/matthew-schaefer-premieres-back.webp",
         "width": 1380,
-        "height": 1383
+        "height": 1383,
+        "turn": {
+          "front": "assets/collectibles/ice/slabs/matthew-schaefer-premieres-front-3d.webp",
+          "back": "assets/collectibles/ice/slabs/matthew-schaefer-premieres-back-3d.webp"
+        }
       },
       "specs": [
         "Autograph",
@@ -2276,7 +2336,11 @@
         "front": "assets/collectibles/ice/slabs/ivan-demidov-tickle-the-twine-front.webp",
         "back": "assets/collectibles/ice/slabs/ivan-demidov-tickle-the-twine-back.webp",
         "width": 1380,
-        "height": 1379
+        "height": 1379,
+        "turn": {
+          "front": "assets/collectibles/ice/slabs/ivan-demidov-tickle-the-twine-front-3d.webp",
+          "back": "assets/collectibles/ice/slabs/ivan-demidov-tickle-the-twine-back-3d.webp"
+        }
       },
       "specs": [
         "Deco foil",
@@ -3052,7 +3116,11 @@
         "front": "assets/collectibles/ud1/slabs/kirill-kaprizov-sizzle-reel-front.webp",
         "back": "assets/collectibles/ud1/slabs/kirill-kaprizov-sizzle-reel-back.webp",
         "width": 1380,
-        "height": 1364
+        "height": 1364,
+        "turn": {
+          "front": "assets/collectibles/ud1/slabs/kirill-kaprizov-sizzle-reel-front-3d.webp",
+          "back": "assets/collectibles/ud1/slabs/kirill-kaprizov-sizzle-reel-back-3d.webp"
+        }
       },
       "specs": [
         "Deco foil",
@@ -3095,7 +3163,11 @@
         "front": "assets/collectibles/ud1/slabs/victor-eklund-debut-dates-speckle-front.webp",
         "back": "assets/collectibles/ud1/slabs/victor-eklund-debut-dates-speckle-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ud1/slabs/victor-eklund-debut-dates-speckle-front-3d.webp",
+          "back": "assets/collectibles/ud1/slabs/victor-eklund-debut-dates-speckle-back-3d.webp"
+        }
       },
       "specs": [
         "Foilboard",
@@ -3139,7 +3211,11 @@
         "front": "assets/collectibles/ud1/slabs/connor-mcdavid-fan-faves-speckle-front.webp",
         "back": "assets/collectibles/ud1/slabs/connor-mcdavid-fan-faves-speckle-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ud1/slabs/connor-mcdavid-fan-faves-speckle-front-3d.webp",
+          "back": "assets/collectibles/ud1/slabs/connor-mcdavid-fan-faves-speckle-back-3d.webp"
+        }
       },
       "specs": [
         "Foilboard",
@@ -3182,7 +3258,11 @@
         "front": "assets/collectibles/ud2/slabs/sidney-crosby-iykyk-front.webp",
         "back": "assets/collectibles/ud2/slabs/sidney-crosby-iykyk-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ud2/slabs/sidney-crosby-iykyk-front-3d.webp",
+          "back": "assets/collectibles/ud2/slabs/sidney-crosby-iykyk-back-3d.webp"
+        }
       },
       "specs": [
         "Coated cardstock",
@@ -3224,7 +3304,11 @@
         "front": "assets/collectibles/ud2/slabs/arber-xhekaj-boomtown-red-front.webp",
         "back": "assets/collectibles/ud2/slabs/arber-xhekaj-boomtown-red-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ud2/slabs/arber-xhekaj-boomtown-red-front-3d.webp",
+          "back": "assets/collectibles/ud2/slabs/arber-xhekaj-boomtown-red-back-3d.webp"
+        }
       },
       "specs": [
         "Foilboard",
@@ -3268,7 +3352,11 @@
         "front": "assets/collectibles/ud2/slabs/colton-parayko-slaps-red-front.webp",
         "back": "assets/collectibles/ud2/slabs/colton-parayko-slaps-red-back.webp",
         "width": 1380,
-        "height": 1364
+        "height": 1364,
+        "turn": {
+          "front": "assets/collectibles/ud2/slabs/colton-parayko-slaps-red-front-3d.webp",
+          "back": "assets/collectibles/ud2/slabs/colton-parayko-slaps-red-back-3d.webp"
+        }
       },
       "specs": [
         "Foilboard",
@@ -3312,7 +3400,11 @@
         "front": "assets/collectibles/ud2/slabs/rickard-rakell-glow-up-front.webp",
         "back": "assets/collectibles/ud2/slabs/rickard-rakell-glow-up-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ud2/slabs/rickard-rakell-glow-up-front-3d.webp",
+          "back": "assets/collectibles/ud2/slabs/rickard-rakell-glow-up-back-3d.webp"
+        }
       },
       "specs": [
         "Foilboard",
@@ -3355,7 +3447,11 @@
         "front": "assets/collectibles/ud2/slabs/charlie-lindgren-vibing-front.webp",
         "back": "assets/collectibles/ud2/slabs/charlie-lindgren-vibing-back.webp",
         "width": 1380,
-        "height": 1364
+        "height": 1364,
+        "turn": {
+          "front": "assets/collectibles/ud2/slabs/charlie-lindgren-vibing-front-3d.webp",
+          "back": "assets/collectibles/ud2/slabs/charlie-lindgren-vibing-back-3d.webp"
+        }
       },
       "specs": [
         "Foilboard",
@@ -3398,7 +3494,11 @@
         "front": "assets/collectibles/ud2/slabs/ivan-demidov-nhl-firsts-front.webp",
         "back": "assets/collectibles/ud2/slabs/ivan-demidov-nhl-firsts-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ud2/slabs/ivan-demidov-nhl-firsts-front-3d.webp",
+          "back": "assets/collectibles/ud2/slabs/ivan-demidov-nhl-firsts-back-3d.webp"
+        }
       },
       "specs": [
         "Deco foil",
@@ -3440,7 +3540,11 @@
         "front": "assets/collectibles/ud2/slabs/seth-jarvis-glow-up-gold-front.webp",
         "back": "assets/collectibles/ud2/slabs/seth-jarvis-glow-up-gold-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ud2/slabs/seth-jarvis-glow-up-gold-front-3d.webp",
+          "back": "assets/collectibles/ud2/slabs/seth-jarvis-glow-up-gold-back-3d.webp"
+        }
       },
       "specs": [
         "Foilboard",
@@ -3483,7 +3587,11 @@
         "front": "assets/collectibles/ud-extended/slabs/matthew-schaefer-trilogy-rookie-premieres-level-1-front.webp",
         "back": "assets/collectibles/ud-extended/slabs/matthew-schaefer-trilogy-rookie-premieres-level-1-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ud-extended/slabs/matthew-schaefer-trilogy-rookie-premieres-level-1-front-3d.webp",
+          "back": "assets/collectibles/ud-extended/slabs/matthew-schaefer-trilogy-rookie-premieres-level-1-back-3d.webp"
+        }
       },
       "specs": [
         "Foilboard",
@@ -3527,7 +3635,11 @@
         "front": "assets/collectibles/ud-extended/slabs/matthew-schaefer-trilogy-rookie-premieres-level-2-front.webp",
         "back": "assets/collectibles/ud-extended/slabs/matthew-schaefer-trilogy-rookie-premieres-level-2-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ud-extended/slabs/matthew-schaefer-trilogy-rookie-premieres-level-2-front-3d.webp",
+          "back": "assets/collectibles/ud-extended/slabs/matthew-schaefer-trilogy-rookie-premieres-level-2-back-3d.webp"
+        }
       },
       "specs": [
         "Numbered to 499",
@@ -3571,7 +3683,11 @@
         "front": "assets/collectibles/ud-extended/slabs/matthew-schaefer-trilogy-rookie-premieres-level-3-front.webp",
         "back": "assets/collectibles/ud-extended/slabs/matthew-schaefer-trilogy-rookie-premieres-level-3-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ud-extended/slabs/matthew-schaefer-trilogy-rookie-premieres-level-3-front-3d.webp",
+          "back": "assets/collectibles/ud-extended/slabs/matthew-schaefer-trilogy-rookie-premieres-level-3-back-3d.webp"
+        }
       },
       "specs": [
         "Numbered to 99",
@@ -3615,7 +3731,11 @@
         "front": "assets/collectibles/ud-extended/slabs/mitch-marner-all-world-team-front.webp",
         "back": "assets/collectibles/ud-extended/slabs/mitch-marner-all-world-team-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ud-extended/slabs/mitch-marner-all-world-team-front-3d.webp",
+          "back": "assets/collectibles/ud-extended/slabs/mitch-marner-all-world-team-back-3d.webp"
+        }
       },
       "specs": [
         "Foilboard",
@@ -3657,7 +3777,11 @@
         "front": "assets/collectibles/ud-extended/slabs/matthew-schaefer-rookie-reflections-front.webp",
         "back": "assets/collectibles/ud-extended/slabs/matthew-schaefer-rookie-reflections-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ud-extended/slabs/matthew-schaefer-rookie-reflections-front-3d.webp",
+          "back": "assets/collectibles/ud-extended/slabs/matthew-schaefer-rookie-reflections-back-3d.webp"
+        }
       },
       "specs": [
         "Deco foil",
@@ -3701,7 +3825,11 @@
         "front": "assets/collectibles/ud-extended/slabs/matthew-schaefer-rookie-reflections-gold-front.webp",
         "back": "assets/collectibles/ud-extended/slabs/matthew-schaefer-rookie-reflections-gold-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ud-extended/slabs/matthew-schaefer-rookie-reflections-gold-front-3d.webp",
+          "back": "assets/collectibles/ud-extended/slabs/matthew-schaefer-rookie-reflections-gold-back-3d.webp"
+        }
       },
       "specs": [
         "Deco foil",
@@ -3746,7 +3874,11 @@
         "front": "assets/collectibles/ud-centennial/slabs/marian-hossa-capturing-a-champion-auto-front.webp",
         "back": "assets/collectibles/ud-centennial/slabs/marian-hossa-capturing-a-champion-auto-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ud-centennial/slabs/marian-hossa-capturing-a-champion-auto-front-3d.webp",
+          "back": "assets/collectibles/ud-centennial/slabs/marian-hossa-capturing-a-champion-auto-back-3d.webp"
+        }
       },
       "specs": [
         "Deco foil",
@@ -3790,7 +3922,11 @@
         "front": "assets/collectibles/ud-centennial/slabs/aaron-voros-hey-hey-hey-auto-front.webp",
         "back": "assets/collectibles/ud-centennial/slabs/aaron-voros-hey-hey-hey-auto-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ud-centennial/slabs/aaron-voros-hey-hey-hey-auto-front-3d.webp",
+          "back": "assets/collectibles/ud-centennial/slabs/aaron-voros-hey-hey-hey-auto-back-3d.webp"
+        }
       },
       "specs": [
         "Autograph",
@@ -3832,7 +3968,11 @@
         "front": "assets/collectibles/ud-centennial/slabs/jeff-beukeboom-pictured-in-time-auto-front.webp",
         "back": "assets/collectibles/ud-centennial/slabs/jeff-beukeboom-pictured-in-time-auto-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ud-centennial/slabs/jeff-beukeboom-pictured-in-time-auto-front-3d.webp",
+          "back": "assets/collectibles/ud-centennial/slabs/jeff-beukeboom-pictured-in-time-auto-back-3d.webp"
+        }
       },
       "specs": [
         "Autograph"
@@ -3873,7 +4013,11 @@
         "front": "assets/collectibles/ud-centennial/slabs/darius-kasparaitis-broadway-bruisers-blue-front.webp",
         "back": "assets/collectibles/ud-centennial/slabs/darius-kasparaitis-broadway-bruisers-blue-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ud-centennial/slabs/darius-kasparaitis-broadway-bruisers-blue-front-3d.webp",
+          "back": "assets/collectibles/ud-centennial/slabs/darius-kasparaitis-broadway-bruisers-blue-back-3d.webp"
+        }
       },
       "specs": [
         "Parallel variations"
@@ -3914,7 +4058,11 @@
         "front": "assets/collectibles/ud-centennial/slabs/aaron-voros-broadway-blue-signatures-front.webp",
         "back": "assets/collectibles/ud-centennial/slabs/aaron-voros-broadway-blue-signatures-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ud-centennial/slabs/aaron-voros-broadway-blue-signatures-front-3d.webp",
+          "back": "assets/collectibles/ud-centennial/slabs/aaron-voros-broadway-blue-signatures-back-3d.webp"
+        }
       },
       "specs": [
         "Autograph"
@@ -3955,7 +4103,11 @@
         "front": "assets/collectibles/ud-centennial/slabs/nick-fotiu-blue-seat-memories-auto-front.webp",
         "back": "assets/collectibles/ud-centennial/slabs/nick-fotiu-blue-seat-memories-auto-back.webp",
         "width": 1380,
-        "height": 1364
+        "height": 1364,
+        "turn": {
+          "front": "assets/collectibles/ud-centennial/slabs/nick-fotiu-blue-seat-memories-auto-front-3d.webp",
+          "back": "assets/collectibles/ud-centennial/slabs/nick-fotiu-blue-seat-memories-auto-back-3d.webp"
+        }
       },
       "specs": [
         "Autograph",
@@ -3999,7 +4151,11 @@
         "front": "assets/collectibles/ud-centennial/slabs/bobby-hull-retired-numbers-yellow-front.webp",
         "back": "assets/collectibles/ud-centennial/slabs/bobby-hull-retired-numbers-yellow-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ud-centennial/slabs/bobby-hull-retired-numbers-yellow-front-3d.webp",
+          "back": "assets/collectibles/ud-centennial/slabs/bobby-hull-retired-numbers-yellow-back-3d.webp"
+        }
       },
       "specs": [
         "Parallel variations"
@@ -4040,7 +4196,11 @@
         "front": "assets/collectibles/ice/slabs/matthew-schaefer-dry-ice-front.webp",
         "back": "assets/collectibles/ice/slabs/matthew-schaefer-dry-ice-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ice/slabs/matthew-schaefer-dry-ice-front-3d.webp",
+          "back": "assets/collectibles/ice/slabs/matthew-schaefer-dry-ice-back-3d.webp"
+        }
       },
       "specs": [
         "Frosted plexi substrate",
@@ -4083,7 +4243,11 @@
         "front": "assets/collectibles/ahl/slabs/cole-guttman-auto-pink-front.webp",
         "back": "assets/collectibles/ahl/slabs/cole-guttman-auto-pink-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ahl/slabs/cole-guttman-auto-pink-front-3d.webp",
+          "back": "assets/collectibles/ahl/slabs/cole-guttman-auto-pink-back-3d.webp"
+        }
       },
       "cardName": "Base Autograph",
       "specs": [
@@ -4126,7 +4290,11 @@
         "front": "assets/collectibles/ahl/slabs/dans-locmelis-star-rookies-auto-pink-front.webp",
         "back": "assets/collectibles/ahl/slabs/dans-locmelis-star-rookies-auto-pink-back.webp",
         "width": 1380,
-        "height": 1364
+        "height": 1364,
+        "turn": {
+          "front": "assets/collectibles/ahl/slabs/dans-locmelis-star-rookies-auto-pink-front-3d.webp",
+          "back": "assets/collectibles/ahl/slabs/dans-locmelis-star-rookies-auto-pink-back-3d.webp"
+        }
       },
       "specs": [
         "Autograph",
@@ -4168,7 +4336,11 @@
         "front": "assets/collectibles/ahl/slabs/florian-xhekaj-impressive-debuts-front.webp",
         "back": "assets/collectibles/ahl/slabs/florian-xhekaj-impressive-debuts-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ahl/slabs/florian-xhekaj-impressive-debuts-front-3d.webp",
+          "back": "assets/collectibles/ahl/slabs/florian-xhekaj-impressive-debuts-back-3d.webp"
+        }
       },
       "specs": []
     },
@@ -4207,7 +4379,11 @@
         "front": "assets/collectibles/ahl/slabs/drew-commesso-tendys-front.webp",
         "back": "assets/collectibles/ahl/slabs/drew-commesso-tendys-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ahl/slabs/drew-commesso-tendys-front-3d.webp",
+          "back": "assets/collectibles/ahl/slabs/drew-commesso-tendys-back-3d.webp"
+        }
       },
       "specs": []
     },
@@ -4246,7 +4422,11 @@
         "front": "assets/collectibles/ahl/slabs/raphael-lavoie-squad-shades-front.webp",
         "back": "assets/collectibles/ahl/slabs/raphael-lavoie-squad-shades-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/ahl/slabs/raphael-lavoie-squad-shades-front-3d.webp",
+          "back": "assets/collectibles/ahl/slabs/raphael-lavoie-squad-shades-back-3d.webp"
+        }
       },
       "specs": []
     },
@@ -4285,7 +4465,11 @@
         "front": "assets/collectibles/pwhl/slabs/taylor-heise-ud-portraits-front.webp",
         "back": "assets/collectibles/pwhl/slabs/taylor-heise-ud-portraits-back.webp",
         "width": 1140,
-        "height": 1708
+        "height": 1708,
+        "turn": {
+          "front": "assets/collectibles/pwhl/slabs/taylor-heise-ud-portraits-front-3d.webp",
+          "back": "assets/collectibles/pwhl/slabs/taylor-heise-ud-portraits-back-3d.webp"
+        }
       },
       "specs": [
         "Foilboard",
@@ -4590,7 +4774,11 @@
         "front": "assets/collectibles/ud-mvp/slabs/macklin-celebrini-the-slot-gold-front.webp",
         "back": "assets/collectibles/ud-mvp/slabs/macklin-celebrini-the-slot-gold-back.webp",
         "width": 1380,
-        "height": 1364
+        "height": 1364,
+        "turn": {
+          "front": "assets/collectibles/ud-mvp/slabs/macklin-celebrini-the-slot-gold-front-3d.webp",
+          "back": "assets/collectibles/ud-mvp/slabs/macklin-celebrini-the-slot-gold-back-3d.webp"
+        }
       },
       "specs": [
         "Rainbow foilboard"
@@ -4631,7 +4819,11 @@
         "front": "assets/collectibles/ud-mvp/slabs/romanov-schaefer-paired-up-gold-front.webp",
         "back": "assets/collectibles/ud-mvp/slabs/romanov-schaefer-paired-up-gold-back.webp",
         "width": 1380,
-        "height": 1364
+        "height": 1364,
+        "turn": {
+          "front": "assets/collectibles/ud-mvp/slabs/romanov-schaefer-paired-up-gold-front-3d.webp",
+          "back": "assets/collectibles/ud-mvp/slabs/romanov-schaefer-paired-up-gold-back-3d.webp"
+        }
       },
       "specs": [
         "Rainbow foilboard"
