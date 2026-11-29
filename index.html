@@ -677,7 +677,7 @@
   .slab-peek{ display:none !important; }
 
   .slab{ position:relative; z-index:3; width:340px; max-width:70vw; aspect-ratio:2.6/3.7; -webkit-perspective:1400px; perspective:1400px;
-    transition:width .35s var(--ease), aspect-ratio .35s var(--ease), transform .35s var(--ease); }
+    transition:width .35s var(--ease), aspect-ratio .35s var(--ease), transform .35s var(--ease), opacity .38s ease-out; }
   /* Whole-card enlarge on hover — scales the entire card (frame, shadow, everything) as one
      unit, not just the artwork inside a fixed box. Lives on the outer .slab so it composes
      cleanly with .slab-inner's separate tilt/flip transform rather than fighting it. */
@@ -1063,7 +1063,10 @@
      The side cards are real cases (same face, label and shadow as the centre) sized by JS to
      the neighbouring card's own artwork ratio, so nothing is ever cropped. */
   #vaultStage{ position:relative; width:100%; }
-  .slab-side.ss-wait, .slab-side.ss-hold{ opacity:0 !important; transition:none; }   /* neighbours appear only once their art is drawn */
+  .slab-side.ss-wait{ opacity:0 !important; transition:none; }   /* neighbours appear only once their art is drawn */
+  .vault-stage .vt-ghost{ position:absolute; margin:0; object-fit:contain; pointer-events:none; transform-origin:50% 50%; will-change:transform, opacity; }
+  .vault-stage.vt-flying .slab, .vault-stage.vt-flying .slab-side{ opacity:0 !important; transition:none !important; }
+  .vault-stage{ position:relative; }
   .slab-side{ transition:opacity .5s ease-out; }
   .slab-side{ position:absolute; left:50%; top:50%; z-index:1; cursor:pointer; filter:brightness(.8);
     width:var(--sw,300px); height:var(--sh,420px);
@@ -2890,46 +2893,66 @@
       else if (j < 0) { i = (i - 1 + collections.length) % collections.length; j = collections[i].cards.length - 1; }
       return { ci:i, ki:j, c:collections[i], card:collections[i].cards[j] };
     }
-    // The next card slides in from the side you're moving toward (turnable slabs wait until their images are ready)
-    let slideFrom = null;
-    const rectOf = (el) => { const r = el.getBoundingClientRect(); return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, h: r.height }; };
-    function playSlide(){
-      const f = slideFrom; slideFrom = null; if (!f || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      slab.getAnimations().forEach(a => { if (a.id === 'vslide') a.cancel(); });
-      const now = rectOf(slab), from = f.side || { cx: now.cx + f.dir * now.h * .5, cy: now.cy, h: now.h * .8 };
-      const dx = from.cx - now.cx, dy = from.cy - now.cy, sc = Math.max(.6, Math.min(1, from.h / now.h));
-      const a = slab.animate([{ transform:`translate(${dx}px,${dy}px) scale(${sc})`, opacity:.3 },
-                              { transform:`translate(${dx * .12}px,${dy * .12}px) scale(${1 - (1 - sc) * .12})`, opacity:1, offset:.6 },
-                              { transform:'none', opacity:1 }],
-        { duration:820, easing:'cubic-bezier(.22,.72,.2,1)' }); a.id = 'vslide';
-    }
-    // a still copy of the card that's leaving, which glides off toward the other side and fades out
-    function ghostOut(dir){
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const host = slab.offsetParent; if (!host) return;
-      document.querySelectorAll('.slab-ghost').forEach(g => g.remove());
-      const g = slab.cloneNode(true); g.removeAttribute('id'); g.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
-      g.classList.add('slab-ghost'); g.setAttribute('aria-hidden', 'true'); g.removeAttribute('tabindex');
-      const cs = slab.querySelectorAll('canvas'), cg = g.querySelectorAll('canvas');
-      cs.forEach((c, i) => { try { cg[i].getContext('2d').drawImage(c, 0, 0); } catch (_) {} });
-      Object.assign(g.style, { position:'absolute', left: slab.offsetLeft + 'px', top: slab.offsetTop + 'px', width: slab.offsetWidth + 'px', height: slab.offsetHeight + 'px', margin:0, pointerEvents:'none', zIndex: 1 });
-      host.appendChild(g);
-      const away = dir > 0 ? sideL : sideR, here = rectOf(slab), to = away.style.display !== 'none' ? rectOf(away) : { cx: here.cx - dir * here.h * .5, cy: here.cy, h: here.h * .8 };
-      const sc = Math.max(.6, Math.min(1, to.h / here.h));
-      g.animate([{ transform:'none', opacity:1 }, { transform:`translate(${to.cx - here.cx}px,${to.cy - here.cy}px) scale(${sc})`, opacity:0 }],
-        { duration:720, easing:'cubic-bezier(.4,.1,.3,1)', fill:'forwards' }).onfinish = () => g.remove();
-      // the neighbours swap in underneath, so let them fade up once the cards have passed
-      [sideL, sideR].forEach(el => { el.classList.add('ss-hold'); clearTimeout(el._hold); el._hold = setTimeout(() => el.classList.remove('ss-hold'), 420); });
-    }
+    // Card changes glide like the poster carousel: flat stand-ins of the cards on screen move
+    // from their old places to their new ones (centre → side, side → centre, a new neighbour comes in
+    // from the edge, the far one leaves), while the real slab and neighbours wait underneath.
+    // When the glide lands, the real ones take over with a short cross-fade. No 3D layer is moved
+    // or filtered, so Safari has nothing to flatten.
+    const vtStage = document.getElementById("vaultStage");
+    let flight = null;
+    const flatOf = (card, centre) => { if (!card) return ''; const sl = card.slab;
+      if (sl) return (centre && sl.turn && sl.turn.front) || sl.front || '';
+      const m = /src="([^"]+)"/.exec(card.front || ''); return m ? m[1] : ''; };
+    const boxOf = (el) => { if (!el || el.style.display === 'none') return null; const r = el.getBoundingClientRect(), s = vtStage.getBoundingClientRect();
+      return r.width ? { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height } : null; };
+    const shift = (b, dx) => b && { x: b.x + dx, y: b.y, w: b.w, h: b.h };
+    function playSlide(){ if (flight) flight.ready(); }   // the turnable slab calls this once its images are decoded
+    function endFlight(){ if (!flight) return; const f = flight; flight = null; f.ghosts.forEach(g => g.getAnimations().forEach(a => a.finish())); f.reveal(true); }
     function step(dir){
+      endFlight();
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // where everything is now, and what it shows
+      const oldC = boxOf(slab), oldL = boxOf(sideL), oldR = boxOf(sideR);
+      const cardC = collections[ci].cards[ki], cardL = neighbour(-1).card, cardR = neighbour(1).card;
       const nb = neighbour(dir), changed = nb.ci !== ci;
-      const inEl = dir > 0 ? sideR : sideL;
-      slideFrom = { dir, side: inEl.style.display !== 'none' ? rectOf(inEl) : null };
-      ghostOut(dir);
       ci = nb.ci; ki = nb.ki; slab.classList.remove('flipped');
       if (changed) renderTabs();
+      vtStage.classList.add('vt-flying');
       renderCard(); gridView.refresh();
-      if (!slab.classList.contains('is-turn')) playSlide();   // turnable slabs play it once their images are decoded
+      if (reduce || !oldC) { vtStage.classList.remove('vt-flying'); return; }
+      // where everything goes
+      const newC = boxOf(slab), newL = boxOf(sideL), newR = boxOf(sideR), gap = (oldC.w || 300) * 1.15;
+      const cardNewEdge = neighbour(dir).card;   // the card that becomes the new neighbour on the far side
+      const SIDE_O = .62, D = 1050, EASE = 'cubic-bezier(.45,.05,.2,1)';
+      const plan = dir > 0
+        ? [ [flatOf(cardL), oldL, shift(oldL, -gap), SIDE_O, 0],        // old left neighbour leaves to the left
+            [flatOf(cardC, true), oldC, newL, 1, SIDE_O],                  // centre card steps aside to the left
+            [flatOf(cardR, false), oldR, newC, SIDE_O, 1, 'centre'],       // right neighbour glides into the centre
+            [flatOf(cardNewEdge), shift(newR, gap), newR, 0, SIDE_O] ]     // a new neighbour arrives from the right
+        : [ [flatOf(cardR), oldR, shift(oldR, gap), SIDE_O, 0],
+            [flatOf(cardC, true), oldC, newR, 1, SIDE_O],
+            [flatOf(cardL, false), oldL, newC, SIDE_O, 1, 'centre'],
+            [flatOf(cardNewEdge), shift(newL, -gap), newL, 0, SIDE_O] ];
+      const ghosts = [];
+      plan.forEach(([src, from, to, o0, o1, role]) => {
+        if (!src || !from || !to) return;
+        const g = document.createElement('img'); g.className = 'vt-ghost'; g.src = src; g.alt = ''; g.setAttribute('aria-hidden', 'true');
+        Object.assign(g.style, { left: to.x + 'px', top: to.y + 'px', width: to.w + 'px', height: to.h + 'px', zIndex: role ? 3 : 2 });
+        vtStage.appendChild(g); g._role = role;
+        const k = (b) => `translate(${b.x - to.x + (b.w - to.w) / 2}px,${b.y - to.y + (b.h - to.h) / 2}px) scale(${b.w / to.w},${b.h / to.h})`;
+        g.animate([{ transform: k(from), opacity: o0 }, { transform: 'none', opacity: o1 }], { duration: D, easing: EASE, fill: 'forwards' });
+        ghosts.push(g);
+      });
+      let landed = false, turnReady = !slab.classList.contains('is-turn');
+      const f = flight = { ghosts,
+        ready(){ turnReady = true; if (landed) f.reveal(); },
+        reveal(now){
+          if (f.done) return; f.done = true; if (flight === f) flight = null;
+          vtStage.classList.remove('vt-flying');   // real slab + neighbours fade back in on top of their stand-ins
+          ghosts.forEach(g => { if (now) g.remove(); else g.animate([{ opacity: g._role ? 1 : SIDE_O }, { opacity: 0 }], { duration: 380, easing: 'ease-out', fill: 'forwards' }).onfinish = () => g.remove(); });
+        } };
+      setTimeout(() => { landed = true; if (turnReady || Date.now() - t0 > 1800) f.reveal(); }, D);
+      const t0 = Date.now(); setTimeout(() => f.reveal(), D + 1800);   // never wait forever on a slow image
     }
     // Draw a neighbour's slab small on a canvas (that's the soft blur) + a black silhouette over it (that's the dim).
     function loadSide(el, url){
