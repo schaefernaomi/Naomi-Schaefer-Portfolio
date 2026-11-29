@@ -2550,12 +2550,12 @@
         if (token !== lentToken || imgs.some(i => !i)) return;   // card changed, or an image failed: the flat card underneath stays
         const ctx = cv.getContext('2d'), SW = imgs[0].naturalWidth, SH = imgs[0].naturalHeight;
         let W = 0, H = 0, M = 0, frames = [], topC = null, ribs = null, dpr = 1;
-        const off = (img, margin, k) => { const c = document.createElement('canvas'); c.width = W + margin * 2; c.height = H + margin * 2; const g = c.getContext('2d'); const w = W * k, h = H * k; g.drawImage(img, (c.width - w) / 2, (c.height - h) / 2, w, h); return c; };
+        const off = (img, margin) => { const c = document.createElement('canvas'); c.width = W + margin * 2; c.height = H + margin * 2; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); return c; };   // fills the margin too, so a shift never uncovers an edge
         function build(){
           dpr = Math.min(window.devicePixelRatio || 1, 2);
           W = Math.min(900, Math.round(cv.clientWidth * dpr)); if (!W) return false; H = Math.round(W * SH / SW);
           cv.width = W; cv.height = H; M = Math.round(14 * dpr);
-          frames = [off(imgs[0], M, 1.04), off(imgs[1], M, 1.04), off(imgs[2], M, 1.04)]; topC = off(imgs[3], 0, 1);
+          frames = [off(imgs[0], M), off(imgs[1], M), off(imgs[2], M)]; topC = off(imgs[3], 0);
           const pitch = Math.max(3, Math.round(3 * dpr)), rc = document.createElement('canvas'); rc.width = pitch; rc.height = 4;
           const rg = rc.getContext('2d'), gr = rg.createLinearGradient(0, 0, pitch, 0);
           gr.addColorStop(0, 'rgba(255,255,255,0.16)'); gr.addColorStop(.35, 'rgba(255,255,255,0)'); gr.addColorStop(.75, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.22)');
@@ -2566,9 +2566,14 @@
         function draw(x, y){
           if (!W) return;
           ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
-          const sw = ribs.pitch, bx = -x * 9 * dpr, by = -y * 4 * dpr;
-          for (let sx = 0; sx < W; sx += sw) {
-            const v = x * 1.15 + (sx / W - .5) * .55 + y * .08, p = Math.max(0, Math.min(2, v + 1)), i = Math.min(1, Math.floor(p)), bl = sm(((p - i) - .32) / .36);
+          // A real lens sheet: each image holds steady over a range of angles, then the whole card flips to
+          // the next one almost at once (only a slight sweep across the width). In between, neighbouring lens
+          // strips catch different images for a moment, which gives the interlaced "ghost" you see on real
+          // cards. The art itself barely moves: only a hint of depth.
+          const sw = ribs.pitch, bx = -x * 3 * dpr, by = -y * 2 * dpr;
+          for (let sx = 0, n = 0; sx < W; sx += sw, n++) {
+            const v = x * 1.6 + (sx / W - .5) * .14 + y * .04, p = Math.max(0, Math.min(2, v + 1)), i = Math.min(1, Math.floor(p));
+            const jit = (((n * 37) % 11) / 11 - .5) * .14, bl = sm(((p - i) - .42 + jit) / .16);
             const srcX = sx + M - bx, srcY = M - by;
             ctx.globalAlpha = 1; ctx.drawImage(frames[i], srcX, srcY, sw, H, sx, 0, sw, H);
             if (bl > .001) { ctx.globalAlpha = bl; ctx.drawImage(frames[i + 1], srcX, srcY, sw, H, sx, 0, sw, H); }
@@ -2748,7 +2753,7 @@
         kick();
       }
       // let go wherever the button is released (even outside the slab or the window), or if the browser drops the grab
-      on(root, 'pointerup', release); on(root, 'pointercancel', release); on(root, 'lostpointercapture', release);
+      on(root, 'pointerup', release); on(root, 'pointercancel', release); on(root, 'lostpointercapture', (e) => { if (e.target === root) release(e); });   // touch: the finger's implicit grab on the inner face bubbles up a 'lost' event when the slab takes over — not a release
       on(window, 'pointerup', release); on(window, 'blur', () => release(null));
       on(root, 'dragstart', (e) => e.preventDefault());
       on(root, 'pointerleave', (e) => { if (e.pointerType === 'mouse' && mode !== 'drag') { tgtTX = 0; tgtTY = 0; ptrX = .5; ptrY = .35; kick(); } });
@@ -2842,13 +2847,13 @@
     let capTimer;
     function updateCaption(c, card){
       const info = cardInfo(card);
-      clearTimeout(capTimer); capEl.classList.add('swap');
-      capTimer = setTimeout(() => {
-        vcName.textContent = info.name; vcSet.textContent = labelOf(c.name);
-        vcChips.innerHTML = '';
-        info.chips.forEach(t => { const e = document.createElement('span'); e.className = 'vc-chip'; e.textContent = t; vcChips.appendChild(e); });
-        capEl.classList.remove('swap');
-      }, 140);
+      // the box itself stays put (no blink); only the words soften and change
+      const set = () => { vcName.textContent = info.name; vcSet.textContent = labelOf(c.name); vcChips.innerHTML = '';
+        info.chips.forEach(t => { const e = document.createElement('span'); e.className = 'vc-chip'; e.textContent = t; vcChips.appendChild(e); }); };
+      clearTimeout(capTimer);
+      if (!vcName.textContent || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { set(); return; }
+      [vcName.parentElement, vcChips].forEach(el => el.animate([{ opacity: 1 }, { opacity: .12, offset: .45 }, { opacity: 1 }], { duration: 520, easing: 'ease-in-out' }));
+      capTimer = setTimeout(set, 230);
     }
     const glowBtn = document.getElementById('vaultGlow'), glowTxt = document.getElementById('vaultGlowTxt');
     function setGlow(on){
