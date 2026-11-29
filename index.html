@@ -2928,7 +2928,7 @@
       vtStage.classList.add('vt-flying');
       renderCard(); gridView.refresh();
       if (reduce || !oC) { vtStage.classList.remove('vt-flying'); return; }
-      const nC = slotOf(slab, true), nL = slotOf(sideL), nR = slotOf(sideR), gap = (oC.w || 300) * 1.1;
+      const nC = slotOf(slab, true), nL = slotOf(sideL), nR = slotOf(sideR), gap = (oC.w || 300) * 1.5;
       const cardEdge = neighbour(dir).card, D = 1050, EASE = 'cubic-bezier(.45,.05,.2,1)', SH = .5;
       // [image, from slot, from offset, to slot, to offset, opacity from/to, shade from/to, centre?]
       const plan = dir > 0
@@ -2948,7 +2948,12 @@
         const sh = g.querySelector('i'); sh.style.webkitMaskImage = sh.style.maskImage = `url("${src}")`;
         Object.assign(g.style, { width: W + 'px', height: H + 'px', marginLeft: -W / 2 + 'px', marginTop: -H / 2 + 'px', zIndex: centre ? 5 : 2 });
         vaultFrame.appendChild(g); g._centre = !!centre;
-        g.animate([{ transform: toBox(from, W, H, fdx), opacity: o0 }, { transform: toBox(to, W, H, tdx), opacity: o1 }], { duration: D, easing: EASE, fill: 'forwards' });
+        g.animate([{ transform: toBox(from, W, H, fdx) }, { transform: toBox(to, W, H, tdx) }], { duration: D, easing: EASE, fill: 'forwards' });
+        // the card leaving is gone before the next one reaches its spot, and the newcomer only fades in once
+        // that spot is clear, so two cards never overlap on one side
+        const fade = o1 === 0 ? [{ opacity: 1 }, { opacity: 0, offset: .3 }, { opacity: 0 }]
+                   : o0 === 0 ? [{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: 1 }] : null;
+        if (fade) g.animate(fade, { duration: D, easing: 'linear', fill: 'forwards' });
         sh.animate([{ opacity: s0 }, { opacity: s1 }], { duration: D, easing: EASE, fill: 'forwards' });
         ghosts.push(g);
       });
