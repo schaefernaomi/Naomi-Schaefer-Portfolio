@@ -1068,7 +1068,7 @@
   .vt-ghost img, .vt-ghost i{ position:absolute; inset:0; width:100%; height:100%; display:block; }
   .vt-ghost img{ object-fit:fill; }
   .vt-ghost i{ background:#000; -webkit-mask-size:100% 100%; mask-size:100% 100%; }
-  .vault-stage.vt-flying .slab, .vault-stage.vt-flying .slab-side{ visibility:hidden; }
+  .vault-stage.vt-flying .slab, .vault-stage.vt-flying .slab-side{ visibility:hidden; animation-play-state:paused; }
   .vault-stage{ position:relative; }
   .slab-side{ transition:opacity .5s ease-out; }
   .slab-side{ position:absolute; left:50%; top:50%; z-index:1; cursor:pointer; filter:brightness(.8);
@@ -2926,7 +2926,12 @@
       ci = nb.ci; ki = nb.ki; slab.classList.remove('flipped');
       if (changed) renderTabs();
       vtStage.classList.add('vt-flying');
+      // jump straight to the new sizes (a landscape card used to ease its width over .35s, so the neighbours
+      // were measured mid-resize and then snapped after the hand-off)
+      slab.style.transition = vaultFrame.style.transition = 'none';
       renderCard(); gridView.refresh();
+      void slab.offsetWidth; layoutSides();
+      requestAnimationFrame(() => requestAnimationFrame(() => { slab.style.transition = vaultFrame.style.transition = ''; }));
       if (reduce || !oC) { vtStage.classList.remove('vt-flying'); return; }
       const nC = slotOf(slab, true), nL = slotOf(sideL), nR = slotOf(sideR), gap = (oC.w || 300) * 1.5;
       const cardEdge = neighbour(dir).card, D = 1050, EASE = 'cubic-bezier(.45,.05,.2,1)', SH = .5;
@@ -2947,8 +2952,8 @@
         g.innerHTML = '<img alt="" src="' + src + '"><i></i>';
         const sh = g.querySelector('i'); sh.style.webkitMaskImage = sh.style.maskImage = `url("${src}")`;
         Object.assign(g.style, { width: W + 'px', height: H + 'px', marginLeft: -W / 2 + 'px', marginTop: -H / 2 + 'px', zIndex: centre ? 5 : 2 });
-        vaultFrame.appendChild(g); g._centre = !!centre;
-        g.animate([{ transform: toBox(from, W, H, fdx) }, { transform: toBox(to, W, H, tdx) }], { duration: D, easing: EASE, fill: 'forwards' });
+        vaultFrame.appendChild(g); g._centre = !!centre; g._side = to === nL ? sideL : to === nR ? sideR : null;
+        g._move = g.animate([{ transform: toBox(from, W, H, fdx) }, { transform: toBox(to, W, H, tdx) }], { duration: D, easing: EASE, fill: 'forwards' });
         // the card leaving is gone before the next one reaches its spot, and the newcomer only fades in once
         // that spot is clear, so two cards never overlap on one side
         const fade = o1 === 0 ? [{ opacity: 1 }, { opacity: 0, offset: .3 }, { opacity: 0 }]
@@ -2962,11 +2967,17 @@
         ready(){ turnReady = true; if (landed) f.reveal(); },
         reveal(now){
           if (f.done) return; f.done = true; if (flight === f) flight = null;
+          if (window.__vtProbe) window.__vtProbe(ghosts.filter(g => +getComputedStyle(g).opacity > .5));
           vtStage.classList.remove('vt-flying');   // the real slab and neighbours are back, under their stand-ins
           ghosts.forEach(g => { if (now) { g.remove(); return; }
-            g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: g._centre ? 260 : 420, easing: 'ease-out', fill: 'forwards', composite: 'replace' }).onfinish = () => g.remove(); });
+            const out = () => { g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: g._centre ? 260 : 420, easing: 'ease-out', fill: 'forwards' }).onfinish = () => g.remove(); };
+            // a neighbour whose art is still loading stays covered by its stand-in until it's drawn
+            if (g._side && g._side.classList.contains('ss-wait')) { const t0 = Date.now(), iv = setInterval(() => { if (!g._side.classList.contains('ss-wait') || Date.now() - t0 > 2500 || !g.isConnected) { clearInterval(iv); out(); } }, 50); }
+            else out(); });
         } };
-      setTimeout(() => { landed = true; if (turnReady) f.reveal(); }, D);
+      // hand over only when the glide has truly finished (a timer fires a few frames early, which left the
+      // stand-ins short of their spot and showed as a doubled card for an instant)
+      Promise.all(ghosts.map(g => g._move.finished.catch(() => {}))).then(() => { landed = true; if (turnReady) f.reveal(); });
       setTimeout(() => f.reveal(), D + 1800);   // never wait forever on a slow image
     }
     // Draw a neighbour's slab small on a canvas (that's the soft blur) + a black silhouette over it (that's the dim).
