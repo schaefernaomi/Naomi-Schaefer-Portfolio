@@ -355,8 +355,8 @@
   .foot-brush + .contact{ margin-top:-1px; }
   /* Desktop: the brush stroke starts a little higher so there's less empty black under the header. */
   @media (min-width:701px){
-    .hero{ padding-bottom:clamp(24px,3vh,44px); }
-    .hero-brush{ margin-top:calc(-.12 * 100vw * 476 / 2560); }
+    .hero{ padding-bottom:clamp(36px,4.5vh,56px); }
+    .hero-brush{ margin-top:-1px; } /* no longer pulled up over the header, so it never covers the specialty line */
   }
   /* Phones: the header is only as tall as its content (no more empty black screen), with the
      Scroll hint just above the brush. */
@@ -4257,7 +4257,7 @@
       // close the narrow gap between the photo and the text so the fish go round, not through it
       if (P && T && T.x > P.x + P.w && T.x - (P.x + P.w) < 160) P.w = T.x - P.x;
       if (P) o.push({ ...P, hard: true }); if (T) o.push({ ...T, hard: false }); if (ti) o.push({ ...p.rel(ti), hard: false }); return o; },
-    onEnter(p){ if (!p.koi.length) { const L = p.fishLen(); p.add(-L * 1.1, p.H * .38, .12, 'white'); p.add(-L * 2.4, p.H * .66, -.08, 'black'); } },
+    onEnter(p){ if (!p.koi.length) { const L = p.fishLen(); p.add(-L * 1.1, p.H * .38, .12, 'white'); p.add(p.W + L * 1.1, p.H * .7, Math.PI + .1, 'black'); } }, // one from each side
     behave(p, k, t){ return roam(p, k, t); } });
 
   // Contact: swim down into the section and circle the buttons.
