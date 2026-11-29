@@ -2906,15 +2906,18 @@
     const flatOf = (card, centre) => { if (!card) return ''; const sl = card.slab;
       if (sl) return (centre && sl.turn && sl.turn.front) || sl.front || '';
       const m = /src="([^"]+)"/.exec(card.front || ''); return m ? m[1] : ''; };
-    // a slot = the box size plus the transform that puts a box of that size, centred in the frame, in place
+    // a slot = box size + position written as the SAME list of transform steps for every slot
+    // (translate3d · rotateY · scale). Safari only animates reliably between identical lists; mixing a
+    // plain 2D move with the neighbours' 3D matrix made it drop the stand-ins entirely mid-glide.
     function slotOf(el, centre){
       if (!el || el.style.display === 'none' || !el.offsetWidth) return null;
       if (centre) { const r = el.getBoundingClientRect(), f = vaultFrame.getBoundingClientRect();
-        return { w: el.offsetWidth, h: el.offsetHeight, t: `translate(${(r.left + r.width / 2) - (f.left + f.width / 2)}px,${(r.top + r.height / 2) - (f.top + f.height / 2)}px) scale(${r.width / el.offsetWidth})` }; }
-      const cs = getComputedStyle(el), tr = (cs.translate && cs.translate !== 'none') ? cs.translate.split(' ') : ['0px', '0px'];
-      return { w: el.offsetWidth, h: el.offsetHeight, t: `translate(${tr[0]},${tr[1] || '0px'}) ${cs.transform === 'none' ? '' : cs.transform}` };
+        return { w: el.offsetWidth, h: el.offsetHeight, x: (r.left + r.width / 2) - (f.left + f.width / 2), y: (r.top + r.height / 2) - (f.top + f.height / 2), z: 0, r: 0, s: r.width / el.offsetWidth }; }
+      const cs = getComputedStyle(el), tr = (cs.translate && cs.translate !== 'none') ? cs.translate.split(' ') : [];
+      return { w: el.offsetWidth, h: el.offsetHeight, x: (parseFloat(el.style.getPropertyValue('--ox')) || 0) + (parseFloat(tr[0]) || 0), y: parseFloat(tr[1]) || 0,
+               z: -170, r: parseFloat(cs.getPropertyValue('--rot')) || 0, s: .9 };
     }
-    const toBox = (sl, W, H, dx) => `${dx ? `translateX(${dx}px) ` : ''}${sl.t} scale(${sl.w / W},${sl.h / H})`;
+    const toBox = (sl, W, H, dx) => `translate3d(${(sl.x + (dx || 0)).toFixed(2)}px,${sl.y.toFixed(2)}px,${sl.z}px) rotateY(${sl.r}deg) scale(${(sl.s * sl.w / W).toFixed(4)},${(sl.s * sl.h / H).toFixed(4)})`;
     function playSlide(){ if (flight) flight.ready(); }   // the turnable slab calls this once its images are decoded
     function endFlight(){ if (!flight) return; const f = flight; flight = null; f.reveal(true); }
     function step(dir){
@@ -2996,9 +2999,12 @@
         y.globalCompositeOperation = 'source-in'; y.fillStyle = '#000'; y.fillRect(0, 0, w, h);
         el._painted = true; el.classList.remove('ss-wait');
       };
-      im.onload = paint;
+      const tryPaint = () => { try { paint(); } catch (_) {} };
+      im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(tryPaint);
       im.src = url;
-      if (im.complete && im.naturalWidth) paint();
+      if (im.complete && im.naturalWidth) tryPaint();
+      [250, 900].forEach(ms => setTimeout(() => { if (el._url === url && !el._painted) tryPaint(); }, ms));
+      setTimeout(() => { if (el._url === url) el.classList.remove('ss-wait'); }, 1500);   // a neighbour is never left invisible
     }
     function renderSides(){
       const total = collections.reduce((a, x) => a + x.cards.length, 0);
