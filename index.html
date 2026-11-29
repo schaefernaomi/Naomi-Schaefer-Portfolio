@@ -2724,11 +2724,10 @@
         try { if (pid !== null && root.hasPointerCapture && root.hasPointerCapture(pid)) root.releasePointerCapture(pid); } catch (_) {}
         root.classList.remove('dragging'); pid = null; tgtTX = 0;
         if (moved < 6 && performance.now() - startT < 320) { flipTo(); return; }
-        if (performance.now() - lastT > 90 || Math.abs(vel) < .12) {
-          // a slow drag: land on the face you were turning toward once you've turned it more than ~50°
-          const d = angle - dragFrom, base = Math.round(dragFrom / 180) * 180, n = Math.abs(d) > 50 ? Math.max(1, Math.round(Math.abs(d) / 180)) : 0;
-          vel = 0; mode = 'settle'; target = base + Math.sign(d) * n * 180;
-        } else mode = 'coast';
+        // the visitor decides: it settles on whichever face is nearest where they let go;
+        // a quick flick only carries it a little further (at most ~60°), never round on its own
+        const v = performance.now() - lastT > 90 ? 0 : vel, throwDeg = Math.max(-60, Math.min(60, v * 140));
+        target = Math.round((angle + throwDeg) / 180) * 180; vel = v * 16 * .5; mode = 'settle';
         if (reduce) { angle = Math.round(angle / 180) * 180; vel = 0; mode = 'idle'; paint(); }
         kick();
       }
@@ -2746,7 +2745,7 @@
       slab.classList.add('is-turn');
       buildWalls(); paint();
       // a small turn on arrival, so it's obvious the slab moves
-      if (!reduce) setTimeout(() => { if (alive && mode === 'idle') { vel = .5; mode = 'coast'; kick(); setTimeout(() => { if (alive && mode === 'coast') { mode = 'settle'; target = 0; } }, 300); } }, 900);
+      if (!reduce) setTimeout(() => { if (alive && mode === 'idle') { vel = 3.2; target = Math.round(angle / 180) * 180; mode = 'settle'; kick(); } }, 900);   // a small sway that comes straight back
       return () => { alive = false; cancelAnimationFrame(raf); ro.disconnect(); gl.disconnect(); cleanups.forEach(f => f()); slab.classList.remove('is-turn'); };
     }
 
@@ -2889,19 +2888,42 @@
       return { ci:i, ki:j, c:collections[i], card:collections[i].cards[j] };
     }
     // The next card slides in from the side you're moving toward (turnable slabs wait until their images are ready)
-    let slideDir = 0;
+    let slideFrom = null;
+    const rectOf = (el) => { const r = el.getBoundingClientRect(); return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, h: r.height }; };
     function playSlide(){
-      const d = slideDir; slideDir = 0; if (!d || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const f = slideFrom; slideFrom = null; if (!f || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       slab.getAnimations().forEach(a => { if (a.id === 'vslide') a.cancel(); });
-      const a = slab.animate([{ transform:'translateX(' + (d * 34) + '%) scale(.92)', opacity:0 }, { transform:'translateX(' + (d * 6) + '%) scale(.99)', opacity:1, offset:.55 }, { transform:'none', opacity:1 }],
-        { duration:680, easing:'cubic-bezier(.25,.8,.3,1)' }); a.id = 'vslide';
-      [sideL, sideR].forEach(el => { if (el.style.display !== 'none') el.animate([{ opacity:.25 }, { opacity:1 }], { duration:520, easing:'ease-out' }); });
+      const now = rectOf(slab), from = f.side || { cx: now.cx + f.dir * now.h * .5, cy: now.cy, h: now.h * .8 };
+      const dx = from.cx - now.cx, dy = from.cy - now.cy, sc = Math.max(.6, Math.min(1, from.h / now.h));
+      const a = slab.animate([{ transform:`translate(${dx}px,${dy}px) scale(${sc})`, opacity:.35, filter:'brightness(.55)' },
+                              { transform:'none', opacity:1, filter:'brightness(1)' }],
+        { duration:820, easing:'cubic-bezier(.22,.72,.2,1)' }); a.id = 'vslide';
+    }
+    // a still copy of the card that's leaving, which glides off toward the other side and fades out
+    function ghostOut(dir){
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const host = slab.offsetParent; if (!host) return;
+      document.querySelectorAll('.slab-ghost').forEach(g => g.remove());
+      const g = slab.cloneNode(true); g.removeAttribute('id'); g.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+      g.classList.add('slab-ghost'); g.setAttribute('aria-hidden', 'true'); g.removeAttribute('tabindex');
+      const cs = slab.querySelectorAll('canvas'), cg = g.querySelectorAll('canvas');
+      cs.forEach((c, i) => { try { cg[i].getContext('2d').drawImage(c, 0, 0); } catch (_) {} });
+      Object.assign(g.style, { position:'absolute', left: slab.offsetLeft + 'px', top: slab.offsetTop + 'px', width: slab.offsetWidth + 'px', height: slab.offsetHeight + 'px', margin:0, pointerEvents:'none', zIndex: 1 });
+      host.appendChild(g);
+      const away = dir > 0 ? sideL : sideR, here = rectOf(slab), to = away.style.display !== 'none' ? rectOf(away) : { cx: here.cx - dir * here.h * .5, cy: here.cy, h: here.h * .8 };
+      const sc = Math.max(.6, Math.min(1, to.h / here.h));
+      g.animate([{ transform:'none', opacity:1, filter:'brightness(1)' }, { transform:`translate(${to.cx - here.cx}px,${to.cy - here.cy}px) scale(${sc})`, opacity:0, filter:'brightness(.5)' }],
+        { duration:720, easing:'cubic-bezier(.4,.1,.3,1)', fill:'forwards' }).onfinish = () => g.remove();
+      // the neighbours swap in underneath, so let them fade up once the cards have passed
+      [sideL, sideR].forEach(el => el.animate([{ opacity:0 }, { opacity:0, offset:.45 }, { opacity:1 }], { duration:900, easing:'ease-out' }));
     }
     function step(dir){
       const nb = neighbour(dir), changed = nb.ci !== ci;
+      const inEl = dir > 0 ? sideR : sideL;
+      slideFrom = { dir, side: inEl.style.display !== 'none' ? rectOf(inEl) : null };
+      ghostOut(dir);
       ci = nb.ci; ki = nb.ki; slab.classList.remove('flipped');
       if (changed) renderTabs();
-      slideDir = dir;
       renderCard(); gridView.refresh();
       if (!slab.classList.contains('is-turn')) playSlide();   // turnable slabs play it once their images are decoded
     }
@@ -2958,7 +2980,9 @@
       // keep the stage as tall as it is for a vertical card, so a horizontal card in the centre doesn't make the page jump
       const stg = document.getElementById('vaultStage');
       if (stg) { const vw = window.innerWidth + 'x' + window.innerHeight; if (stg._vw !== vw) { stg._vw = vw; stg._mh = 0; stg.style.minHeight = ''; }
-        const hh = stg.offsetHeight; if (hh > (stg._mh || 0)) { stg._mh = hh; stg.style.minHeight = hh + 'px'; } }   // only ever grows (reset on resize)
+        const hh = stg.offsetHeight; if (hh > (stg._mh || 0)) { stg._mh = hh; stg.style.minHeight = hh + 'px'; }   // only ever grows (reset on resize)
+        if (arenaEl._vw !== vw) { arenaEl._vw = vw; arenaEl._mh = 0; arenaEl.style.minHeight = ''; }
+        const ah = arenaEl.offsetHeight; if (ah > (arenaEl._mh || 0)) { arenaEl._mh = ah; arenaEl.style.minHeight = ah + 'px'; } }   // same for the rink, so its photo never shifts
       [[sideL,-1],[sideR,1]].forEach(([el,dir]) => {
         if (el.style.display === 'none') return;
         if (el._sl) {
@@ -4316,7 +4340,7 @@
 
   class Koi {
     constructor(x, y, a, len, patt){
-      this.n = 16; this.len = len; this.a = a; this.v = LOOK.speed; this.patt = patt;
+      this.n = 16; this.len = len; this.a = a; this.v = LOOK.speed * 4; this.patt = patt;   // already swimming briskly as it comes on screen
       this.phase = Math.random() * TAU; this.orbitDir = Math.random() < .5 ? 1 : -1;
       this.wob = Math.random() * TAU; this.seed = [Math.random(), Math.random(), Math.random()];
       this.pts = []; const s = len / this.n;
@@ -4426,10 +4450,10 @@
       this.size(); new ResizeObserver(() => this.size()).observe(sec);
       sec.addEventListener('pointermove', (e) => { const o = this.origin(); this.mouse = { x: e.clientX - o.x, y: e.clientY - o.y, t: performance.now() }; });
       sec.addEventListener('pointerleave', () => { this.mouse = null; });
-      new IntersectionObserver((es) => { const on = es[0].isIntersecting && es[0].intersectionRatio >= (opts.enterRatio || .2);
+      new IntersectionObserver((es) => { const on = es[0].isIntersecting && es[0].intersectionRatio >= (opts.enterRatio || .05);
         if (on && !this.visible) { this.visible = true; this.lastT = 0; if (opts.onEnter) opts.onEnter(this); this.kick(); }
         else if (!on && this.visible && !es[0].isIntersecting) { this.visible = false; this.koi = []; this.cx.clearRect(0, 0, this.W, this.H); }
-      }, { threshold: [0, .2, .35] }).observe(sec);
+      }, { threshold: [0, .02, .05, .1, .2], rootMargin: '0px 0px 80px 0px' }).observe(sec);   // starts just before the section scrolls in
     }
     size(){ const R = this.R = Math.min(LOW ? 1.5 : 2, devicePixelRatio || 1); this.W = this.sec.clientWidth; this.secH = this.sec.clientHeight; this.H = this.secH;
       this.cv.width = this.W * R; this.cv.height = this.secH * R;
@@ -4459,7 +4483,7 @@
         let want = this.o.behave(this, k, t), speed = LOOK.speed * clamp(W / 1300, .7, 1);
         // swim in briskly, then settle to cruising speed
         // arriving: glide in quickly until the whole fish is on screen, then ease down to cruising
-        if (!k.arrived) { const h = k.head(), m = k.len * .9; if (h.x > m && h.x < W - m && h.y > m && h.y < H - m) k.arrived = true; else speed *= 2.6; }
+        if (!k.arrived) { const h = k.head(), m = k.len * .9; if (h.x > m && h.x < W - m && h.y > m && h.y < H - m) k.arrived = true; else speed *= 4; }
         if (k.leaving) { const h = k.head(), m = k.len * .5, edge = h.x < m || h.x > W - m || h.y < m || h.y > H - m;
           speed = .7 * clamp(W / 1300, .7, 1) * 2.2 * (edge ? 1.9 : 1); } // dive under the brush: same pace as before
         // the cursor wins: swim over and circle it
@@ -4512,7 +4536,7 @@
   if (hero) {
     const hp = new Pond(hero, { dark: true, scale: .9, enterRatio: .2, ext: document.querySelector('.hero-brush'),
       dimSel: '.hero-name .line:not(.line-holo):not(.line-sheen):not(.line-sweep), .hero-cn-side, .hero-sub-word, .hero-focus span, .hero-hint',
-      onEnter(p){ if (!p.koi.length && scrollY < hero.offsetHeight * .2) { first ? spawnSides(p) : spawnBottom(p); first = false; } },
+      onEnter(p){ if (!p.koi.length && scrollY < hero.offsetHeight * .22) { first ? spawnSides(p) : spawnBottom(p); first = false; left = false; } },
       behave(p, k, t){
         if (k.leaving) return Math.atan2(p.H + 400 - k.head().y, k.head().x + (k.orbitDir * 80) - k.head().x);
         // circle around the name and the lines under it (one fish on an inner path, one outer)
@@ -4535,32 +4559,34 @@
       p.koi.forEach(k => { k.orbitDir = 1; }); };
     let left = false, first = true;
     const spawnBottom = (p) => { const L = p.fishLen(); // come back up from under the brush
-      p.add(p.W * .3, p.H + L * .9, -Math.PI / 2 - .2, 'white'); p.add(p.W * .7, p.H + L * 1.3, -Math.PI / 2 + .2, 'black'); };
+      p.add(p.W * .3, p.H + L * .5, -Math.PI / 2 - .2, 'white'); p.add(p.W * .7, p.H + L * .75, -Math.PI / 2 + .2, 'black'); };
     addEventListener('scroll', () => {
       const y = scrollY, H = hero.offsetHeight;
       if (y > H * .22 && !left) { left = true; hp.koi.forEach(k => k.leaving = true); }
-      if (y < H * .08 && left) { left = false; hp.koi = hp.koi.filter(k => !k.leaving);
+      // scrolling back up: fish still on their way out turn round and come back (none vanish);
+      // if they'd already gone under the brush, a fresh pair swims back up
+      if (y < H * .15 && left) { left = false; hp.koi.forEach(k => { k.leaving = false; k.dead = false; });
         if (!hp.koi.length && hp.visible) spawnBottom(hp); }
     }, { passive: true });
   }
 
   // About: swim in from the left and roam the light section.
-  if (about) new Pond(about, { dark: false, enterRatio: .3, scale: .7, dimSel: '.about-text, .chapter-title',
+  if (about) new Pond(about, { dark: false, enterRatio: .05, scale: .7, dimSel: '.about-text, .chapter-title',
     obstacles(p){ const o = []; const ph = about.querySelector('.about-portrait'), tx = about.querySelector('.about-text'), ti = about.querySelector('.chapter-title');
       const P = ph && p.rel(ph), T = tx && p.rel(tx);
       // close the narrow gap between the photo and the text so the fish go round, not through it
       if (P && T && T.x > P.x + P.w && T.x - (P.x + P.w) < 160) P.w = T.x - P.x;
       if (P) o.push({ ...P, hard: true }); if (T) o.push({ ...T, hard: false }); if (ti) o.push({ ...p.rel(ti), hard: false }); return o; },
-    onEnter(p){ if (!p.koi.length) { const L = p.fishLen(); p.add(-L * 1.1, p.H * .38, .12, 'white'); p.add(p.W + L * 1.1, p.H * .7, Math.PI + .1, 'black'); } }, // one from each side
+    onEnter(p){ if (!p.koi.length) { const L = p.fishLen(); p.add(-L * .3, p.H * .38, .12, 'white'); p.add(p.W + L * .3, p.H * .7, Math.PI + .1, 'black'); } }, // one from each side
     behave(p, k, t){ return roam(p, k, t); } });
 
   // Contact: swim down into the section and circle the buttons.
-  if (contact) new Pond(contact, { dark: true, scale: .85, enterRatio: .3, ext: document.querySelector('.foot-brush'), dimSel: '.contact-title, .contact-sub, .foot span',
+  if (contact) new Pond(contact, { dark: true, scale: .85, enterRatio: .05, ext: document.querySelector('.foot-brush'), dimSel: '.contact-title, .contact-sub, .foot span',
     // the text block (title, line, buttons, footer) is one area the fish swims around, so it roams the open black on both sides
     obstacles(p){ const els = ['.contact-title', '.contact-sub', '.contact-actions', '.foot'].map(q => contact.querySelector(q)).filter(Boolean).map(e => p.rel(e)).filter(r => r.w);
       if (!els.length) return []; const x0 = Math.min(...els.map(r => r.x)), y0 = Math.min(...els.map(r => r.y)), x1 = Math.max(...els.map(r => r.x + r.w)), y1 = Math.max(...els.map(r => r.y + r.h));
       return [{ x: x0 - 30, y: y0 - 20, w: x1 - x0 + 60, h: y1 - y0 + 40, hard: false }]; },
-    onEnter(p){ if (!p.koi.length) { const L = p.fishLen(), left = Math.random() < .5; p.add(left ? -L * 1.1 : p.W + L * 1.1, p.secOff + p.secH * .45, left ? .1 : Math.PI - .1, 'black'); } },
+    onEnter(p){ if (!p.koi.length) { const L = p.fishLen(), left = Math.random() < .5; p.add(left ? -L * .3 : p.W + L * .3, p.secOff + p.secH * .45, left ? .1 : Math.PI - .1, 'black'); } },
     behave(p, k, t){ return roam(p, k, t, p.secOff + 40, 40); } });
 })();
 </script>
