@@ -677,7 +677,7 @@
   .slab-peek{ display:none !important; }
 
   .slab{ position:relative; z-index:3; width:340px; max-width:70vw; aspect-ratio:2.6/3.7; -webkit-perspective:1400px; perspective:1400px;
-    transition:width .35s var(--ease), aspect-ratio .35s var(--ease), transform .35s var(--ease), opacity .38s ease-out; }
+    transition:width .35s var(--ease), aspect-ratio .35s var(--ease), transform .35s var(--ease); }
   /* Whole-card enlarge on hover — scales the entire card (frame, shadow, everything) as one
      unit, not just the artwork inside a fixed box. Lives on the outer .slab so it composes
      cleanly with .slab-inner's separate tilt/flip transform rather than fighting it. */
@@ -960,14 +960,14 @@
   .vault-glow:not([aria-pressed="true"]):not(.seen) .rg.r2{ animation-delay:2s; }
   @keyframes nsBtnRipple{ 0%{ transform:scale(1); opacity:.8; } 100%{ transform:scale(1.3,1.75); opacity:0; } }
   @media (prefers-reduced-motion: reduce){ .sl-cta i,.vault-glow .rg,.vault-lent .rg{ animation:none !important; } .vault-glow .rg,.vault-lent .rg{ display:none !important; } }
-  .vault-caption{ position:relative; z-index:4; width:min(calc(100% - 32px),500px); margin:0 auto clamp(18px,3vh,30px);
-    display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px; padding:15px 20px 14px; border-radius:18px;
+  .vault-caption{ position:relative; z-index:4; width:min(calc(100% - 32px),400px); margin:0 auto clamp(14px,2.4vh,24px);
+    display:flex; flex-direction:column; align-items:center; text-align:center; gap:7px; padding:10px 18px 10px; border-radius:14px;
     color:#fff; background:rgba(14,14,16,.5); border:1px solid rgba(255,255,255,.16);
     -webkit-backdrop-filter:blur(16px) saturate(1.3); backdrop-filter:blur(16px) saturate(1.3);
     box-shadow:0 14px 34px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.1); transition:opacity .25s ease, transform .25s ease; }
   .vault-caption.swap{ opacity:0; transform:translateY(4px); }
-  .vc-name{ font-family:'AmpFix','Source Serif 4','Fraunces',serif; font-weight:500; font-size:clamp(24px,2.6vw,30px); line-height:1.1; letter-spacing:-.01em; margin:0; }
-  .vc-set{ margin-top:7px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.7); }
+  .vc-name{ font-family:'AmpFix','Source Serif 4','Fraunces',serif; font-weight:500; font-size:clamp(18px,1.8vw,22px); line-height:1.15; letter-spacing:-.01em; margin:0; }
+  .vc-set{ margin-top:4px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.7); }
   .vc-chips{ display:flex; flex-wrap:wrap; justify-content:center; gap:5px; }
   .vc-chips:empty{ display:none; }
   .vc-chip{ font-family:'Inter',sans-serif; font-size:10.5px; line-height:1.2; letter-spacing:0; text-transform:none; padding:4px 10px; border-radius:999px;
@@ -991,7 +991,7 @@
     .vault-bar .vault-tab{ flex:0 0 auto; padding:9px 14px; font-size:10.5px; letter-spacing:.06em; white-space:nowrap; scroll-snap-align:center; }
     .vault-bar .vault-counter{ width:100%; text-align:center; font-size:10.5px; }
   }
-  .vault-arena .vault-stage{ padding:3vh 4vw 2vh; }
+  .vault-arena .vault-stage{ padding:3vh 4vw .5vh; }
   /* Sits under the arena, on the page background (not inside the photo), so it's always readable. */
   .vault-hint-top{ margin:18px auto 0; padding:0; color:var(--grey); font-size:10.5px; }
   .vault-foot{ display:flex; align-items:center; justify-content:center; gap:10px 24px; flex-wrap:wrap;
@@ -1002,7 +1002,7 @@
   @media (hover:hover){ .vault-foot .view-all-link:hover{ color:#fff; border-color:var(--red); } }
   #vaultGrid.open{ grid-template-columns:repeat(auto-fit, minmax(92px,118px)); gap:10px; padding:0 clamp(16px,3vw,36px) 24px; }
   @media (min-width:641px){
-    :root{ --card-w:clamp(210px, calc((100dvh - 400px) / 1.42), 340px); }
+    :root{ --card-w:clamp(220px, calc((100dvh - 330px) / 1.42), 390px); }
     .vault-frame, .slab{ width:var(--card-w); }
     .vault-frame.is-landscape, .slab.orientation-landscape{ width:min(440px, calc(var(--card-w) * 1.3)); }
   }
@@ -1064,8 +1064,11 @@
      the neighbouring card's own artwork ratio, so nothing is ever cropped. */
   #vaultStage{ position:relative; width:100%; }
   .slab-side.ss-wait{ opacity:0 !important; transition:none; }   /* neighbours appear only once their art is drawn */
-  .vault-stage .vt-ghost{ position:absolute; margin:0; object-fit:contain; pointer-events:none; transform-origin:50% 50%; will-change:transform, opacity; }
-  .vault-stage.vt-flying .slab, .vault-stage.vt-flying .slab-side{ opacity:0 !important; transition:none !important; }
+  .vault-frame .vt-ghost{ position:absolute; left:50%; top:50%; pointer-events:none; transform-origin:50% 50%; will-change:transform, opacity; }
+  .vt-ghost img, .vt-ghost i{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .vt-ghost img{ object-fit:fill; }
+  .vt-ghost i{ background:#000; -webkit-mask-size:100% 100%; mask-size:100% 100%; }
+  .vault-stage.vt-flying .slab, .vault-stage.vt-flying .slab-side{ visibility:hidden; }
   .vault-stage{ position:relative; }
   .slab-side{ transition:opacity .5s ease-out; }
   .slab-side{ position:absolute; left:50%; top:50%; z-index:1; cursor:pointer; filter:brightness(.8);
@@ -2624,10 +2627,10 @@
         `</div><span class="t3-floor" style="left:${px(bx)};width:${bw / sl.width * 100}%"></span><span class="t3-hint mono">Drag to turn</span></div>`;
       const root = slImg.querySelector('.t3');
       // stay invisible until both faces are decoded, then appear (and slide in) in one go: no empty-outline blink
-      root.style.opacity = '0';
+      root.style.visibility = 'hidden';
       const imgs = Array.from(root.querySelectorAll('.t3-face > img'));
       Promise.race([Promise.all(imgs.map(im => im.decode ? im.decode().catch(() => {}) : null)), new Promise(r => setTimeout(r, 1500))])
-        .then(() => { if (!alive) return; root.style.opacity = ''; buildWalls(); paint(); playSlide(); });
+        .then(() => { if (!alive) return; root.style.visibility = ''; buildWalls(); paint(); playSlide(); });
       const sEl = root.querySelector('.t3-slab'), wallsEl = root.querySelector('.t3-walls'), floor = root.querySelector('.t3-floor'), hint = root.querySelector('.t3-hint');
       const faces = Array.from(root.querySelectorAll('.t3-face')).map(f => ({ env: f.querySelector('.env'), spec: f.querySelector('.spec'), spec2: f.querySelector('.spec2') }));
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2893,54 +2896,60 @@
       else if (j < 0) { i = (i - 1 + collections.length) % collections.length; j = collections[i].cards.length - 1; }
       return { ci:i, ki:j, c:collections[i], card:collections[i].cards[j] };
     }
-    // Card changes glide like the poster carousel: flat stand-ins of the cards on screen move
-    // from their old places to their new ones (centre → side, side → centre, a new neighbour comes in
-    // from the edge, the far one leaves), while the real slab and neighbours wait underneath.
-    // When the glide lands, the real ones take over with a short cross-fade. No 3D layer is moved
-    // or filtered, so Safari has nothing to flatten.
-    const vtStage = document.getElementById("vaultStage");
+    // Card changes glide like the poster carousel. Stand-ins of the cards on screen move from their old
+    // places to their new ones inside the same 3D space as the neighbours (same perspective, same tilt),
+    // so a card landing in a side slot lands exactly where — and at exactly the angle — the real
+    // neighbour sits. The real slab is only hidden with visibility (never faded): an opacity change on
+    // the turnable slab makes Safari flatten it and lose its edge thickness.
+    const vtStage = document.getElementById('vaultStage');
     let flight = null;
     const flatOf = (card, centre) => { if (!card) return ''; const sl = card.slab;
       if (sl) return (centre && sl.turn && sl.turn.front) || sl.front || '';
       const m = /src="([^"]+)"/.exec(card.front || ''); return m ? m[1] : ''; };
-    const boxOf = (el) => { if (!el || el.style.display === 'none') return null; const r = el.getBoundingClientRect(), s = vtStage.getBoundingClientRect();
-      return r.width ? { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height } : null; };
-    const shift = (b, dx) => b && { x: b.x + dx, y: b.y, w: b.w, h: b.h };
+    // a slot = the box size plus the transform that puts a box of that size, centred in the frame, in place
+    function slotOf(el, centre){
+      if (!el || el.style.display === 'none' || !el.offsetWidth) return null;
+      if (centre) { const r = el.getBoundingClientRect(), f = vaultFrame.getBoundingClientRect();
+        return { w: el.offsetWidth, h: el.offsetHeight, t: `translate(${(r.left + r.width / 2) - (f.left + f.width / 2)}px,${(r.top + r.height / 2) - (f.top + f.height / 2)}px) scale(${r.width / el.offsetWidth})` }; }
+      const cs = getComputedStyle(el), tr = (cs.translate && cs.translate !== 'none') ? cs.translate.split(' ') : ['0px', '0px'];
+      return { w: el.offsetWidth, h: el.offsetHeight, t: `translate(${tr[0]},${tr[1] || '0px'}) ${cs.transform === 'none' ? '' : cs.transform}` };
+    }
+    const toBox = (sl, W, H, dx) => `${dx ? `translateX(${dx}px) ` : ''}${sl.t} scale(${sl.w / W},${sl.h / H})`;
     function playSlide(){ if (flight) flight.ready(); }   // the turnable slab calls this once its images are decoded
-    function endFlight(){ if (!flight) return; const f = flight; flight = null; f.ghosts.forEach(g => g.getAnimations().forEach(a => a.finish())); f.reveal(true); }
+    function endFlight(){ if (!flight) return; const f = flight; flight = null; f.reveal(true); }
     function step(dir){
       endFlight();
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      // where everything is now, and what it shows
-      const oldC = boxOf(slab), oldL = boxOf(sideL), oldR = boxOf(sideR);
+      const oC = slotOf(slab, true), oL = slotOf(sideL), oR = slotOf(sideR);
       const cardC = collections[ci].cards[ki], cardL = neighbour(-1).card, cardR = neighbour(1).card;
       const nb = neighbour(dir), changed = nb.ci !== ci;
       ci = nb.ci; ki = nb.ki; slab.classList.remove('flipped');
       if (changed) renderTabs();
       vtStage.classList.add('vt-flying');
       renderCard(); gridView.refresh();
-      if (reduce || !oldC) { vtStage.classList.remove('vt-flying'); return; }
-      // where everything goes
-      const newC = boxOf(slab), newL = boxOf(sideL), newR = boxOf(sideR), gap = (oldC.w || 300) * 1.15;
-      const cardNewEdge = neighbour(dir).card;   // the card that becomes the new neighbour on the far side
-      const SIDE_O = .62, D = 1050, EASE = 'cubic-bezier(.45,.05,.2,1)';
+      if (reduce || !oC) { vtStage.classList.remove('vt-flying'); return; }
+      const nC = slotOf(slab, true), nL = slotOf(sideL), nR = slotOf(sideR), gap = (oC.w || 300) * 1.1;
+      const cardEdge = neighbour(dir).card, D = 1050, EASE = 'cubic-bezier(.45,.05,.2,1)', SH = .5;
+      // [image, from slot, from offset, to slot, to offset, opacity from/to, shade from/to, centre?]
       const plan = dir > 0
-        ? [ [flatOf(cardL), oldL, shift(oldL, -gap), SIDE_O, 0],        // old left neighbour leaves to the left
-            [flatOf(cardC, true), oldC, newL, 1, SIDE_O],                  // centre card steps aside to the left
-            [flatOf(cardR, false), oldR, newC, SIDE_O, 1, 'centre'],       // right neighbour glides into the centre
-            [flatOf(cardNewEdge), shift(newR, gap), newR, 0, SIDE_O] ]     // a new neighbour arrives from the right
-        : [ [flatOf(cardR), oldR, shift(oldR, gap), SIDE_O, 0],
-            [flatOf(cardC, true), oldC, newR, 1, SIDE_O],
-            [flatOf(cardL, false), oldL, newC, SIDE_O, 1, 'centre'],
-            [flatOf(cardNewEdge), shift(newL, -gap), newL, 0, SIDE_O] ];
+        ? [ [flatOf(cardL), oL, 0, oL, -gap, 1, 0, SH, SH],
+            [flatOf(cardC, true), oC, 0, nL, 0, 1, 1, 0, SH],
+            [flatOf(cardR), oR, 0, nC, 0, 1, 1, SH, 0, true],
+            [flatOf(cardEdge), nR, gap, nR, 0, 0, 1, SH, SH] ]
+        : [ [flatOf(cardR), oR, 0, oR, gap, 1, 0, SH, SH],
+            [flatOf(cardC, true), oC, 0, nR, 0, 1, 1, 0, SH],
+            [flatOf(cardL), oL, 0, nC, 0, 1, 1, SH, 0, true],
+            [flatOf(cardEdge), nL, -gap, nL, 0, 0, 1, SH, SH] ];
       const ghosts = [];
-      plan.forEach(([src, from, to, o0, o1, role]) => {
+      plan.forEach(([src, from, fdx, to, tdx, o0, o1, s0, s1, centre]) => {
         if (!src || !from || !to) return;
-        const g = document.createElement('img'); g.className = 'vt-ghost'; g.src = src; g.alt = ''; g.setAttribute('aria-hidden', 'true');
-        Object.assign(g.style, { left: to.x + 'px', top: to.y + 'px', width: to.w + 'px', height: to.h + 'px', zIndex: role ? 3 : 2 });
-        vtStage.appendChild(g); g._role = role;
-        const k = (b) => `translate(${b.x - to.x + (b.w - to.w) / 2}px,${b.y - to.y + (b.h - to.h) / 2}px) scale(${b.w / to.w},${b.h / to.h})`;
-        g.animate([{ transform: k(from), opacity: o0 }, { transform: 'none', opacity: o1 }], { duration: D, easing: EASE, fill: 'forwards' });
+        const W = to.w, H = to.h, g = document.createElement('div'); g.className = 'vt-ghost'; g.setAttribute('aria-hidden', 'true');
+        g.innerHTML = '<img alt="" src="' + src + '"><i></i>';
+        const sh = g.querySelector('i'); sh.style.webkitMaskImage = sh.style.maskImage = `url("${src}")`;
+        Object.assign(g.style, { width: W + 'px', height: H + 'px', marginLeft: -W / 2 + 'px', marginTop: -H / 2 + 'px', zIndex: centre ? 5 : 2 });
+        vaultFrame.appendChild(g); g._centre = !!centre;
+        g.animate([{ transform: toBox(from, W, H, fdx), opacity: o0 }, { transform: toBox(to, W, H, tdx), opacity: o1 }], { duration: D, easing: EASE, fill: 'forwards' });
+        sh.animate([{ opacity: s0 }, { opacity: s1 }], { duration: D, easing: EASE, fill: 'forwards' });
         ghosts.push(g);
       });
       let landed = false, turnReady = !slab.classList.contains('is-turn');
@@ -2948,11 +2957,12 @@
         ready(){ turnReady = true; if (landed) f.reveal(); },
         reveal(now){
           if (f.done) return; f.done = true; if (flight === f) flight = null;
-          vtStage.classList.remove('vt-flying');   // real slab + neighbours fade back in on top of their stand-ins
-          ghosts.forEach(g => { if (now) g.remove(); else g.animate([{ opacity: g._role ? 1 : SIDE_O }, { opacity: 0 }], { duration: 380, easing: 'ease-out', fill: 'forwards' }).onfinish = () => g.remove(); });
+          vtStage.classList.remove('vt-flying');   // the real slab and neighbours are back, under their stand-ins
+          ghosts.forEach(g => { if (now) { g.remove(); return; }
+            g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: g._centre ? 260 : 420, easing: 'ease-out', fill: 'forwards', composite: 'replace' }).onfinish = () => g.remove(); });
         } };
-      setTimeout(() => { landed = true; if (turnReady || Date.now() - t0 > 1800) f.reveal(); }, D);
-      const t0 = Date.now(); setTimeout(() => f.reveal(), D + 1800);   // never wait forever on a slow image
+      setTimeout(() => { landed = true; if (turnReady) f.reveal(); }, D);
+      setTimeout(() => f.reveal(), D + 1800);   // never wait forever on a slow image
     }
     // Draw a neighbour's slab small on a canvas (that's the soft blur) + a black silhouette over it (that's the dim).
     function loadSide(el, url){
