@@ -300,8 +300,18 @@
   .hero-name .line:not(.line-holo):not(.line-sheen):not(.line-sweep){ color:#f2f0ec; }
   .hero-name .line-holo{ background-image:linear-gradient(115deg,#ff6fd8 0%,#6fa8ff 20%,#5cd2f2 40%,#ffe45c 60%,#ff8a5c 80%,#ff6fd8 100%); }
   .hero-name .line-sheen{ --c1:#e58fd0; --c2:#8fb4ec; --c3:#86c6e8; --c4:#e8cd78; --c5:#eba087; }
-  .hero-cn-side{ color:var(--red); }
-  .hero-cn-side .cn-holo{ display:none; }
+  /* 薛雯 in white with the same foil finish as NAOMI SCHAEFER (a name in red isn't good luck):
+     the drifting colour pools, the one-time light sweep on load, and the bright layer that wakes
+     as the cursor comes near and fills the whole glyph when it's on the name. */
+  .hero-cn-side{ color:#f2f0ec; }
+  .hero-cn-side .cn-fx, .hero-cn-side .cn-holo{ text-shadow:none; }
+  .hero-cn-side .cn-holo{ color:transparent;
+    background-image:linear-gradient(115deg,#ff6fd8 0%,#6fa8ff 20%,#5cd2f2 40%,#ffe45c 60%,#ff8a5c 80%,#ff6fd8 100%);
+    background-size:400% 400%; -webkit-background-clip:text; background-clip:text; animation:holoDrift 16s ease-in-out infinite;
+    opacity:calc(.62 * var(--near, 0));
+    -webkit-mask-image:radial-gradient(circle var(--hr,240px) at var(--cnx,50%) var(--cny,50%), #000 0%, transparent 70%);
+    mask-image:radial-gradient(circle var(--hr,240px) at var(--cnx,50%) var(--cny,50%), #000 0%, transparent 70%); }
+  @media (hover:none){ .hero-cn-side .cn-holo{ -webkit-mask-image:none; mask-image:none; } }
   .hero-sub{ color:#f2f0ec; }
   .hero-focus{ color:rgba(247,246,244,.62); }
   .hero-statement{ color:rgba(247,246,244,.5); }
@@ -341,7 +351,7 @@
   /* Soft shadow under the header text: invisible on plain black, but where a koi swims beneath
      the name it lifts the letters off the fish so they stay crisp and easy to read. */
   .hero-name .line:not(.line-holo):not(.line-sheen):not(.line-sweep){ text-shadow:0 1px 3px rgba(0,0,0,.85), 0 0 9px rgba(0,0,0,.4); }
-  .hero-cn-side{ text-shadow:0 1px 3px rgba(0,0,0,.85), 0 0 10px rgba(0,0,0,.45); }
+  .hero-cn-side .cn-base{ text-shadow:0 1px 3px rgba(0,0,0,.85), 0 0 10px rgba(0,0,0,.45); }
   .hero-hint{ text-shadow:0 1px 3px rgba(0,0,0,.9), 0 0 8px rgba(0,0,0,.6); }
   /* Name colour has three levels: lighter at rest; a little richer as the cursor gets close
      (--near goes 0 to 1, set by the script from the cursor's distance to the name); and the full,
@@ -1739,14 +1749,14 @@
 <section class="hero" id="hero">
   <div class="hero-name" id="heroName" aria-label="Naomi Schaefer">
     <div class="hero-name-row">
-      <span class="hero-cn-side"><span class="cn-base">薛</span><span class="cn-holo" aria-hidden="true">薛</span></span>
+      <span class="hero-cn-side"><span class="cn-base">薛</span><span class="cn-fx line-sheen" aria-hidden="true">薛</span><span class="cn-holo" aria-hidden="true">薛</span><span class="cn-fx line-sweep" aria-hidden="true">薛</span></span>
       <div class="stack">
         <span class="line">NAOMI</span>
         <span class="line line-holo" aria-hidden="true">NAOMI</span>
         <span class="line line-sheen" aria-hidden="true">NAOMI</span>
         <span class="line line-sweep" aria-hidden="true">NAOMI</span>
       </div>
-      <span class="hero-cn-side"><span class="cn-base">雯</span><span class="cn-holo" aria-hidden="true">雯</span></span>
+      <span class="hero-cn-side"><span class="cn-base">雯</span><span class="cn-fx line-sheen" aria-hidden="true">雯</span><span class="cn-holo" aria-hidden="true">雯</span><span class="cn-fx line-sweep" aria-hidden="true">雯</span></span>
     </div>
     <div class="stack">
       <span class="line">SCHAEFER</span>
@@ -2307,23 +2317,14 @@
     heroName.addEventListener('touchmove', (e) => { if (e.touches[0]) update(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
   })();
 
-  // The 薛/雯 marks get their own paint-reveal, tracked to each glyph's own small box
-  // (in real pixels, not percent) rather than the hero name's much larger coordinate
-  // space — otherwise the red spot doesn't line up with the cursor.
+  // 薛/雯 follow the cursor in their own small boxes (in pixels), so the bright layer lines up
+  // with the pointer the same way it does across NAOMI SCHAEFER.
   (function(){
-    document.querySelectorAll('.hero-cn-side').forEach((el) => {
-      el.addEventListener('mousemove', (e) => {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty('--cnx', (e.clientX - r.left) + 'px');
-        el.style.setProperty('--cny', (e.clientY - r.top) + 'px');
-      });
-      // Without this, the last hover position "sticks" — the character would stay
-      // partly red after the cursor moves away instead of settling back to black.
-      el.addEventListener('mouseleave', () => {
-        el.style.setProperty('--cnx', '-999px');
-        el.style.setProperty('--cny', '-999px');
-      });
-    });
+    const els = document.querySelectorAll('.hero-cn-side'); if (!els.length || !matchMedia('(hover:hover)').matches) return;
+    let raf = 0, ex = 0, ey = 0;
+    const upd = () => { raf = 0; els.forEach(el => { const r = el.getBoundingClientRect();
+      el.style.setProperty('--cnx', (ex - r.left).toFixed(0) + 'px'); el.style.setProperty('--cny', (ey - r.top).toFixed(0) + 'px'); }); };
+    window.addEventListener('mousemove', (e) => { ex = e.clientX; ey = e.clientY; if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
   })();
 
   // Same holo-mask interaction, generalized to the chapter titles (Collectibles,
