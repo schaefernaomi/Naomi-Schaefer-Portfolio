@@ -312,8 +312,8 @@
      never stretched; mirrored so the stroke rises toward the right. */
   /* Brush scaled down: 55% of its natural height, so the stroke is lower and its texture finer —
      a quiet texture rather than the main feature. */
-  .hero-brush{ position:relative; height:calc(100vw * 476 / 2560 * .55); min-height:44px; margin-top:-1px; background:var(--ink); }
-  .hero-brush::after{ content:''; position:absolute; inset:0; background:url(assets/naomi-brush-light.webp) center bottom / 100% 100% no-repeat; transform:scaleX(-1); }
+  .hero-brush{ position:relative; height:calc(100vw * 413 / 2172 * .62); min-height:44px; margin-top:-1px; background:var(--ink); }
+  .hero-brush::after{ content:''; position:absolute; inset:0; background:url(assets/brush-top-ink.webp) center bottom / 100% 100% no-repeat; }
   .hero-brush + .specialties{ margin-top:-1px; }
   /* Nav goes dark while it sits over the black hero, then back to its usual light look. */
   .nav{ transition:background-color .35s ease, color .35s ease, border-color .35s ease, padding .35s ease; }
@@ -356,8 +356,8 @@
      slant (less curved than the top one), ink rising out of the light section. */
   /* Bottom brush: shorter (60%) so it's a quiet texture; ink background with the paper stroke on
      top, so the Contact koi can rise from under the stroke's edge. */
-  .foot-brush{ position:relative; height:calc(100vw * 249 / 2560 * .6); min-height:30px; margin-top:-1px; background:var(--ink); }
-  .foot-brush::after{ content:''; position:absolute; inset:0; background:url(assets/naomi-brush-flat-light.webp) center top / 100% 100% no-repeat; }
+  .foot-brush{ position:relative; height:calc(100vw * 311 / 2046 * .62); min-height:30px; margin-top:-1px; background:var(--ink); }
+  .foot-brush::after{ content:''; position:absolute; inset:0; background:url(assets/brush-foot-ink.webp) center top / 100% 100% no-repeat; }
   .foot-brush + .contact{ margin-top:-1px; }
   /* Desktop: the brush stroke starts a little higher so there's less empty black under the header. */
   @media (min-width:701px){
