@@ -1366,10 +1366,12 @@
   .gc-frame + .gc-sheen{ inset:var(--fp,12px); }        /* framed: the reflection sits on the glass */
   .gc-in > img + .gc-sheen::before, .gc-in > img + .gc-sheen::after{ opacity:.75; }   /* unframed print: satin */
   @media (hover:hover){ #campaigns:not(.ga-on) .gc-card.is-centre:hover .gc-sheen{ opacity:1; } }
-  /* phones (no hover): each new poster catches one slow pass of light as it settles */
-  .gc-sheen.sweep{ -webkit-animation:gcSweepO 1.9s ease-in-out both; animation:gcSweepO 1.9s ease-in-out both; }
-  .gc-sheen.sweep::after{ -webkit-animation:gcSweep 1.9s cubic-bezier(.45,.05,.25,1) both; animation:gcSweep 1.9s cubic-bezier(.45,.05,.25,1) both; }
-  @keyframes gcSweepO{ 0%{ opacity:0; } 20%,70%{ opacity:1; } 100%{ opacity:0; } }
+  /* phones (no hover): a reflection slides across the posters while they glide */
+  .gc-sheen.sweep{ -webkit-animation:gcSweepO 1.5s cubic-bezier(.45,.05,.2,1) both; animation:gcSweepO 1.5s cubic-bezier(.45,.05,.2,1) both; }
+  .gc-sheen.sweep::after{ -webkit-animation:gcSweep 1.5s cubic-bezier(.45,.05,.2,1) both; animation:gcSweep 1.5s cubic-bezier(.45,.05,.2,1) both; }
+  .gc-sheen.sweep.rev::after{ -webkit-animation-direction:reverse; animation-direction:reverse; }
+  .gc-sheen.sweep::before{ opacity:0; }   /* just the moving reflection, no hotspot */
+  @keyframes gcSweepO{ 0%{ opacity:0; } 30%,62%{ opacity:.85; } 100%{ opacity:0; } }
   @keyframes gcSweep{ from{ background-position:100% 0; } to{ background-position:0% 0; } }
   .gc-card:has(.p3d) .gc-sheen{ display:none; }
   @media (prefers-reduced-motion: reduce){ .gc-card, .gc-in, .gc-veil{ transition:none; } }
@@ -3993,7 +3995,7 @@
       pi = (pi + dir + posters.length) % posters.length;
       if (!fromAuto && !autoOn) armPosterView();
       place(true); caption(true); gridView.refresh();
-      if (!fromAuto) sweepCentre();
+      sweepGlide(dir);
       // load the next few posters ahead, so one never arrives still loading (and snaps to its size mid-glide)
       for (let k = 2; k <= 4; k++) { getCard(posters[(pi + k) % posters.length]); getCard(posters[(pi - k + posters.length * 4) % posters.length]); }
     }
@@ -4024,12 +4026,16 @@
     const gSec = document.getElementById('campaigns');
     // phones: no finger-follow light — a finger on the poster is usually the start of a swipe, so the
     // poster stays still under it; the light shows as one pass when a new poster settles instead
-    // and each new poster catches one pass of light as it settles (phones only; on desktop the cursor does this)
-    let sweepT = 0;
-    function sweepCentre(){
-      if (!matchMedia('(hover:none)').matches || reduceMQ.matches || gSec.classList.contains('ga-on')) return;
-      clearTimeout(sweepT); sweepT = setTimeout(() => { const c = getCard(posters[pi]); const sh = c && c.el.querySelector('.gc-sheen'); if (!sh || c.el.querySelector('.p3d')) return;
-        sh.classList.remove('sweep'); void sh.offsetWidth; sh.classList.add('sweep'); setTimeout(() => sh.classList.remove('sweep'), 2000); }, 1150);
+    // phones: the light moves WITH the glide — as the posters swing round, a reflection slides across the
+    // glass of the one arriving and the one leaving, in the direction they travel, and is gone when they land.
+    // Same timing and easing as the move itself, so it reads as part of it (nothing happens afterwards).
+    function sweepGlide(dir){
+      if (!matchMedia('(hover:none)').matches || reduceMQ.matches) return;
+      [posters[pi], posters[(pi - dir + posters.length) % posters.length]].forEach(p => {
+        const c = p && getCard(p), sh = c && c.el.querySelector('.gc-sheen'); if (!sh || c.el.querySelector('.p3d')) return;
+        sh.classList.remove('sweep', 'rev'); void sh.offsetWidth; sh.classList.add('sweep'); if (dir < 0) sh.classList.add('rev');
+        clearTimeout(sh._t); sh._t = setTimeout(() => sh.classList.remove('sweep', 'rev'), 1600);
+      });
     }
     // clicking the empty stage left / right of the centre poster pages too
     stageEl.addEventListener('click', (e) => {
