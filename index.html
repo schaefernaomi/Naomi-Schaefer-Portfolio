@@ -1363,6 +1363,13 @@
   .gc-frame + .gc-sheen{ inset:var(--fp,12px); }        /* framed: the reflection sits on the glass */
   .gc-in > img + .gc-sheen{ --k:.6; } .gc-in > img + .gc-sheen::before, .gc-in > img + .gc-sheen::after{ opacity:.75; }   /* unframed print: satin */
   @media (hover:hover){ #campaigns:not(.ga-on) .gc-card.is-centre:hover .gc-sheen{ opacity:1; } }
+  /* phones (no hover): the light follows a finger resting on the poster, and each new poster
+     catches one slow pass of light as it settles */
+  #campaigns:not(.ga-on) .gc-card.is-centre .gc-sheen.lit{ opacity:1; transition-duration:.25s; }
+  .gc-sheen.sweep{ animation:gcSweepO 1.9s ease-in-out both; }
+  .gc-sheen.sweep::after{ animation:gcSweep 1.9s cubic-bezier(.45,.05,.25,1) both; }
+  @keyframes gcSweepO{ 0%{ opacity:0; } 20%,70%{ opacity:1; } 100%{ opacity:0; } }
+  @keyframes gcSweep{ from{ transform:translateX(38%); } to{ transform:translateX(-38%); } }
   .gc-card:has(.p3d) .gc-sheen{ display:none; }
   @media (prefers-reduced-motion: reduce){ .gc-card, .gc-in, .gc-veil{ transition:none; } }
   @media (max-width:700px){ .gallery-frame{ animation:none; } }
@@ -3985,6 +3992,7 @@
       pi = (pi + dir + posters.length) % posters.length;
       if (!fromAuto && !autoOn) armPosterView();
       place(true); caption(true); gridView.refresh();
+      if (!fromAuto) sweepCentre();
       // load the next few posters ahead, so one never arrives still loading (and snaps to its size mid-glide)
       for (let k = 2; k <= 4; k++) { getCard(posters[(pi + k) % posters.length]); getCard(posters[(pi - k + posters.length * 4) % posters.length]); }
     }
@@ -4011,6 +4019,27 @@
         const card = e.target.closest('.gc-card'); if (!card || card.contains(e.relatedTarget)) return;
         card.firstChild.style.transform = ''; if (tgt === card.firstChild) tgt = null;
       });
+    }
+    const gSec = document.getElementById('campaigns');
+    // phones: a finger on the centre poster tilts it gently and the light follows the finger
+    if (matchMedia('(hover:none)').matches && !reduceMQ.matches) {
+      let tc = null;
+      const at = (e) => { const card = e.target.closest('.gc-card.is-centre'); if (!card || card.querySelector('.p3d') || gSec.classList.contains('ga-on')) return;
+        const r = card.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height, inn = card.firstChild, sh = inn.querySelector('.gc-sheen');
+        inn.style.setProperty('--sx', (fx * 100).toFixed(1) + '%'); inn.style.setProperty('--sy', (fy * 100).toFixed(1) + '%');
+        inn.style.transform = 'rotateX(' + ((fy - .5) * 5).toFixed(2) + 'deg) rotateY(' + ((.5 - fx) * 6).toFixed(2) + 'deg)';
+        if (sh) { sh.classList.remove('sweep'); sh.classList.add('lit'); } tc = inn; };
+      const off = () => { if (!tc) return; tc.style.transform = ''; const sh = tc.querySelector('.gc-sheen'); if (sh) sh.classList.remove('lit'); tc = null; };
+      track.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') at(e); });
+      track.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch' && tc) at(e); });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => track.addEventListener(n, (e) => { if (e.pointerType === 'touch') off(); }));
+    }
+    // and each new poster catches one pass of light as it settles (phones only; on desktop the cursor does this)
+    let sweepT = 0;
+    function sweepCentre(){
+      if (!matchMedia('(hover:none)').matches || reduceMQ.matches || gSec.classList.contains('ga-on')) return;
+      clearTimeout(sweepT); sweepT = setTimeout(() => { const c = getCard(posters[pi]); const sh = c && c.el.querySelector('.gc-sheen'); if (!sh || c.el.querySelector('.p3d')) return;
+        sh.classList.remove('sweep'); void sh.offsetWidth; sh.classList.add('sweep'); setTimeout(() => sh.classList.remove('sweep'), 2000); }, 1150);
     }
     // clicking the empty stage left / right of the centre poster pages too
     stageEl.addEventListener('click', (e) => {
