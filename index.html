@@ -1610,6 +1610,8 @@
   @media (max-width:400px){
     .nav-mark .en{ display:none; } /* at the tightest widths, keep the marks + nav links, drop the English name */
   }
+  /* artwork: no long-press save menu (iOS), no drag-out, no select-highlight; pinch-zoom still works */
+  img, video, canvas, picture, .gc-card, .vt-card, .slab, .slab-side, .t3, .spf{ -webkit-touch-callout:none; -webkit-user-drag:none; -webkit-user-select:none; user-select:none; }
 </style>
   <!-- Analytics (Umami, cookie-free). Own visits are excluded two ways: data-domains makes the tracker ignore
        localhost / file:// / preview hosts, and visiting any page once with ?notrack saves a flag in THIS browser
@@ -2015,8 +2017,11 @@
   // <img> and <video> elements only (text selection, right-click elsewhere on the page,
   // etc. still work normally). This is a mild speed bump, not real protection — a
   // screenshot defeats it — see the note in chat.
-  document.addEventListener('contextmenu', (e) => { if (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO') e.preventDefault(); });
-  document.addEventListener('dragstart', (e) => { if (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO') e.preventDefault(); });
+  // Artwork can't be saved with a right-click / long-press menu or dragged out. Pinch-zoom still works.
+  // (Links keep their normal menu.) Covers pictures, canvases and the card/poster layers drawn over them.
+  const ART = 'img, video, canvas, picture, .gc-card, .vt-card, .slab, .slab-side, .t3, .spf, .arena-bg';
+  document.addEventListener('contextmenu', (e) => { if (e.target.closest && e.target.closest(ART) && !e.target.closest('a[href]:not(.gc-card)')) e.preventDefault(); });
+  document.addEventListener('dragstart', (e) => { if (e.target.closest && e.target.closest(ART)) e.preventDefault(); });
 
   // ---------- Contact form: real submission via Formspree, not just a fake "Sent" ----------
   // Submits with fetch instead of a normal form POST so the page never navigates away —
