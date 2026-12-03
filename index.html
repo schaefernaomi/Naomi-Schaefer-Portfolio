@@ -4547,9 +4547,12 @@
       this.dims = []; this.dimT = 0;
       this.size(); new ResizeObserver(() => this.size()).observe(sec);
       sec.addEventListener('pointermove', (e) => { const o = this.origin(); this.mouse = { x: e.clientX - o.x, y: e.clientY - o.y, t: performance.now() }; });
-      sec.addEventListener('pointerleave', () => { this.mouse = null; });
+      sec.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') this.mouse = null; });   // a finger lifting also 'leaves'; that mustn't cancel a tap
       // a click in the water calls the fish over, wherever they are
-      sec.addEventListener('pointerdown', (e) => { if (e.target.closest('a, button, input, textarea, select')) return; const o = this.origin(); this.call = { x: e.clientX - o.x, y: e.clientY - o.y, t: performance.now() }; this.mouse = { ...this.call }; this.kick();
+      sec.addEventListener('pointerdown', (e) => { if (e.target.closest('a, button, input, textarea, select')) return; const o = this.origin(), now = performance.now();
+        // taps in quick succession make them hurry more (up to four)
+        this.callN = this.call && now - this.call.t < 1600 ? Math.min(4, (this.callN || 1) + 1) : 1;
+        this.call = { x: e.clientX - o.x, y: e.clientY - o.y, t: now }; this.mouse = { ...this.call }; this.kick();
         { const rp = document.createElement('span'); rp.className = 'koi-ripple' + (opts.dark ? ' on-dark' : ''); const sr = sec.getBoundingClientRect();
           rp.style.left = (e.clientX - sr.left) + 'px'; rp.style.top = (e.clientY - sr.top) + 'px'; sec.appendChild(rp); setTimeout(() => rp.remove(), 1500); } });
       new IntersectionObserver((es) => { const on = es[0].isIntersecting && es[0].intersectionRatio >= (opts.enterRatio || .05);
@@ -4589,11 +4592,13 @@
         if (k.leaving) { const h = k.head(), m = k.len * .5, edge = h.x < m || h.x > W - m || h.y < m || h.y > H - m;
           speed = .7 * clamp(W / 1300, .7, 1) * 2.2 * (edge ? 1.9 : 1); } // dive under the brush: same pace as before
         // the cursor wins: swim over and circle it
-        const m = this.mouse;
         const called = this.call && t - this.call.t < 4000;
+        const m = called && !(this.mouse && this.mouse.t >= this.call.t) ? this.call : this.mouse;   // a tap still counts after the finger lifts
+        const urge = called ? 1 + ((this.callN || 1) - 1) * .16 : 1;
         if (m && t - m.t < (called ? 4000 : 2200) && !k.leaving) { const h = k.head(), d = Math.hypot(m.x - h.x, m.y - h.y);
-          if (d < (called ? 1e9 : 560)) { want = orbitHeading(k, m.x, m.y, 120 + (k.orbitDir > 0 ? 0 : 40), 95 + (k.orbitDir > 0 ? 0 : 35));
-            speed *= d > 220 ? (called ? 3.1 : 1.75) : (called ? 1.5 : 1.2); k.chasing = true; k.hurry = called; } else { k.chasing = false; k.hurry = false; } }
+          if (d < (called ? 1e9 : 560)) { const ro = clamp(W / 1100, .55, 1);   // smaller circle on a phone, so they visibly come to the spot
+            want = orbitHeading(k, m.x, m.y, (120 + (k.orbitDir > 0 ? 0 : 40)) * ro, (95 + (k.orbitDir > 0 ? 0 : 35)) * ro);
+            speed *= called ? (1.8 + 1.5 * clamp((d - 50 * ro) / (200 * ro), 0, 1)) * urge : (d > 220 ? 1.75 : 1.2); /* called: brisk all the way in, easing only once there */ k.chasing = true; k.hurry = called; } else { k.chasing = false; k.hurry = false; } }
         else { k.chasing = false; k.hurry = false; }
         // obstacles: always swim around "hard" ones (the photo); swim around "soft" ones (text) unless drawn there by the cursor
         if (this.obs && this.obs.length && !k.leaving) { const h = k.head(), look = k.len * .55 + 34;
