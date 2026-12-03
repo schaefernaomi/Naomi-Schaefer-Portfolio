@@ -1366,9 +1366,7 @@
   .gc-frame + .gc-sheen{ inset:var(--fp,12px); }        /* framed: the reflection sits on the glass */
   .gc-in > img + .gc-sheen::before, .gc-in > img + .gc-sheen::after{ opacity:.75; }   /* unframed print: satin */
   @media (hover:hover){ #campaigns:not(.ga-on) .gc-card.is-centre:hover .gc-sheen{ opacity:1; } }
-  /* phones (no hover): the light follows a finger resting on the poster, and each new poster
-     catches one slow pass of light as it settles */
-  #campaigns:not(.ga-on) .gc-card.is-centre .gc-sheen.lit{ opacity:1; transition-duration:.25s; }
+  /* phones (no hover): each new poster catches one slow pass of light as it settles */
   .gc-sheen.sweep{ -webkit-animation:gcSweepO 1.9s ease-in-out both; animation:gcSweepO 1.9s ease-in-out both; }
   .gc-sheen.sweep::after{ -webkit-animation:gcSweep 1.9s cubic-bezier(.45,.05,.25,1) both; animation:gcSweep 1.9s cubic-bezier(.45,.05,.25,1) both; }
   @keyframes gcSweepO{ 0%{ opacity:0; } 20%,70%{ opacity:1; } 100%{ opacity:0; } }
@@ -4024,19 +4022,8 @@
       });
     }
     const gSec = document.getElementById('campaigns');
-    // phones: a finger on the centre poster tilts it gently and the light follows the finger
-    if (matchMedia('(hover:none)').matches && !reduceMQ.matches) {
-      let tc = null;
-      const at = (e) => { const card = e.target.closest('.gc-card.is-centre'); if (!card || card.querySelector('.p3d') || gSec.classList.contains('ga-on')) return;
-        const r = card.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height, inn = card.firstChild, sh = inn.querySelector('.gc-sheen');
-        inn.style.setProperty('--sx', (fx * 100).toFixed(1) + '%'); inn.style.setProperty('--sy', (fy * 100).toFixed(1) + '%');
-        inn.style.transform = 'rotateX(' + ((fy - .5) * 5).toFixed(2) + 'deg) rotateY(' + ((.5 - fx) * 6).toFixed(2) + 'deg)';
-        if (sh) { sh.classList.remove('sweep'); sh.classList.add('lit'); } tc = inn; };
-      const off = () => { if (!tc) return; tc.style.transform = ''; const sh = tc.querySelector('.gc-sheen'); if (sh) sh.classList.remove('lit'); tc = null; };
-      track.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') at(e); });
-      track.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch' && tc) at(e); });
-      ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => track.addEventListener(n, (e) => { if (e.pointerType === 'touch') off(); }));
-    }
+    // phones: no finger-follow light — a finger on the poster is usually the start of a swipe, so the
+    // poster stays still under it; the light shows as one pass when a new poster settles instead
     // and each new poster catches one pass of light as it settles (phones only; on desktop the cursor does this)
     let sweepT = 0;
     function sweepCentre(){
