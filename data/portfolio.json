@@ -1437,7 +1437,7 @@
         "print"
       ],
       "featured": false,
-      "order": 103,
+      "order": 100.5,
       "images": [
         {
           "src": "assets/campaigns/pwhl/taylor-heise-minnesota.jpg",
@@ -1469,6 +1469,32 @@
           "src": "assets/campaigns/pwhl/taylor-heise-2024-playoff-mvp.jpg",
           "role": "main",
           "alt": "Taylor Heise — 2024 Ilana Kloss Winner, Upper Deck Authenticated print"
+        }
+      ],
+      "displayTreatment": "standard",
+      "cardStock": "",
+      "sport": "PWHL"
+    },
+    {
+      "id": "taylor-fox-heise-back-2-back",
+      "title": "Taylor Fox (Heise) — Back 2 Back",
+      "category": "poster",
+      "collection": "PWHL",
+      "client": "Upper Deck Authenticated",
+      "year": "2026",
+      "dimensions": "16x20",
+      "description": "Taylor Fox (Heise) autographed, \"Back 2 Back\".",
+      "tags": [
+        "pwhl",
+        "print"
+      ],
+      "featured": false,
+      "order": 101.5,
+      "images": [
+        {
+          "src": "assets/campaigns/pwhl/taylor-fox-heise-back-2-back.jpg",
+          "role": "main",
+          "alt": "Taylor Fox (Heise) — Back 2 Back, Upper Deck Authenticated print"
         }
       ],
       "displayTreatment": "standard",
