@@ -1538,7 +1538,8 @@
   .about{ display:grid; grid-template-columns:230px minmax(0,640px); justify-content:center; gap:56px; align-items:center; }
   .about-portrait{ aspect-ratio:4/5; border-radius:4px; overflow:hidden; margin-bottom:0; }
   .about-label{ font-size:11px; color:var(--grey); }
-  .about-text{ font-family:'AmpFix','Source Serif 4','Fraunces',serif; font-size:var(--fs-lede); line-height:1.6; font-weight:400;
+  .about-text p{ margin:0 0 1em; } .about-text p:last-child{ margin-bottom:0; }
+.about-text{ font-family:'AmpFix','Source Serif 4','Fraunces',serif; font-size:var(--fs-lede); line-height:1.6; font-weight:400;
     opacity:0; transform:translateY(20px); transition:all .9s var(--ease); }
   .about-text.is-visible{ opacity:1; transform:translateY(0); }
   .about-text em{ font-style:italic; color:var(--grey); }
@@ -1994,7 +1995,11 @@
     <div>
       <div class="about-portrait"><div class="art-slot"><img src="assets/about/naomi-portrait.jpg" alt="Naomi Schaefer" width="600" height="800" loading="lazy" decoding="async"></div></div>
     </div>
-    <p class="about-text">I'm Naomi Schaefer, a graphic designer working across visual design, motion, and collectibles. I create work for sports, entertainment, and digital media, with a focus on strong visuals, thoughtful details, and experiences people want to keep.<br><br>Born and raised in Taiwan and based in Southern California, I bring a cross-cultural perspective to everything I make.</p>
+    <div class="about-text">
+        <p>I'm Naomi Schaefer, a graphic designer with 7+ years of experience making work people want to keep: officially licensed trading cards, hard-signed collectible posters, brand identities, and motion.</p>
+        <p>Today I design at Upper Deck, creating cards and collectibles for sports and entertainment properties. Before that, at KnowledgeCity, I grew from designer to leading a creative team, shaping the illustration, motion and storyboards behind online courses.</p>
+        <p>Born and raised in Taiwan and based in Southern California, I bring a cross-cultural perspective to everything I make.</p>
+      </div>
   </div>
 </section>
 
@@ -2128,7 +2133,7 @@
   })();
 
   // Single shared fetch of the content file — both the Collectibles vault and the
-  // Campaigns gallery read from this. Add/edit projects via admin/index.html, or by hand-editing
+  // Campaigns gallery read from this. Add/edit projects by hand-editing
   // data/portfolio.json directly — never by editing this script.
   // NOTE: fetch() of a local JSON file is blocked by browsers when opening index.html
   // directly as a file:// URL. Run a tiny local server to preview (from this folder):
@@ -2420,7 +2425,7 @@
 
   // ---------- COLLECTIBLES VAULT ----------
   // Content now lives in data/portfolio.json — this just adapts it into the shape
-  // the vault UI already expects. Add cards via admin/index.html, not by editing this file.
+  // the vault UI already expects. Add cards in data/portfolio.json, not by editing this file.
   // Starts when the vault is within about half a screen of view (or the visitor jumps to it), so its
   // rink photos and slabs don't download with the first screen.
   function whenNear(id, margin){
@@ -3399,7 +3404,7 @@
   })();
 
   // ---------- CAMPAIGNS GALLERY ----------
-  // Content now lives in data/portfolio.json — add posters via admin/index.html, not here.
+  // Content now lives in data/portfolio.json — add posters there, not here.
   // Collections (NHL/PWHL/Tennis/etc.) are derived from whatever's actually in the data —
   // adding a new collection to a project's `collection` field is enough; no code change needed.
   
