@@ -580,29 +580,6 @@
       "archiveGroup": "illustrations-animation"
     },
     {
-      "id": "illustration-mystery-machine",
-      "title": "The Mystery Machine",
-      "category": "archive",
-      "collection": "Archive",
-      "medium": "Digital Illustration",
-      "client": "",
-      "year": "",
-      "dimensions": "",
-      "description": "Fan art of Scooby-Doo's Mystery Machine.",
-      "tags": [],
-      "featured": false,
-      "order": 16,
-      "displayTreatment": "standard",
-      "images": [
-        {
-          "src": "assets/archive/illustrations/mystery-machine.jpg",
-          "role": "main",
-          "alt": "The Mystery Machine, personal illustration study"
-        }
-      ],
-      "archiveGroup": "illustrations-animation"
-    },
-    {
       "id": "denisa-k-ov-dazzlers-purple-23401201",
       "title": "Denisa Křížová — Dazzlers Purple",
       "category": "card",
