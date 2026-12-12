@@ -1527,6 +1527,8 @@
   .marquee-fade.left{ left:0; background:linear-gradient(to right, var(--paper), transparent); }
   .marquee-fade.right{ right:0; background:linear-gradient(to left, var(--paper), transparent); }
 
+  .brand-note{ position:relative; z-index:3; text-align:center; max-width:680px; margin:0 auto; padding:0 24px; }
+  .brand-note.top{ margin-bottom:6vh; } .brand-note.bottom{ margin-top:6vh; }
   .brand-item{ display:flex; flex-direction:column; align-items:center; gap:10px; flex-shrink:0; margin-right:56px; }
   .logo-mark{ width:76px; height:76px; border-radius:50%;
     display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace;
@@ -1895,13 +1897,10 @@
     <button class="view-all-link mono" id="vaultViewAllBtn">View all →</button>
   </div>
 
-  <div class="chapter-footnote">
-    <p class="footnote-fine">Stay tuned! More projects to come pending official release.</p>
-    <p class="footnote-fine">Available via Upper Deck, hobby shops, and select retailers.</p>
-  </div>
 </section>
 
 <div class="marquee-wrap" id="brandStrip">
+  <p class="footnote-fine brand-note top">Stay tuned! More projects to come pending official release.</p>
   <div class="marquee-track" id="brandTrack">
     <div class="brand-item"><div class="logo-mark"><img src="assets/logos/upperdeck-logo.png" alt="Upper Deck" loading="lazy"></div></div>
     <div class="brand-item"><div class="logo-mark"><img src="assets/logos/uda-logo.png" alt="Upper Deck Authenticated" loading="lazy"></div></div>
@@ -1917,6 +1916,7 @@
     <div class="brand-item"><div class="logo-mark"><img src="assets/logos/tgr-logo.png" alt="TGR" loading="lazy"></div></div>
     <div class="brand-item"><div class="logo-mark"><img src="assets/logos/usa-hockey-logo.png" alt="USA Hockey" loading="lazy"></div></div>
   </div>
+  <p class="footnote-fine brand-note bottom">Available via Upper Deck, hobby shops, and select retailers.</p>
   <div class="marquee-fade left"></div>
   <div class="marquee-fade right"></div>
 </div>
