@@ -1,0 +1,3 @@
+# Keep working notes out of the published site
+exclude:
+  - CLAUDE.md

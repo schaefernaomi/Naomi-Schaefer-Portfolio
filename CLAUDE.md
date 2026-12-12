@@ -1,0 +1,81 @@
+# naomischaefer.com: working notes for Claude
+
+Read this whole file before making any change to the site. Naomi is the owner and a graphic designer, not a developer. Explain changes in plain language, without code jargon.
+
+## How we work
+
+- The repo is schaefernaomi/Naomi-Schaefer-Portfolio, and it is **public**. The site is static HTML on GitHub Pages, and branch `main` is the live site.
+- Put every change on a test branch first (use `revision-1`, or a new branch). Merge to `main` only when Naomi says **"go live"**. "Go live after" means go live as soon as the change is done and tested.
+- Small housekeeping changes (robots.txt, short links, this file) can go straight to `main`.
+- Test before saying something works:
+  - Use headless Chromium (Playwright) at 1920, 1440, 820 and 390 px.
+  - Check for console errors, missing files and sideways overflow.
+  - Check the card vault glide, turning a card by touch on a phone, the poster carousel, koi taps, project modals and section jumps.
+  - Block `cloud.umami.is` in tests. Google Fonts are blocked in the sandbox, so screenshots show stand-in fonts.
+- **Safari and iPhone can't be tested from the sandbox.** Say so, and ask Naomi to check on her phone. Most past bugs were Safari-only.
+- Never claim a test passed if it wasn't run. Flag anything that is a guess.
+- Show screenshots of visual changes before going live when the look is a judgment call.
+- Push with `git -c push.negotiate=true push`.
+- End every commit message with:
+  ```
+  Co-Authored-By: Claude <noreply@anthropic.com>
+  ```
+
+## Hard rules
+
+- **Ampersands must be the plain "&", never a fancy or decorative one.** Naomi dislikes the curly serif ampersand. The `AmpFix` font in the CSS swaps in a plain one wherever a serif font is used. Keep `AmpFix` first in any new serif font stack.
+- **Never show her email address** on the site or in any public file. The contact form (Formspree) is the only way to reach her. No copy-email button.
+- **Trading cards:**
+  - Never name confidential card production technology or processes; keep process talk generic.
+  - Never invent card info: no made-up chips, specs, stock or numbers.
+  - Brand and legal limits apply to what she can show or say.
+- **Chinese name 薛雯** (U+859B U+96EF): keep it **white with the holo effect**, never red. Double-check the characters; 薄 is a common wrong match for 薛.
+- **Designs must not be easy to download.** Visitors can pinch-zoom images but can't right-click save or drag them. Keep that protection on any new image.
+- Don't redesign from scratch. Keep the current look: ink and paper colours, red dot accent (`--red` #d8463a), holo titles, brush strokes, koi.
+- No new paid services or dependencies. No extra tracking beyond Umami.
+- Don't invent project details or present personal or concept work as client work. Personal and concept pieces stay labelled as such.
+- Keep content in `data/portfolio.json`. Don't hard-code projects in index.html.
+
+## Site structure
+
+- `index.html`: one large file (~4,800 lines) with all CSS and JS inline. The sections, in order, are `hero`, `specialties`, `work` (card vault), the logo strip, `campaigns` (posters), `branding`, `motion`, `about` and `contact`.
+- `data/portfolio.json`: holds every project. Categories are `card`, `poster`, `archive` and `showcase`. Poster order comes from the `order` field.
+- **Card vault:** a glide track (`.vt-track`) hands over to the turnable 3D slab. Hide 3D elements with `visibility`, never `opacity`, because Safari flattens 3D under opacity. The vault waits to load until a visitor scrolls near it (`whenNear`, `nsAfterVault`).
+- **Posters:** the `.gc-card` carousel with a sheen effect (no blend modes). On phones it uses the glide sweep.
+- **Koi:** canvas ponds. A tap calls the fish (touch-friendly).
+- **Analytics:**
+  - Umami, through `nsTrack`/`nsOnce`/`nsView`.
+  - Visiting `/?notrack` stops Naomi's own visits from being counted.
+  - Short links `/li` (LinkedIn) and `/be` (Behance) add UTM tags.
+- **Other files:**
+  - `privacy-policy.html` describes analytics in general terms only; keep it short.
+  - `robots.txt` blocks AI crawlers.
+  - Icons: favicon, Apple touch icon, and `assets/share-card.jpg` for link previews.
+  - The `/admin` editor was removed on purpose; don't add it back.
+
+## Current state (December 2026)
+
+**Done and live:**
+- Phone fixes.
+- Accessibility: real h1, keyboard nav, focus rings, contrast.
+- Faster first load: about 1.1 MB on phone and laptop.
+- Icons and share image.
+- New About text: 7+ years, Upper Deck now, KnowledgeCity designer to creative team lead, Taiwan and Southern California. No résumé button or timeline yet.
+- Scooby-Doo fan art and unused or duplicate files removed.
+- The two notes around the logo strip removed.
+
+**Waiting on Naomi:**
+- **Updated résumé PDF.** Then add a résumé link in the nav and About, and possibly the timeline (About layout "A").
+- **Role, year, tools and client** for the 8 Branding/Motion showcase projects.
+- **Her university GIF project**, to add to Motion. More motion work is coming later.
+
+**Still to do:**
+- Rewrite the Steps Magazine, 3D Room and Illustration descriptions around her contribution.
+- Review category naming (Collectibles / Campaigns / Specialties) and make sure signed posters sit in the right place.
+- A trading-card case study section is being planned in a separate chat (print knowledge and process, kept generic).
+
+## Log
+
+Add one line per session: the date and what changed.
+
+- 2026-12-11: Revision 1 went live (mobile, accessibility, performance, sharing, privacy, cleanup, About copy). Logo strip notes removed.
