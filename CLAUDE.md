@@ -63,6 +63,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - New About text: 7+ years, Upper Deck now, KnowledgeCity designer to creative team lead, Taiwan and Southern California. No résumé button or timeline yet.
 - Scooby-Doo fan art and unused or duplicate files removed.
 - The two notes around the logo strip removed.
+- KnowledgeCity case study (live 2026-12-15). Videos don't play on the raw.githack preview in Safari; check videos on the live site instead.
 
 **Waiting on Naomi:**
 - **Updated résumé PDF.** Then add a résumé link in the nav and About, and possibly the timeline (About layout "A").
@@ -70,7 +71,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - **Her university GIF project**, to add to Motion. More motion work is coming later.
 
 **Still to do:**
-- KnowledgeCity case study is on the test branch waiting for "go live". New page pieces available for any project: text, cols, steps, legend, beats, scenes.
+- New page pieces available for any project: text, cols, steps, legend, beats, scenes.
 - Rewrite the Steps Magazine, 3D Room and Illustration descriptions around her contribution.
 - Review category naming (Collectibles / Campaigns / Specialties) and make sure signed posters sit in the right place.
 - A trading-card case study section is being planned in a separate chat (print knowledge and process, kept generic).
