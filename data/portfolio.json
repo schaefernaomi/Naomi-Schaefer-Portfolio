@@ -149,7 +149,7 @@
       "client": "",
       "year": "",
       "dimensions": "",
-      "description": "Infographics, icons, character styles, storyboards and motion for KnowledgeCity eLearning courses, including BUS1712 (Basic Principles of Logistics) and BUS1718 (Time Management and Productivity for Remote Teams).",
+      "description": "Storyboards and production review for KnowledgeCity eLearning courses, including BUS1712 (Basic Principles of Logistics) and BUS1718 (Time Management and Productivity for Remote Teams). Scenes built from licensed stock assets.",
       "tags": [],
       "featured": false,
       "order": 3,
@@ -2991,9 +2991,9 @@
       "id": "showcase-storyboards",
       "chapter": "motion",
       "order": 2,
-      "kicker": "eLearning design and motion",
+      "kicker": "eLearning storyboards and production",
       "title": "KnowledgeCity — eLearning Courses",
-      "description": "Turning course scripts into finished lessons. I designed the infographics, icons and characters, storyboarded each scene, animated course openers and templates, and reviewed every video before it was published.",
+      "description": "I turned course scripts into storyboards, laying out each scene and building it from licensed Shutterstock assets so the animation matched the narration. After animation, I reviewed every cut and saw it through revisions to publishing.",
       "cover": {
         "src": "assets/showcase/storyboards/sheet-bus1712.jpg",
         "alt": "Storyboard sheet for BUS1712, Basic Principles of Logistics",
@@ -3006,20 +3006,20 @@
           "type": "cols",
           "items": [
             {
-              "k": "Visual design",
-              "t": "Infographics, icons and course templates"
+              "k": "Storyboards",
+              "t": "Course scripts laid out scene by scene, with animation direction"
             },
             {
-              "k": "Illustration",
-              "t": "Character styles, scenes and storyboard frames"
+              "k": "Scene building",
+              "t": "Scenes assembled from licensed stock assets to fit the script"
             },
             {
-              "k": "Motion",
-              "t": "Animated course openers and scene animation"
+              "k": "Course design",
+              "t": "Infographics, icons, character styles, openers and templates"
             },
             {
-              "k": "Production",
-              "t": "Videography freelancers worldwide, and a review of every video"
+              "k": "Review",
+              "t": "Edit notes on animated cuts, revisions and videography freelancers"
             }
           ]
         },
@@ -3027,14 +3027,14 @@
           "type": "text",
           "kicker": "BUS1718",
           "title": "Time Management and Productivity for Remote Teams",
-          "text": "Screen animation that walks learners through the tools remote teams share, with every click timed to the narration."
+          "text": "Screen walkthroughs of the tools remote teams share, with every click cued to the narration in the storyboard."
         },
         {
           "type": "video",
           "item": {
             "src": "assets/showcase/storyboards/animation.mp4",
             "poster": "assets/showcase/storyboards/animation-poster.jpg",
-            "label": "BUS1718 · Time Management and Productivity for Remote Teams",
+            "label": "BUS1718 · Final animated cut",
             "alt": "Animated scene from BUS1718, Time Management and Productivity for Remote Teams",
             "ratio": 1.778
           }
@@ -3043,7 +3043,7 @@
           "type": "text",
           "kicker": "BUS1712",
           "title": "Basic Principles of Logistics",
-          "text": "An illustrated world of warehouses, packages and deliveries that carries the course from the first order to the front door."
+          "text": "A warehouse-to-doorstep story, with each scene built from licensed stock assets and staged to the script."
         },
         {
           "type": "reel",
@@ -3099,52 +3099,34 @@
         {
           "type": "steps",
           "kicker": "Process",
-          "title": "From script to screen",
+          "title": "From script to final cut",
           "items": [
             {
               "k": "Script",
-              "t": "Each storyboard starts from the narration, broken into scenes."
+              "t": "The course script arrives from the content editors."
             },
             {
-              "k": "Direction",
-              "t": "Every scene gets a shot type, on-screen text and cues timed to exact words."
+              "k": "Storyboard",
+              "t": "I lay it out on a board, building each scene and writing the animation cues."
             },
             {
-              "k": "Frames",
-              "t": "I illustrate the key frames, then animate them for the final cut."
-            }
-          ]
-        },
-        {
-          "type": "legend",
-          "text": "A colour code in my storyboards lets each kind of direction read at a glance.",
-          "items": [
-            {
-              "label": "Animation",
-              "color": "#9900ff"
+              "k": "QC",
+              "t": "The storyboard is reviewed by quality control."
             },
             {
-              "label": "Full-screen type",
-              "color": "#4a86e8"
+              "k": "Animation",
+              "t": "Animators bring it to life, cut it and add the pre-shot presenter scenes."
             },
             {
-              "label": "Lower thirds and icon callouts",
-              "color": "#ff3b30"
-            },
-            {
-              "label": "Side panels and bullets",
-              "color": "#ff9900"
-            },
-            {
-              "label": "Transitions",
-              "color": "#38a169"
+              "k": "Review",
+              "t": "I check each animated cut, send edit notes and review revisions until it’s final."
             }
           ]
         },
         {
           "type": "beats",
           "kicker": "Scene development",
-          "title": "Cues tied to the narration",
+          "title": "Directing each scene to the script",
           "items": [
             {
               "src": "assets/showcase/storyboards/beat-backorder.jpg",
@@ -3195,8 +3177,8 @@
         {
           "type": "text",
           "kicker": "Production and quality",
-          "title": "Keeping every course consistent",
-          "text": "Beyond design, I managed videography freelancers around the world, kept their footage arriving on schedule, and reviewed each finished video before publishing so every course met the same standard.",
+          "title": "Reviewing every cut",
+          "text": "Once animators delivered a cut, I reviewed it against the storyboard, wrote edit notes and checked each revision until it was ready to publish. I also managed videography freelancers around the world and kept their footage arriving on schedule.",
           "rule": true
         }
       ],

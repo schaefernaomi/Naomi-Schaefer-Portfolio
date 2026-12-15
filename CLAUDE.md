@@ -79,5 +79,5 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
-- 2026-12-15: KnowledgeCity case study rebuilt on the test branch (new intro, role columns, course titles for BUS1712 and BUS1718, script-to-screen process, colour legend, scene cues, production and quality). Presenter photos from the storyboard docs left out on purpose.
+- 2026-12-15: KnowledgeCity case study rebuilt on the test branch (new intro, role columns, course titles for BUS1712 and BUS1718, 5-step script-to-final-cut workflow, scene cues, review section). Her role: storyboards built from licensed Shutterstock assets, then QC, animators, and her review of cuts; she did not illustrate or animate these scenes herself. Colour legend removed at her request. Presenter photos from the storyboard docs left out on purpose.
 - 2026-12-11: Revision 1 went live (mobile, accessibility, performance, sharing, privacy, cleanup, About copy). Logo strip notes removed.
