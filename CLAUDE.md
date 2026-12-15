@@ -72,7 +72,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 **Still to do:**
 - New page pieces available for any project: text, cols, steps, legend, beats, scenes.
-- Rewrite the Steps Magazine, 3D Room and Illustration descriptions around her contribution.
+- Rewrite the Illustration descriptions around her contribution (Steps Magazine and 3D Room done 2026-12-15 in her words).
 - Review category naming (Collectibles / Campaigns / Specialties) and make sure signed posters sit in the right place.
 - A trading-card case study section is being planned in a separate chat (print knowledge and process, kept generic).
 
@@ -80,6 +80,6 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
-- 2026-12-15 (later): KnowledgeCity copy set in her exact words (kicker, intro, steps 02 and 05, Beyond the storyboards). Storyboard sheets shown without the grey box; strip frames rebuilt from the docx images (no outline or white trim); scene frames stacked and larger; closing section larger. On the test branch.
+- 2026-12-15 (later): KnowledgeCity copy set in her exact words (kicker, intro, steps 02 and 05, Beyond the storyboards). Storyboard sheets shown without the grey box; strip frames rebuilt from the docx images (no outline or white trim); scene frames stacked and larger; closing section larger. Steps Magazine and 3D Room descriptions replaced with her text; clay model image added to 3D Room before Materials. All live.
 - 2026-12-15: KnowledgeCity case study rebuilt on the test branch (new intro, role columns, course titles for BUS1712 and BUS1718, 5-step script-to-final-cut workflow, scene cues, review section). Her role: storyboards built from licensed Shutterstock assets, then QC, animators, and her review of cuts; she did not illustrate or animate these scenes herself. Colour legend removed at her request. Page now ordered: process, then Course 1 BUS1712 (storyboard, scene cues, final cut joined from her 3 clips), then Course 2 BUS1718 (storyboard, final cut joined from both BUS1718 halves so it matches the full sheet), then course design and freelancers. Intro says these are highlights from two of many courses. The scene strip (9 BUS1712 frames) sits right under the BUS1712 storyboard; she asked to keep it. Scene development now uses the `scenes` block: script line, her direction cues (her own storyboard wording, trimmed) and frames, 4 scenes for BUS1712 and 1 for BUS1718. Intro lists her course range: business, finance, management, onboarding, remote work, safety; used by companies to train their teams. Presenter photos from the storyboard docs left out on purpose.
 - 2026-12-11: Revision 1 went live (mobile, accessibility, performance, sharing, privacy, cleanup, About copy). Logo strip notes removed.

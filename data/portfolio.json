@@ -57,7 +57,7 @@
       "client": "",
       "year": "",
       "dimensions": "",
-      "description": "An isometric 3D render of a personal workspace, built as an illustration/3D exercise.",
+      "description": "I designed an interactive isometric 3D representation of my workspace, exploring modeling, lighting, and material development. Using Spline, I brought the scene to life with interactive elements that invite viewers to explore the space.",
       "tags": [],
       "featured": false,
       "order": 1,
@@ -180,14 +180,14 @@
     },
     {
       "id": "steps-magazine-doodle-design-689293",
-      "title": "Steps Magazine Doodle Design",
+      "title": "Steps Magazine — Editorial Illustration",
       "category": "archive",
       "collection": "Archive",
       "medium": "Illustration / Print",
       "client": "",
       "year": "",
       "dimensions": "",
-      "description": "A doodle illustration created for Cal State San Marcos' Steps Magazine, published university-wide.",
+      "description": "Created a full-bleed, two-page doodle spread for California State University San Marcos' biannual Steps Magazine. Incorporating music-inspired symbols and illustrations, the artwork was designed to complement the publication's theme while creating an engaging, cohesive visual experience.",
       "tags": [],
       "featured": false,
       "order": 4,
@@ -2696,7 +2696,7 @@
       "order": 3,
       "kicker": "Editorial design",
       "title": "Steps Magazine — Editorial Illustration",
-      "description": "Steps Magazine is published semiannually by University Advancement at California State University San Marcos. The purpose of the publication is to showcase CSUSM programs and initiatives, share student success stories, and highlight opportunities for alumni and friends to engage with and support the University and its strategic funding priorities.",
+      "description": "Created a full-bleed, two-page doodle spread for California State University San Marcos' biannual Steps Magazine. Incorporating music-inspired symbols and illustrations, the artwork was designed to complement the publication's theme while creating an engaging, cohesive visual experience.",
       "cover": {
         "src": "assets/showcase/editorial/steps-cover.jpg",
         "alt": "Steps Magazine spread featuring the doodle illustration",
@@ -2929,7 +2929,7 @@
       "order": 1,
       "kicker": "3D design",
       "title": "3D Room Design",
-      "description": "An isometric 3D render of a personal workspace, built as an illustration/3D exercise.",
+      "description": "I designed an interactive isometric 3D representation of my workspace, exploring modeling, lighting, and material development. Using Spline, I brought the scene to life with interactive elements that invite viewers to explore the space.",
       "cover": {
         "src": "assets/showcase/room/render.jpg",
         "alt": "3D isometric room, final render",
@@ -2948,6 +2948,16 @@
             "ratio": 1.627
           },
           "w": "760px"
+        },
+        {
+          "type": "image",
+          "item": {
+            "src": "assets/showcase/room/clay.jpg",
+            "alt": "3D room clay model, before materials",
+            "label": "Clay model"
+          },
+          "flat": true,
+          "w": "820px"
         },
         {
           "type": "image",
