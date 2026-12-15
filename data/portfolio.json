@@ -2991,9 +2991,9 @@
       "id": "showcase-storyboards",
       "chapter": "motion",
       "order": 2,
-      "kicker": "eLearning storyboards and production",
+      "kicker": "eLearning Visual Design & Production",
       "title": "KnowledgeCity — eLearning Courses",
-      "description": "I turned course scripts into storyboards, laying out each scene and building it from licensed Shutterstock assets so the animation matched the narration, then reviewed every animated cut through to publishing. My courses covered business, finance, management, onboarding, remote work and safety, and companies used them to train their teams. Here are highlights from two of them.",
+      "description": "I translated course scripts into visual storyboards, developing each scene with licensed Shutterstock assets and detailed animation direction timed to the narration. I also reviewed animated cuts, provided revision notes, and maintained quality through final publishing. Courses spanned business, finance, management, onboarding, remote work, and safety, supporting employee training across organizations.",
       "cover": {
         "src": "assets/showcase/storyboards/sheet-bus1712.jpg",
         "alt": "Storyboard sheet for BUS1712, Basic Principles of Logistics",
@@ -3013,7 +3013,7 @@
             },
             {
               "k": "Storyboard",
-              "t": "I lay it out on a board, building each scene and writing the animation cues."
+              "t": "I build each scene, select visual assets, and write animation cues."
             },
             {
               "k": "QC",
@@ -3025,7 +3025,7 @@
             },
             {
               "k": "Review",
-              "t": "I check each animated cut, send edit notes and review revisions until it’s final."
+              "t": "I review animated cuts, provide revision notes, and check updates through final approval."
             }
           ]
         },
@@ -3042,7 +3042,9 @@
             "src": "assets/showcase/storyboards/sheet-bus1712.jpg",
             "alt": "Storyboard for BUS1712, Basic Principles of Logistics",
             "label": "BUS1712 · Storyboard"
-          }
+          },
+          "flat": true,
+          "cls": "sheet"
         },
         {
           "type": "reel",
@@ -3231,7 +3233,9 @@
             "src": "assets/showcase/storyboards/sheet-bus1718.jpg",
             "alt": "Storyboard for BUS1718, Time Management and Productivity for Remote Teams",
             "label": "BUS1718 · Storyboard"
-          }
+          },
+          "flat": true,
+          "cls": "sheet"
         },
         {
           "type": "scenes",
@@ -3294,7 +3298,8 @@
           "kicker": "Beyond the storyboards",
           "title": "Course design and production",
           "rule": true,
-          "text": "I also designed infographics, icons and character styles, built animated course openers and course templates, and managed videography freelancers around the world, keeping their footage on schedule."
+          "text": "Beyond storyboarding, I created infographics, icons, and character styles for course content, developed animated course openers and templates, and coordinated videography freelancers worldwide. I also reviewed video submissions, provided feedback, and maintained production standards through publishing.",
+          "feature": true
         }
       ],
       "category": "showcase",
