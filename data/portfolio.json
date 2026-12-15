@@ -3100,8 +3100,8 @@
         {
           "type": "video",
           "item": {
-            "src": "assets/showcase/storyboards/animation.mp4",
-            "poster": "assets/showcase/storyboards/animation-poster.jpg",
+            "src": "assets/showcase/storyboards/animation-bus1718.mp4",
+            "poster": "assets/showcase/storyboards/animation-bus1718-poster.jpg",
             "label": "BUS1718 · Final animated cut",
             "alt": "Final animated cut of BUS1718, Time Management and Productivity for Remote Teams",
             "ratio": 1.778
