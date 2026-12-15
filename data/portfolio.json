@@ -142,14 +142,14 @@
     },
     {
       "id": "knowledgecity-e-learning-storyboard-animations-689293",
-      "title": "KnowledgeCity — E-Learning Storyboard Animations",
+      "title": "KnowledgeCity — eLearning Courses",
       "category": "archive",
       "collection": "Archive",
       "medium": "Storyboard / Motion",
       "client": "",
       "year": "",
       "dimensions": "",
-      "description": "Storyboard illustrations and motion animation for KnowledgeCity e-learning courses, including BUS1712 and BUS1718.",
+      "description": "Infographics, icons, character styles, storyboards and motion for KnowledgeCity eLearning courses, including BUS1712 (Basic Principles of Logistics) and BUS1718 (Time Management and Productivity for Remote Teams).",
       "tags": [],
       "featured": false,
       "order": 3,
@@ -2991,26 +2991,59 @@
       "id": "showcase-storyboards",
       "chapter": "motion",
       "order": 2,
-      "kicker": "Storyboard & animation",
-      "title": "KnowledgeCity — E-Learning Storyboard Animations",
-      "description": "Storyboard illustrations and motion animation for KnowledgeCity e-learning courses. The video is from BUS1718; the frames are from BUS1712.",
+      "kicker": "eLearning design and motion",
+      "title": "KnowledgeCity — eLearning Courses",
+      "description": "Turning course scripts into finished lessons. I designed the infographics, icons and characters, storyboarded each scene, animated course openers and templates, and reviewed every video before it was published.",
       "cover": {
         "src": "assets/showcase/storyboards/sheet-bus1712.jpg",
-        "alt": "BUS1712 storyboard sheet",
-        "label": "BUS1712 — Storyboard",
+        "alt": "Storyboard sheet for BUS1712, Basic Principles of Logistics",
+        "label": "BUS1712 · Basic Principles of Logistics",
         "fit": "cover",
         "pos": "50% 30%"
       },
       "blocks": [
         {
+          "type": "cols",
+          "items": [
+            {
+              "k": "Visual design",
+              "t": "Infographics, icons and course templates"
+            },
+            {
+              "k": "Illustration",
+              "t": "Character styles, scenes and storyboard frames"
+            },
+            {
+              "k": "Motion",
+              "t": "Animated course openers and scene animation"
+            },
+            {
+              "k": "Production",
+              "t": "Videography freelancers worldwide, and a review of every video"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "kicker": "BUS1718",
+          "title": "Time Management and Productivity for Remote Teams",
+          "text": "Screen animation that walks learners through the tools remote teams share, with every click timed to the narration."
+        },
+        {
           "type": "video",
           "item": {
             "src": "assets/showcase/storyboards/animation.mp4",
             "poster": "assets/showcase/storyboards/animation-poster.jpg",
-            "label": "BUS1718 · Animated result",
-            "alt": "KnowledgeCity BUS1718 storyboard animation",
+            "label": "BUS1718 · Time Management and Productivity for Remote Teams",
+            "alt": "Animated scene from BUS1718, Time Management and Productivity for Remote Teams",
             "ratio": 1.778
           }
+        },
+        {
+          "type": "text",
+          "kicker": "BUS1712",
+          "title": "Basic Principles of Logistics",
+          "text": "An illustrated world of warehouses, packages and deliveries that carries the course from the first order to the front door."
         },
         {
           "type": "reel",
@@ -3018,67 +3051,153 @@
           "items": [
             {
               "src": "assets/showcase/storyboards/frame-01.jpg",
-              "alt": "BUS1712 storyboard frame 1",
-              "label": "BUS1712 · Frame 01"
+              "alt": "BUS1712 storyboard frame: Ordering: purchase order, delivery time, payment",
+              "label": "BUS1712 · Ordering: purchase order, delivery time, payment"
             },
             {
               "src": "assets/showcase/storyboards/frame-02.jpg",
-              "alt": "BUS1712 storyboard frame 2",
-              "label": "BUS1712 · Frame 02"
+              "alt": "BUS1712 storyboard frame: Checking inventory",
+              "label": "BUS1712 · Checking inventory"
             },
             {
               "src": "assets/showcase/storyboards/frame-03.jpg",
-              "alt": "BUS1712 storyboard frame 3",
-              "label": "BUS1712 · Frame 03"
+              "alt": "BUS1712 storyboard frame: Next production scheduled",
+              "label": "BUS1712 · Next production scheduled"
             },
             {
               "src": "assets/showcase/storyboards/frame-04.jpg",
-              "alt": "BUS1712 storyboard frame 4",
-              "label": "BUS1712 · Frame 04"
+              "alt": "BUS1712 storyboard frame: Packing slip",
+              "label": "BUS1712 · Packing slip"
             },
             {
               "src": "assets/showcase/storyboards/frame-05.jpg",
-              "alt": "BUS1712 storyboard frame 5",
-              "label": "BUS1712 · Frame 05"
+              "alt": "BUS1712 storyboard frame: A late delivery",
+              "label": "BUS1712 · A late delivery"
             },
             {
               "src": "assets/showcase/storyboards/frame-06.jpg",
-              "alt": "BUS1712 storyboard frame 6",
-              "label": "BUS1712 · Frame 06"
+              "alt": "BUS1712 storyboard frame: Damaged in transit",
+              "label": "BUS1712 · Damaged in transit"
             },
             {
               "src": "assets/showcase/storyboards/frame-07.jpg",
-              "alt": "BUS1712 storyboard frame 7",
-              "label": "BUS1712 · Frame 07"
+              "alt": "BUS1712 storyboard frame: Arrived intact",
+              "label": "BUS1712 · Arrived intact"
             },
             {
               "src": "assets/showcase/storyboards/frame-08.jpg",
-              "alt": "BUS1712 storyboard frame 8",
-              "label": "BUS1712 · Frame 08"
+              "alt": "BUS1712 storyboard frame: Wrong quantity",
+              "label": "BUS1712 · Wrong quantity"
             },
             {
               "src": "assets/showcase/storyboards/frame-09.jpg",
-              "alt": "BUS1712 storyboard frame 9",
-              "label": "BUS1712 · Frame 09"
+              "alt": "BUS1712 storyboard frame: Hazard labels",
+              "label": "BUS1712 · Hazard labels"
             }
           ]
+        },
+        {
+          "type": "steps",
+          "kicker": "Process",
+          "title": "From script to screen",
+          "items": [
+            {
+              "k": "Script",
+              "t": "Each storyboard starts from the narration, broken into scenes."
+            },
+            {
+              "k": "Direction",
+              "t": "Every scene gets a shot type, on-screen text and cues timed to exact words."
+            },
+            {
+              "k": "Frames",
+              "t": "I illustrate the key frames, then animate them for the final cut."
+            }
+          ]
+        },
+        {
+          "type": "legend",
+          "text": "A colour code in my storyboards lets each kind of direction read at a glance.",
+          "items": [
+            {
+              "label": "Animation",
+              "color": "#9900ff"
+            },
+            {
+              "label": "Full-screen type",
+              "color": "#4a86e8"
+            },
+            {
+              "label": "Lower thirds and icon callouts",
+              "color": "#ff3b30"
+            },
+            {
+              "label": "Side panels and bullets",
+              "color": "#ff9900"
+            },
+            {
+              "label": "Transitions",
+              "color": "#38a169"
+            }
+          ]
+        },
+        {
+          "type": "beats",
+          "kicker": "Scene development",
+          "title": "Cues tied to the narration",
+          "items": [
+            {
+              "src": "assets/showcase/storyboards/beat-backorder.jpg",
+              "alt": "Inventory tablet with an item on backorder",
+              "label": "BUS1712 · On backorder",
+              "cue": "“Temporarily out of stock”",
+              "t": "The warning icon appears and the item’s lines turn red."
+            },
+            {
+              "src": "assets/showcase/storyboards/beat-delivery.jpg",
+              "alt": "Customer at her door as a courier runs in",
+              "label": "BUS1712 · A late delivery",
+              "cue": "Delivery expectations",
+              "t": "She checks her watch as the courier runs in. The scene cuts before he reaches the door."
+            },
+            {
+              "src": "assets/showcase/storyboards/beat-damaged.jpg",
+              "alt": "Crushed, wet shipping box",
+              "label": "BUS1712 · Damaged in transit",
+              "cue": "“Arrives in poor condition”",
+              "t": "One damaged box makes the rule easy to remember."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "kicker": "Storyboards",
+          "title": "The full sheets",
+          "text": ""
         },
         {
           "type": "pair",
           "items": [
             {
               "src": "assets/showcase/storyboards/sheet-bus1712.jpg",
-              "alt": "BUS1712 storyboard sheet",
-              "label": "BUS1712 · Full sheet",
+              "alt": "Full storyboard sheet for BUS1712, Basic Principles of Logistics",
+              "label": "BUS1712 · Basic Principles of Logistics",
               "ratio": 1.091
             },
             {
               "src": "assets/showcase/storyboards/sheet-bus1718.jpg",
-              "alt": "BUS1718 storyboard sheet",
-              "label": "BUS1718 · Full sheet",
+              "alt": "Full storyboard sheet for BUS1718, Time Management and Productivity for Remote Teams",
+              "label": "BUS1718 · Time Management and Productivity for Remote Teams",
               "ratio": 1.091
             }
           ]
+        },
+        {
+          "type": "text",
+          "kicker": "Production and quality",
+          "title": "Keeping every course consistent",
+          "text": "Beyond design, I managed videography freelancers around the world, kept their footage arriving on schedule, and reviewed each finished video before publishing so every course met the same standard.",
+          "rule": true
         }
       ],
       "category": "showcase",

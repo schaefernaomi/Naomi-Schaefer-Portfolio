@@ -70,6 +70,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - **Her university GIF project**, to add to Motion. More motion work is coming later.
 
 **Still to do:**
+- KnowledgeCity case study is on the test branch waiting for "go live". New page pieces available for any project: text, cols, steps, legend, beats.
 - Rewrite the Steps Magazine, 3D Room and Illustration descriptions around her contribution.
 - Review category naming (Collectibles / Campaigns / Specialties) and make sure signed posters sit in the right place.
 - A trading-card case study section is being planned in a separate chat (print knowledge and process, kept generic).
@@ -78,4 +79,5 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
+- 2026-12-15: KnowledgeCity case study rebuilt on the test branch (new intro, role columns, course titles for BUS1712 and BUS1718, script-to-screen process, colour legend, scene cues, production and quality). Presenter photos from the storyboard docs left out on purpose.
 - 2026-12-11: Revision 1 went live (mobile, accessibility, performance, sharing, privacy, cleanup, About copy). Logo strip notes removed.
