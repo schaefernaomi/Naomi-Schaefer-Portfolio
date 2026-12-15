@@ -3045,6 +3045,57 @@
           }
         },
         {
+          "type": "reel",
+          "h": "clamp(150px,22vh,220px)",
+          "items": [
+            {
+              "src": "assets/showcase/storyboards/frame-01.jpg",
+              "alt": "BUS1712 scene: Ordering: purchase order, delivery time, payment",
+              "label": "BUS1712 · Ordering: purchase order, delivery time, payment"
+            },
+            {
+              "src": "assets/showcase/storyboards/frame-02.jpg",
+              "alt": "BUS1712 scene: Checking inventory",
+              "label": "BUS1712 · Checking inventory"
+            },
+            {
+              "src": "assets/showcase/storyboards/frame-03.jpg",
+              "alt": "BUS1712 scene: Next production scheduled",
+              "label": "BUS1712 · Next production scheduled"
+            },
+            {
+              "src": "assets/showcase/storyboards/frame-04.jpg",
+              "alt": "BUS1712 scene: Packing slip",
+              "label": "BUS1712 · Packing slip"
+            },
+            {
+              "src": "assets/showcase/storyboards/frame-05.jpg",
+              "alt": "BUS1712 scene: A late delivery",
+              "label": "BUS1712 · A late delivery"
+            },
+            {
+              "src": "assets/showcase/storyboards/frame-06.jpg",
+              "alt": "BUS1712 scene: Damaged in transit",
+              "label": "BUS1712 · Damaged in transit"
+            },
+            {
+              "src": "assets/showcase/storyboards/frame-07.jpg",
+              "alt": "BUS1712 scene: Arrived intact",
+              "label": "BUS1712 · Arrived intact"
+            },
+            {
+              "src": "assets/showcase/storyboards/frame-08.jpg",
+              "alt": "BUS1712 scene: Wrong quantity",
+              "label": "BUS1712 · Wrong quantity"
+            },
+            {
+              "src": "assets/showcase/storyboards/frame-09.jpg",
+              "alt": "BUS1712 scene: Hazard labels",
+              "label": "BUS1712 · Hazard labels"
+            }
+          ]
+        },
+        {
           "type": "scenes",
           "kicker": "Scene development",
           "title": "From the script to each scene",
