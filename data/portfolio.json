@@ -2993,7 +2993,7 @@
       "order": 2,
       "kicker": "eLearning storyboards and production",
       "title": "KnowledgeCity — eLearning Courses",
-      "description": "I turned course scripts into storyboards, laying out each scene and building it from licensed Shutterstock assets so the animation matched the narration. After animation, I reviewed every cut and saw it through revisions to publishing.",
+      "description": "I turned course scripts into storyboards, laying out each scene and building it from licensed Shutterstock assets so the animation matched the narration, then reviewed every animated cut through to publishing. I worked on many courses; these are highlights from two of them.",
       "cover": {
         "src": "assets/showcase/storyboards/sheet-bus1712.jpg",
         "alt": "Storyboard sheet for BUS1712, Basic Principles of Logistics",
@@ -3002,100 +3002,6 @@
         "pos": "50% 30%"
       },
       "blocks": [
-        {
-          "type": "cols",
-          "items": [
-            {
-              "k": "Storyboards",
-              "t": "Course scripts laid out scene by scene, with animation direction"
-            },
-            {
-              "k": "Scene building",
-              "t": "Scenes assembled from licensed stock assets to fit the script"
-            },
-            {
-              "k": "Course design",
-              "t": "Infographics, icons, character styles, openers and templates"
-            },
-            {
-              "k": "Review",
-              "t": "Edit notes on animated cuts, revisions and videography freelancers"
-            }
-          ]
-        },
-        {
-          "type": "text",
-          "kicker": "BUS1718",
-          "title": "Time Management and Productivity for Remote Teams",
-          "text": "Screen walkthroughs of the tools remote teams share, with every click cued to the narration in the storyboard."
-        },
-        {
-          "type": "video",
-          "item": {
-            "src": "assets/showcase/storyboards/animation.mp4",
-            "poster": "assets/showcase/storyboards/animation-poster.jpg",
-            "label": "BUS1718 · Final animated cut",
-            "alt": "Animated scene from BUS1718, Time Management and Productivity for Remote Teams",
-            "ratio": 1.778
-          }
-        },
-        {
-          "type": "text",
-          "kicker": "BUS1712",
-          "title": "Basic Principles of Logistics",
-          "text": "A warehouse-to-doorstep story, with each scene built from licensed stock assets and staged to the script."
-        },
-        {
-          "type": "reel",
-          "h": "clamp(150px,22vh,220px)",
-          "items": [
-            {
-              "src": "assets/showcase/storyboards/frame-01.jpg",
-              "alt": "BUS1712 storyboard frame: Ordering: purchase order, delivery time, payment",
-              "label": "BUS1712 · Ordering: purchase order, delivery time, payment"
-            },
-            {
-              "src": "assets/showcase/storyboards/frame-02.jpg",
-              "alt": "BUS1712 storyboard frame: Checking inventory",
-              "label": "BUS1712 · Checking inventory"
-            },
-            {
-              "src": "assets/showcase/storyboards/frame-03.jpg",
-              "alt": "BUS1712 storyboard frame: Next production scheduled",
-              "label": "BUS1712 · Next production scheduled"
-            },
-            {
-              "src": "assets/showcase/storyboards/frame-04.jpg",
-              "alt": "BUS1712 storyboard frame: Packing slip",
-              "label": "BUS1712 · Packing slip"
-            },
-            {
-              "src": "assets/showcase/storyboards/frame-05.jpg",
-              "alt": "BUS1712 storyboard frame: A late delivery",
-              "label": "BUS1712 · A late delivery"
-            },
-            {
-              "src": "assets/showcase/storyboards/frame-06.jpg",
-              "alt": "BUS1712 storyboard frame: Damaged in transit",
-              "label": "BUS1712 · Damaged in transit"
-            },
-            {
-              "src": "assets/showcase/storyboards/frame-07.jpg",
-              "alt": "BUS1712 storyboard frame: Arrived intact",
-              "label": "BUS1712 · Arrived intact"
-            },
-            {
-              "src": "assets/showcase/storyboards/frame-08.jpg",
-              "alt": "BUS1712 storyboard frame: Wrong quantity",
-              "label": "BUS1712 · Wrong quantity"
-            },
-            {
-              "src": "assets/showcase/storyboards/frame-09.jpg",
-              "alt": "BUS1712 storyboard frame: Hazard labels",
-              "label": "BUS1712 · Hazard labels"
-            }
-          ]
-        },
         {
           "type": "steps",
           "kicker": "Process",
@@ -3124,9 +3030,24 @@
           ]
         },
         {
+          "type": "text",
+          "kicker": "Course 1 · BUS1712",
+          "title": "Basic Principles of Logistics",
+          "text": "A warehouse-to-doorstep story, with each scene built from licensed stock assets and staged to the script."
+        },
+        {
+          "type": "image",
+          "w": "900px",
+          "item": {
+            "src": "assets/showcase/storyboards/sheet-bus1712.jpg",
+            "alt": "Storyboard for BUS1712, Basic Principles of Logistics",
+            "label": "BUS1712 · Storyboard"
+          }
+        },
+        {
           "type": "beats",
-          "kicker": "Scene development",
-          "title": "Directing each scene to the script",
+          "kicker": "Scene direction",
+          "title": "Cues written to the narration",
           "items": [
             {
               "src": "assets/showcase/storyboards/beat-backorder.jpg",
@@ -3152,34 +3073,46 @@
           ]
         },
         {
-          "type": "text",
-          "kicker": "Storyboards",
-          "title": "The full sheets",
-          "text": ""
-        },
-        {
-          "type": "pair",
-          "items": [
-            {
-              "src": "assets/showcase/storyboards/sheet-bus1712.jpg",
-              "alt": "Full storyboard sheet for BUS1712, Basic Principles of Logistics",
-              "label": "BUS1712 · Basic Principles of Logistics",
-              "ratio": 1.091
-            },
-            {
-              "src": "assets/showcase/storyboards/sheet-bus1718.jpg",
-              "alt": "Full storyboard sheet for BUS1718, Time Management and Productivity for Remote Teams",
-              "label": "BUS1718 · Time Management and Productivity for Remote Teams",
-              "ratio": 1.091
-            }
-          ]
+          "type": "video",
+          "item": {
+            "src": "assets/showcase/storyboards/animation-bus1712.mp4",
+            "poster": "assets/showcase/storyboards/animation-bus1712-poster.jpg",
+            "label": "BUS1712 · Final animated cut",
+            "alt": "Final animated cut of BUS1712, Basic Principles of Logistics",
+            "ratio": 1.778
+          }
         },
         {
           "type": "text",
-          "kicker": "Production and quality",
-          "title": "Reviewing every cut",
-          "text": "Once animators delivered a cut, I reviewed it against the storyboard, wrote edit notes and checked each revision until it was ready to publish. I also managed videography freelancers around the world and kept their footage arriving on schedule.",
-          "rule": true
+          "kicker": "Course 2 · BUS1718",
+          "title": "Time Management and Productivity for Remote Teams",
+          "text": "Screen walkthroughs of the tools remote teams share, with every click cued to the narration in the storyboard."
+        },
+        {
+          "type": "image",
+          "w": "900px",
+          "item": {
+            "src": "assets/showcase/storyboards/sheet-bus1718.jpg",
+            "alt": "Storyboard for BUS1718, Time Management and Productivity for Remote Teams",
+            "label": "BUS1718 · Storyboard"
+          }
+        },
+        {
+          "type": "video",
+          "item": {
+            "src": "assets/showcase/storyboards/animation.mp4",
+            "poster": "assets/showcase/storyboards/animation-poster.jpg",
+            "label": "BUS1718 · Final animated cut",
+            "alt": "Final animated cut of BUS1718, Time Management and Productivity for Remote Teams",
+            "ratio": 1.778
+          }
+        },
+        {
+          "type": "text",
+          "kicker": "Beyond the storyboards",
+          "title": "Course design and production",
+          "rule": true,
+          "text": "I also designed infographics, icons and character styles, built animated course openers and course templates, and managed videography freelancers around the world, keeping their footage on schedule."
         }
       ],
       "category": "showcase",
