@@ -1415,6 +1415,8 @@
   .sc-cover .face{ flex:none; width:100%; --tone:rgba(128,128,128,.14); position:relative; display:block; aspect-ratio:4/3; overflow:hidden; border-radius:3px; background:var(--tone); transition:background .5s var(--ease), box-shadow .6s var(--ease); }
   .sc-cover .face img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; transition:transform 1s var(--ease); }
   .sc-cover.zoom .face img{ object-fit:cover; object-position:50% 50%; }
+  /* covers fill their box, zoomed in a touch so no thin edge or bar from the source image shows */
+  .sc-cover.cover .face img{ object-fit:cover; transform:scale(1.05); }
   .sc-cover.contain .face img{ inset:9%; width:82%; height:82%; object-fit:contain; box-shadow:0 1px 2px rgba(0,0,0,.07), 0 18px 36px -14px rgba(0,0,0,.3); }
   .sc-cover .view{ position:absolute; right:12px; bottom:12px; font-size:11px; letter-spacing:.07em; text-transform:uppercase; padding:8px 13px; border-radius:99px;
     background:rgba(255,255,255,.92); color:#111; opacity:0; transform:translateY(6px); transition:opacity .35s var(--ease), transform .35s var(--ease); pointer-events:none; }
@@ -1424,6 +1426,7 @@
     background:linear-gradient(currentColor,currentColor) 0 100% / 0 1px no-repeat; transition:background-size .5s var(--ease); padding-bottom:2px; display:inline; }
   @media (hover:hover){
     .sc-cover:hover .face img{ transform:scale(1.04); }
+    .sc-cover.cover:hover .face img{ transform:scale(1.09); }
     .sc-cover.contain:hover .face img{ transform:scale(1.025); }
     .sc-cover:hover .face{ box-shadow:0 26px 50px -26px rgba(0,0,0,.45); }
     .sc-cover:hover .view{ opacity:1; transform:none; }
@@ -4723,11 +4726,17 @@
       this.sec = sec; this.o = opts; this.koi = []; this.mouse = null; this.visible = false; this.raf = 0;
       this.cv = document.createElement('canvas'); this.cv.className = 'koi-pond'; this.cv.setAttribute('aria-hidden', 'true');
       sec.insertBefore(this.cv, sec.firstChild); this.cx = this.cv.getContext('2d');
+      // a soft fade at the top and bottom of the water, so a fish near the section's edge melts away instead of being cut by a straight line
+      if (opts.fade) { const f = opts.fade, m = 'linear-gradient(to bottom, transparent 0, #000 ' + f + 'px, #000 calc(100% - ' + f + 'px), transparent 100%)';
+        this.cv.style.webkitMaskImage = m; this.cv.style.maskImage = m; }
       this.layer = document.createElement('canvas'); this.lx = this.layer.getContext('2d');
       // optional extension: the fish keep swimming into the next element (the brush divider) and
       // vanish under the brush stroke itself rather than at the section's straight bottom edge
       if (opts.ext) { this.ev = document.createElement('canvas'); this.ev.className = 'koi-pond'; this.ev.setAttribute('aria-hidden', 'true');
-        opts.ext.insertBefore(this.ev, opts.ext.firstChild); this.ex = this.ev.getContext('2d'); }
+        opts.ext.insertBefore(this.ev, opts.ext.firstChild); this.ex = this.ev.getContext('2d');
+        // the extension reaches a few pixels back over the edge it shares with the section, filled with the same solid ink,
+        // so no hairline gap can open where the two meet (browsers round fractional edges differently)
+        if (opts.seam) { this.ev.style.top = -opts.seam + 'px'; this.ev.style.height = 'calc(100% + ' + opts.seam + 'px)'; this.evBg = getComputedStyle(opts.ext).backgroundColor; } }
       this.dims = []; this.dimT = 0;
       this.size(); new ResizeObserver(() => this.size()).observe(sec);
       sec.addEventListener('pointermove', (e) => { const o = this.origin(); this.mouse = { x: e.clientX - o.x, y: e.clientY - o.y, t: performance.now() }; });
@@ -4752,7 +4761,7 @@
       this.secOff = 0;
       if (this.ev) { const a = this.sec.getBoundingClientRect(), b = this.o.ext.getBoundingClientRect(), top = Math.min(a.top, b.top);
         this.secOff = a.top - top; this.extTop = b.top - top; this.extH = b.height; this.H = Math.max(a.bottom, b.bottom) - top;
-        this.ev.width = this.W * R; this.ev.height = this.extH * R; }
+        this.seam = this.o.seam || 0; this.ev.width = this.W * R; this.ev.height = (this.extH + this.seam) * R; }
       this.layer.width = this.W * R; this.layer.height = this.H * R; this.lx.setTransform(R, 0, 0, R, 0, 0); this.measure(); }
     // text areas the fish fade under (relative to the section)
     // world origin (top-left of section + extension) in viewport coordinates
@@ -4794,6 +4803,10 @@
             if (lx > o.x - g && lx < o.x + o.w + g && ly > o.y - g && ly < o.y + o.h + g) {
               const cxo = o.x + o.w / 2, cyo = o.y + o.h / 2, a = Math.atan2(h.y - cyo, h.x - cxo);
               const sgn = wrap(k.a - a) > 0 ? 1 : -1; want = a + sgn * Math.PI / 2 * .85; break; } } }
+        // keep clear of the top and bottom edges: turn back into the water before the body reaches them
+        if (this.o.walls && !k.leaving) { const h = k.head(), wm = k.len * .8;
+          if (h.y > H - wm) want += wrap(-Math.PI / 2 - want) * clamp((h.y - (H - wm)) / wm, 0, 1) * .6;
+          else if (h.y < wm) want += wrap(Math.PI / 2 - want) * clamp((wm - h.y) / wm, 0, 1) * .6; }
         // keep the two fish apart
         for (const o of this.koi) if (o !== k) { const a = k.head(), b = o.head(), d = Math.hypot(a.x - b.x, a.y - b.y);
           if (d < k.len * .8) { const away = Math.atan2(a.y - b.y, a.x - b.x); want += wrap(away - want) * .25; } }
@@ -4811,8 +4824,10 @@
       const R = this.R, A = this.o.dark ? LOOK.darkAlpha : LOOK.lightAlpha;
       cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, this.cv.width, this.cv.height); cx.globalAlpha = A;
       cx.drawImage(this.layer, 0, this.secOff * R, this.W * R, this.secH * R, 0, 0, this.W * R, this.secH * R); cx.globalAlpha = 1;
-      if (this.ex) { const ex = this.ex; ex.setTransform(1, 0, 0, 1, 0, 0); ex.clearRect(0, 0, this.ev.width, this.ev.height); ex.globalAlpha = A;
-        ex.drawImage(this.layer, 0, this.extTop * R, this.W * R, this.extH * R, 0, 0, this.W * R, this.extH * R); ex.globalAlpha = 1; }
+      if (this.ex) { const ex = this.ex, sm = this.seam || 0; ex.setTransform(1, 0, 0, 1, 0, 0); ex.clearRect(0, 0, this.ev.width, this.ev.height);
+        if (sm && this.evBg) { ex.fillStyle = this.evBg; ex.fillRect(0, 0, this.ev.width, this.ev.height); }
+        ex.globalAlpha = A;
+        ex.drawImage(this.layer, 0, (this.extTop - sm) * R, this.W * R, (this.extH + sm) * R, 0, 0, this.W * R, (this.extH + sm) * R); ex.globalAlpha = 1; }
       if (this.visible && (this.koi.length || this.o.idle)) this.raf = requestAnimationFrame((tt) => this.frame(tt));
     }
   }
@@ -4830,7 +4845,7 @@
 
   // Header: swim in from both sides, roam behind the name; dive under the brush on scroll.
   if (hero) {
-    const hp = new Pond(hero, { dark: true, scale: .9, enterRatio: .2, ext: document.querySelector('.hero-brush'),
+    const hp = new Pond(hero, { dark: true, scale: .9, enterRatio: .2, ext: document.querySelector('.hero-brush'), seam: 3,
       dimSel: '.hero-name .line:not(.line-holo):not(.line-sheen):not(.line-sweep), .hero-cn-side, .hero-sub-word, .hero-focus span, .hero-hint',
       onEnter(p){ if (!p.koi.length && scrollY < hero.offsetHeight * .22) { first ? spawnSides(p) : spawnBottom(p); first = false; left = false; } },
       behave(p, k, t){
@@ -4867,7 +4882,7 @@
   }
 
   // About: swim in from the left and roam the light section.
-  if (about) new Pond(about, { dark: false, enterRatio: .05, scale: .7, dimSel: '.about-text, .chapter-title',
+  if (about) new Pond(about, { dark: false, enterRatio: .05, scale: .7, fade: 70, walls: true, dimSel: '.about-text, .chapter-title',
     obstacles(p){ const o = []; const ph = about.querySelector('.about-portrait'), tx = about.querySelector('.about-text'), ti = about.querySelector('.chapter-title');
       const P = ph && p.rel(ph), T = tx && p.rel(tx);
       // close the narrow gap between the photo and the text so the fish go round, not through it

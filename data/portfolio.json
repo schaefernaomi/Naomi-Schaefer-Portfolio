@@ -2753,7 +2753,7 @@
       "order": 4,
       "kicker": "Map illustration",
       "title": "CSUSM — Campus Map",
-      "description": "An animated look at the CSUSM campus map illustration, from aerial view to finished map, and how it is used in the event brochure.",
+      "description": "An animated showcase of the CSUSM campus map illustration, tracing its development from an aerial reference to the finished artwork and its application in the event brochure.",
       "cover": {
         "src": "assets/showcase/campus/campus-map-mockup.jpg",
         "alt": "CSUSM campus map brochure mockup",
@@ -3009,7 +3009,7 @@
         "alt": "Storyboard sheet for BUS1712, Basic Principles of Logistics",
         "label": "BUS1712 · Basic Principles of Logistics",
         "fit": "cover",
-        "pos": "50% 30%"
+        "pos": "50% 0%"
       },
       "blocks": [
         {
