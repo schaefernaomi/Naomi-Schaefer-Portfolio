@@ -2993,7 +2993,7 @@
       "order": 2,
       "kicker": "eLearning storyboards and production",
       "title": "KnowledgeCity — eLearning Courses",
-      "description": "I turned course scripts into storyboards, laying out each scene and building it from licensed Shutterstock assets so the animation matched the narration, then reviewed every animated cut through to publishing. I worked on many courses; these are highlights from two of them.",
+      "description": "I turned course scripts into storyboards, laying out each scene and building it from licensed Shutterstock assets so the animation matched the narration, then reviewed every animated cut through to publishing. My courses covered business, finance, management, onboarding, remote work and safety, and companies used them to train their teams. Here are highlights from two of them.",
       "cover": {
         "src": "assets/showcase/storyboards/sheet-bus1712.jpg",
         "alt": "Storyboard sheet for BUS1712, Basic Principles of Logistics",
@@ -3045,30 +3045,115 @@
           }
         },
         {
-          "type": "beats",
-          "kicker": "Scene direction",
-          "title": "Cues written to the narration",
+          "type": "scenes",
+          "kicker": "Scene development",
+          "title": "From the script to each scene",
+          "text": "How I turned narration into scenes: the script line, my direction notes timed to its words, and the frames that came out of it.",
           "items": [
             {
-              "src": "assets/showcase/storyboards/beat-backorder.jpg",
-              "alt": "Inventory tablet with an item on backorder",
-              "label": "BUS1712 · On backorder",
-              "cue": "“Temporarily out of stock”",
-              "t": "The warning icon appears and the item’s lines turn red."
+              "n": "Inventory check",
+              "shot": "Animation",
+              "script": "First, check inventory to know what you have in stock. If you are able to meet your promised date, there are no further actions. If the product they purchased is temporarily out of stock, it is on backorder…",
+              "cues": [
+                {
+                  "do": "Inventory room appears, then a tablet with the inventory list"
+                },
+                {
+                  "on": "“able to meet your promised date”",
+                  "do": "Check marks appear"
+                },
+                {
+                  "on": "“temporarily out of stock”",
+                  "do": "Red warning icon appears and the item’s lines turn red"
+                },
+                {
+                  "on": "“communicate the change”",
+                  "do": "Message to customer: new expected delivery date"
+                }
+              ],
+              "frames": [
+                {
+                  "src": "assets/showcase/storyboards/sc-inventory-1.jpg",
+                  "alt": "Inventory tablet with one item on backorder",
+                  "label": "BUS1712 · On backorder"
+                },
+                {
+                  "src": "assets/showcase/storyboards/sc-inventory-2.jpg",
+                  "alt": "Inventory tablet showing the next production date and a message to the customer",
+                  "label": "BUS1712 · Message to customer"
+                }
+              ]
             },
             {
-              "src": "assets/showcase/storyboards/beat-delivery.jpg",
-              "alt": "Customer at her door as a courier runs in",
-              "label": "BUS1712 · A late delivery",
-              "cue": "Delivery expectations",
-              "t": "She checks her watch as the courier runs in. The scene cuts before he reaches the door."
+              "n": "A late delivery",
+              "shot": "Animation, then presenter",
+              "script": "If a product arrives late, customers may be dissatisfied, not want the product anymore, or return the goods. Products that arrive on time are considered successful.",
+              "cues": [
+                {
+                  "do": "Customer appears upset, checking her watch and looking out her door"
+                },
+                {
+                  "do": "Courier runs in, and the scene ends before he reaches the door"
+                },
+                {
+                  "on": "“Products that”",
+                  "do": "Cut to the presenter"
+                }
+              ],
+              "frames": [
+                {
+                  "src": "assets/showcase/storyboards/sc-late.jpg",
+                  "alt": "Customer at her door as a courier runs in",
+                  "label": "BUS1712 · A late delivery"
+                }
+              ]
             },
             {
-              "src": "assets/showcase/storyboards/beat-damaged.jpg",
-              "alt": "Crushed, wet shipping box",
-              "label": "BUS1712 · Damaged in transit",
-              "cue": "“Arrives in poor condition”",
-              "t": "One damaged box makes the rule easy to remember."
+              "n": "Condition on arrival",
+              "shot": "Animation",
+              "script": "If a product arrives in poor condition or not as described, customers demand a replacement, a return, or compensation for the issue. Products that retain their integrity in shipping and report no damage are successful.",
+              "cues": [
+                {
+                  "do": "Damaged package appears with the on-screen text"
+                },
+                {
+                  "on": "“Products that”",
+                  "do": "A new, intact box appears with the success text"
+                }
+              ],
+              "frames": [
+                {
+                  "src": "assets/showcase/storyboards/sc-condition-1.jpg",
+                  "alt": "Crushed, wet shipping box",
+                  "label": "BUS1712 · Poor condition"
+                },
+                {
+                  "src": "assets/showcase/storyboards/sc-condition-2.jpg",
+                  "alt": "Intact shipping box",
+                  "label": "BUS1712 · Arrived intact"
+                }
+              ]
+            },
+            {
+              "n": "Hazard labels",
+              "shot": "Presenter, then animation",
+              "script": "…For example, shipments containing lithium-ion batteries must carry a warning label indicating the presence of the batteries. They are considered a hazard if certain conditions are met.",
+              "cues": [
+                {
+                  "do": "Presenter with the lower third “Quality Controls”"
+                },
+                {
+                  "on": "“For example”",
+                  "do": "Boxes appear one by one, a few carrying the warning label"
+                }
+              ],
+              "frames": [
+                {
+                  "src": "assets/showcase/storyboards/sc-hazard.jpg",
+                  "alt": "Stack of boxes, some with hazard labels",
+                  "label": "BUS1712 · Hazard labels"
+                }
+              ]
             }
           ]
         },
@@ -3096,6 +3181,52 @@
             "alt": "Storyboard for BUS1718, Time Management and Productivity for Remote Teams",
             "label": "BUS1718 · Storyboard"
           }
+        },
+        {
+          "type": "scenes",
+          "kicker": "Scene development",
+          "title": "Directing a screen walkthrough",
+          "items": [
+            {
+              "n": "Sharing in Google Drive",
+              "shot": "Screen animation",
+              "script": "For example, you can share a document with a colleague using Google Drive. They can review and edit it, and you can both see the changes and suggestions. You can also add many files for the entire team to access…",
+              "cues": [
+                {
+                  "do": "Google Drive appears; the cursor clicks “Shared with me” and opens the doc"
+                },
+                {
+                  "on": "“They can review and edit it”",
+                  "do": "Lines appear one by one as text"
+                },
+                {
+                  "on": "“see the changes and suggestions”",
+                  "do": "Cursor clicks the text and highlights a few lines"
+                },
+                {
+                  "on": "“This enhances”",
+                  "do": "Text banner appears with the key point"
+                }
+              ],
+              "frames": [
+                {
+                  "src": "assets/showcase/storyboards/sc-drive-1.jpg",
+                  "alt": "Google Drive with a shared document",
+                  "label": "BUS1718 · Shared with me"
+                },
+                {
+                  "src": "assets/showcase/storyboards/sc-drive-2.jpg",
+                  "alt": "Document with lines highlighted",
+                  "label": "BUS1718 · Changes and suggestions"
+                },
+                {
+                  "src": "assets/showcase/storyboards/sc-drive-3.jpg",
+                  "alt": "Google Drive with a text banner",
+                  "label": "BUS1718 · Key point banner"
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "video",
