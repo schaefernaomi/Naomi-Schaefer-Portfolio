@@ -2538,8 +2538,8 @@
       cards.sort((a, b) => (a.orientation === 'landscape' ? 1 : 0) - (b.orientation === 'landscape' ? 1 : 0));
     });
     // Tab order + display names. Anything not listed keeps its data name and goes after these.
-    const COLLECTION_ORDER = ['Parkhurst', 'PWHL', 'UDMVP', 'Ice', 'UD1', 'UD2', 'UDExt', 'UDCent', 'AHL'];
-    const COLLECTION_LABELS = { 'UDMVP': 'UD MVP', 'Ice': 'UD ICE', 'UDExt': 'UD EXTENDED', 'UDCent': 'UD CENTENNIAL', 'AHL': 'UD AHL' };
+    const COLLECTION_ORDER = ['Parkhurst', 'PWHL', 'UDMVP', 'Ice', 'UD1', 'UD2', 'UDExt', 'UDCent', 'AHL', 'BlackDiamond'];
+    const COLLECTION_LABELS = { 'BlackDiamond': 'BLACK DIAMOND', 'UDMVP': 'UD MVP', 'Ice': 'UD ICE', 'UDExt': 'UD EXTENDED', 'UDCent': 'UD CENTENNIAL', 'AHL': 'UD AHL' };
     const labelOf = (n) => COLLECTION_LABELS[n] || n;
     const collections = Object.keys(byCollection).map(name => ({ name, cards: byCollection[name] }))
       .sort((a, b) => {

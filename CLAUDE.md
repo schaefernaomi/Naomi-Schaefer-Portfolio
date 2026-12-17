@@ -36,6 +36,12 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - Don't invent project details or present personal or concept work as client work. Personal and concept pieces stay labelled as such.
 - Keep content in `data/portfolio.json`. Don't hard-code projects in index.html.
 
+## Adding a new card set
+
+- Slabs are built with `tools/make_slabs.py` (see `tools/black-diamond-cards.example.json`): it places each card into an existing slab template (MVP for landscape, PWHL for portrait), matching tone and glare, and writes the set name and card number on the label. Makes front, back and `-3d` turn images; front-only cards get no turn.
+- Add the cards to `data/portfolio.json` with `collection` set to a key, then add that key to `COLLECTION_ORDER` and `COLLECTION_LABELS` in index.html.
+- Chips (`specs`) only from what is printed on the card or what Naomi says. No guessed production details.
+
 ## Site structure
 
 - `index.html`: one large file (~4,800 lines) with all CSS and JS inline. The sections, in order, are `hero`, `specialties`, `work` (card vault), the logo strip, `campaigns` (posters), `branding`, `motion`, `about` and `contact`.
@@ -66,6 +72,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - KnowledgeCity case study (live 2026-12-15). Videos don't play on the raw.githack preview in Safari; check videos on the live site instead.
 
 **Waiting on Naomi:**
+- **Black Diamond arena background** (she'll send it). Then add `'BlackDiamond': 'assets/collectibles/black-diamond/arena-bg.jpg'` to `ARENA_BACKGROUNDS` in index.html. Also MacKinnon's card number (no back provided) and any production chips she wants on these cards.
 - **Updated résumé PDF.** Then add a résumé link in the nav and About, and possibly the timeline (About layout "A").
 - **Role, year, tools and client** for the 8 Branding/Motion showcase projects.
 - **Her university GIF project**, to add to Motion. More motion work is coming later.
@@ -79,6 +86,8 @@ Read this whole file before making any change to the site. Naomi is the owner an
 ## Log
 
 Add one line per session: the date and what changed.
+
+- 2026-12-17 (test branch): New BLACK DIAMOND tab in the card vault (last tab), 9 cards from 2026-27 Black Diamond: McDavid Gemography Auto, Matthews/Knies/Nylander Triple Relics, Hughes Dual Relics, Hutson Debut Relics Auto, Aho Relics Premium, MacKinnon Relics (front only, no card number), Schaefer Diamond Might, Hagens Diamond Facet, Hutson Rookie Diamond Cutters. Chips only from what's printed on the cards. No arena background yet.
 
 - 2026-12-15 (evening, live): Campus Map description set in her words. About koi fade at the section's top/bottom edges and turn back before them (option `fade`, `walls`), so no straight cut line above the brush. Header koi: the brush's fish layer reaches 3px back over the header edge, filled with solid ink (option `seam`), to stop a hairline across fish in Safari. Cover previews now fill their boxes (they were set to 'cover' but styled as 'contain') with a 5% zoom; KnowledgeCity cover shows the sheet title.
 
