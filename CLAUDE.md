@@ -72,7 +72,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - KnowledgeCity case study (live 2026-12-15). Videos don't play on the raw.githack preview in Safari; check videos on the live site instead.
 
 **Waiting on Naomi:**
-- **Black Diamond arena background** (she'll send it). Then add `'BlackDiamond': 'assets/collectibles/black-diamond/arena-bg.jpg'` to `ARENA_BACKGROUNDS` in index.html. Also MacKinnon's card number (no back provided) and any production chips she wants on these cards.
+- **Black Diamond arena background** (she'll send it). Then add `'BlackDiamond': 'assets/collectibles/black-diamond/arena-bg.jpg'` to `ARENA_BACKGROUNDS` in index.html. Also backs and card numbers for MacKinnon, Hagens Gemography and Sýkora (fronts only so far), and any more production chips (she gave: Gemography = Silver Spectrum FX).
 - **Updated résumé PDF.** Then add a résumé link in the nav and About, and possibly the timeline (About layout "A").
 - **Role, year, tools and client** for the 8 Branding/Motion showcase projects.
 - **Her university GIF project**, to add to Motion. More motion work is coming later.
@@ -88,6 +88,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 Add one line per session: the date and what changed.
 
 - 2026-12-17 (test branch): New BLACK DIAMOND tab in the card vault (last tab), 9 cards from 2026-27 Black Diamond: McDavid Gemography Auto, Matthews/Knies/Nylander Triple Relics, Hughes Dual Relics, Hutson Debut Relics Auto, Aho Relics Premium, MacKinnon Relics (front only, no card number), Schaefer Diamond Might, Hagens Diamond Facet, Hutson Rookie Diamond Cutters. Chips only from what's printed on the cards. No arena background yet.
+- 2026-12-18 (test branch): Added Hagens Gemography Auto and Sýkora Rookie Diamond Cutters (fronts only, no card numbers). Both Gemography cards get the Silver Spectrum FX chip (her info). Slab tool now searches coarse-then-fine (9 min to under 1 min). More Black Diamond updates coming before go live.
 
 - 2026-12-15 (evening, live): Campus Map description set in her words. About koi fade at the section's top/bottom edges and turn back before them (option `fade`, `walls`), so no straight cut line above the brush. Header koi: the brush's fish layer reaches 3px back over the header edge, filled with solid ink (option `seam`), to stop a hairline across fish in Safari. Cover previews now fill their boxes (they were set to 'cover' but styled as 'contain') with a 5% zoom; KnowledgeCity cover shows the sheet title.
 

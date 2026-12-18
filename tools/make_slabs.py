@@ -25,15 +25,18 @@ def rgb(p): return np.asarray(Image.open(p).convert('RGB')).astype(np.float32)
 
 def find_window(S, C):
     """Locate where card image C sits inside slab S (x, y, w, h)."""
-    best = None
     S3 = S[..., :3]
-    for w in range(560, 1300, 2):
-        h = round(C.shape[0] * w / C.shape[1])
-        if h >= S.shape[0] - 20 or w >= S.shape[1] - 20: continue
-        t = cv2.resize(C, (w, h), interpolation=cv2.INTER_AREA)
-        r = cv2.matchTemplate(S3, t, cv2.TM_CCOEFF_NORMED); _, mv, _, ml = cv2.minMaxLoc(r)
-        if best is None or mv > best[0]: best = (mv, ml[0], ml[1], w, h)
-    return best
+    def search(widths):
+        best = None
+        for w in widths:
+            h = round(C.shape[0] * w / C.shape[1])
+            if h >= S.shape[0] - 20 or w >= S.shape[1] - 20: continue
+            t = cv2.resize(C, (w, h), interpolation=cv2.INTER_AREA)
+            r = cv2.matchTemplate(S3, t, cv2.TM_CCOEFF_NORMED); _, mv, _, ml = cv2.minMaxLoc(r)
+            if best is None or mv > best[0]: best = (mv, ml[0], ml[1], w, h)
+        return best
+    coarse = search(range(560, 1300, 16))                       # rough size first,
+    return search(range(coarse[3] - 16, coarse[3] + 17))         # then to the pixel
 
 
 class Template:
