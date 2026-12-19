@@ -31,6 +31,8 @@ Read this whole file before making any change to the site. Naomi is the owner an
   - Brand and legal limits apply to what she can show or say.
 - **Chinese name 薛雯** (U+859B U+96EF): keep it **white with the holo effect**, never red. Double-check the characters; 薄 is a common wrong match for 薛.
 - **Designs must not be easy to download.** Visitors can pinch-zoom images but can't right-click save or drag them. Keep that protection on any new image.
+- **Light only:** the site declares `color-scheme: light only` (meta tag and `:root`) so Safari's Adaptive Dark Mode and similar features don't recolour it. Keep it on every page.
+- Posters are called **displays / showpieces / commemorative pieces** in visible text. The section is **Brand Displays & Campaigns** (its id stays `campaigns`; analytics names unchanged).
 - Don't redesign from scratch. Keep the current look: ink and paper colours, red dot accent (`--red` #d8463a), holo titles, brush strokes, koi.
 - No new paid services or dependencies. No extra tracking beyond Umami.
 - Don't invent project details or present personal or concept work as client work. Personal and concept pieces stay labelled as such.
@@ -88,6 +90,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 Add one line per session: the date and what changed.
 
 - 2026-12-17 (test branch): New BLACK DIAMOND tab in the card vault (last tab), 9 cards from 2026-27 Black Diamond: McDavid Gemography Auto, Matthews/Knies/Nylander Triple Relics, Hughes Dual Relics, Hutson Debut Relics Auto, Aho Relics Premium, MacKinnon Relics (front only, no card number), Schaefer Diamond Might, Hagens Diamond Facet, Hutson Rookie Diamond Cutters. Chips only from what's printed on the cards. No arena background yet.
+- 2026-12-19 (test branch): Campaigns renamed Brand Displays & Campaigns everywhere (nav, rail, specialties, heading, meta descriptions); her one-line intro; subheading now 'Hard-Signed Displays and Showpieces'; hero line 'Licensed product and premium print designer: collectibles · brand displays · motion'; 'poster' wording replaced in visible text and About. Specs strip under each piece (Format · Size · Materials · License, empty ones hidden), with Size/Materials pre-filled from the old dimensions field on 44 pieces. Added color-scheme light only to stop Safari Adaptive Dark Mode.
 - 2026-12-18 (test branch): Added Hagens Gemography Auto and Sýkora Rookie Diamond Cutters (fronts only, no card numbers). Both Gemography cards get the Silver Spectrum FX chip (her info). Slab tool now searches coarse-then-fine (9 min to under 1 min). More Black Diamond updates coming before go live.
 
 - 2026-12-15 (evening, live): Campus Map description set in her words. About koi fade at the section's top/bottom edges and turn back before them (option `fade`, `walls`), so no straight cut line above the brush. Header koi: the brush's fish layer reaches 3px back over the header edge, filled with solid ink (option `seam`), to stop a hairline across fish in Safari. Cover previews now fill their boxes (they were set to 'cover' but styled as 'contain') with a 5% zoom; KnowledgeCity cover shows the sheet title.

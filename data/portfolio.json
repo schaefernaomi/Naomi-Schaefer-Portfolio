@@ -1104,7 +1104,11 @@
       "displayTreatment": "framed",
       "cardStock": "",
       "sport": "Wrestling",
-      "frameColor": "black"
+      "frameColor": "black",
+      "format": "",
+      "size": "",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "will-ospreay-the-show",
@@ -1131,7 +1135,11 @@
       "displayTreatment": "framed",
       "cardStock": "",
       "sport": "Wrestling",
-      "frameColor": "black"
+      "frameColor": "black",
+      "format": "",
+      "size": "46x20",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "collin-morikawa-team-usa",
@@ -1157,7 +1165,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Golf"
+      "sport": "Golf",
+      "format": "",
+      "size": "16x20",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "wyndham-clark-the-champion",
@@ -1183,7 +1195,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Golf"
+      "sport": "Golf",
+      "format": "",
+      "size": "",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "tiger-woods-jupiter-links",
@@ -1213,7 +1229,11 @@
       "model3d": {
         "type": "curve-display",
         "print": "assets/campaigns/golf/tiger-woods-jupiter-links-curve-print.webp"
-      }
+      },
+      "format": "",
+      "size": "10x8",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "gabby-douglas-3x-gold-medal",
@@ -1239,7 +1259,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Gymnastics"
+      "sport": "Gymnastics",
+      "format": "",
+      "size": "20x24",
+      "materials": "Metallic Paper",
+      "license": ""
     },
     {
       "id": "gabby-douglas-art-of-the-balance-beam",
@@ -1265,7 +1289,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Gymnastics"
+      "sport": "Gymnastics",
+      "format": "",
+      "size": "",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "gabby-douglas-the-show",
@@ -1292,7 +1320,11 @@
       "displayTreatment": "framed",
       "cardStock": "",
       "sport": "Gymnastics",
-      "frameColor": "black"
+      "frameColor": "black",
+      "format": "",
+      "size": "46x20",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "tyler-reddick-daytona-500-champion",
@@ -1318,7 +1350,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "NASCAR"
+      "sport": "NASCAR",
+      "format": "",
+      "size": "",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "tyler-reddick-the-show",
@@ -1345,7 +1381,11 @@
       "displayTreatment": "framed",
       "cardStock": "",
       "sport": "NASCAR",
-      "frameColor": "black"
+      "frameColor": "black",
+      "format": "",
+      "size": "",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "corey-heim-anduril-250",
@@ -1371,7 +1411,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "NASCAR"
+      "sport": "NASCAR",
+      "format": "",
+      "size": "8x10",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "bubba-wallace-the-show",
@@ -1398,7 +1442,11 @@
       "displayTreatment": "framed",
       "cardStock": "",
       "sport": "NASCAR",
-      "frameColor": "black"
+      "frameColor": "black",
+      "format": "",
+      "size": "",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "taylor-heise-minnesota",
@@ -1424,7 +1472,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "PWHL"
+      "sport": "PWHL",
+      "format": "",
+      "size": "16x20",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "taylor-heise-2024-playoff-mvp",
@@ -1450,7 +1502,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "PWHL"
+      "sport": "PWHL",
+      "format": "",
+      "size": "24x16",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "taylor-fox-heise-back-2-back",
@@ -1476,7 +1532,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "PWHL"
+      "sport": "PWHL",
+      "format": "",
+      "size": "20x16",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "alex-morgan-trinity-rodman",
@@ -1502,7 +1562,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Soccer"
+      "sport": "Soccer",
+      "format": "",
+      "size": "20x24",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "alex-morgan-2x-champ",
@@ -1528,7 +1592,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Soccer"
+      "sport": "Soccer",
+      "format": "",
+      "size": "",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "trinity-rodman-gold",
@@ -1554,7 +1622,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Soccer"
+      "sport": "Soccer",
+      "format": "",
+      "size": "20x16",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "andre-agassi",
@@ -1580,7 +1652,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Tennis"
+      "sport": "Tennis",
+      "format": "",
+      "size": "20x24",
+      "materials": "Metallic Paper",
+      "license": ""
     },
     {
       "id": "chris-evert-3x-wimbledon-champion",
@@ -1606,7 +1682,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Tennis"
+      "sport": "Tennis",
+      "format": "",
+      "size": "20x16",
+      "materials": "Watercolor Paper",
+      "license": ""
     },
     {
       "id": "iga-swiatek",
@@ -1632,7 +1712,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Tennis"
+      "sport": "Tennis",
+      "format": "",
+      "size": "16x20",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "steffi-graf-6x-roland-garros-champion",
@@ -1658,7 +1742,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Tennis"
+      "sport": "Tennis",
+      "format": "",
+      "size": "20x24",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "sampras-vs-agassi",
@@ -1684,7 +1772,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Tennis"
+      "sport": "Tennis",
+      "format": "",
+      "size": "20x30",
+      "materials": "Watercolor Paper",
+      "license": ""
     },
     {
       "id": "andy-roddick",
@@ -1710,7 +1802,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Tennis"
+      "sport": "Tennis",
+      "format": "",
+      "size": "20x24",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "sampras-agassi-early-years",
@@ -1736,7 +1832,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Tennis"
+      "sport": "Tennis",
+      "format": "",
+      "size": "20x24",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "agassi-profile",
@@ -1762,7 +1862,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Tennis"
+      "sport": "Tennis",
+      "format": "",
+      "size": "20x24",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "iga-swiatek-game-set-match",
@@ -1788,7 +1892,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Tennis"
+      "sport": "Tennis",
+      "format": "",
+      "size": "",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "charlie-coyle-local-talent",
@@ -1814,7 +1922,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Hockey"
+      "sport": "Hockey",
+      "format": "",
+      "size": "16x20",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "cole-eiserman-for-gold",
@@ -1840,7 +1952,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Hockey"
+      "sport": "Hockey",
+      "format": "",
+      "size": "8x10",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "cole-eiserman",
@@ -1866,7 +1982,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Hockey"
+      "sport": "Hockey",
+      "format": "",
+      "size": "",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "connor-mcdavid-international-icon",
@@ -1892,7 +2012,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Hockey"
+      "sport": "Hockey",
+      "format": "",
+      "size": "20x24",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "ethan-belchetz-shining-in-windsor",
@@ -1918,7 +2042,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Hockey"
+      "sport": "Hockey",
+      "format": "",
+      "size": "11x14",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "hagens-eiserman-on-a-dime",
@@ -1944,7 +2072,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Hockey"
+      "sport": "Hockey",
+      "format": "",
+      "size": "",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "james-hagens-2025-draft-day",
@@ -1970,7 +2102,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Hockey"
+      "sport": "Hockey",
+      "format": "",
+      "size": "16x20",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "matthew-schaefer-nhl-debut",
@@ -1996,7 +2132,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Hockey"
+      "sport": "Hockey",
+      "format": "",
+      "size": "8x10",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "matthew-schaefer-record-setting-start",
@@ -2022,7 +2162,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Hockey"
+      "sport": "Hockey",
+      "format": "",
+      "size": "16x20",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "matthew-schaefer-1st-overall-pick",
@@ -2048,7 +2192,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Hockey"
+      "sport": "Hockey",
+      "format": "",
+      "size": "16x20",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "michael-misa-1st-round-draft-pick",
@@ -2074,7 +2222,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Hockey"
+      "sport": "Hockey",
+      "format": "",
+      "size": "16x20",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "sebastian-aho-hyva-hurrikaanit",
@@ -2100,7 +2252,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Hockey"
+      "sport": "Hockey",
+      "format": "",
+      "size": "20x16",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "sebastian-aho-glory-on-ice",
@@ -2126,7 +2282,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Hockey"
+      "sport": "Hockey",
+      "format": "",
+      "size": "20x24",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "commanding-presence",
@@ -2152,7 +2312,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Hockey"
+      "sport": "Hockey",
+      "format": "",
+      "size": "26x12",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "connor-bedard-breaking-the-ice-53331940",
@@ -2412,7 +2576,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Basketball"
+      "sport": "Basketball",
+      "format": "",
+      "size": "10x8",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "david-robinson-the-ultimate-prize",
@@ -2438,7 +2606,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Basketball"
+      "sport": "Basketball",
+      "format": "",
+      "size": "20x24",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "jalen-johnson-dual-threat",
@@ -2464,7 +2636,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Basketball"
+      "sport": "Basketball",
+      "format": "",
+      "size": "16x20",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "juwan-howard-white-hot",
@@ -2490,7 +2666,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Basketball"
+      "sport": "Basketball",
+      "format": "",
+      "size": "20x24",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "easton-cowan-nhl-debut",
@@ -2516,7 +2696,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Hockey"
+      "sport": "Hockey",
+      "format": "",
+      "size": "11x14",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "showcase-bolar",
@@ -4789,7 +4973,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Golf"
+      "sport": "Golf",
+      "format": "",
+      "size": "16x20",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "hideki-matsuyama-2021-major-champion-red",
@@ -4815,7 +5003,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Golf"
+      "sport": "Golf",
+      "format": "",
+      "size": "16x20",
+      "materials": "Watercolor Paper",
+      "license": ""
     },
     {
       "id": "franz-wagner",
@@ -4841,7 +5033,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Basketball"
+      "sport": "Basketball",
+      "format": "",
+      "size": "20x16",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "franz-wagner-gold",
@@ -4867,7 +5063,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Basketball"
+      "sport": "Basketball",
+      "format": "",
+      "size": "20x16",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "moses-moody-first-round-prize",
@@ -4893,7 +5093,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Basketball"
+      "sport": "Basketball",
+      "format": "",
+      "size": "16x20",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "michael-misa-nhl-debut",
@@ -4919,7 +5123,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Hockey"
+      "sport": "Hockey",
+      "format": "",
+      "size": "14x11",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "matthew-schaefer-new-york-introduction",
@@ -4945,7 +5153,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Hockey"
+      "sport": "Hockey",
+      "format": "",
+      "size": "8x10",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "sebastian-aho-hartford-greens",
@@ -4971,7 +5183,11 @@
       ],
       "displayTreatment": "standard",
       "cardStock": "",
-      "sport": "Hockey"
+      "sport": "Hockey",
+      "format": "",
+      "size": "24x16",
+      "materials": "",
+      "license": ""
     },
     {
       "id": "ud-mvp-macklin-celebrini-the-slot-gold",

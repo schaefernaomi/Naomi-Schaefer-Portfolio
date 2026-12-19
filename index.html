@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Naomi Schaefer — Design Portfolio</title>
-<meta name="description" content="Naomi Schaefer is a graphic designer working across visual design, motion, and collectibles — including work for sports, entertainment, digital media, and collectible products.">
+<meta name="description" content="Naomi Schaefer is a licensed product and premium print designer creating collectibles, brand displays and campaigns, and motion for sports and entertainment.">
 <link rel="canonical" href="https://naomischaefer.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Naomi Schaefer — Design Portfolio">
-<meta property="og:description" content="Graphic design, motion, and collectibles portfolio — sports, entertainment, digital media, and collectible products.">
+<meta property="og:description" content="Licensed product and premium print design: collectibles, brand displays and campaigns, and motion for sports and entertainment.">
 <meta property="og:url" content="https://naomischaefer.com/">
 <meta property="og:site_name" content="Naomi Schaefer">
 <meta property="og:image" content="https://naomischaefer.com/assets/share-card.jpg">
@@ -17,7 +18,7 @@
 <meta property="og:image:alt" content="Naomi Schaefer, graphic designer: NS logo beside two graded trading card slabs">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Naomi Schaefer — Design Portfolio">
-<meta name="twitter:description" content="Graphic design, motion, and collectibles portfolio — sports, entertainment, digital media, and collectible products.">
+<meta name="twitter:description" content="Licensed product and premium print design: collectibles, brand displays and campaigns, and motion for sports and entertainment.">
 <meta name="twitter:image" content="https://naomischaefer.com/assets/share-card.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -30,6 +31,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500&text=%26&display=swap" rel="stylesheet"><!-- a plain & for phones without Georgia -->
 <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E8%96%9B%E9%9B%AF&display=swap" rel="stylesheet">
 <style>
+  /* this site has its own fixed palette: ask browsers not to auto-darken it (Safari Adaptive Dark Mode) */
+  :root{ color-scheme: light only; }
+
   :root{
     --ink:#0b0b0c; --ink-soft:#3a3a3c; --paper:#f7f6f4; --grey:#707070;
     --line-dark:rgba(0,0,0,.14); --line-light:rgba(255,255,255,.16);
@@ -241,6 +245,7 @@
   .hero-focus{ position:relative; z-index:2; margin:16px 0 0; font-size:11px; letter-spacing:.14em; color:var(--ink-soft);
     display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 12px; }
   .hero-focus span{ white-space:nowrap; }
+  .hero-focus .hf-lead{ white-space:normal; }
   .hero-focus i{ font-style:normal; color:var(--red); }
   .hero-statement{ position:relative; z-index:2; margin:10px 0 0; max-width:480px; font-size:14.5px; line-height:1.6; color:var(--grey); }
   .hero-focus, .hero-statement{ opacity:0; transform:translateY(14px); transition:all 1s var(--ease) .3s; }
@@ -1324,6 +1329,10 @@
   .ga-ghost{ position:absolute; pointer-events:none; z-index:1; }
   #galleryArt{ z-index:2; }   /* incoming poster passes over the outgoing one */
   /* iPhone Safari: give the moving pieces their own layers up front, so the first frame of a slide isn't painted blank */
+  .poster-specs{ display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; gap:4px 10px; margin-top:10px; font-size:11px; letter-spacing:.06em; color:rgba(247,246,244,.72); }
+  .poster-specs[hidden]{ display:none; }
+  .poster-specs em{ font-style:normal; text-transform:uppercase; letter-spacing:.12em; font-size:9.5px; color:rgba(247,246,244,.5); margin-right:6px; }
+  .poster-specs i{ font-style:normal; color:var(--red); }
   #campaigns.ga-on #galleryArt, #campaigns.ga-on .poster-side, .ga-ghost{ will-change:transform, opacity; -webkit-backface-visibility:hidden; backface-visibility:hidden; }
   @media (max-width:700px){
     /* phones: no blur filter on the side previews (Safari blanks filtered 3D layers for a frame when they change);
@@ -1812,7 +1821,7 @@
       <span role="link" tabindex="0" data-scroll-to="work">Work</span>
       <div class="nav-dropdown">
         <span role="link" tabindex="0" data-scroll-to="work">Collections</span>
-        <span role="link" tabindex="0" data-scroll-to="campaigns">Campaigns</span>
+        <span role="link" tabindex="0" data-scroll-to="campaigns">Brand Displays &amp; Campaigns</span>
         <span role="link" tabindex="0" data-scroll-to="branding">Branding &amp; Illustration</span>
         <span role="link" tabindex="0" data-scroll-to="motion">Motion &amp; 3D</span>
       </div>
@@ -1827,7 +1836,7 @@
   <a data-rail="hero" tabindex="0" role="link" aria-label="Top"><span>Top</span></a>
   <a data-rail="specialties" tabindex="0" role="link" aria-label="Specialties"><span>Specialties</span></a>
   <a data-rail="work" tabindex="0" role="link" aria-label="Collectibles"><span>Collectibles</span></a>
-  <a data-rail="campaigns" tabindex="0" role="link" aria-label="Campaigns"><span>Campaigns</span></a>
+  <a data-rail="campaigns" tabindex="0" role="link" aria-label="Brand Displays and Campaigns"><span>Brand Displays &amp; Campaigns</span></a>
   <a data-rail="branding" tabindex="0" role="link" aria-label="Branding and illustration"><span>Branding &amp; Illustration</span></a>
   <a data-rail="motion" tabindex="0" role="link" aria-label="Motion and 3D"><span>Motion &amp; 3D</span></a>
   <a data-rail="about" tabindex="0" role="link" aria-label="About"><span>About</span></a>
@@ -1854,7 +1863,7 @@
     </span>
   </h1>
   <p class="hero-sub"><span class="hero-sub-word"><span class="cn-base">Graphic Designer</span><span class="cn-holo" aria-hidden="true">Graphic Designer</span></span></p>
-  <p class="hero-focus mono"><span>Sports &amp; Entertainment</span><i aria-hidden="true">·</i><span>Campaigns</span><i aria-hidden="true">·</i><span>Motion</span></p>
+  <p class="hero-focus mono"><span class="hf-lead">Licensed product and premium print designer:</span> <span>collectibles</span><i aria-hidden="true">·</i><span>brand displays</span><i aria-hidden="true">·</i><span>motion</span></p>
   <div class="hero-hint mono"><span class="dot"></span>Scroll</div>
   <div class="hero-peek"><span class="chev"></span></div>
 </section>
@@ -1865,17 +1874,17 @@
     <div class="specialties-head"><h2 class="mono" id="specialtiesLabel">Specialties</h2></div>
     <ul class="sp-grid" role="list">
       <li class="sp-col">
-        <a class="sp-link" data-scroll-to="work" role="link" tabindex="0" aria-label="Collectibles: jump to trading cards, posters, and print">
+        <a class="sp-link" data-scroll-to="work" role="link" tabindex="0" aria-label="Collectibles: jump to trading cards, displays, and print">
           <div class="sp-top"><span class="sp-icon"><span class="spf spf-card" aria-hidden="true"><span class="spf-shadow"></span><span class="spf-bob"><span class="spf-p3"><span class="spf-d3"><i class="spf-edge" style="transform:translateZ(-3.15px)"></i><i class="spf-edge" style="transform:translateZ(-2.45px)"></i><i class="spf-edge" style="transform:translateZ(-1.75px)"></i><i class="spf-edge" style="transform:translateZ(-1.05px)"></i><i class="spf-edge" style="transform:translateZ(-0.35px)"></i><i class="spf-edge" style="transform:translateZ(0.35px)"></i><i class="spf-edge" style="transform:translateZ(1.05px)"></i><i class="spf-edge" style="transform:translateZ(1.75px)"></i><i class="spf-edge" style="transform:translateZ(2.45px)"></i><i class="spf-edge" style="transform:translateZ(3.15px)"></i><img class="spf-face" src="assets/specialties/nf6-front.webp" alt="" width="146" height="222" decoding="async" style="transform:translateZ(3.6px)"><img class="spf-face" src="assets/specialties/nf6-back.webp" alt="" width="146" height="222" decoding="async" style="transform:rotateY(180deg) translateZ(3.6px)"></span></span></span></span></span><span class="sp-go" aria-hidden="true">&rarr;</span></div>
           <h3 class="sp-title">Collectibles</h3>
-          <p class="sp-desc">Trading cards, posters, and print.</p>
+          <p class="sp-desc">Trading cards, displays, and print.</p>
         </a>
       </li>
       <li class="sp-col">
-        <a class="sp-link" data-scroll-to="campaigns" role="link" tabindex="0" aria-label="Campaigns and Promotional Design: jump to promotional graphics and key art">
+        <a class="sp-link" data-scroll-to="campaigns" role="link" tabindex="0" aria-label="Brand Displays and Campaigns: jump to large-format displays and campaign pieces">
           <div class="sp-top"><span class="sp-icon"><span class="spf spf-post" aria-hidden="true"><span class="spf-shadow"></span><span class="spf-bob"><span class="spf-p3"><span class="spf-d3"><i class="spf-pedge" style="transform:translateZ(-3.00px)"></i><i class="spf-pedge" style="transform:translateZ(-2.00px)"></i><i class="spf-pedge" style="transform:translateZ(-1.00px)"></i><i class="spf-pedge" style="transform:translateZ(0.00px)"></i><i class="spf-pedge" style="transform:translateZ(1.00px)"></i><i class="spf-pedge" style="transform:translateZ(2.00px)"></i><i class="spf-pedge" style="transform:translateZ(3.00px)"></i><span class="spf-frame"><span class="spf-mat"><img src="assets/specialties/space-jam.jpg" alt="" width="172" height="138" decoding="async"><b class="spf-glare"></b></span></span><i class="spf-back"></i></span></span></span></span></span><span class="sp-go" aria-hidden="true">&rarr;</span></div>
-          <h3 class="sp-title">Campaigns <span class="amp">&amp;</span> Promotional Design</h3>
-          <p class="sp-desc">Promotional graphics and key art.</p>
+          <h3 class="sp-title">Brand Displays <span class="amp">&amp;</span> Campaigns</h3>
+          <p class="sp-desc">Large-format displays and campaign pieces.</p>
         </a>
       </li>
       <li class="sp-col">
@@ -1980,31 +1989,31 @@
 
 <section class="chapter dark" id="campaigns">
   <div class="chapter-head">
-    <div><h2 class="chapter-title holo-title"><span class="ct-base">Campaigns</span><span class="ct-holo" aria-hidden="true">Campaigns</span><span class="ct-sheen" aria-hidden="true">Campaigns</span></h2></div>
-    <h3 class="chapter-sub">Hard-Signed Collectible Posters</h3>
-    <p class="chapter-desc sub-desc">Promotional artwork and collectible designs featuring athlete-authenticated signatures.</p>
+    <div><h2 class="chapter-title holo-title"><span class="ct-base">Brand Displays &amp; Campaigns</span><span class="ct-holo" aria-hidden="true">Brand Displays &amp; Campaigns</span><span class="ct-sheen" aria-hidden="true">Brand Displays &amp; Campaigns</span></h2></div>
+    <h3 class="chapter-sub">Hard-Signed Displays and Showpieces</h3>
+    <p class="chapter-desc sub-desc">Large-format displays, framed showpieces and campaign pieces for leagues, licensors and athletes, taken from concept through approval to production.</p>
   </div>
 
   <div class="vault-tabs" id="galleryTabs" role="tablist"></div>
 
   <div class="gallery-stage" id="galleryStage">
-    <button class="vault-arrow" id="galleryPrev" aria-label="Previous poster">
+    <button class="vault-arrow" id="galleryPrev" aria-label="Previous piece">
       <svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
 
     <div class="gallery-body">
       <div class="gallery-frame" id="galleryFrame">
-        <div class="poster-art" id="galleryArt"><div class="art-slot"><p class="slot-note mono">Poster artwork — Upper Deck All-Star Weekend key art</p></div></div>
+        <div class="poster-art" id="galleryArt"><div class="art-slot"><p class="slot-note mono">Display artwork — Upper Deck All-Star Weekend key art</p></div></div>
         <div class="poster-sheen"></div>
       </div>
     </div>
 
-    <button class="vault-arrow" id="galleryNext" aria-label="Next poster">
+    <button class="vault-arrow" id="galleryNext" aria-label="Next piece">
       <svg viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
   </div>
   <div class="gallery-info">
-    <div class="poster-caption"><div class="t" id="galleryTitle">Upper Deck All-Star Weekend</div><div class="m mono" id="galleryMeta">Campaign — Key Art &amp; Promotional Poster</div></div>
+    <div class="poster-caption"><div class="t" id="galleryTitle">Upper Deck All-Star Weekend</div><div class="m mono" id="galleryMeta">Campaign — Key Art &amp; Promotional Display</div><div class="poster-specs mono" id="gallerySpecs" hidden></div></div>
     <div class="gallery-counter-row">
       <div class="gallery-counter mono" id="galleryCounter">01 / 01</div>
       <!-- Slideshow controls: shown only while the posters cycle on their own; gone once the viewer takes over -->
@@ -2053,7 +2062,7 @@
       <div class="about-portrait"><div class="art-slot"><img src="assets/about/naomi-portrait.jpg" alt="Naomi Schaefer" width="600" height="800" loading="lazy" decoding="async"></div></div>
     </div>
     <div class="about-text">
-        <p>I'm Naomi Schaefer, a graphic designer with 7+ years of experience making work people want to keep: officially licensed trading cards, hard-signed collectible posters, brand identities, and motion.</p>
+        <p>I'm Naomi Schaefer, a graphic designer with 7+ years of experience making work people want to keep: officially licensed trading cards, hard-signed commemorative pieces, brand identities, and motion.</p>
         <p>Today I design at Upper Deck, creating cards and collectibles for sports and entertainment properties. Before that, at KnowledgeCity, I grew from designer to leading a creative team, shaping the illustration, motion and storyboards behind online courses.</p>
         <p>Born and raised in Taiwan and based in Southern California, I bring a cross-cultural perspective to everything I make.</p>
       </div>
@@ -3864,10 +3873,12 @@
       .sort((a, b) => (a.order || 0) - (b.order || 0))
       .map(p => {
         const img = p.images && p.images[0];
-        const metaParts = [p.client, p.dimensions].filter(Boolean);
+        const metaParts = [p.client].filter(Boolean);
         return {
           title: p.title,
           meta: metaParts.join(' — '),
+          // specs strip under the caption: Format · Size · Materials · License (empty ones are skipped)
+          specs: [['Format', p.format], ['Size', p.size], ['Materials', p.materials], ['License', p.license]].filter(x => x[1]),
           collection: p.collection || '',
           treatment: p.displayTreatment || 'standard',
           frameColor: p.frameColor || '',
@@ -3997,7 +4008,7 @@
         const im = '<img src="' + esc(p.imgSrc) + '" alt="' + esc(p.title) + '" decoding="async" draggable="false">';
         content = framed ? '<div class="gc-frame' + (p.frameColor === 'black' ? ' frame-black' : '') + '"><div class="gc-mat">' + im + '</div><div class="poster-glass"></div></div>' : im;
       } else {
-        content = '<div class="art-slot placeholder-fallback"><p class="slot-note mono">' + (p.note || 'Poster artwork') + '</p></div>';
+        content = '<div class="art-slot placeholder-fallback"><p class="slot-note mono">' + (p.note || 'Display artwork') + '</p></div>';
       }
       el.innerHTML = '<div class="gc-in">' + content + '<div class="gc-sheen"></div></div><div class="gc-veil"></div>';
       c.inner = el.firstChild;
@@ -4063,7 +4074,7 @@
         c.el.style.transform = st.t; c.el.style.opacity = st.o; c.el.style.zIndex = st.z;
         c.el.style.setProperty('--veil', st.v); c.el.dataset.slot = d;
         c.el.classList.toggle('is-centre', !d); c.el.setAttribute('aria-hidden', Math.abs(d) > 1 ? 'true' : 'false');
-        if (d) { c.el.setAttribute('role', 'button'); c.el.tabIndex = Math.abs(d) > 1 ? -1 : 0; c.el.setAttribute('aria-label', (d < 0 ? 'Previous poster: ' : 'Next poster: ') + posters[k].title); }
+        if (d) { c.el.setAttribute('role', 'button'); c.el.tabIndex = Math.abs(d) > 1 ? -1 : 0; c.el.setAttribute('aria-label', (d < 0 ? 'Previous piece: ' : 'Next piece: ') + posters[k].title); }
         else { c.el.removeAttribute('role'); c.el.removeAttribute('tabindex'); c.el.removeAttribute('aria-label'); }
         if (!animate || reduceMQ.matches) { void c.el.offsetWidth; c.el.style.transition = ''; }
       });
@@ -4088,6 +4099,9 @@
       const p = posters[pi], multi = posters.length > 1;
       const set = () => {
         titleEl.textContent = p.title; metaEl.innerHTML = p.meta;
+        const specEl = document.getElementById('gallerySpecs');
+        if (specEl) { const sp = p.specs || []; specEl.hidden = !sp.length;
+          specEl.innerHTML = sp.map(x => '<span><em>' + x[0] + '</em>' + String(x[1]).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]) + '</span>').join('<i aria-hidden="true">·</i>'); }
         counterEl.style.display = multi ? '' : 'none';
         counterEl.textContent = String(pi + 1).padStart(2, '0') + ' / ' + String(posters.length).padStart(2, '0');
       };
