@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Naomi Schaefer — Design Portfolio</title>
+<title>Naomi Schaefer — Licensed Product &amp; Print Designer</title>
 <meta name="description" content="Naomi Schaefer is a licensed product and premium print designer creating collectibles, brand displays and campaigns, and motion for sports and entertainment.">
 <link rel="canonical" href="https://naomischaefer.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Naomi Schaefer — Design Portfolio">
+<meta property="og:title" content="Naomi Schaefer — Licensed Product &amp; Print Designer">
 <meta property="og:description" content="Licensed product and premium print design: collectibles, brand displays and campaigns, and motion for sports and entertainment.">
 <meta property="og:url" content="https://naomischaefer.com/">
 <meta property="og:site_name" content="Naomi Schaefer">
@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Naomi Schaefer, graphic designer: NS logo beside two graded trading card slabs">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Naomi Schaefer — Design Portfolio">
+<meta name="twitter:title" content="Naomi Schaefer — Licensed Product &amp; Print Designer">
 <meta name="twitter:description" content="Licensed product and premium print design: collectibles, brand displays and campaigns, and motion for sports and entertainment.">
 <meta name="twitter:image" content="https://naomischaefer.com/assets/share-card.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -246,6 +246,7 @@
     display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 12px; }
   .hero-focus span{ white-space:nowrap; }
   .hero-focus .hf-lead{ white-space:normal; }
+  .hero-focus .hf-break{ flex-basis:100%; height:0; }
   .hero-focus i{ font-style:normal; color:var(--red); }
   .hero-statement{ position:relative; z-index:2; margin:10px 0 0; max-width:480px; font-size:14.5px; line-height:1.6; color:var(--grey); }
   .hero-focus, .hero-statement{ opacity:0; transform:translateY(14px); transition:all 1s var(--ease) .3s; }
@@ -1324,14 +1325,14 @@
   /* while cycling, the title keeps a two-line slot so one- vs two-line titles don't nudge the page */
   @media (max-width:700px){
     #campaigns.ga-on .poster-caption .t{ min-height:2.6em; display:flex; align-items:center; justify-content:center; }
-    #campaigns.ga-on .poster-caption .m{ min-height:2.4em; display:flex; align-items:flex-start; justify-content:center; }
+    #campaigns.ga-on .poster-caption .m:not(:empty){ min-height:2.4em; display:flex; align-items:flex-start; justify-content:center; }
   }
   .ga-ghost{ position:absolute; pointer-events:none; z-index:1; }
   #galleryArt{ z-index:2; }   /* incoming poster passes over the outgoing one */
   /* iPhone Safari: give the moving pieces their own layers up front, so the first frame of a slide isn't painted blank */
-  .poster-specs{ display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; gap:4px 10px; margin-top:10px; font-size:11px; letter-spacing:.06em; color:rgba(247,246,244,.72); }
+  .poster-specs{ display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; gap:4px 10px; margin-top:9px; font-family:'Inter',system-ui,-apple-system,sans-serif; font-size:13px; letter-spacing:.01em; text-transform:none; color:rgba(247,246,244,.86); }
   .poster-specs[hidden]{ display:none; }
-  .poster-specs em{ font-style:normal; text-transform:uppercase; letter-spacing:.12em; font-size:9.5px; color:rgba(247,246,244,.5); margin-right:6px; }
+  .poster-specs em{ font-style:normal; color:rgba(247,246,244,.5); margin-right:5px; }
   .poster-specs i{ font-style:normal; color:var(--red); }
   #campaigns.ga-on #galleryArt, #campaigns.ga-on .poster-side, .ga-ghost{ will-change:transform, opacity; -webkit-backface-visibility:hidden; backface-visibility:hidden; }
   @media (max-width:700px){
@@ -1342,7 +1343,8 @@
   }
   .poster-caption .t{ font-family:'AmpFix','Source Serif 4','Fraunces',serif; font-size:19px; font-weight:500; }
   /* Size line and counter: white and a step up so they read easily, still clearly smaller than the 19px title */
-  .poster-caption .m{ font-size:13px; letter-spacing:.04em; color:#fff; opacity:.92; margin-top:7px; }
+  .poster-caption .m{ font-size:11px; letter-spacing:.08em; color:#fff; opacity:.6; margin-top:6px; }
+  .poster-caption .m:empty{ display:none; }
   .gallery-counter{ text-align:center; margin-top:clamp(6px,1vh,12px); font-family:'IBM Plex Mono',monospace; font-size:12px;
     letter-spacing:.08em; color:#fff; opacity:.8; }
   #galleryViewAllBtn{ margin-top:clamp(14px,2.4vh,26px); }
@@ -1863,7 +1865,7 @@
     </span>
   </h1>
   <p class="hero-sub"><span class="hero-sub-word"><span class="cn-base">Graphic Designer</span><span class="cn-holo" aria-hidden="true">Graphic Designer</span></span></p>
-  <p class="hero-focus mono"><span class="hf-lead">Licensed product and premium print designer:</span> <span>collectibles</span><i aria-hidden="true">·</i><span>brand displays</span><i aria-hidden="true">·</i><span>motion</span></p>
+  <p class="hero-focus mono"><span class="hf-lead">Licensed product and premium print</span><span class="hf-break" aria-hidden="true"></span><span>collectibles</span><i aria-hidden="true">·</i><span>brand displays</span><i aria-hidden="true">·</i><span>motion</span></p>
   <div class="hero-hint mono"><span class="dot"></span>Scroll</div>
   <div class="hero-peek"><span class="chev"></span></div>
 </section>
@@ -2013,7 +2015,7 @@
     </button>
   </div>
   <div class="gallery-info">
-    <div class="poster-caption"><div class="t" id="galleryTitle">Upper Deck All-Star Weekend</div><div class="m mono" id="galleryMeta">Campaign — Key Art &amp; Promotional Display</div><div class="poster-specs mono" id="gallerySpecs" hidden></div></div>
+    <div class="poster-caption"><div class="t" id="galleryTitle">Upper Deck All-Star Weekend</div><div class="m mono" id="galleryMeta">Campaign — Key Art &amp; Promotional Display</div><div class="poster-specs" id="gallerySpecs" hidden></div></div>
     <div class="gallery-counter-row">
       <div class="gallery-counter mono" id="galleryCounter">01 / 01</div>
       <!-- Slideshow controls: shown only while the posters cycle on their own; gone once the viewer takes over -->
@@ -2033,7 +2035,7 @@
 
   <div class="chapter-footnote">
     <p class="footnote-fine">Stay tuned! More projects to come pending official release.</p>
-    <p class="footnote-fine">Released products featuring these designs are available through Upper Deck!</p>
+    <p class="footnote-fine">Released products featuring these designs are available through Upper Deck Authenticated.</p>
   </div>
 </section>
 
@@ -2547,8 +2549,8 @@
       cards.sort((a, b) => (a.orientation === 'landscape' ? 1 : 0) - (b.orientation === 'landscape' ? 1 : 0));
     });
     // Tab order + display names. Anything not listed keeps its data name and goes after these.
-    const COLLECTION_ORDER = ['Parkhurst', 'PWHL', 'UDMVP', 'Ice', 'UD1', 'UD2', 'UDExt', 'UDCent', 'AHL', 'BlackDiamond'];
-    const COLLECTION_LABELS = { 'BlackDiamond': 'BLACK DIAMOND', 'UDMVP': 'UD MVP', 'Ice': 'UD ICE', 'UDExt': 'UD EXTENDED', 'UDCent': 'UD CENTENNIAL', 'AHL': 'UD AHL' };
+    const COLLECTION_ORDER = ['Parkhurst', 'PWHL', 'UDMVP', 'Ice', 'UD1', 'UD2', 'UDExt', 'UDCent', 'AHL'];
+    const COLLECTION_LABELS = { 'UDMVP': 'UD MVP', 'Ice': 'UD ICE', 'UDExt': 'UD EXTENDED', 'UDCent': 'UD CENTENNIAL', 'AHL': 'UD AHL' };
     const labelOf = (n) => COLLECTION_LABELS[n] || n;
     const collections = Object.keys(byCollection).map(name => ({ name, cards: byCollection[name] }))
       .sort((a, b) => {
@@ -3873,7 +3875,7 @@
       .sort((a, b) => (a.order || 0) - (b.order || 0))
       .map(p => {
         const img = p.images && p.images[0];
-        const metaParts = [p.client].filter(Boolean);
+        const metaParts = [p.client].filter(c => c && c !== 'Upper Deck Authenticated');
         return {
           title: p.title,
           meta: metaParts.join(' — '),
