@@ -1022,10 +1022,6 @@
   .vc-chips{ display:flex; flex-wrap:wrap; justify-content:center; gap:5px; }
   .vc-chips:empty{ display:none; }
   /* Set · Role · Designs, under the chips (same look as the specs line under the displays) */
-  .vc-meta{ display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; gap:3px 10px; font-family:'Inter',system-ui,-apple-system,sans-serif; font-size:12px; color:rgba(247,246,244,.86); }
-  .vc-meta[hidden]{ display:none; }
-  .vc-meta em{ font-style:normal; color:rgba(247,246,244,.5); margin-right:5px; }
-  .vc-meta i{ font-style:normal; color:var(--red); }
   .vc-chip{ font-family:'Inter',sans-serif; font-size:10.5px; line-height:1.2; letter-spacing:0; text-transform:none; padding:4px 10px; border-radius:999px;
     border:1px solid rgba(255,255,255,.26); color:rgba(255,255,255,.9); background:rgba(255,255,255,.07); white-space:nowrap; }
   @media (max-width:700px){ .vault-caption{ padding:15px 14px 14px; gap:10px; } }
@@ -1973,7 +1969,7 @@
     <!-- Lenticular cards: a tilt slider. Drag it to turn the card and watch the lens layers swap; it also follows the card's idle sway. -->
     <div class="vault-lent" id="vaultLent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3 12l5 5M16 7l5 5-5 5"/></svg><span class="vl-txt" aria-hidden="true">Tilt</span><input type="range" id="vaultLentRange" min="-100" max="100" step="1" value="20" aria-label="Tilt the lenticular card"><span class="rg"></span><span class="rg r2"></span></div>
 
-    <div class="vault-caption" id="vaultCaption" aria-live="polite"><div><h4 class="vc-name" id="vcName"></h4><div class="vc-set" id="vcSet"></div></div><div class="vc-chips" id="vcChips"></div><div class="vc-meta" id="vcMeta" hidden></div></div>
+    <div class="vault-caption" id="vaultCaption" aria-live="polite"><div><h4 class="vc-name" id="vcName"></h4><div class="vc-set" id="vcSet"></div></div><div class="vc-chips" id="vcChips"></div></div>
 
     <div class="grid-panel" id="vaultGrid"></div>
   </div>
@@ -3036,27 +3032,12 @@
       if (!card.specs && card.stock) { const st = /stock/i.test(card.stock) ? card.stock : card.stock + ' cardstock'; if (!chips.some(c => c.toLowerCase().indexOf(String(card.stock).toLowerCase()) !== -1)) chips.push(st); }
       return { name: card.cardName || words.join(' '), chips: chips };
     }
-    // Set · Role · Designs for the card's set (from data/site.json); only for released sets, only once role or designs is filled in
-    const vcMeta = document.getElementById('vcMeta');
-    function setMeta(name){
-      const m = SETS[name] || {}, role = String(m.role || '').trim(), designs = String(m.designs || '').trim();
-      if (!vcMeta) return;
-      if (m.released !== true || (!role && !designs)) { vcMeta.hidden = true; vcMeta.textContent = ''; return; }
-      const parts = [['Set', String(m.name || '').trim() || labelOf(name)], ['Role', role], ['Designs', designs]].filter(x => x[1]);
-      vcMeta.innerHTML = '';
-      parts.forEach((x, i) => {
-        if (i) { const dot = document.createElement('i'); dot.setAttribute('aria-hidden', 'true'); dot.textContent = '·'; vcMeta.appendChild(dot); }
-        const sp = document.createElement('span'), em = document.createElement('em'); em.textContent = x[0]; sp.appendChild(em); sp.appendChild(document.createTextNode(x[1])); vcMeta.appendChild(sp);
-      });
-      vcMeta.hidden = false;
-    }
     let capTimer;
     function updateCaption(c, card){
       const info = cardInfo(card);
       // the box itself stays put (no blink); only the words soften and change
       const set = () => { vcName.textContent = info.name; vcSet.textContent = labelOf(setOf(c, card)); vcChips.innerHTML = '';
-        info.chips.forEach(t => { const e = document.createElement('span'); e.className = 'vc-chip'; e.textContent = t; vcChips.appendChild(e); });
-        setMeta(setOf(c, card)); };
+        info.chips.forEach(t => { const e = document.createElement('span'); e.className = 'vc-chip'; e.textContent = t; vcChips.appendChild(e); }); };
       clearTimeout(capTimer);
       if (!vcName.textContent || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { set(); return; }
       [vcName.parentElement, vcChips].forEach(el => el.animate([{ opacity: 1 }, { opacity: .12, offset: .45 }, { opacity: 1 }], { duration: 520, easing: 'ease-in-out' }));

@@ -4,7 +4,6 @@
   "stats": [
     { "value": "30+", "label": "trading card sets designed" },
     { "value": "160+", "label": "UDA display designs" },
-    { "value": "", "label": "sports and leagues" },
     { "value": "7+", "label": "years" }
   ],
 
@@ -31,17 +30,17 @@
     ]
   },
 
-  "_setsHowTo": "Card sets, in tab order. Only a set with released: true gets a tab. name, role and designs make the line 'Set · Role · Designs' in the card info box; it shows only when role or designs is filled in.",
+  "_setsHowTo": "Card sets, in tab order. Only a set with released: true gets a tab. label is the name on the tab and in the card info box.",
   "sets": {
-    "BlackDiamond": { "label": "BLACK DIAMOND", "released": true, "name": "", "role": "", "designs": "" },
-    "Parkhurst": { "label": "Parkhurst", "released": true, "name": "", "role": "", "designs": "" },
-    "PWHL": { "label": "PWHL", "released": true, "name": "", "role": "", "designs": "" },
-    "UDMVP": { "label": "UD MVP", "released": true, "name": "", "role": "", "designs": "" },
-    "Ice": { "label": "UD ICE", "released": true, "name": "", "role": "", "designs": "" },
-    "UD1": { "label": "UD1", "released": true, "name": "", "role": "", "designs": "" },
-    "UD2": { "label": "UD2", "released": true, "name": "", "role": "", "designs": "" },
-    "UDExt": { "label": "UD EXTENDED", "released": true, "name": "", "role": "", "designs": "" },
-    "UDCent": { "label": "UD CENTENNIAL", "released": true, "name": "", "role": "", "designs": "" },
-    "AHL": { "label": "UD AHL", "released": true, "name": "", "role": "", "designs": "" }
+    "BlackDiamond": { "label": "BLACK DIAMOND", "released": true },
+    "Parkhurst": { "label": "Parkhurst", "released": true },
+    "PWHL": { "label": "PWHL", "released": true },
+    "UDMVP": { "label": "UD MVP", "released": true },
+    "Ice": { "label": "UD ICE", "released": true },
+    "UD1": { "label": "UD1", "released": true },
+    "UD2": { "label": "UD2", "released": true },
+    "UDExt": { "label": "UD EXTENDED", "released": true },
+    "UDCent": { "label": "UD CENTENNIAL", "released": true },
+    "AHL": { "label": "UD AHL", "released": true }
   }
 }

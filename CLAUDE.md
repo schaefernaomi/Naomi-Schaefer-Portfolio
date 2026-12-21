@@ -35,7 +35,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - **Ampersands must be the plain "&", never a fancy or decorative one.** Naomi dislikes the curly serif ampersand. The `AmpFix` font in the CSS swaps in a plain one wherever a serif font is used. Keep `AmpFix` first in any new serif font stack.
 - **Never show her email address** on the site or in any public file. The contact form (Formspree) is the only way to reach her. No copy-email button.
 - **Trading cards:**
-  - Never name confidential card production technology or processes; keep process talk generic.
+  - Never name confidential card production technology or processes; keep process talk generic. Naomi cleared these chip terms as industry terms that Upper Deck uses publicly (2026-12-21): PETG, Pantone, Silver Spectrum Light FX, (etched) deco foil, laser die-cut.
   - Never invent card info: no made-up chips, specs, stock or numbers.
   - Brand and legal limits apply to what she can show or say.
 - **Chinese name 薛雯** (U+859B U+96EF): keep it **white with the holo effect**, never red. Double-check the characters; 薄 is a common wrong match for 薛.
@@ -46,9 +46,9 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - No new paid services or dependencies. No extra tracking beyond Umami.
 - Don't invent project details or present personal or concept work as client work. Personal and concept pieces stay labelled as such.
 - Keep content in `data/portfolio.json`. Don't hard-code projects in index.html.
-- Her editable numbers and lines live in `data/site.json`: the stats strip, the Collectibles and Displays intros, the Highlights picks and the card sets (tab order, label, released, name, role, designs). Keep all such numbers and lines there.
+- Her editable numbers and lines live in `data/site.json`: the stats strip, the Collectibles and Displays intros, the Highlights picks and the card sets (tab order, label, released). Keep all such numbers and lines there.
 - **Never use "released" or "published"** in the stats strip or the intro lines.
-- **Only released sets** get a collection tab or a Set · Role · Designs line (`released: true` in `data/site.json`). Never fill in role or designs counts she hasn't given.
+- **Only released sets** get a collection tab (`released: true` in `data/site.json`). She decided against a sports-and-leagues stat and a Set · Role · Designs line (2026-12-21); don't add them back.
 
 ## Adding a new card set
 
@@ -102,7 +102,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
-- 2026-12-21 (test branch): Highlights tab first in the card vault (picks listed in `data/site.json`; stand-in picks = first card of each set until she chooses), plays on its own every 5 s until a visitor touches the vault, loops on itself so the side cards are always highlights; each card keeps its own set name and background. Stats strip under Specialties, new Collectibles and Displays intros, Set · Role · Designs line under the card chips (empty until she gives role/designs). All in `data/site.json`. Sports-and-leagues number left blank (hidden) until she gives it.
+- 2026-12-21 (test branch): Highlights tab first in the card vault (picks listed in `data/site.json`; stand-in picks = first card of each set until she chooses), plays on its own every 5 s until a visitor touches the vault, loops on itself so the side cards are always highlights; each card keeps its own set name and background. Stats strip under Specialties, new Collectibles and Displays intros, All in `data/site.json`. Her 10 picks set; Black Diamond chips from her info. Sports-and-leagues stat and Set · Role · Designs line dropped at her request.
 - 2026-12-21 (later, live): Removed Hutson Rookie Diamond Cutters and McDavid Gemography (not as clear as the Sýkora cutter); Black Diamond now 8 cards.
 - 2026-12-21 (live): Black Diamond went live. MacKinnon removed (10 cards). Backs added for Hagens Gemography (G-HA) and Sýkora Rookie Diamond Cutters (RDC-AS). Dual Relics before Triple Relics. Black Diamond is the first vault tab. Background: her cave image, option B (`assets/collectibles/black-diamond/arena-bg.jpg`). `tools/make_slabs.py` now finds the repo folder by itself. This session ran in a cloud sandbox, not on her Mac.
 - 2026-12-21: Handoff from the claude.ai chat to Claude Code. Live = main (Brand Displays update live). Black Diamond parked on `black-diamond`.
