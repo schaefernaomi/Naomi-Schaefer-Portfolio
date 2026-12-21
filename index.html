@@ -2767,21 +2767,22 @@
           // the next one almost at once (only a slight sweep across the width). In between, neighbouring lens
           // strips catch different images for a moment, which gives the interlaced "ghost" you see on real
           // cards. The art itself barely moves: only a hint of depth.
-          const sw = ribs.pitch, bx = -x * 3 * dpr, by = -y * 2 * dpr;
+          const sw = ribs.pitch, bx = -x * 2 * dpr, by = -y * 1.5 * dpr;
           for (let sx = 0, n = 0; sx < W; sx += sw, n++) {
-            const v = x * 1.6 + (sx / W - .5) * .14 + y * .04, p = Math.max(0, Math.min(2, v + 1)), i = Math.min(1, Math.floor(p));
-            const jit = (((n * 37) % 11) / 11 - .5) * .14, bl = sm(((p - i) - .42 + jit) / .16);
+            // three clean zones (left / middle / right) with a short interlaced switch at about a third of the way each side
+            const v = x * 1.5 + (sx / W - .5) * .10 + y * .03, p = Math.max(0, Math.min(2, v + 1)), i = Math.min(1, Math.floor(p));
+            const jit = (((n * 37) % 11) / 11 - .5) * .08, bl = sm(((p - i) - .5 + jit) / .1);
             const srcX = sx + M - bx, srcY = M - by;
             ctx.globalAlpha = 1; ctx.drawImage(frames[i], srcX, srcY, sw, H, sx, 0, sw, H);
             if (bl > .001) { ctx.globalAlpha = bl; ctx.drawImage(frames[i + 1], srcX, srcY, sw, H, sx, 0, sw, H); }
           }
           ctx.globalAlpha = 1; ctx.drawImage(topC, 0, 0);
-          ctx.save(); ctx.translate((x * .5 * sw) % sw, 0); ctx.fillStyle = ribs.pattern; ctx.globalAlpha = .9; ctx.fillRect(-sw, 0, W + 2 * sw, H); ctx.restore();
+          ctx.save(); ctx.translate((x * .5 * sw) % sw, 0); ctx.fillStyle = ribs.pattern; ctx.globalAlpha = .38; ctx.fillRect(-sw, 0, W + 2 * sw, H); ctx.restore();
           const c = (1 - (x + 1) / 2) * W * 1.6 - W * .3, sh = ctx.createLinearGradient(c - W * .45, 0, c + W * .45, H * .25);
-          sh.addColorStop(0, 'rgba(255,60,170,0)'); sh.addColorStop(.3, 'rgba(255,60,170,0.10)'); sh.addColorStop(.45, 'rgba(255,210,70,0.13)'); sh.addColorStop(.6, 'rgba(70,255,200,0.10)'); sh.addColorStop(.75, 'rgba(90,140,255,0.08)'); sh.addColorStop(1, 'rgba(90,140,255,0)');
+          sh.addColorStop(0, 'rgba(255,60,170,0)'); sh.addColorStop(.3, 'rgba(255,60,170,0.05)'); sh.addColorStop(.45, 'rgba(255,210,70,0.07)'); sh.addColorStop(.6, 'rgba(70,255,200,0.05)'); sh.addColorStop(.75, 'rgba(90,140,255,0.04)'); sh.addColorStop(1, 'rgba(90,140,255,0)');
           ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = sh; ctx.fillRect(0, 0, W, H);
           const gl = ctx.createRadialGradient((x + 1) / 2 * W, (y + 1) / 2 * H * .7, 0, (x + 1) / 2 * W, (y + 1) / 2 * H * .7, W * .75);
-          gl.addColorStop(0, 'rgba(255,255,255,0.16)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
+          gl.addColorStop(0, 'rgba(255,255,255,0.10)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
           ctx.globalCompositeOperation = 'source-over';
         }
         if (!build()) return;
