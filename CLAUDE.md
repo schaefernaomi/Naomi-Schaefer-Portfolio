@@ -85,6 +85,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - The two notes around the logo strip removed.
 - Brand Displays & Campaigns rename, specs strip, new hero line and tab title, Safari dark-mode opt-out (live 2026-12-19).
 - Black Diamond set in the card vault: 8 cards in slabs, all turnable, first tab before Parkhurst, its own cave background (live 2026-12-21).
+- Highlights tab first in the card vault (her 10 picks, plays on its own), stats strip under Specialties, new Collectibles and Displays intros, all editable in `data/site.json`; Black Diamond card info from her (live 2026-12-21).
 - KnowledgeCity case study (live 2026-12-15). Videos don't play on the raw.githack preview in Safari; check videos on the live site instead.
 
 **Waiting on Naomi:**
@@ -102,7 +103,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
-- 2026-12-21 (test branch): Highlights tab first in the card vault (picks listed in `data/site.json`; stand-in picks = first card of each set until she chooses), plays on its own every 5 s until a visitor touches the vault, loops on itself so the side cards are always highlights; each card keeps its own set name and background. Stats strip under Specialties, new Collectibles and Displays intros, All in `data/site.json`. Her 10 picks set; Black Diamond chips from her info. Sports-and-leagues stat and Set · Role · Designs line dropped at her request.
+- 2026-12-21 (live): Highlights tab first in the card vault (picks listed in `data/site.json`; her 10 picks), plays on its own every 5 s until a visitor touches the vault, loops on itself so the side cards are always highlights; each card keeps its own set name and background. Stats strip under Specialties, new Collectibles and Displays intros, All in `data/site.json`. Her 10 picks set; Black Diamond chips from her info. Sports-and-leagues stat and Set · Role · Designs line dropped at her request.
 - 2026-12-21 (later, live): Removed Hutson Rookie Diamond Cutters and McDavid Gemography (not as clear as the Sýkora cutter); Black Diamond now 8 cards.
 - 2026-12-21 (live): Black Diamond went live. MacKinnon removed (10 cards). Backs added for Hagens Gemography (G-HA) and Sýkora Rookie Diamond Cutters (RDC-AS). Dual Relics before Triple Relics. Black Diamond is the first vault tab. Background: her cave image, option B (`assets/collectibles/black-diamond/arena-bg.jpg`). `tools/make_slabs.py` now finds the repo folder by itself. This session ran in a cloud sandbox, not on her Mac.
 - 2026-12-21: Handoff from the claude.ai chat to Claude Code. Live = main (Brand Displays update live). Black Diamond parked on `black-diamond`.
