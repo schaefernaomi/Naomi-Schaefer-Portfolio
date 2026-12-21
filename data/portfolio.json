@@ -5372,8 +5372,11 @@
       "specs": [
         "Autograph",
         "Embedded gemstone",
+        "Die-cut gem window",
         "Numbered",
-        "Silver Spectrum FX"
+        "Silver Spectrum Light FX",
+        "Pantone color variations",
+        "Etched deco foil"
       ],
       "orientation": "landscape"
     },
@@ -5419,7 +5422,8 @@
         }
       },
       "specs": [
-        "Memorabilia swatch"
+        "Memorabilia swatches",
+        "3 die-cut swatch windows"
       ],
       "orientation": "landscape"
     },
@@ -5465,7 +5469,8 @@
         }
       },
       "specs": [
-        "Memorabilia swatch"
+        "Memorabilia swatches",
+        "2 die-cut swatch windows"
       ]
     },
     {
@@ -5512,6 +5517,7 @@
       "specs": [
         "Autograph",
         "Memorabilia swatch",
+        "Die-cut swatch window",
         "Numbered"
       ],
       "orientation": "landscape"
@@ -5604,7 +5610,10 @@
           "back": "assets/collectibles/black-diamond/slabs/matthew-schaefer-diamond-might-back-3d.webp"
         }
       },
-      "specs": [],
+      "specs": [
+        "Laser die-cut PETG panel",
+        "Deco foil"
+      ],
       "orientation": "landscape"
     },
     {
@@ -5648,7 +5657,10 @@
           "back": "assets/collectibles/black-diamond/slabs/james-hagens-diamond-facet-back-3d.webp"
         }
       },
-      "specs": [],
+      "specs": [
+        "Die-cut PETG panel",
+        "Etched deco foil"
+      ],
       "orientation": "landscape"
     },
     {
@@ -5693,6 +5705,8 @@
         }
       },
       "specs": [
+        "Laser die-cut PETG panel",
+        "Deco foil",
         "Numbered"
       ]
     }

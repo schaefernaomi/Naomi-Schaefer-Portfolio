@@ -481,7 +481,7 @@
   .stats-strip i{ font-style:normal; color:var(--red); }
   .stats-strip span{ white-space:nowrap; }
   .chapter-desc[data-site-text]:empty{ display:none; }
-  @media (max-width:560px){ .stats-strip{ display:grid; grid-template-columns:1fr 1fr; gap:14px 18px; text-align:left; } .stats-strip i{ display:none; } .stats-strip span{ white-space:normal; } .stats-strip b{ display:block; font-size:18px; margin:0 0 2px; } }
+  @media (max-width:560px){ .stats-strip{ flex-direction:column; align-items:center; gap:6px; font-size:11px; } .stats-strip i{ display:none; } }
   .sp-desc{ margin:0 auto; font-size:var(--fs-body); line-height:1.6; color:var(--grey); max-width:24ch; }
   @media (max-width:1180px){
     .sp-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:34px; }
