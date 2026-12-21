@@ -2,8 +2,6 @@
   "label": "BLACK DIAMOND",
   "outdir": "assets/collectibles/black-diamond/slabs/",
   "cards": [
-    {"slug": "connor-mcdavid-gemography-auto", "orient": "landscape", "number": "G-CM",
-     "front": "path/to/card-image.png", "back": "/mnt/user-data/uploads/742027fa-image.png"},
     {"slug": "matthews-knies-nylander-diamond-mine-triple-relics", "orient": "landscape", "number": "DMTR-MKN",
      "front": "path/to/card-image.png", "back": "/mnt/user-data/uploads/eced3cb5-image.png"},
     {"slug": "jack-hughes-luke-hughes-diamond-mine-dual-relics", "orient": "portrait", "number": "DMDR-HH",
@@ -15,8 +13,6 @@
     {"slug": "matthew-schaefer-diamond-might", "orient": "landscape", "number": "DM-MS",
      "front": "path/to/card-image.png", "back": "/mnt/user-data/uploads/b30c7584-image.png"},
     {"slug": "james-hagens-diamond-facet", "orient": "landscape", "number": "DF-JH",
-     "front": "path/to/card-image.png", "back": "/mnt/user-data/uploads/9124fcea-image.png"},
-    {"slug": "cole-hutson-rookie-diamond-cutters", "orient": "portrait", "number": "RDC-CH",
-     "front": "path/to/card-image.png", "back": "/mnt/user-data/uploads/c156d2ff-image.png"}
+     "front": "path/to/card-image.png", "back": "/mnt/user-data/uploads/9124fcea-image.png"}
   ]
 }
