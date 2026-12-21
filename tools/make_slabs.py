@@ -10,7 +10,7 @@ import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
-ROOT = '/home/claude/naomi-schaefer-portfolio/'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'  # the repo folder
 TEMPLATES = {
     'landscape': dict(base='assets/collectibles/ud-mvp/', slug='macklin-celebrini-the-slot-gold'),
     'portrait': dict(base='assets/collectibles/pwhl/', slug='jesse-compher-dazzlers-pink'),
