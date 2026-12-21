@@ -1025,15 +1025,24 @@
   .vc-chip{ font-family:'Inter',sans-serif; font-size:10.5px; line-height:1.2; letter-spacing:0; text-transform:none; padding:4px 10px; border-radius:999px;
     border:1px solid rgba(255,255,255,.26); color:rgba(255,255,255,.9); background:rgba(255,255,255,.07); white-space:nowrap; }
   @media (max-width:700px){ .vault-caption{ padding:15px 14px 14px; gap:10px; } }
+  .vault-bar{ justify-content:center; padding:12px clamp(16px,3vw,36px);
+    background:linear-gradient(180deg,rgba(8,8,10,.86),rgba(8,8,10,.7)); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
   .vault-bar .vault-tabs{ margin:0; justify-content:flex-start; gap:6px; padding:4px; border-radius:999px;
-    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); }
-  .vault-bar .vault-tab{ padding:8px 18px; font-size:11px; border-color:transparent; color:rgba(255,255,255,.72); }
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.16); }
+  .vault-bar .vault-tab{ padding:8px 18px; font-size:11.5px; border-color:transparent; color:rgba(255,255,255,.92); }
+  /* card count: its own small pill above the middle card (not in the bar), readable on light or dark backgrounds */
+  .vault-arena > .vault-counter{ position:relative; width:fit-content; margin:2.2vh auto 0; padding:6px 14px; border-radius:999px; overflow:hidden;
+    font-size:11px; color:rgba(255,255,255,.88); background:rgba(10,10,12,.5); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+  /* Highlights timer: a thin red line along the count's bottom that fills until the next card glides in */
+  .vault-arena > .vault-counter::after{ content:''; position:absolute; left:0; bottom:0; height:2px; width:100%; background:var(--red);
+    transform:scaleX(0); transform-origin:left; opacity:0; }
+  .vault-arena > .vault-counter.hl-timing::after{ opacity:1; animation:hlTimer var(--hl-secs,5s) linear forwards; }
+  @keyframes hlTimer{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
   @media (hover:hover){ .vault-bar .vault-tab:hover{ color:#fff; border-color:rgba(255,255,255,.4); } }
   .vault-bar .vault-tab.active{ color:#fff; background:#c43b30; border-color:#c43b30; box-shadow:none; }   /* a touch deeper than the brand red so the small white label passes contrast */
-  .vault-bar .vault-counter{ margin:0; text-align:right; white-space:nowrap; font-size:11px; color:rgba(255,255,255,.7); }
   @media (max-width:900px){ .vault-bar .vault-tabs{ border-radius:26px; } }
   @media (max-width:700px){
-    .vault-bar{ padding:12px 12px 10px; gap:8px; }
+    .vault-bar{ padding:10px 12px; gap:8px; }
     /* one clean, swipeable row that fits the pill exactly (no wrapped, lopsided rows) */
     .vault-bar .vault-tabs{ width:100%; flex-wrap:nowrap; justify-content:flex-start; gap:4px; padding:4px; border-radius:999px;
       overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; scroll-snap-type:x proximity;
@@ -1041,7 +1050,7 @@
       mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent 100%); }
     .vault-bar .vault-tabs::-webkit-scrollbar{ display:none; }
     .vault-bar .vault-tab{ flex:0 0 auto; padding:9px 14px; font-size:10.5px; letter-spacing:.06em; white-space:nowrap; scroll-snap-align:center; }
-    .vault-bar .vault-counter{ width:100%; text-align:center; font-size:10.5px; }
+    .vault-arena > .vault-counter{ margin-top:1.6vh; font-size:10.5px; padding:5px 12px; }
   }
   .vault-arena .vault-stage{ padding:3vh 4vw .5vh; }
   /* Sits under the arena, on the page background (not inside the photo), so it's always readable. */
@@ -1073,6 +1082,9 @@
   .vault-arena > .arena-bg::after{ content:''; position:absolute; inset:0;
     background:linear-gradient(180deg, rgba(10,10,12,.32) 0%, rgba(10,10,12,.1) 42%, rgba(10,10,12,.4) 100%); }
   @media (prefers-reduced-motion: reduce){ .vault-arena > .arena-bg{ transition:opacity .3s linear; transform:none; } }
+  .vault-arena.hl-bg .vault-caption{ background:rgba(14,14,16,.84); }
+  .vault-arena.hl-bg > .vault-counter{ background:rgba(14,14,16,.72); }
+  .vault-arena.hl-bg > .arena-bg::after{ transition:background .8s ease; background:linear-gradient(180deg, rgba(10,10,12,.1) 0%, rgba(10,10,12,0) 42%, rgba(10,10,12,.16) 100%); }
   .vault-arena.has-photo-bg::after{ display:none; }
   .vault-arena::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:38%; z-index:0;
     border-radius:inherit; opacity:.5;
@@ -1105,7 +1117,7 @@
     #vaultStage #vaultPrev.vault-arrow{ left:8px; } #vaultStage #vaultNext.vault-arrow{ right:8px; }
     #vaultStage .vault-arrow.vault-arrow svg{ width:15px; height:15px; }
     .vault-arena{ padding:0; border-radius:10px; }
-    .vault-bar{ padding:14px 14px; justify-content:center; background:linear-gradient(180deg,rgba(9,9,11,.9),rgba(9,9,11,.78)); }
+    .vault-bar{ padding:10px 12px; justify-content:center; background:linear-gradient(180deg,rgba(9,9,11,.9),rgba(9,9,11,.78)); }
     .vault-arena .vault-stage{ padding:2vh 3vw 1vh; }
     .vault-foot{ justify-content:center; padding:12px 14px 0; }
   }
@@ -1929,8 +1941,8 @@
   <div class="vault-arena" id="vaultArena">
     <div class="vault-bar">
       <div class="vault-tabs" id="vaultTabs" role="tablist" aria-label="Card collections"></div>
-      <div class="vault-counter mono" id="vaultCounter" aria-live="polite">01 / 01</div>
     </div>
+    <div class="vault-counter mono" id="vaultCounter" aria-live="polite">01 / 01</div>
     <div class="vault-stage" id="vaultStage">
       <button class="vault-arrow" id="vaultPrev" aria-label="Previous card">
         <svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -2616,6 +2628,7 @@
       'UDCent': 'assets/collectibles/ud-centennial/arena-bg.jpg',
       'AHL': 'assets/collectibles/ahl/arena-bg.jpg',
       'BlackDiamond': 'assets/collectibles/black-diamond/arena-bg.jpg',
+      [HL]: 'assets/collectibles/highlights/arena-bg-1.jpg',
     };
     const arenaEl = document.getElementById('vaultArena');
     const bgLayers = [0, 1].map(() => { const d = document.createElement('div'); d.className = 'arena-bg'; d.setAttribute('aria-hidden', 'true'); arenaEl.insertBefore(d, arenaEl.firstChild); return d; });
@@ -2626,6 +2639,7 @@
       const bg = ARENA_BACKGROUNDS[collectionName] || '';
       if (bg === bgWant) return;
       bgWant = bg;
+      arenaEl.classList.toggle('hl-bg', collectionName === HL);   // the light Highlights background gets a lighter tint
       if (!bg) { bgLayers.forEach(l => l.classList.remove('on')); arenaEl.classList.remove('has-photo-bg'); return; }
       arenaEl.classList.add('has-photo-bg');
       loadBg(bg).then(() => {
@@ -3082,7 +3096,7 @@
       const c = collections[ci], card = c.cards[ki];
       updateCaption(c, card);
       armCardView();
-      applyArenaBackground(setOf(c, card));
+      applyArenaBackground(c.name === HL ? HL : setOf(c, card));
       coll.textContent = labelOf(setOf(c, card)); num.textContent = card.num;
       artF.innerHTML = card.front; artF.classList.add('fit-contain');
       artB.innerHTML = card.back; artB.classList.add('fit-contain');
@@ -3412,11 +3426,14 @@
     { const secs = Number(HLCFG.seconds) || 0;
       if (secs > 0 && collections[0] && collections[0].loop && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         hlAuto = true; let timer = 0, onScreen = false;
-        const stop = () => { if (!hlAuto) return; hlAuto = false; clearTimeout(timer); armCardView(); };
+        const timing = (on) => { counter.classList.remove('hl-timing'); if (on) { void counter.offsetWidth; counter.classList.add('hl-timing'); } };
+        counter.style.setProperty('--hl-secs', secs + 's');
+        const stop = () => { if (!hlAuto) return; hlAuto = false; clearTimeout(timer); timing(false); armCardView(); };
         ['pointerdown', 'touchstart', 'keydown'].forEach(ev => arenaEl.addEventListener(ev, stop, { capture: true, passive: true }));
         const vab = document.getElementById('vaultViewAllBtn'); if (vab) vab.addEventListener('click', stop);
-        new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }, { threshold: .5 }).observe(document.getElementById('vaultStage'));
-        const tick = () => { timer = setTimeout(() => {
+        // when the vault comes into view, start the count afresh so the red timer line and the glide line up
+        new IntersectionObserver(es => { const was = onScreen; onScreen = es[0].isIntersecting; if (hlAuto && onScreen !== was) { clearTimeout(timer); tick(); } }, { threshold: .5 }).observe(document.getElementById('vaultStage'));
+        const tick = () => { timing(onScreen && document.visibilityState === 'visible' && collections[ci].loop && !slab.classList.contains('flipped')); timer = setTimeout(() => {
           if (!hlAuto) return;
           if (onScreen && document.visibilityState === 'visible' && collections[ci].loop && !slab.classList.contains('flipped')) step(1);
           tick(); }, secs * 1000); };
