@@ -24,7 +24,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 ## Working in Claude Code on Naomi's Mac (from 2026-12-21)
 
 - Work moved here from a long claude.ai chat. Everything that chat did is in this file, the git history and the branches below.
-- **Branches:** `main` = live site. `revision-1` = test branch (keep it level with `main` after each go-live). `black-diamond` = parked Black Diamond set (11 cards, slabs, vault tab); never merge it until she says so.
+- **Branches:** `main` = live site. `revision-1` = test branch (keep it level with `main` after each go-live). `black-diamond` = parked Black Diamond set (11 cards, slabs, vault tab); never merge it until she says so. Other branches on GitHub (back-2-back, brush-test, koi-calm, vault-* and so on) are old experiments from earlier rounds; ignore them.
 - **Preview locally:** run `python3 -m http.server 8777` in the repo, then open http://localhost:8777/?notrack in **Safari**. Ask Naomi to look in Safari (and on her iPhone via the live site after go-live); most past bugs were Safari-only.
 - Tests from the old chat (Playwright scripts) weren't saved in the repo. Recreate small checks as needed, and keep them out of the published site (`tools/` is excluded in `_config.yml`).
 - Images she sends: copy them into the right `assets/` folder; keep the right-click/drag protection.
