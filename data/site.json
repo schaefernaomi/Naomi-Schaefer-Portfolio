@@ -1,0 +1,47 @@
+{
+  "_howTo": "Naomi's editable lines and numbers. Change the words between quotes, then save. A stat with an empty value is hidden. Never use the words released or published in these lines.",
+
+  "stats": [
+    { "value": "30+", "label": "trading card sets designed" },
+    { "value": "160+", "label": "UDA display designs" },
+    { "value": "", "label": "sports and leagues" },
+    { "value": "7+", "label": "years" }
+  ],
+
+  "intros": {
+    "collectibles": "30+ licensed sets designed, from 2-card inserts to 20-card sets, solo and with a team, with more on the way.",
+    "displays": "160+ display designs for Upper Deck Authenticated, each built for league, licensor and athlete approval."
+  },
+
+  "_highlightsHowTo": "The first tab of the card vault. List card ids from data/portfolio.json, in the order they should play. seconds = how long each card stays before the next one glides in (0 = no auto-play).",
+  "highlights": {
+    "label": "HIGHLIGHTS",
+    "seconds": 5,
+    "cards": [
+      "bd-james-hagens-gemography-auto",
+      "parkhurst-ryan-leonard-nuclear-fusion",
+      "pwhl-taylor-heise-ud-portraits",
+      "ud-mvp-gritty-mascot-lenticular",
+      "connor-bedard-breaking-the-ice-53331940",
+      "ud1-kirill-kaprizov-sizzle-reel",
+      "ud2-sidney-crosby-iykyk",
+      "ud-extended-matthew-schaefer-trilogy-rookie-premieres-level-1",
+      "ud-centennial-marian-hossa-capturing-a-champion-auto",
+      "ahl-cole-guttman-auto-pink"
+    ]
+  },
+
+  "_setsHowTo": "Card sets, in tab order. Only a set with released: true gets a tab. name, role and designs make the line 'Set · Role · Designs' under the tabs; it shows only when role or designs is filled in.",
+  "sets": {
+    "BlackDiamond": { "label": "BLACK DIAMOND", "released": true, "name": "", "role": "", "designs": "" },
+    "Parkhurst": { "label": "Parkhurst", "released": true, "name": "", "role": "", "designs": "" },
+    "PWHL": { "label": "PWHL", "released": true, "name": "", "role": "", "designs": "" },
+    "UDMVP": { "label": "UD MVP", "released": true, "name": "", "role": "", "designs": "" },
+    "Ice": { "label": "UD ICE", "released": true, "name": "", "role": "", "designs": "" },
+    "UD1": { "label": "UD1", "released": true, "name": "", "role": "", "designs": "" },
+    "UD2": { "label": "UD2", "released": true, "name": "", "role": "", "designs": "" },
+    "UDExt": { "label": "UD EXTENDED", "released": true, "name": "", "role": "", "designs": "" },
+    "UDCent": { "label": "UD CENTENNIAL", "released": true, "name": "", "role": "", "designs": "" },
+    "AHL": { "label": "UD AHL", "released": true, "name": "", "role": "", "designs": "" }
+  }
+}

@@ -473,6 +473,15 @@
   @font-face{ font-family:'AmpFix'; src:local('Georgia'),local('Times New Roman'),local('Times'); unicode-range:U+0026; }
   .amp{ font-family:Georgia,'Times New Roman',serif; font-weight:400; }
   @media (min-width:561px){ .sp-title{ min-height:calc(2.3em + 2px); box-sizing:content-box; width:auto; } }
+  /* Stats strip under the specialties: numbers from data/site.json, red dots between */
+  .stats-strip{ display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; gap:6px 14px; margin:clamp(30px,5vh,48px) auto 0; padding-top:clamp(18px,3vh,26px);
+    border-top:1px solid var(--line-dark); font-size:12px; letter-spacing:.04em; color:var(--grey); text-align:center; }
+  .stats-strip[hidden]{ display:none; }
+  .stats-strip b{ font-weight:600; color:var(--ink); margin-right:6px; }
+  .stats-strip i{ font-style:normal; color:var(--red); }
+  .stats-strip span{ white-space:nowrap; }
+  .chapter-desc[data-site-text]:empty{ display:none; }
+  @media (max-width:560px){ .stats-strip{ display:grid; grid-template-columns:1fr 1fr; gap:14px 18px; text-align:left; } .stats-strip i{ display:none; } .stats-strip span{ white-space:normal; } .stats-strip b{ display:block; font-size:18px; margin:0 0 2px; } }
   .sp-desc{ margin:0 auto; font-size:var(--fs-body); line-height:1.6; color:var(--grey); max-width:24ch; }
   @media (max-width:1180px){
     .sp-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:34px; }
@@ -1012,6 +1021,11 @@
   .vc-set{ margin-top:4px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.7); }
   .vc-chips{ display:flex; flex-wrap:wrap; justify-content:center; gap:5px; }
   .vc-chips:empty{ display:none; }
+  /* Set · Role · Designs, under the chips (same look as the specs line under the displays) */
+  .vc-meta{ display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; gap:3px 10px; font-family:'Inter',system-ui,-apple-system,sans-serif; font-size:12px; color:rgba(247,246,244,.86); }
+  .vc-meta[hidden]{ display:none; }
+  .vc-meta em{ font-style:normal; color:rgba(247,246,244,.5); margin-right:5px; }
+  .vc-meta i{ font-style:normal; color:var(--red); }
   .vc-chip{ font-family:'Inter',sans-serif; font-size:10.5px; line-height:1.2; letter-spacing:0; text-transform:none; padding:4px 10px; border-radius:999px;
     border:1px solid rgba(255,255,255,.26); color:rgba(255,255,255,.9); background:rgba(255,255,255,.07); white-space:nowrap; }
   @media (max-width:700px){ .vault-caption{ padding:15px 14px 14px; gap:10px; } }
@@ -1904,6 +1918,7 @@
         </a>
       </li>
     </ul>
+    <p class="stats-strip mono" id="statsStrip" hidden></p>
   </div>
 </section>
 
@@ -1911,7 +1926,7 @@
   <div class="chapter-head">
     <div><h2 class="chapter-title holo-title"><span class="ct-base">Collectibles</span><span class="ct-holo" aria-hidden="true">Collectibles</span><span class="ct-sheen" aria-hidden="true">Collectibles</span></h2></div>
     <h3 class="chapter-sub">Trading Card Design</h3>
-    <p class="chapter-desc sub-desc">Professional trading card designs for officially licensed sports and entertainment properties.</p>
+    <p class="chapter-desc sub-desc" id="introCollectibles" data-site-text="collectibles"></p>
     <div class="vault-hint mono vault-hint-top">Drag or tap a card to turn it</div>
   </div>
 
@@ -1958,7 +1973,7 @@
     <!-- Lenticular cards: a tilt slider. Drag it to turn the card and watch the lens layers swap; it also follows the card's idle sway. -->
     <div class="vault-lent" id="vaultLent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3 12l5 5M16 7l5 5-5 5"/></svg><span class="vl-txt" aria-hidden="true">Tilt</span><input type="range" id="vaultLentRange" min="-100" max="100" step="1" value="20" aria-label="Tilt the lenticular card"><span class="rg"></span><span class="rg r2"></span></div>
 
-    <div class="vault-caption" id="vaultCaption" aria-live="polite"><div><h4 class="vc-name" id="vcName"></h4><div class="vc-set" id="vcSet"></div></div><div class="vc-chips" id="vcChips"></div></div>
+    <div class="vault-caption" id="vaultCaption" aria-live="polite"><div><h4 class="vc-name" id="vcName"></h4><div class="vc-set" id="vcSet"></div></div><div class="vc-chips" id="vcChips"></div><div class="vc-meta" id="vcMeta" hidden></div></div>
 
     <div class="grid-panel" id="vaultGrid"></div>
   </div>
@@ -1992,7 +2007,7 @@
 <section class="chapter dark" id="campaigns">
   <div class="chapter-head">
     <div><h2 class="chapter-title holo-title"><span class="ct-base">Brand Displays &amp; Campaigns</span><span class="ct-holo" aria-hidden="true">Brand Displays &amp; Campaigns</span><span class="ct-sheen" aria-hidden="true">Brand Displays &amp; Campaigns</span></h2></div>
-    <p class="chapter-desc sub-desc">Athlete-autographed, large-format and framed work for leagues and licensors, taken from concept through approval to production.</p>
+    <p class="chapter-desc sub-desc" id="introDisplays" data-site-text="displays"></p>
   </div>
 
   <div class="vault-tabs" id="galleryTabs" role="tablist"></div>
@@ -2207,6 +2222,26 @@
   //   python3 -m http.server        then open http://localhost:8000
   // This works automatically once hosted on GitHub Pages or any real web host.
   let _portfolioDataPromise = null;
+  // data/site.json: Naomi's editable numbers and lines (stats strip, section intros, highlights, card sets)
+  let _siteDataPromise = null;
+  function fetchSiteData(){
+    if (!_siteDataPromise) {
+      _siteDataPromise = fetch('data/site.json')
+        .then(r => r.json())
+        .catch(err => { console.error('Could not load data/site.json —', err); return {}; });
+    }
+    return _siteDataPromise;
+  }
+  fetchSiteData().then((site) => {
+    const esc = (t) => String(t).replace(/[&<>"]/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[ch]));
+    const strip = document.getElementById('statsStrip');
+    const stats = (site.stats || []).filter(x => x && String(x.value || '').trim() && String(x.label || '').trim());
+    if (strip && stats.length) {
+      strip.innerHTML = stats.map(x => '<span><b>' + esc(x.value) + '</b>' + esc(x.label) + '</span>').join('<i aria-hidden="true">·</i>');
+      strip.hidden = false;
+    }
+    document.querySelectorAll('[data-site-text]').forEach(el => { const t = (site.intros || {})[el.dataset.siteText]; if (t) el.textContent = t; });
+  });
   function fetchPortfolioData(){
     if (!_portfolioDataPromise) {
       _portfolioDataPromise = fetch('data/portfolio.json')
@@ -2510,7 +2545,7 @@
     if (target) setTimeout(() => { const want = parseFloat(getComputedStyle(target).scrollMarginTop) || 0, off = target.getBoundingClientRect().top - want;
       if (Math.abs(off) > 3) window.scrollBy({ top: off, behavior: 'smooth' }); }, 1400);
   };
-  whenNear('vaultArena').then(fetchPortfolioData).then((projects) => {
+  whenNear('vaultArena').then(() => Promise.all([fetchPortfolioData(), fetchSiteData()])).then(([projects, site]) => {
     const cardProjects = projects.filter(p => p.category === 'card')
       .sort((a, b) => (a.order || 0) - (b.order || 0));
 
@@ -2548,14 +2583,27 @@
       cards.sort((a, b) => (a.orientation === 'landscape' ? 1 : 0) - (b.orientation === 'landscape' ? 1 : 0));
     });
     // Tab order + display names. Anything not listed keeps its data name and goes after these.
-    const COLLECTION_ORDER = ['BlackDiamond', 'Parkhurst', 'PWHL', 'UDMVP', 'Ice', 'UD1', 'UD2', 'UDExt', 'UDCent', 'AHL'];
+    // Tab order, names and which sets are out come from data/site.json ("sets"); these are only a fallback.
+    const SETS = (site && site.sets) || {};
+    const COLLECTION_ORDER = Object.keys(SETS).length ? Object.keys(SETS) : ['BlackDiamond', 'Parkhurst', 'PWHL', 'UDMVP', 'Ice', 'UD1', 'UD2', 'UDExt', 'UDCent', 'AHL'];
     const COLLECTION_LABELS = { 'BlackDiamond': 'BLACK DIAMOND', 'UDMVP': 'UD MVP', 'Ice': 'UD ICE', 'UDExt': 'UD EXTENDED', 'UDCent': 'UD CENTENNIAL', 'AHL': 'UD AHL' };
+    Object.keys(SETS).forEach(k => { if (SETS[k] && SETS[k].label) COLLECTION_LABELS[k] = SETS[k].label; });
+    const HL = '__highlights', HLCFG = (site && site.highlights) || {};
+    COLLECTION_LABELS[HL] = HLCFG.label || 'HIGHLIGHTS';
     const labelOf = (n) => COLLECTION_LABELS[n] || n;
-    const collections = Object.keys(byCollection).map(name => ({ name, cards: byCollection[name] }))
+    const isOut = (name) => !!(SETS[name] && SETS[name].released === false);   // only released sets get a tab
+    const collections = Object.keys(byCollection).filter(name => !isOut(name)).map(name => ({ name, cards: byCollection[name] }))
       .sort((a, b) => {
         const ia = COLLECTION_ORDER.indexOf(a.name), ib = COLLECTION_ORDER.indexOf(b.name);
         return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
       });
+    // Highlights: favourite cards from every set, shown first. Each keeps its own set ("from"), so the
+    // caption, label and background still name the right set. It loops on itself, so the cards peeking in
+    // at either side are always highlights too.
+    { const pick = [];
+      (HLCFG.cards || []).forEach(id => collections.some(c => { const card = c.cards.find(k => k.id === id); if (card) { pick.push(Object.assign({}, card, { from: c.name })); return true; } return false; }));
+      if (pick.length > 1) collections.unshift({ name: HL, cards: pick, loop: true }); }
+    const setOf = (c, card) => (card && card.from) || c.name;
 
     if (collections.length === 0) return; // nothing to show yet
 
@@ -2960,8 +3008,10 @@
 
 
     // Analytics for the card vault: a card counts as "viewed" once per visit, after 2.5s on it with the section on screen.
-    const cardProps = (c, card) => ({ section:'cards', set:labelOf(c.name), card:card.title, project_id:card.id });
+    const cardProps = (c, card) => ({ section:'cards', set:labelOf(setOf(c, card)), card:card.title, project_id:card.id });
+    let hlAuto = false;   // true while the Highlights are playing on their own (those cards don't count as viewed)
     function armCardView(){
+      if (hlAuto) return;
       const c = collections[ci], card = c.cards[ki];
       nsView('cards', 'card:' + card.id, 2500, { n:'card-view', d:cardProps(c, card) });
     }
@@ -2986,12 +3036,27 @@
       if (!card.specs && card.stock) { const st = /stock/i.test(card.stock) ? card.stock : card.stock + ' cardstock'; if (!chips.some(c => c.toLowerCase().indexOf(String(card.stock).toLowerCase()) !== -1)) chips.push(st); }
       return { name: card.cardName || words.join(' '), chips: chips };
     }
+    // Set · Role · Designs for the card's set (from data/site.json); only for released sets, only once role or designs is filled in
+    const vcMeta = document.getElementById('vcMeta');
+    function setMeta(name){
+      const m = SETS[name] || {}, role = String(m.role || '').trim(), designs = String(m.designs || '').trim();
+      if (!vcMeta) return;
+      if (m.released !== true || (!role && !designs)) { vcMeta.hidden = true; vcMeta.textContent = ''; return; }
+      const parts = [['Set', String(m.name || '').trim() || labelOf(name)], ['Role', role], ['Designs', designs]].filter(x => x[1]);
+      vcMeta.innerHTML = '';
+      parts.forEach((x, i) => {
+        if (i) { const dot = document.createElement('i'); dot.setAttribute('aria-hidden', 'true'); dot.textContent = '·'; vcMeta.appendChild(dot); }
+        const sp = document.createElement('span'), em = document.createElement('em'); em.textContent = x[0]; sp.appendChild(em); sp.appendChild(document.createTextNode(x[1])); vcMeta.appendChild(sp);
+      });
+      vcMeta.hidden = false;
+    }
     let capTimer;
     function updateCaption(c, card){
       const info = cardInfo(card);
       // the box itself stays put (no blink); only the words soften and change
-      const set = () => { vcName.textContent = info.name; vcSet.textContent = labelOf(c.name); vcChips.innerHTML = '';
-        info.chips.forEach(t => { const e = document.createElement('span'); e.className = 'vc-chip'; e.textContent = t; vcChips.appendChild(e); }); };
+      const set = () => { vcName.textContent = info.name; vcSet.textContent = labelOf(setOf(c, card)); vcChips.innerHTML = '';
+        info.chips.forEach(t => { const e = document.createElement('span'); e.className = 'vc-chip'; e.textContent = t; vcChips.appendChild(e); });
+        setMeta(setOf(c, card)); };
       clearTimeout(capTimer);
       if (!vcName.textContent || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { set(); return; }
       [vcName.parentElement, vcChips].forEach(el => el.animate([{ opacity: 1 }, { opacity: .12, offset: .45 }, { opacity: 1 }], { duration: 520, easing: 'ease-in-out' }));
@@ -3036,8 +3101,8 @@
       const c = collections[ci], card = c.cards[ki];
       updateCaption(c, card);
       armCardView();
-      applyArenaBackground(c.name);
-      coll.textContent = labelOf(c.name); num.textContent = card.num;
+      applyArenaBackground(setOf(c, card));
+      coll.textContent = labelOf(setOf(c, card)); num.textContent = card.num;
       artF.innerHTML = card.front; artF.classList.add('fit-contain');
       artB.innerHTML = card.back; artB.classList.add('fit-contain');
       slab.classList.toggle('orientation-landscape', card.orientation === 'landscape');
@@ -3065,10 +3130,17 @@
     const sideL = document.getElementById('slabSideL'), sideR = document.getElementById('slabSideR');
     const phoneMQ = window.matchMedia('(max-width:560px)');
     // Paging runs straight through the collections (Ice -> PWHL -> Parkhurst -> Ice ...), like posters.
+    // Highlights loop on themselves; the other sets run on into each other and skip the Highlights.
+    function stepFrom(i, j, st){
+      j += st; const n = collections[i].cards.length;
+      if (j >= 0 && j < n) return [i, j];
+      if (collections[i].loop) return [i, (j + n) % n];
+      for (let g = 0; g < collections.length; g++) { i = (i + st + collections.length) % collections.length; if (!collections[i].loop) break; }
+      return [i, st > 0 ? 0 : collections[i].cards.length - 1];
+    }
     function neighbour(dir){
-      let i = ci, j = ki + dir;
-      if (j >= collections[i].cards.length) { i = (i + 1) % collections.length; j = 0; }
-      else if (j < 0) { i = (i - 1 + collections.length) % collections.length; j = collections[i].cards.length - 1; }
+      let i = ci, j = ki; const st = dir > 0 ? 1 : -1;
+      for (let n = 0; n < Math.abs(dir); n++) [i, j] = stepFrom(i, j, st);
       return { ci:i, ki:j, c:collections[i], card:collections[i].cards[j] };
     }
     // ---- Card track (built the same way as the poster carousel, which runs smoothly everywhere) ----
@@ -3084,11 +3156,7 @@
     const flatOf = (card) => { if (!card) return ''; const sl = card.slab;
       if (sl) return (sl.turn && sl.turn.front) || sl.front || '';
       const m = /src="([^"]+)"/.exec(card.front || ''); return m ? m[1] : ''; };
-    function nth(k){ let i = ci, j = ki; const st = k > 0 ? 1 : -1;
-      for (let n = 0; n < Math.abs(k); n++) { j += st;
-        if (j >= collections[i].cards.length) { i = (i + 1) % collections.length; j = 0; }
-        else if (j < 0) { i = (i - 1 + collections.length) % collections.length; j = collections[i].cards.length - 1; } }
-      return collections[i].cards[j]; }
+    function nth(k){ return k ? neighbour(k).card : collections[ci].cards[ki]; }
     function tCard(card){
       let t = tCards.get(card); if (t) return t;
       const src = flatOf(card), el = document.createElement('div'); el.className = 'vt-card';
@@ -3188,7 +3256,7 @@
         if (card.slab) loadSide(el, card.slab.front);
         { const far = neighbour(dir * 2); if (far && far.card && far.card.slab && !turnPre[far.card.slab.front]) { const im = new Image(); im.src = far.card.slab.front; turnPre[far.card.slab.front] = im; } }
         if (card.slab && card.slab.turn) [card.slab.turn.front, card.slab.turn.back].forEach(u => { if (!turnPre[u]) { const im = new Image(); im.decoding = 'async'; im.src = u; turnPre[u] = im; } });
-        el.querySelector('.sl-coll').textContent = labelOf(c.name);
+        el.querySelector('.sl-coll').textContent = labelOf(setOf(c, card));
         el.querySelector('.sl-num').textContent = card.num;
         const slot = el.querySelector('.art-slot');
         slot.classList.remove('media-missing');
@@ -3357,6 +3425,22 @@
       '2.6/3.7',
       (idx) => { ki = idx; slab.classList.remove('flipped'); renderCard(); }
     );
+
+    // Highlights play on their own: the next card glides in every few seconds while the vault is on screen,
+    // until the visitor touches anything in the vault; then it stays put (like the displays' slideshow).
+    { const secs = Number(HLCFG.seconds) || 0;
+      if (secs > 0 && collections[0] && collections[0].loop && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        hlAuto = true; let timer = 0, onScreen = false;
+        const stop = () => { if (!hlAuto) return; hlAuto = false; clearTimeout(timer); armCardView(); };
+        ['pointerdown', 'touchstart', 'keydown'].forEach(ev => arenaEl.addEventListener(ev, stop, { capture: true, passive: true }));
+        const vab = document.getElementById('vaultViewAllBtn'); if (vab) vab.addEventListener('click', stop);
+        new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }, { threshold: .5 }).observe(document.getElementById('vaultStage'));
+        const tick = () => { timer = setTimeout(() => {
+          if (!hlAuto) return;
+          if (onScreen && document.visibilityState === 'visible' && collections[ci].loop && !slab.classList.contains('flipped')) step(1);
+          tick(); }, secs * 1000); };
+        tick();
+      } }
 
     renderTabs();
     renderCard();
