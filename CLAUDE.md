@@ -21,6 +21,15 @@ Read this whole file before making any change to the site. Naomi is the owner an
   Co-Authored-By: Claude <noreply@anthropic.com>
   ```
 
+## Working in Claude Code on Naomi's Mac (from 2026-12-21)
+
+- Work moved here from a long claude.ai chat. Everything that chat did is in this file, the git history and the branches below.
+- **Branches:** `main` = live site. `revision-1` = test branch (keep it level with `main` after each go-live). `black-diamond` = parked Black Diamond set (11 cards, slabs, vault tab); never merge it until she says so.
+- **Preview locally:** run `python3 -m http.server 8777` in the repo, then open http://localhost:8777/?notrack in **Safari**. Ask Naomi to look in Safari (and on her iPhone via the live site after go-live); most past bugs were Safari-only.
+- Tests from the old chat (Playwright scripts) weren't saved in the repo. Recreate small checks as needed, and keep them out of the published site (`tools/` is excluded in `_config.yml`).
+- Images she sends: copy them into the right `assets/` folder; keep the right-click/drag protection.
+- At the end of each session, add a line to the Log below and update "Current state".
+
 ## Hard rules
 
 - **Ampersands must be the plain "&", never a fancy or decorative one.** Naomi dislikes the curly serif ampersand. The `AmpFix` font in the CSS swaps in a plain one wherever a serif font is used. Keep `AmpFix` first in any new serif font stack.
@@ -89,6 +98,8 @@ Read this whole file before making any change to the site. Naomi is the owner an
 ## Log
 
 Add one line per session: the date and what changed.
+
+- 2026-12-21: Handoff from the claude.ai chat to Claude Code. Live = main (Brand Displays update live). Black Diamond parked on `black-diamond`.
 
 - 2026-12-17 (test branch): New BLACK DIAMOND tab in the card vault (last tab), 9 cards from 2026-27 Black Diamond: McDavid Gemography Auto, Matthews/Knies/Nylander Triple Relics, Hughes Dual Relics, Hutson Debut Relics Auto, Aho Relics Premium, MacKinnon Relics (front only, no card number), Schaefer Diamond Might, Hagens Diamond Facet, Hutson Rookie Diamond Cutters. Chips only from what's printed on the cards. No arena background yet.
 - 2026-12-19 (evening, live): Brand Displays section head trimmed to title + one line: 'Athlete-autographed, large-format and framed work for leagues and licensors, taken from concept through approval to production.' (subheading removed). The Show pieces (Okada, Ospreay, Reddick, Wallace): Framed, 46 × 20 in.
