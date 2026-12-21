@@ -480,7 +480,6 @@
   .stats-strip b{ font-weight:600; color:var(--ink); margin-right:6px; }
   .stats-strip i{ font-style:normal; color:var(--red); }
   .stats-strip span{ white-space:nowrap; }
-  .chapter-desc[data-site-text]:empty{ display:none; }
   @media (max-width:560px){ .stats-strip{ flex-direction:column; align-items:center; gap:6px; font-size:11px; } .stats-strip i{ display:none; } }
   .sp-desc{ margin:0 auto; font-size:var(--fs-body); line-height:1.6; color:var(--grey); max-width:24ch; }
   @media (max-width:1180px){
@@ -1934,7 +1933,7 @@
   <div class="chapter-head">
     <div><h2 class="chapter-title holo-title"><span class="ct-base">Collectibles</span><span class="ct-holo" aria-hidden="true">Collectibles</span><span class="ct-sheen" aria-hidden="true">Collectibles</span></h2></div>
     <h3 class="chapter-sub">Trading Card Design</h3>
-    <p class="chapter-desc sub-desc" id="introCollectibles" data-site-text="collectibles"></p>
+    <p class="chapter-desc sub-desc">Professional trading card designs for officially licensed sports and entertainment properties.</p>
     <div class="vault-hint mono vault-hint-top">Drag or tap a card to turn it</div>
   </div>
 
@@ -2015,7 +2014,7 @@
 <section class="chapter dark" id="campaigns">
   <div class="chapter-head">
     <div><h2 class="chapter-title holo-title"><span class="ct-base">Brand Displays &amp; Campaigns</span><span class="ct-holo" aria-hidden="true">Brand Displays &amp; Campaigns</span><span class="ct-sheen" aria-hidden="true">Brand Displays &amp; Campaigns</span></h2></div>
-    <p class="chapter-desc sub-desc" id="introDisplays" data-site-text="displays"></p>
+    <p class="chapter-desc sub-desc">Athlete-autographed, large-format and framed work for leagues and licensors, taken from concept through approval to production.</p>
   </div>
 
   <div class="vault-tabs" id="galleryTabs" role="tablist"></div>
@@ -2230,7 +2229,7 @@
   //   python3 -m http.server        then open http://localhost:8000
   // This works automatically once hosted on GitHub Pages or any real web host.
   let _portfolioDataPromise = null;
-  // data/site.json: Naomi's editable numbers and lines (stats strip, section intros, highlights, card sets)
+  // data/site.json: Naomi's editable numbers and lines (stats strip, highlights, card sets)
   let _siteDataPromise = null;
   function fetchSiteData(){
     if (!_siteDataPromise) {
@@ -2248,7 +2247,6 @@
       strip.innerHTML = stats.map(x => '<span><b>' + esc(x.value) + '</b>' + esc(x.label) + '</span>').join('<i aria-hidden="true">·</i>');
       strip.hidden = false;
     }
-    document.querySelectorAll('[data-site-text]').forEach(el => { const t = (site.intros || {})[el.dataset.siteText]; if (t) el.textContent = t; });
   });
   function fetchPortfolioData(){
     if (!_portfolioDataPromise) {

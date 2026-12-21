@@ -7,11 +7,6 @@
     { "value": "7+", "label": "years" }
   ],
 
-  "intros": {
-    "collectibles": "30+ licensed sets designed, from 2-card inserts to 20-card sets, solo and with a team, with more on the way.",
-    "displays": "160+ display designs for Upper Deck Authenticated, each built for league, licensor and athlete approval."
-  },
-
   "_highlightsHowTo": "The first tab of the card vault. List card ids from data/portfolio.json, in the order they should play. seconds = how long each card stays before the next one glides in (0 = no auto-play).",
   "highlights": {
     "label": "HIGHLIGHTS",

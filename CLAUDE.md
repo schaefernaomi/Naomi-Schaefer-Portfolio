@@ -46,8 +46,9 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - No new paid services or dependencies. No extra tracking beyond Umami.
 - Don't invent project details or present personal or concept work as client work. Personal and concept pieces stay labelled as such.
 - Keep content in `data/portfolio.json`. Don't hard-code projects in index.html.
-- Her editable numbers and lines live in `data/site.json`: the stats strip, the Collectibles and Displays intros, the Highlights picks and the card sets (tab order, label, released). Keep all such numbers and lines there.
-- **Never use "released" or "published"** in the stats strip or the intro lines.
+- Her editable numbers and lines live in `data/site.json`: the stats strip, the Highlights picks and the card sets (tab order, label, released). Keep all such numbers and lines there.
+- **Never use "released" or "published"** in the stats strip.
+- The Collectibles and Brand Displays intro lines are back to her originals (2026-12-21); the 30+ / 160+ numbers appear only in the stats strip under Specialties.
 - **Only released sets** get a collection tab (`released: true` in `data/site.json`). She decided against a sports-and-leagues stat and a Set · Role · Designs line (2026-12-21); don't add them back.
 
 ## Adding a new card set
@@ -104,6 +105,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
+- 2026-12-21 (night, test branch): New Collectibles and Displays intros removed; the earlier lines are back. Stats only in the strip under Specialties.
 - 2026-12-21 (evening, live): Brighter Diamond Facet front (slab rebuilt). Vault bar thinner, brighter tab names (her pick 'A'); red timer line kept at her OK; card count moved to a small pill above the middle card, with a red line that fills until the next Highlights card plays. Pictured in Time (Beukeboom, UD Centennial) added as the 11th highlight. Highlights gets its own light background, her warm glitter pick (`assets/collectibles/highlights/arena-bg.jpg`), with a lighter tint and a darker card info box there.
 - 2026-12-21 (live): Highlights tab first in the card vault (picks listed in `data/site.json`; her 10 picks), plays on its own every 5 s until a visitor touches the vault, loops on itself so the side cards are always highlights; each card keeps its own set name and background. Stats strip under Specialties, new Collectibles and Displays intros, All in `data/site.json`. Her 10 picks set; Black Diamond chips from her info. Sports-and-leagues stat and Set · Role · Designs line dropped at her request.
 - 2026-12-21 (later, live): Removed Hutson Rookie Diamond Cutters and McDavid Gemography (not as clear as the Sýkora cutter); Black Diamond now 8 cards.
