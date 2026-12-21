@@ -24,7 +24,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 ## Working in Claude Code on Naomi's Mac (from 2026-12-21)
 
 - Work moved here from a long claude.ai chat. Everything that chat did is in this file, the git history and the branches below.
-- **Branches:** `main` = live site. `revision-1` = test branch (keep it level with `main` after each go-live). `black-diamond` = parked Black Diamond set (11 cards, slabs, vault tab); never merge it until she says so. Other branches on GitHub (back-2-back, brush-test, koi-calm, vault-* and so on) are old experiments from earlier rounds; ignore them.
+- **Branches:** `main` = live site. `revision-1` = test branch (keep it level with `main` after each go-live). `black-diamond` = where the Black Diamond set was built; it is now live on `main`, so the branch is only history. Other branches on GitHub (back-2-back, brush-test, koi-calm, vault-* and so on) are old experiments from earlier rounds; ignore them.
 - **Preview locally:** run `python3 -m http.server 8777` in the repo, then open http://localhost:8777/?notrack in **Safari**. Ask Naomi to look in Safari (and on her iPhone via the live site after go-live); most past bugs were Safari-only.
 - Tests from the old chat (Playwright scripts) weren't saved in the repo. Recreate small checks as needed, and keep them out of the published site (`tools/` is excluded in `_config.yml`).
 - Images she sends: copy them into the right `assets/` folder; keep the right-click/drag protection.
@@ -81,10 +81,10 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - Scooby-Doo fan art and unused or duplicate files removed.
 - The two notes around the logo strip removed.
 - Brand Displays & Campaigns rename, specs strip, new hero line and tab title, Safari dark-mode opt-out (live 2026-12-19).
+- Black Diamond set in the card vault: 10 cards in slabs, all turnable, first tab before Parkhurst, its own cave background (live 2026-12-21).
 - KnowledgeCity case study (live 2026-12-15). Videos don't play on the raw.githack preview in Safari; check videos on the live site instead.
 
 **Waiting on Naomi:**
-- **Black Diamond** lives on its own branch `black-diamond` (all 11 cards, slabs, tab) and is NOT on `revision-1`, so it can't go live by accident. She wants to tweak things first. When ready, bring it over from that branch. Arena background (she'll send it): add `'BlackDiamond': 'assets/collectibles/black-diamond/arena-bg.jpg'` to `ARENA_BACKGROUNDS` in index.html. Also backs and card numbers for MacKinnon, Hagens Gemography and Sýkora (fronts only so far), and any more production chips (she gave: Gemography = Silver Spectrum FX).
 - **Updated résumé PDF.** Then add a résumé link in the nav and About, and possibly the timeline (About layout "A").
 - **Role, year, tools and client** for the 8 Branding/Motion showcase projects.
 - **Her university GIF project**, to add to Motion. More motion work is coming later.
@@ -99,6 +99,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
+- 2026-12-21 (live): Black Diamond went live. MacKinnon removed (10 cards). Backs added for Hagens Gemography (G-HA) and Sýkora Rookie Diamond Cutters (RDC-AS). Dual Relics before Triple Relics. Black Diamond is the first vault tab. Background: her cave image, option B (`assets/collectibles/black-diamond/arena-bg.jpg`). `tools/make_slabs.py` now finds the repo folder by itself. This session ran in a cloud sandbox, not on her Mac.
 - 2026-12-21: Handoff from the claude.ai chat to Claude Code. Live = main (Brand Displays update live). Black Diamond parked on `black-diamond`.
 
 - 2026-12-17 (test branch): New BLACK DIAMOND tab in the card vault (last tab), 9 cards from 2026-27 Black Diamond: McDavid Gemography Auto, Matthews/Knies/Nylander Triple Relics, Hughes Dual Relics, Hutson Debut Relics Auto, Aho Relics Premium, MacKinnon Relics (front only, no card number), Schaefer Diamond Might, Hagens Diamond Facet, Hutson Rookie Diamond Cutters. Chips only from what's printed on the cards. No arena background yet.

@@ -12,8 +12,6 @@
      "front": "path/to/card-image.png", "back": "/mnt/user-data/uploads/696ca1ea-image.png"},
     {"slug": "sebastian-aho-diamond-mine-relics-premium", "orient": "landscape", "number": "DMR-SA",
      "front": "path/to/card-image.png", "back": "/mnt/user-data/uploads/432748e0-image.png"},
-    {"slug": "nathan-mackinnon-diamond-mine-relics", "orient": "landscape", "number": "",
-     "front": "path/to/card-image.png"},
     {"slug": "matthew-schaefer-diamond-might", "orient": "landscape", "number": "DM-MS",
      "front": "path/to/card-image.png", "back": "/mnt/user-data/uploads/b30c7584-image.png"},
     {"slug": "james-hagens-diamond-facet", "orient": "landscape", "number": "DF-JH",

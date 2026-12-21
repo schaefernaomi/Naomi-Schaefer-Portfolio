@@ -2548,8 +2548,8 @@
       cards.sort((a, b) => (a.orientation === 'landscape' ? 1 : 0) - (b.orientation === 'landscape' ? 1 : 0));
     });
     // Tab order + display names. Anything not listed keeps its data name and goes after these.
-    const COLLECTION_ORDER = ['Parkhurst', 'PWHL', 'UDMVP', 'Ice', 'UD1', 'UD2', 'UDExt', 'UDCent', 'AHL'];
-    const COLLECTION_LABELS = { 'UDMVP': 'UD MVP', 'Ice': 'UD ICE', 'UDExt': 'UD EXTENDED', 'UDCent': 'UD CENTENNIAL', 'AHL': 'UD AHL' };
+    const COLLECTION_ORDER = ['BlackDiamond', 'Parkhurst', 'PWHL', 'UDMVP', 'Ice', 'UD1', 'UD2', 'UDExt', 'UDCent', 'AHL'];
+    const COLLECTION_LABELS = { 'BlackDiamond': 'BLACK DIAMOND', 'UDMVP': 'UD MVP', 'Ice': 'UD ICE', 'UDExt': 'UD EXTENDED', 'UDCent': 'UD CENTENNIAL', 'AHL': 'UD AHL' };
     const labelOf = (n) => COLLECTION_LABELS[n] || n;
     const collections = Object.keys(byCollection).map(name => ({ name, cards: byCollection[name] }))
       .sort((a, b) => {
@@ -2571,6 +2571,7 @@
       'UDExt': 'assets/collectibles/ud-extended/arena-bg.jpg',
       'UDCent': 'assets/collectibles/ud-centennial/arena-bg.jpg',
       'AHL': 'assets/collectibles/ahl/arena-bg.jpg',
+      'BlackDiamond': 'assets/collectibles/black-diamond/arena-bg.jpg',
     };
     const arenaEl = document.getElementById('vaultArena');
     const bgLayers = [0, 1].map(() => { const d = document.createElement('div'); d.className = 'arena-bg'; d.setAttribute('aria-hidden', 'true'); arenaEl.insertBefore(d, arenaEl.firstChild); return d; });

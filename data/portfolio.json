@@ -5327,6 +5327,468 @@
         "h": 1070
       },
       "cardName": "Mascot Lenticular"
+    },
+    {
+      "id": "bd-connor-mcdavid-gemography-auto",
+      "title": "Connor McDavid — Gemography Auto",
+      "category": "card",
+      "collection": "BlackDiamond",
+      "client": "Upper Deck",
+      "year": "2026-27",
+      "dimensions": "",
+      "description": "",
+      "cardNumber": "G-CM",
+      "cardStock": "",
+      "displayTreatment": "standard",
+      "tags": [
+        "hockey",
+        "Black Diamond"
+      ],
+      "featured": false,
+      "order": 1,
+      "images": [
+        {
+          "src": "assets/collectibles/black-diamond/connor-mcdavid-gemography-auto-front.jpg",
+          "role": "front",
+          "alt": "2026-27 Upper Deck Black Diamond Gemography Auto, Connor McDavid, G-CM, front"
+        },
+        {
+          "src": "assets/collectibles/black-diamond/connor-mcdavid-gemography-auto-back.jpg",
+          "role": "back",
+          "alt": "2026-27 Upper Deck Black Diamond Gemography Auto, Connor McDavid, G-CM, back"
+        }
+      ],
+      "sport": "Hockey",
+      "slab": {
+        "front": "assets/collectibles/black-diamond/slabs/connor-mcdavid-gemography-auto-front.webp",
+        "back": "assets/collectibles/black-diamond/slabs/connor-mcdavid-gemography-auto-back.webp",
+        "width": 1380,
+        "height": 1364,
+        "turn": {
+          "front": "assets/collectibles/black-diamond/slabs/connor-mcdavid-gemography-auto-front-3d.webp",
+          "back": "assets/collectibles/black-diamond/slabs/connor-mcdavid-gemography-auto-back-3d.webp"
+        }
+      },
+      "specs": [
+        "Autograph",
+        "Embedded gemstone",
+        "Numbered",
+        "Silver Spectrum FX"
+      ],
+      "orientation": "landscape"
+    },
+    {
+      "id": "bd-james-hagens-gemography-auto",
+      "title": "James Hagens — Gemography Auto",
+      "category": "card",
+      "collection": "BlackDiamond",
+      "client": "Upper Deck",
+      "year": "2026-27",
+      "dimensions": "",
+      "description": "",
+      "cardNumber": "G-HA",
+      "cardStock": "",
+      "displayTreatment": "standard",
+      "tags": [
+        "hockey",
+        "Black Diamond"
+      ],
+      "featured": false,
+      "order": 2,
+      "images": [
+        {
+          "src": "assets/collectibles/black-diamond/james-hagens-gemography-auto-front.jpg",
+          "role": "front",
+          "alt": "2026-27 Upper Deck Black Diamond Gemography Auto, James Hagens, G-HA, front"
+        },
+        {
+          "src": "assets/collectibles/black-diamond/james-hagens-gemography-auto-back.jpg",
+          "role": "back",
+          "alt": "2026-27 Upper Deck Black Diamond Gemography Auto, James Hagens, G-HA, back"
+        }
+      ],
+      "sport": "Hockey",
+      "slab": {
+        "front": "assets/collectibles/black-diamond/slabs/james-hagens-gemography-auto-front.webp",
+        "back": "assets/collectibles/black-diamond/slabs/james-hagens-gemography-auto-back.webp",
+        "width": 1380,
+        "height": 1364,
+        "turn": {
+          "front": "assets/collectibles/black-diamond/slabs/james-hagens-gemography-auto-front-3d.webp",
+          "back": "assets/collectibles/black-diamond/slabs/james-hagens-gemography-auto-back-3d.webp"
+        }
+      },
+      "specs": [
+        "Autograph",
+        "Embedded gemstone",
+        "Numbered",
+        "Silver Spectrum FX"
+      ],
+      "orientation": "landscape"
+    },
+    {
+      "id": "bd-matthews-knies-nylander-diamond-mine-triple-relics",
+      "title": "Auston Matthews, Matthew Knies & William Nylander — Diamond Mine Triple Relics",
+      "category": "card",
+      "collection": "BlackDiamond",
+      "client": "Upper Deck",
+      "year": "2026-27",
+      "dimensions": "",
+      "description": "",
+      "cardNumber": "DMTR-MKN",
+      "cardStock": "",
+      "displayTreatment": "standard",
+      "tags": [
+        "hockey",
+        "Black Diamond"
+      ],
+      "featured": false,
+      "order": 4,
+      "images": [
+        {
+          "src": "assets/collectibles/black-diamond/matthews-knies-nylander-diamond-mine-triple-relics-front.jpg",
+          "role": "front",
+          "alt": "2026-27 Upper Deck Black Diamond Diamond Mine Triple Relics, Auston Matthews, Matthew Knies & William Nylander, DMTR-MKN, front"
+        },
+        {
+          "src": "assets/collectibles/black-diamond/matthews-knies-nylander-diamond-mine-triple-relics-back.jpg",
+          "role": "back",
+          "alt": "2026-27 Upper Deck Black Diamond Diamond Mine Triple Relics, Auston Matthews, Matthew Knies & William Nylander, DMTR-MKN, back"
+        }
+      ],
+      "sport": "Hockey",
+      "slab": {
+        "front": "assets/collectibles/black-diamond/slabs/matthews-knies-nylander-diamond-mine-triple-relics-front.webp",
+        "back": "assets/collectibles/black-diamond/slabs/matthews-knies-nylander-diamond-mine-triple-relics-back.webp",
+        "width": 1380,
+        "height": 1364,
+        "turn": {
+          "front": "assets/collectibles/black-diamond/slabs/matthews-knies-nylander-diamond-mine-triple-relics-front-3d.webp",
+          "back": "assets/collectibles/black-diamond/slabs/matthews-knies-nylander-diamond-mine-triple-relics-back-3d.webp"
+        }
+      },
+      "specs": [
+        "Memorabilia swatch"
+      ],
+      "orientation": "landscape"
+    },
+    {
+      "id": "bd-jack-hughes-luke-hughes-diamond-mine-dual-relics",
+      "title": "Jack Hughes & Luke Hughes — Diamond Mine Dual Relics",
+      "category": "card",
+      "collection": "BlackDiamond",
+      "client": "Upper Deck",
+      "year": "2026-27",
+      "dimensions": "",
+      "description": "",
+      "cardNumber": "DMDR-HH",
+      "cardStock": "",
+      "displayTreatment": "standard",
+      "tags": [
+        "hockey",
+        "Black Diamond"
+      ],
+      "featured": false,
+      "order": 3,
+      "images": [
+        {
+          "src": "assets/collectibles/black-diamond/jack-hughes-luke-hughes-diamond-mine-dual-relics-front.jpg",
+          "role": "front",
+          "alt": "2026-27 Upper Deck Black Diamond Diamond Mine Dual Relics, Jack Hughes & Luke Hughes, DMDR-HH, front"
+        },
+        {
+          "src": "assets/collectibles/black-diamond/jack-hughes-luke-hughes-diamond-mine-dual-relics-back.jpg",
+          "role": "back",
+          "alt": "2026-27 Upper Deck Black Diamond Diamond Mine Dual Relics, Jack Hughes & Luke Hughes, DMDR-HH, back"
+        }
+      ],
+      "sport": "Hockey",
+      "slab": {
+        "front": "assets/collectibles/black-diamond/slabs/jack-hughes-luke-hughes-diamond-mine-dual-relics-front.webp",
+        "back": "assets/collectibles/black-diamond/slabs/jack-hughes-luke-hughes-diamond-mine-dual-relics-back.webp",
+        "width": 1140,
+        "height": 1726,
+        "turn": {
+          "front": "assets/collectibles/black-diamond/slabs/jack-hughes-luke-hughes-diamond-mine-dual-relics-front-3d.webp",
+          "back": "assets/collectibles/black-diamond/slabs/jack-hughes-luke-hughes-diamond-mine-dual-relics-back-3d.webp"
+        }
+      },
+      "specs": [
+        "Memorabilia swatch"
+      ]
+    },
+    {
+      "id": "bd-cole-hutson-diamond-debut-relics-auto",
+      "title": "Cole Hutson — Diamond Debut Relics Auto",
+      "category": "card",
+      "collection": "BlackDiamond",
+      "client": "Upper Deck",
+      "year": "2026-27",
+      "dimensions": "",
+      "description": "",
+      "cardNumber": "DD-CH",
+      "cardStock": "",
+      "displayTreatment": "standard",
+      "tags": [
+        "hockey",
+        "Black Diamond"
+      ],
+      "featured": false,
+      "order": 5,
+      "images": [
+        {
+          "src": "assets/collectibles/black-diamond/cole-hutson-diamond-debut-relics-auto-front.jpg",
+          "role": "front",
+          "alt": "2026-27 Upper Deck Black Diamond Diamond Debut Relics Auto, Cole Hutson, DD-CH, front"
+        },
+        {
+          "src": "assets/collectibles/black-diamond/cole-hutson-diamond-debut-relics-auto-back.jpg",
+          "role": "back",
+          "alt": "2026-27 Upper Deck Black Diamond Diamond Debut Relics Auto, Cole Hutson, DD-CH, back"
+        }
+      ],
+      "sport": "Hockey",
+      "slab": {
+        "front": "assets/collectibles/black-diamond/slabs/cole-hutson-diamond-debut-relics-auto-front.webp",
+        "back": "assets/collectibles/black-diamond/slabs/cole-hutson-diamond-debut-relics-auto-back.webp",
+        "width": 1380,
+        "height": 1364,
+        "turn": {
+          "front": "assets/collectibles/black-diamond/slabs/cole-hutson-diamond-debut-relics-auto-front-3d.webp",
+          "back": "assets/collectibles/black-diamond/slabs/cole-hutson-diamond-debut-relics-auto-back-3d.webp"
+        }
+      },
+      "specs": [
+        "Autograph",
+        "Memorabilia swatch",
+        "Numbered"
+      ],
+      "orientation": "landscape"
+    },
+    {
+      "id": "bd-sebastian-aho-diamond-mine-relics-premium",
+      "title": "Sebastian Aho — Diamond Mine Relics Premium",
+      "category": "card",
+      "collection": "BlackDiamond",
+      "client": "Upper Deck",
+      "year": "2026-27",
+      "dimensions": "",
+      "description": "",
+      "cardNumber": "DMR-SA",
+      "cardStock": "",
+      "displayTreatment": "standard",
+      "tags": [
+        "hockey",
+        "Black Diamond"
+      ],
+      "featured": false,
+      "order": 6,
+      "images": [
+        {
+          "src": "assets/collectibles/black-diamond/sebastian-aho-diamond-mine-relics-premium-front.jpg",
+          "role": "front",
+          "alt": "2026-27 Upper Deck Black Diamond Diamond Mine Relics Premium, Sebastian Aho, DMR-SA, front"
+        },
+        {
+          "src": "assets/collectibles/black-diamond/sebastian-aho-diamond-mine-relics-premium-back.jpg",
+          "role": "back",
+          "alt": "2026-27 Upper Deck Black Diamond Diamond Mine Relics Premium, Sebastian Aho, DMR-SA, back"
+        }
+      ],
+      "sport": "Hockey",
+      "slab": {
+        "front": "assets/collectibles/black-diamond/slabs/sebastian-aho-diamond-mine-relics-premium-front.webp",
+        "back": "assets/collectibles/black-diamond/slabs/sebastian-aho-diamond-mine-relics-premium-back.webp",
+        "width": 1380,
+        "height": 1364,
+        "turn": {
+          "front": "assets/collectibles/black-diamond/slabs/sebastian-aho-diamond-mine-relics-premium-front-3d.webp",
+          "back": "assets/collectibles/black-diamond/slabs/sebastian-aho-diamond-mine-relics-premium-back-3d.webp"
+        }
+      },
+      "specs": [
+        "Memorabilia swatch",
+        "Numbered"
+      ],
+      "orientation": "landscape"
+    },
+    {
+      "id": "bd-matthew-schaefer-diamond-might",
+      "title": "Matthew Schaefer — Diamond Might",
+      "category": "card",
+      "collection": "BlackDiamond",
+      "client": "Upper Deck",
+      "year": "2026-27",
+      "dimensions": "",
+      "description": "",
+      "cardNumber": "DM-MS",
+      "cardStock": "",
+      "displayTreatment": "standard",
+      "tags": [
+        "hockey",
+        "Black Diamond"
+      ],
+      "featured": false,
+      "order": 7,
+      "images": [
+        {
+          "src": "assets/collectibles/black-diamond/matthew-schaefer-diamond-might-front.jpg",
+          "role": "front",
+          "alt": "2026-27 Upper Deck Black Diamond Diamond Might, Matthew Schaefer, DM-MS, front"
+        },
+        {
+          "src": "assets/collectibles/black-diamond/matthew-schaefer-diamond-might-back.jpg",
+          "role": "back",
+          "alt": "2026-27 Upper Deck Black Diamond Diamond Might, Matthew Schaefer, DM-MS, back"
+        }
+      ],
+      "sport": "Hockey",
+      "slab": {
+        "front": "assets/collectibles/black-diamond/slabs/matthew-schaefer-diamond-might-front.webp",
+        "back": "assets/collectibles/black-diamond/slabs/matthew-schaefer-diamond-might-back.webp",
+        "width": 1380,
+        "height": 1364,
+        "turn": {
+          "front": "assets/collectibles/black-diamond/slabs/matthew-schaefer-diamond-might-front-3d.webp",
+          "back": "assets/collectibles/black-diamond/slabs/matthew-schaefer-diamond-might-back-3d.webp"
+        }
+      },
+      "specs": [],
+      "orientation": "landscape"
+    },
+    {
+      "id": "bd-james-hagens-diamond-facet",
+      "title": "James Hagens — Diamond Facet",
+      "category": "card",
+      "collection": "BlackDiamond",
+      "client": "Upper Deck",
+      "year": "2026-27",
+      "dimensions": "",
+      "description": "Hagens made his NHL debut for the Bruins on April 12, 2026, suiting up for the team's trip to Columbus. He recorded his first NHL assist during the contest, helping Boston fight to a gutsy 3-2 win on the road.",
+      "cardNumber": "DF-JH",
+      "cardStock": "",
+      "displayTreatment": "standard",
+      "tags": [
+        "hockey",
+        "Black Diamond"
+      ],
+      "featured": false,
+      "order": 8,
+      "images": [
+        {
+          "src": "assets/collectibles/black-diamond/james-hagens-diamond-facet-front.jpg",
+          "role": "front",
+          "alt": "2026-27 Upper Deck Black Diamond Diamond Facet, James Hagens, DF-JH, front"
+        },
+        {
+          "src": "assets/collectibles/black-diamond/james-hagens-diamond-facet-back.jpg",
+          "role": "back",
+          "alt": "2026-27 Upper Deck Black Diamond Diamond Facet, James Hagens, DF-JH, back"
+        }
+      ],
+      "sport": "Hockey",
+      "slab": {
+        "front": "assets/collectibles/black-diamond/slabs/james-hagens-diamond-facet-front.webp",
+        "back": "assets/collectibles/black-diamond/slabs/james-hagens-diamond-facet-back.webp",
+        "width": 1380,
+        "height": 1364,
+        "turn": {
+          "front": "assets/collectibles/black-diamond/slabs/james-hagens-diamond-facet-front-3d.webp",
+          "back": "assets/collectibles/black-diamond/slabs/james-hagens-diamond-facet-back-3d.webp"
+        }
+      },
+      "specs": [],
+      "orientation": "landscape"
+    },
+    {
+      "id": "bd-cole-hutson-rookie-diamond-cutters",
+      "title": "Cole Hutson — Rookie Diamond Cutters",
+      "category": "card",
+      "collection": "BlackDiamond",
+      "client": "Upper Deck",
+      "year": "2026-27",
+      "dimensions": "",
+      "description": "Hutson recorded 10 points (3-7-10) across his first 12 NHL games, helping the Capitals as they closed out 2025-26.",
+      "cardNumber": "RDC-CH",
+      "cardStock": "",
+      "displayTreatment": "standard",
+      "tags": [
+        "hockey",
+        "Black Diamond"
+      ],
+      "featured": false,
+      "order": 9,
+      "images": [
+        {
+          "src": "assets/collectibles/black-diamond/cole-hutson-rookie-diamond-cutters-front.jpg",
+          "role": "front",
+          "alt": "2026-27 Upper Deck Black Diamond Rookie Diamond Cutters, Cole Hutson, RDC-CH, front"
+        },
+        {
+          "src": "assets/collectibles/black-diamond/cole-hutson-rookie-diamond-cutters-back.jpg",
+          "role": "back",
+          "alt": "2026-27 Upper Deck Black Diamond Rookie Diamond Cutters, Cole Hutson, RDC-CH, back"
+        }
+      ],
+      "sport": "Hockey",
+      "slab": {
+        "front": "assets/collectibles/black-diamond/slabs/cole-hutson-rookie-diamond-cutters-front.webp",
+        "back": "assets/collectibles/black-diamond/slabs/cole-hutson-rookie-diamond-cutters-back.webp",
+        "width": 1140,
+        "height": 1726,
+        "turn": {
+          "front": "assets/collectibles/black-diamond/slabs/cole-hutson-rookie-diamond-cutters-front-3d.webp",
+          "back": "assets/collectibles/black-diamond/slabs/cole-hutson-rookie-diamond-cutters-back-3d.webp"
+        }
+      },
+      "specs": [
+        "Numbered"
+      ]
+    },
+    {
+      "id": "bd-adam-sykora-rookie-diamond-cutters",
+      "title": "Adam Sýkora — Rookie Diamond Cutters",
+      "category": "card",
+      "collection": "BlackDiamond",
+      "client": "Upper Deck",
+      "year": "2026-27",
+      "dimensions": "",
+      "description": "",
+      "cardNumber": "RDC-AS",
+      "cardStock": "",
+      "displayTreatment": "standard",
+      "tags": [
+        "hockey",
+        "Black Diamond"
+      ],
+      "featured": false,
+      "order": 10,
+      "images": [
+        {
+          "src": "assets/collectibles/black-diamond/adam-sykora-rookie-diamond-cutters-front.jpg",
+          "role": "front",
+          "alt": "2026-27 Upper Deck Black Diamond Rookie Diamond Cutters, Adam Sýkora, RDC-AS, front"
+        },
+        {
+          "src": "assets/collectibles/black-diamond/adam-sykora-rookie-diamond-cutters-back.jpg",
+          "role": "back",
+          "alt": "2026-27 Upper Deck Black Diamond Rookie Diamond Cutters, Adam Sýkora, RDC-AS, back"
+        }
+      ],
+      "sport": "Hockey",
+      "slab": {
+        "front": "assets/collectibles/black-diamond/slabs/adam-sykora-rookie-diamond-cutters-front.webp",
+        "back": "assets/collectibles/black-diamond/slabs/adam-sykora-rookie-diamond-cutters-back.webp",
+        "width": 1140,
+        "height": 1726,
+        "turn": {
+          "front": "assets/collectibles/black-diamond/slabs/adam-sykora-rookie-diamond-cutters-front-3d.webp",
+          "back": "assets/collectibles/black-diamond/slabs/adam-sykora-rookie-diamond-cutters-back-3d.webp"
+        }
+      },
+      "specs": [
+        "Numbered"
+      ]
     }
   ]
 }
