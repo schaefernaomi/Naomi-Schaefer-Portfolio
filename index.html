@@ -1081,6 +1081,8 @@
   .vault-arena > .arena-bg::after{ content:''; position:absolute; inset:0;
     background:linear-gradient(180deg, rgba(10,10,12,.32) 0%, rgba(10,10,12,.1) 42%, rgba(10,10,12,.4) 100%); }
   @media (prefers-reduced-motion: reduce){ .vault-arena > .arena-bg{ transition:opacity .3s linear; transform:none; } }
+  /* Highlights background, laptop and up: zoomed in a little so more of the tunnel's texture sits behind the card */
+  @media (min-width:701px){ .vault-arena > .arena-bg.zoom{ background-size:auto 128%; background-position:center 58%; } }
   .vault-arena.hl-bg .vault-caption{ background:rgba(14,14,16,.84); }
   .vault-arena.hl-bg > .vault-counter{ background:rgba(14,14,16,.72); }
   .vault-arena.hl-bg > .arena-bg::after{ transition:background .8s ease; background:linear-gradient(180deg, rgba(10,10,12,.1) 0%, rgba(10,10,12,0) 42%, rgba(10,10,12,.16) 100%); }
@@ -2644,7 +2646,7 @@
       loadBg(bg).then(() => {
         if (bgWant !== bg) return;                       // the visitor already moved on
         const next = bgLayers[1 - bgFront], prev = bgLayers[bgFront];
-        next.style.transition = 'none'; next.classList.remove('on'); next.style.backgroundImage = `url('${bg}')`;
+        next.style.transition = 'none'; next.classList.remove('on'); next.style.backgroundImage = `url('${bg}')`; next.classList.toggle('zoom', collectionName === HL);
         void next.offsetWidth; next.style.transition = '';
         next.style.zIndex = 0; prev.style.zIndex = 0; next.style.zIndex = '0'; arenaEl.insertBefore(next, prev.nextSibling); // new layer on top of the old one
         next.classList.add('on');
