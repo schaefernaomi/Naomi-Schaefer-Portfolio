@@ -11,7 +11,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
   - Use headless Chromium (Playwright) at 1920, 1440, 820 and 390 px.
   - Check for console errors, missing files and sideways overflow.
   - Check the card vault glide, turning a card by touch on a phone, the poster carousel, koi taps, project modals and section jumps.
-  - Block `cloud.umami.is` in tests. Google Fonts are blocked in the sandbox, so screenshots show stand-in fonts.
+  - Block `cloud.umami.is` in tests. Fonts are self-hosted, so screenshots show the real fonts.
 - **Safari and iPhone can't be tested from the sandbox.** Say so, and ask Naomi to check on her phone. Most past bugs were Safari-only.
 - Never claim a test passed if it wasn't run. Flag anything that is a guess.
 - Show screenshots of visual changes before going live when the look is a judgment call.
@@ -93,12 +93,10 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 **Waiting on Naomi:**
 - **Updated résumé PDF.** Then add a résumé link in the nav and About, and possibly the timeline (About layout "A").
-- **Role, year, tools and client** for the 8 Branding/Motion showcase projects.
 - **Her university GIF project**, to add to Motion. More motion work is coming later.
 
 **Still to do:**
 - New page pieces available for any project: text, cols, steps, legend, beats, scenes.
-- Rewrite the Illustration descriptions around her contribution (Steps Magazine and 3D Room done 2026-12-15 in her words).
 - Review category naming (Collectibles / Campaigns / Specialties) and make sure signed posters sit in the right place.
 - A trading-card case study section is being planned in a separate chat (print knowledge and process, kept generic).
 
@@ -106,6 +104,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
+- 2026-12-22 (later, live): Fonts hosted on the site (`assets/fonts/`, inlined @font-face; `fonts.css` for other pages), no Google Fonts; Montserrat dropped (was unused); hero brush preloaded. Screen readers: `<main>` landmark, set/league tabs are pressed buttons (role=group, aria-pressed), Specialties links read their visible text, preloader hidden. Lighthouse accessibility 100. Polish: first-person intros (Bolar, Cephalo, Steps, Campus Map, Crash), curly apostrophes/ellipsis in visible text, 'VIEW →' under Specialties, branded `404.html`, /li and /be titles, footnote 'More work to follow after official release.', 'Trading Card Design' sub-heading removed, About photo up to 300 px on tablet/phone, loading screen starts at DOMContentLoaded and counts faster. She decided against a Client · Year · Role line (most work is recent Upper Deck); résumé link waits for her updated PDF.
 - 2026-12-22 (live): From the site audit: KnowledgeCity videos start past their blank opening (`"start"` in portfolio.json, 2 s and 1 s) and loop back there; tablet poster stage no taller than its poster (no empty bands); Personal Illustration title and description in her words; lighter images (card images no longer downloaded twice, display posters 1600 px / JPG q80, Pictured in Time front re-saved). Full scroll about 11 MB, was 15 MB. Audit report delivered; open items: CV download, phone speed (self-host fonts, drop Montserrat), project meta lines, tab-list labels.
 - 2026-12-22 (live): Vault tab bar: tabs centred; corner radius 23px (not fully round) so on two rows (about 820–1100 px wide) the red pill sits inside the shape; phone edge fade narrowed so it no longer eats the red pill.
 - 2026-12-22 (live): Her red tunnel background for Highlights (`assets/collectibles/highlights/arena-bg-red.jpg`); it is dark, so the light-background tweaks are off (`HL_BG_LIGHT = false`). The glitter background was deleted. On laptop and up the red background is zoomed in a little (about 128% tall) so more texture sits behind the card.
