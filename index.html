@@ -2788,17 +2788,17 @@
           if (!W) return;
           ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
           // Like the printed card (motion lenticular): the coloured lines never vanish. As the card tilts they ripple
-          // up/down through a set of small steps (each lens frame), and between two steps you see both positions at
+          // left/right through a set of small steps (each lens frame), and between two steps you see both positions at
           // once, a soft echo of the lines. The swirl also sits a little deeper than the mascot layer (slight parallax).
           const sw = ribs.pitch, N = 11, f = Math.max(0, Math.min(N - 1 - 1e-6, (x + 1) / 2 * (N - 1)));
-          const st = Math.floor(f), fr = f - st, d = W * .016, bx = -x * W * .018, by0 = -y * W * .012;
-          const lineY = (s, sx) => (s - (N - 1) / 2) * d + Math.sin(sx / W * 6.283 + s * .55) * W * .006 + by0;
+          const st = Math.floor(f), fr = f - st, d = W * .016, by0 = -y * W * .012;
+          const lineX = s => -(s - (N - 1) / 2) * d;   // each step moves the lines sideways
           const echo = Math.min(1, fr / .55) * .55, snap = fr > .55 ? (fr - .55) / .45 : 0;
           for (let sx = 0; sx < W; sx += sw) {
-            const yA = lineY(st, sx), yB = lineY(Math.min(N - 1, st + 1), sx);
-            ctx.globalAlpha = 1; ctx.drawImage(frames[1], sx + M - bx, M - yA, sw, H, sx, 0, sw, H);
+            const xA = lineX(st), xB = lineX(Math.min(N - 1, st + 1));
+            ctx.globalAlpha = 1; ctx.drawImage(frames[1], sx + M - xA, M - by0, sw, H, sx, 0, sw, H);
             const a2 = snap > 0 ? .55 + snap * .45 : echo;
-            if (a2 > .01) { ctx.globalAlpha = a2; ctx.drawImage(frames[1], sx + M - bx, M - yB, sw, H, sx, 0, sw, H); }
+            if (a2 > .01) { ctx.globalAlpha = a2; ctx.drawImage(frames[1], sx + M - xB, M - by0, sw, H, sx, 0, sw, H); }
           }
           // The title, frame and mascot carry a faint lens echo too, offset with the tilt.
           ctx.globalAlpha = .16; ctx.drawImage(topC, x * W * .014, -y * W * .006);
