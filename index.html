@@ -4060,7 +4060,7 @@
     function measure(){
       const sw = stageEl.clientWidth, vh = window.innerHeight;
       if (phoneMQ.matches) { CW = sw * .8; H = Math.round(Math.min(vh * .52, CW * 1.25)); }
-      else { CW = Math.min(sw * .58, 1100); H = Math.round(Math.max(380, Math.min(vh * .74, vh - 290, 840))); }
+      else { CW = Math.min(sw * .58, 1100); H = Math.round(Math.max(380, Math.min(vh * .74, vh - 290, 840, CW * 1.3))); }   // CW*1.3: on tablets the centre box is narrow, so a tall stage left big empty bands above and below the poster
       frameEl.style.height = H + 'px';
     }
     // fit a card (and its frame + mat, which stay a slim, even border) into the centre box
@@ -4463,6 +4463,12 @@
       const vid = document.createElement('video');
       vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = calm ? 'none' : 'metadata'; vid.poster = v.poster || '';
       vid.setAttribute('aria-hidden', 'true'); vid.src = v.src; w.appendChild(vid);
+      // "start": skip the empty opening second of an animation (it fades in from a bare background),
+      // both on first play and on every loop, so the video never shows a blank frame.
+      const st = +v.start || 0;
+      if (st) { vid.loop = false;
+        vid.addEventListener('loadedmetadata', () => { if (vid.currentTime < st) vid.currentTime = st; }, { once:true });
+        vid.addEventListener('ended', () => { vid.currentTime = st; vid.play().catch(() => {}); }); }
       if (calm) w.insertAdjacentHTML('beforeend', '<span class="sc-play mono"><i></i>Play</span>');
       const open = () => openLightbox('video', v.src, v.alt || v.label, w);
       w.addEventListener('click', open);
