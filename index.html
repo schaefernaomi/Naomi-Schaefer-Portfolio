@@ -2776,7 +2776,7 @@
           dpr = Math.min(window.devicePixelRatio || 1, 2);
           W = Math.min(900, Math.round(cv.clientWidth * dpr)); if (!W) return false; H = Math.round(W * SH / SW);
           cv.width = W; cv.height = H; M = Math.round(W * .11);
-          frames = [null, off(imgs[1], M), null]; topC = off(imgs[3], 0);
+          frames = [off(imgs[0], M), null, off(imgs[2], M)]; topC = off(imgs[3], 0);
           const pitch = Math.max(3, Math.round(3 * dpr)), rc = document.createElement('canvas'); rc.width = pitch; rc.height = 4;
           const rg = rc.getContext('2d'), gr = rg.createLinearGradient(0, 0, pitch, 0);
           gr.addColorStop(0, 'rgba(255,255,255,0.16)'); gr.addColorStop(.35, 'rgba(255,255,255,0)'); gr.addColorStop(.75, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.22)');
@@ -2794,12 +2794,18 @@
           const st = Math.floor(f), fr = f - st, d = W * .016, by0 = -y * W * .012;
           const lineX = s => -(s - (N - 1) / 2) * d;   // each step moves the lines sideways
           const echo = Math.min(1, fr / .55) * .55, snap = fr > .55 ? (fr - .55) / .45 : 0;
-          for (let sx = 0; sx < W; sx += sw) {
-            const xA = lineX(st), xB = lineX(Math.min(N - 1, st + 1));
-            ctx.globalAlpha = 1; ctx.drawImage(frames[1], sx + M - xA, M - by0, sw, H, sx, 0, sw, H);
-            const a2 = snap > 0 ? .55 + snap * .45 : echo;
-            if (a2 > .01) { ctx.globalAlpha = a2; ctx.drawImage(frames[1], sx + M - xB, M - by0, sw, H, sx, 0, sw, H); }
+          // Two layers moving against each other: grey lines (frame A) step one way, the orange/yellow lines
+          // (frame C, on black) step the other way and are laid over with "lighten", so black adds nothing.
+          const xA = lineX(st), xB = lineX(Math.min(N - 1, st + 1)), a2 = snap > 0 ? .55 + snap * .45 : echo;
+          for (let L = 0; L < 2; L++) {
+            const img = frames[L ? 2 : 0], sg = L ? -1 : 1;
+            ctx.globalCompositeOperation = L ? 'lighten' : 'source-over';
+            for (let sx = 0; sx < W; sx += sw) {
+              ctx.globalAlpha = 1; ctx.drawImage(img, sx + M - sg * xA, M - by0, sw, H, sx, 0, sw, H);
+              if (a2 > .01) { ctx.globalAlpha = a2; ctx.drawImage(img, sx + M - sg * xB, M - by0, sw, H, sx, 0, sw, H); }
+            }
           }
+          ctx.globalCompositeOperation = 'source-over';
           // The title, frame and mascot carry a faint lens echo too, offset with the tilt.
           ctx.globalAlpha = .16; ctx.drawImage(topC, x * W * .014, -y * W * .006);
           ctx.globalAlpha = 1; ctx.drawImage(topC, 0, 0);
