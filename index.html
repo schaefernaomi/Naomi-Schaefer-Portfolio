@@ -2787,21 +2787,23 @@
         function draw(x, y){
           if (!W) return;
           ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
-          // A real lens sheet: each image holds steady over a range of angles, then the whole card flips to
-          // the next one almost at once (only a slight sweep across the width). In between, neighbouring lens
-          // strips catch different images for a moment, which gives the interlaced "ghost" you see on real
-          // cards. The art itself barely moves: only a hint of depth.
-          const sw = ribs.pitch, bx = -x * 2 * dpr, by = -y * 1.5 * dpr;
-          for (let sx = 0, n = 0; sx < W; sx += sw, n++) {
-            // three clean zones (left / middle / right) with a short interlaced switch at about a third of the way each side
-            const v = x * 1.5 + (sx / W - .5) * .10 + y * .03, p = Math.max(0, Math.min(2, v + 1)), i = Math.min(1, Math.floor(p));
-            const jit = (((n * 37) % 11) / 11 - .5) * .08, bl = sm(((p - i) - .5 + jit) / .1);
-            const srcX = sx + M - bx, srcY = M - by;
-            ctx.globalAlpha = 1; ctx.drawImage(frames[i], srcX, srcY, sw, H, sx, 0, sw, H);
-            if (bl > .001) { ctx.globalAlpha = bl; ctx.drawImage(frames[i + 1], srcX, srcY, sw, H, sx, 0, sw, H); }
+          // A real lens sheet: the art never moves. Each lens sits over thin slices of all three images and the
+          // viewing angle picks which slice you see, so the whole card shows one image, then flips to the next.
+          // Right at a flip, each lens shows part of both slices: fine interlaced lines of the two images (the
+          // "ghost" of real lenticular cards), never a fade or a wipe. A tiny perspective term makes the flip
+          // start a hair earlier on one side, as it does on a real card held at arm's length.
+          const sw = ribs.pitch, TW = .16;
+          for (let sx = 0; sx < W; sx += sw) {
+            const f = Math.max(0, Math.min(3 - 1e-6, (x + 1) * 1.5 + (sx / W - .5) * .05 + y * .02));
+            let i = Math.floor(f), fr = f - i, j = i, m = 0;
+            if (fr > 1 - TW && i < 2) { j = i + 1; m = (fr - (1 - TW)) / (2 * TW); }
+            else if (fr < TW && i > 0) { j = i; i = i - 1; m = .5 + fr / (2 * TW); }
+            const cut = Math.round(sw * (1 - m));
+            if (cut > 0) ctx.drawImage(frames[i], sx + M, M, cut, H, sx, 0, cut, H);
+            if (cut < sw) ctx.drawImage(frames[j], sx + M + cut, M, sw - cut, H, sx + cut, 0, sw - cut, H);
           }
           ctx.globalAlpha = 1; ctx.drawImage(topC, 0, 0);
-          ctx.save(); ctx.translate((x * .5 * sw) % sw, 0); ctx.fillStyle = ribs.pattern; ctx.globalAlpha = .38; ctx.fillRect(-sw, 0, W + 2 * sw, H); ctx.restore();
+          ctx.save(); ctx.translate(((x * 2.5 * sw) % sw + sw) % sw, 0); ctx.fillStyle = ribs.pattern; ctx.globalAlpha = .5; ctx.fillRect(-sw, 0, W + 2 * sw, H); ctx.restore();
           const c = (1 - (x + 1) / 2) * W * 1.6 - W * .3, sh = ctx.createLinearGradient(c - W * .45, 0, c + W * .45, H * .25);
           sh.addColorStop(0, 'rgba(255,60,170,0)'); sh.addColorStop(.3, 'rgba(255,60,170,0.05)'); sh.addColorStop(.45, 'rgba(255,210,70,0.07)'); sh.addColorStop(.6, 'rgba(70,255,200,0.05)'); sh.addColorStop(.75, 'rgba(90,140,255,0.04)'); sh.addColorStop(1, 'rgba(90,140,255,0)');
           ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = sh; ctx.fillRect(0, 0, W, H);
@@ -2826,13 +2828,13 @@
           if (onScreen && !document.hidden) {
             const now = performance.now();
             const idle = !hover && !lentDragging && now - lastIn > 2500 && now > holdUntil;
-            if (idle && !prefersReducedMotion) { fast = false; const t = (now - t0) / 1000; tx = .9 * Math.sin(t * .5); ty = .25 * Math.sin(t * .33 + 1.2); }
-            const k = hover ? .14 : (fast ? .2 : .05); cx += (tx - cx) * k; cy += (ty - cy) * k;
+            if (idle && !prefersReducedMotion) { fast = false; const u = (now - t0) / 1500, s = Math.floor(u), q = sm((u - s) / .3), P = [-.7, 0, .7, 0]; tx = P[s % 4] + (P[(s + 1) % 4] - P[s % 4]) * q; ty = .12 * Math.sin(u * .9); }
+            const k = hover ? .18 : (fast ? .22 : .12); cx += (tx - cx) * k; cy += (ty - cy) * k;
             const key = cx.toFixed(3) + ',' + cy.toFixed(3);
             if (key !== last) {
               draw(cx, cy); last = key;
               // Without a cursor on the card, turn the whole slab with the lens angle so it reads as a card being tilted.
-              if (!hover && slTilt && !prefersReducedMotion) slTilt.style.transform = 'rotateX(' + (-cy * 4).toFixed(2) + 'deg) rotateY(' + (cx * 13).toFixed(2) + 'deg)';
+              if (!hover && slTilt && !prefersReducedMotion) slTilt.style.transform = 'rotateX(' + (-cy * 3).toFixed(2) + 'deg) rotateY(' + (cx * 9).toFixed(2) + 'deg)';
               // The slider handle follows the sway, so it's obvious the two are linked.
               if (lentRange && !lentDragging) { const v = Math.round(cx * 100); if (v !== lastSlider) { lentRange.value = v; lastSlider = v; } }
             }
