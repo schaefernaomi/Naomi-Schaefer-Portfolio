@@ -1026,7 +1026,8 @@
   @media (max-width:700px){ .vault-caption{ padding:15px 14px 14px; gap:10px; } }
   .vault-bar{ justify-content:center; padding:12px clamp(16px,3vw,36px);
     background:linear-gradient(180deg,rgba(8,8,10,.86),rgba(8,8,10,.7)); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
-  .vault-bar .vault-tabs{ margin:0; justify-content:flex-start; gap:6px; padding:4px; border-radius:999px;
+  /* tabs centred; corner radius matches the tab pills (half a tab's height + the padding), so on two rows the red pill still sits inside */
+  .vault-bar .vault-tabs{ margin:0; justify-content:center; gap:6px; padding:5px; border-radius:23px;
     background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.16); }
   .vault-bar .vault-tab{ padding:8px 18px; font-size:11.5px; border-color:transparent; color:rgba(255,255,255,.92); }
   /* card count: its own small pill above the middle card (not in the bar), readable on light or dark backgrounds */
@@ -1039,14 +1040,13 @@
   @keyframes hlTimer{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
   @media (hover:hover){ .vault-bar .vault-tab:hover{ color:#fff; border-color:rgba(255,255,255,.4); } }
   .vault-bar .vault-tab.active{ color:#fff; background:#c43b30; border-color:#c43b30; box-shadow:none; }   /* a touch deeper than the brand red so the small white label passes contrast */
-  @media (max-width:900px){ .vault-bar .vault-tabs{ border-radius:26px; } }
   @media (max-width:700px){
     .vault-bar{ padding:10px 12px; gap:8px; }
     /* one clean, swipeable row that fits the pill exactly (no wrapped, lopsided rows) */
     .vault-bar .vault-tabs{ width:100%; flex-wrap:nowrap; justify-content:flex-start; gap:4px; padding:4px; border-radius:999px;
       overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; scroll-snap-type:x proximity;
-      -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent 100%);
-      mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent 100%); }
+      -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.35) 0,#000 4px,#000 calc(100% - 22px),transparent 100%);
+      mask-image:linear-gradient(90deg,rgba(0,0,0,.35) 0,#000 4px,#000 calc(100% - 22px),transparent 100%); }
     .vault-bar .vault-tabs::-webkit-scrollbar{ display:none; }
     .vault-bar .vault-tab{ flex:0 0 auto; padding:9px 14px; font-size:10.5px; letter-spacing:.06em; white-space:nowrap; scroll-snap-align:center; }
     .vault-arena > .vault-counter{ margin-top:1.6vh; font-size:10.5px; padding:5px 12px; }
