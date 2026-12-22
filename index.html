@@ -2749,7 +2749,7 @@
       if (slab.classList.contains('has-slab-img')) slab.style.setProperty('--T', (slab.offsetWidth * 0.05) + 'px');
     }
     let centreSl = null;
-    // ---- Lenticular card: three swirl frames are interlaced in thin lens strips and each strip picks its frame from the viewing angle.
+    // ---- Lenticular card: the coloured swirl (frame B) sits deep behind the mascot layer and slides against it as the card tilts.
     // The title/frame/mascot layer ("top") sits over it, so the swirl moves behind. Driven by the cursor (or a slow sway on touch).
     const lentCache = {};
     function lentLoad(url){ return lentCache[url] || (lentCache[url] = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = url; })); }
@@ -2775,8 +2775,8 @@
         function build(){
           dpr = Math.min(window.devicePixelRatio || 1, 2);
           W = Math.min(900, Math.round(cv.clientWidth * dpr)); if (!W) return false; H = Math.round(W * SH / SW);
-          cv.width = W; cv.height = H; M = Math.round(14 * dpr);
-          frames = [off(imgs[0], M), off(imgs[1], M), off(imgs[2], M)]; topC = off(imgs[3], 0);
+          cv.width = W; cv.height = H; M = Math.round(W * .085);
+          frames = [null, off(imgs[1], M), null]; topC = off(imgs[3], 0);
           const pitch = Math.max(3, Math.round(3 * dpr)), rc = document.createElement('canvas'); rc.width = pitch; rc.height = 4;
           const rg = rc.getContext('2d'), gr = rg.createLinearGradient(0, 0, pitch, 0);
           gr.addColorStop(0, 'rgba(255,255,255,0.16)'); gr.addColorStop(.35, 'rgba(255,255,255,0)'); gr.addColorStop(.75, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.22)');
@@ -2787,20 +2787,14 @@
         function draw(x, y){
           if (!W) return;
           ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
-          // A real lens sheet: the art never moves. Each lens sits over thin slices of all three images and the
-          // viewing angle picks which slice you see, so the whole card shows one image, then flips to the next.
-          // Right at a flip, each lens shows part of both slices: fine interlaced lines of the two images (the
-          // "ghost" of real lenticular cards), never a fade or a wipe. A tiny perspective term makes the flip
-          // start a hair earlier on one side, as it does on a real card held at arm's length.
-          const sw = ribs.pitch, TW = .16;
-          for (let sx = 0; sx < W; sx += sw) {
-            const f = Math.max(0, Math.min(3 - 1e-6, (x + 1) * 1.5 + (sx / W - .5) * .05 + y * .02));
-            let i = Math.floor(f), fr = f - i, j = i, m = 0;
-            if (fr > 1 - TW && i < 2) { j = i + 1; m = (fr - (1 - TW)) / (2 * TW); }
-            else if (fr < TW && i > 0) { j = i; i = i - 1; m = .5 + fr / (2 * TW); }
-            const cut = Math.round(sw * (1 - m));
-            if (cut > 0) ctx.drawImage(frames[i], sx + M, M, cut, H, sx, 0, cut, H);
-            if (cut < sw) ctx.drawImage(frames[j], sx + M + cut, M, sw - cut, H, sx + cut, 0, sw - cut, H);
+          // Depth, like the printed card: the coloured swirl always stays visible and sits deep behind the mascot
+          // and frame, so as the card tilts it slides against them (the mascot layer stays on the surface).
+          // The swirl also drifts a little up/down with the tilt, the way the lines seem to flow on the real card.
+          // Drawn in thin lens strips with a tiny step between them so it reads as printed under ribbed plastic.
+          const sw = ribs.pitch, bx = -x * W * .05, by = (-x * .025 - y * .03) * W;
+          for (let sx = 0, n = 0; sx < W; sx += sw, n++) {
+            const step = ((n % 2) ? .6 : -.6) * dpr;
+            ctx.drawImage(frames[1], sx + M - bx, M - by + step, sw, H, sx, 0, sw, H);
           }
           ctx.globalAlpha = 1; ctx.drawImage(topC, 0, 0);
           ctx.save(); ctx.translate(((x * 2.5 * sw) % sw + sw) % sw, 0); ctx.fillStyle = ribs.pattern; ctx.globalAlpha = .5; ctx.fillRect(-sw, 0, W + 2 * sw, H); ctx.restore();
@@ -2828,8 +2822,8 @@
           if (onScreen && !document.hidden) {
             const now = performance.now();
             const idle = !hover && !lentDragging && now - lastIn > 2500 && now > holdUntil;
-            if (idle && !prefersReducedMotion) { fast = false; const u = (now - t0) / 1500, s = Math.floor(u), q = sm((u - s) / .3), P = [-.7, 0, .7, 0]; tx = P[s % 4] + (P[(s + 1) % 4] - P[s % 4]) * q; ty = .12 * Math.sin(u * .9); }
-            const k = hover ? .18 : (fast ? .22 : .12); cx += (tx - cx) * k; cy += (ty - cy) * k;
+            if (idle && !prefersReducedMotion) { fast = false; const t = (now - t0) / 1000; tx = .85 * Math.sin(t * .7); ty = .3 * Math.sin(t * .45 + 1.2); }
+            const k = hover ? .16 : (fast ? .2 : .08); cx += (tx - cx) * k; cy += (ty - cy) * k;
             const key = cx.toFixed(3) + ',' + cy.toFixed(3);
             if (key !== last) {
               draw(cx, cy); last = key;
