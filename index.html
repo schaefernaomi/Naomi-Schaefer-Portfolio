@@ -478,7 +478,7 @@
   .sp-link{ display:block; color:inherit; cursor:pointer; text-decoration:none; border-radius:4px; }
   .sp-link:focus-visible{ outline:2px solid var(--red); outline-offset:8px; }
   .sp-go{ display:none; font-family:'IBM Plex Mono',monospace; font-size:15px; line-height:1; color:var(--grey); transition:transform .35s var(--ease), color .3s; }
-  .sp-link::after{ content:'\2192'; display:block; margin-top:18px; font-family:'IBM Plex Mono',monospace; font-size:15px; line-height:1; color:var(--grey); transition:transform .35s var(--ease), color .3s; }
+  .sp-link::after{ content:'View \2192'; display:block; margin-top:18px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; line-height:1; color:var(--grey); transition:transform .35s var(--ease), color .3s; }
   .sp-icon{ transition:transform .45s var(--ease); }
   .sp-title{ background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat; transition:background-size .45s var(--ease); width:fit-content; padding-bottom:2px; }
   @media (hover:hover){
@@ -1718,7 +1718,7 @@
 
   @media (max-width:860px){
     .about, .contact-grid{ grid-template-columns:1fr; }
-    .about-portrait{ width:min(180px, 48vw); max-width:none; margin-left:auto; margin-right:auto; }
+    .about-portrait{ width:min(300px, 64vw); max-width:none; margin-left:auto; margin-right:auto; }
     .about{ text-align:center; justify-items:center; }
     .chapter-desc{ max-width:400px; }
     .chapter-desc.nowrap-desktop{ white-space:normal; max-width:400px; }
@@ -1953,7 +1953,6 @@
 <section class="chapter" id="work">
   <div class="chapter-head">
     <div><h2 class="chapter-title holo-title"><span class="ct-base">Collectibles</span><span class="ct-holo" aria-hidden="true">Collectibles</span><span class="ct-sheen" aria-hidden="true">Collectibles</span></h2></div>
-    <h3 class="chapter-sub">Trading Card Design</h3>
     <p class="chapter-desc sub-desc">Professional trading card designs for officially licensed sports and entertainment properties.</p>
     <div class="vault-hint mono vault-hint-top">Drag or tap a card to turn it</div>
   </div>
@@ -2076,7 +2075,7 @@
   <div class="grid-panel" id="galleryGrid"></div>
 
   <div class="chapter-footnote">
-    <p class="footnote-fine">Stay tuned! More projects to come pending official release.</p>
+    <p class="footnote-fine">More work to follow after official release.</p>
     <p class="footnote-fine">Released products featuring these designs are available through Upper Deck Authenticated.</p>
   </div>
 </section>
@@ -2106,8 +2105,8 @@
       <div class="about-portrait"><div class="art-slot"><img src="assets/about/naomi-portrait.jpg" alt="Naomi Schaefer" width="600" height="800" loading="lazy" decoding="async"></div></div>
     </div>
     <div class="about-text">
-        <p>I'm Naomi Schaefer, a graphic designer with 7+ years of experience making work people want to keep: officially licensed trading cards, hard-signed commemorative pieces, brand identities, and motion.</p>
-        <p>Today I design at Upper Deck, creating cards and collectibles for sports and entertainment properties. Before that, at KnowledgeCity, I grew from designer to leading a creative team, shaping the illustration, motion and storyboards behind online courses.</p>
+        <p>I’m Naomi Schaefer, a graphic designer with 7+ years of experience making work people want to keep: officially licensed trading cards, hard-signed commemorative pieces, brand identities, and motion.</p>
+        <p>Today I design at Upper Deck, creating cards and collectibles for sports and entertainment properties. Before that, at KnowledgeCity, I grew from designer to leading a creative team, shaping the illustration, motion, and storyboards behind online courses.</p>
         <p>Born and raised in Taiwan and based in Southern California, I bring a cross-cultural perspective to everything I make.</p>
       </div>
   </div>
@@ -2115,7 +2114,7 @@
 
 <div class="foot-brush" aria-hidden="true"></div>
 <section class="contact" id="contact">
-  <h2 class="contact-title serif holo-title"><span class="ct-base">Let's build something...</span><span class="ct-holo" aria-hidden="true">Let's build something...</span><span class="ct-sheen" aria-hidden="true">Let's build something...</span></h2>
+  <h2 class="contact-title serif holo-title"><span class="ct-base">Let’s build something…</span><span class="ct-holo" aria-hidden="true">Let’s build something…</span><span class="ct-sheen" aria-hidden="true">Let’s build something…</span></h2>
   <p class="contact-sub mono">Open to freelance, full-time, and collaboration</p>
   <div class="contact-actions">
     <button type="button" class="c-btn solid" data-open-contact aria-haspopup="dialog">Contact</button>
@@ -2129,7 +2128,7 @@
 <div class="cp-scrim" id="cpScrim"></div>
 <aside class="cp" id="contactPanel" role="dialog" aria-modal="true" aria-labelledby="cpTitle" aria-hidden="true">
   <button type="button" class="cp-close" id="cpClose">Close</button>
-  <h2 class="cp-title" id="cpTitle">Let's build something...</h2>
+  <h2 class="cp-title" id="cpTitle">Let’s build something…</h2>
   <p class="cp-sub mono">Open to freelance, full-time, and collaboration</p>
   <!-- Posts to Formspree so messages reach the inbox without the address appearing on the page. -->
   <form id="contactForm" action="https://formspree.io/f/mjykygql" method="POST">
@@ -2369,11 +2368,11 @@
     const pre = document.getElementById('preloader');
     let p = 0;
     const tick = () => {
-      p += Math.random() * 9 + 3;
+      p += Math.random() * 14 + 8;   // quicker count (about half a second) so phones see the work sooner
       if (p >= 100) p = 100;
       pct.textContent = Math.floor(p) + '%';
       bar.style.width = p + '%';
-      if (p < 100) { requestAnimationFrame(() => setTimeout(tick, 60)); }
+      if (p < 100) { requestAnimationFrame(() => setTimeout(tick, 40)); }
       else {
         setTimeout(() => {
           pre.classList.add('done');
@@ -2382,9 +2381,10 @@
         }, 200);
       }
     };
-    window.addEventListener('load', () => setTimeout(tick, 150));
-    // safety fallback in case load event is delayed
-    setTimeout(() => { if (p < 100) tick(); }, 1800);
+    // start once the page itself is ready (not after every image has arrived); images keep loading behind
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(tick, 100)); else setTimeout(tick, 100);
+    // safety fallback
+    setTimeout(() => { if (p < 100) tick(); }, 1200);
   })();
 
   // "Graphic Designer" paint: the cursor leaves a trail of small, firm-edged red dabs on the
