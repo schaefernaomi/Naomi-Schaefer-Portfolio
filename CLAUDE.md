@@ -103,10 +103,10 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - A trading-card case study section is being planned in a separate chat (print knowledge and process, kept generic).
 
 ## Log
-- 2026-12-22 (live): From the site audit: KnowledgeCity videos start past their blank opening (`"start"` in portfolio.json, 2 s and 1 s) and loop back there; tablet poster stage no taller than its poster (no empty bands); Personal Illustration title and description in her words; lighter images (card images no longer downloaded twice, display posters 1600 px / JPG q80, Pictured in Time front re-saved). Full scroll about 11 MB, was 15 MB. Audit report delivered; open items: CV download, phone speed (self-host fonts, drop Montserrat), project meta lines, tab-list labels.
 
 Add one line per session: the date and what changed.
 
+- 2026-12-22 (live): From the site audit: KnowledgeCity videos start past their blank opening (`"start"` in portfolio.json, 2 s and 1 s) and loop back there; tablet poster stage no taller than its poster (no empty bands); Personal Illustration title and description in her words; lighter images (card images no longer downloaded twice, display posters 1600 px / JPG q80, Pictured in Time front re-saved). Full scroll about 11 MB, was 15 MB. Audit report delivered; open items: CV download, phone speed (self-host fonts, drop Montserrat), project meta lines, tab-list labels.
 - 2026-12-22 (live): Vault tab bar: tabs centred; corner radius 23px (not fully round) so on two rows (about 820–1100 px wide) the red pill sits inside the shape; phone edge fade narrowed so it no longer eats the red pill.
 - 2026-12-22 (live): Her red tunnel background for Highlights (`assets/collectibles/highlights/arena-bg-red.jpg`); it is dark, so the light-background tweaks are off (`HL_BG_LIGHT = false`). The glitter background was deleted. On laptop and up the red background is zoomed in a little (about 128% tall) so more texture sits behind the card.
 - 2026-12-22 (live): New Collectibles and Displays intros removed; the earlier lines are back. Stats only in the strip under Specialties. Mascot Lenticular (Gritty) effect refined: three clean images (left / middle / right) with a short interlaced switch between them, fainter lens lines and rainbow sheen, less drift; it no longer rests between two images.
