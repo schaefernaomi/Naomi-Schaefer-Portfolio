@@ -86,7 +86,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - The two notes around the logo strip removed.
 - Brand Displays & Campaigns rename, specs strip, new hero line and tab title, Safari dark-mode opt-out (live 2026-12-19).
 - Black Diamond set in the card vault: 8 cards in slabs, all turnable, first tab before Parkhurst, its own cave background (live 2026-12-21).
-- Highlights tab first in the card vault (her 10 picks, plays on its own), stats strip under Specialties, new Collectibles and Displays intros, all editable in `data/site.json`; Black Diamond card info from her (live 2026-12-21).
+- Highlights tab first in the card vault (her 10 picks, plays on its own), stats strip under Specialties (editable in `data/site.json`); Black Diamond card info from her (live 2026-12-21). Collectibles and Brand Displays intros back to her original lines; Mascot Lenticular effect refined (live 2026-12-22).
 - Vault bar thinner, card count above the middle card with a red Highlights timer line, Highlights on its own warm glitter background, Pictured in Time added (11 highlights) (live 2026-12-21, evening).
 - KnowledgeCity case study (live 2026-12-15). Videos don't play on the raw.githack preview in Safari; check videos on the live site instead.
 
@@ -105,7 +105,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
-- 2026-12-21 (night, test branch): New Collectibles and Displays intros removed; the earlier lines are back. Stats only in the strip under Specialties. Mascot Lenticular (Gritty) effect refined: three clean images (left / middle / right) with a short interlaced switch between them, fainter lens lines and rainbow sheen, less drift; it no longer rests between two images.
+- 2026-12-22 (live): New Collectibles and Displays intros removed; the earlier lines are back. Stats only in the strip under Specialties. Mascot Lenticular (Gritty) effect refined: three clean images (left / middle / right) with a short interlaced switch between them, fainter lens lines and rainbow sheen, less drift; it no longer rests between two images.
 - 2026-12-21 (evening, live): Brighter Diamond Facet front (slab rebuilt). Vault bar thinner, brighter tab names (her pick 'A'); red timer line kept at her OK; card count moved to a small pill above the middle card, with a red line that fills until the next Highlights card plays. Pictured in Time (Beukeboom, UD Centennial) added as the 11th highlight. Highlights gets its own light background, her warm glitter pick (`assets/collectibles/highlights/arena-bg.jpg`), with a lighter tint and a darker card info box there.
 - 2026-12-21 (live): Highlights tab first in the card vault (picks listed in `data/site.json`; her 10 picks), plays on its own every 5 s until a visitor touches the vault, loops on itself so the side cards are always highlights; each card keeps its own set name and background. Stats strip under Specialties, new Collectibles and Displays intros, All in `data/site.json`. Her 10 picks set; Black Diamond chips from her info. Sports-and-leagues stat and Set · Role · Designs line dropped at her request.
 - 2026-12-21 (later, live): Removed Hutson Rookie Diamond Cutters and McDavid Gemography (not as clear as the Sýkora cutter); Black Diamond now 8 cards.
