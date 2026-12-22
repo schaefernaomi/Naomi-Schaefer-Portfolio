@@ -2626,7 +2626,7 @@
       'UDCent': 'assets/collectibles/ud-centennial/arena-bg.jpg',
       'AHL': 'assets/collectibles/ahl/arena-bg.jpg',
       'BlackDiamond': 'assets/collectibles/black-diamond/arena-bg.jpg',
-      [HL]: 'assets/collectibles/highlights/arena-bg.jpg',
+      [HL]: 'assets/collectibles/highlights/arena-bg-red.jpg',
     };
     const arenaEl = document.getElementById('vaultArena');
     const bgLayers = [0, 1].map(() => { const d = document.createElement('div'); d.className = 'arena-bg'; d.setAttribute('aria-hidden', 'true'); arenaEl.insertBefore(d, arenaEl.firstChild); return d; });
@@ -2637,7 +2637,8 @@
       const bg = ARENA_BACKGROUNDS[collectionName] || '';
       if (bg === bgWant) return;
       bgWant = bg;
-      arenaEl.classList.toggle('hl-bg', collectionName === HL);   // the light Highlights background gets a lighter tint
+      const HL_BG_LIGHT = false;   // true for a light Highlights background (lighter tint, darker info box); the red tunnel is dark
+      arenaEl.classList.toggle('hl-bg', HL_BG_LIGHT && collectionName === HL);
       if (!bg) { bgLayers.forEach(l => l.classList.remove('on')); arenaEl.classList.remove('has-photo-bg'); return; }
       arenaEl.classList.add('has-photo-bg');
       loadBg(bg).then(() => {
