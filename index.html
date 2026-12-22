@@ -2775,7 +2775,7 @@
         function build(){
           dpr = Math.min(window.devicePixelRatio || 1, 2);
           W = Math.min(900, Math.round(cv.clientWidth * dpr)); if (!W) return false; H = Math.round(W * SH / SW);
-          cv.width = W; cv.height = H; M = Math.round(W * .085);
+          cv.width = W; cv.height = H; M = Math.round(W * .11);
           frames = [null, off(imgs[1], M), null]; topC = off(imgs[3], 0);
           const pitch = Math.max(3, Math.round(3 * dpr)), rc = document.createElement('canvas'); rc.width = pitch; rc.height = 4;
           const rg = rc.getContext('2d'), gr = rg.createLinearGradient(0, 0, pitch, 0);
@@ -2787,22 +2787,28 @@
         function draw(x, y){
           if (!W) return;
           ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
-          // Depth, like the printed card: the coloured swirl always stays visible and sits deep behind the mascot
-          // and frame, so as the card tilts it slides against them (the mascot layer stays on the surface).
-          // The swirl also drifts a little up/down with the tilt, the way the lines seem to flow on the real card.
-          // Drawn in thin lens strips with a tiny step between them so it reads as printed under ribbed plastic.
-          const sw = ribs.pitch, bx = -x * W * .05, by = (-x * .025 - y * .03) * W;
-          for (let sx = 0, n = 0; sx < W; sx += sw, n++) {
-            const step = ((n % 2) ? .6 : -.6) * dpr;
-            ctx.drawImage(frames[1], sx + M - bx, M - by + step, sw, H, sx, 0, sw, H);
+          // Like the printed card (motion lenticular): the coloured lines never vanish. As the card tilts they ripple
+          // up/down through a set of small steps (each lens frame), and between two steps you see both positions at
+          // once, a soft echo of the lines. The swirl also sits a little deeper than the mascot layer (slight parallax).
+          const sw = ribs.pitch, N = 11, f = Math.max(0, Math.min(N - 1 - 1e-6, (x + 1) / 2 * (N - 1)));
+          const st = Math.floor(f), fr = f - st, d = W * .016, bx = -x * W * .018, by0 = -y * W * .012;
+          const lineY = (s, sx) => (s - (N - 1) / 2) * d + Math.sin(sx / W * 6.283 + s * .55) * W * .006 + by0;
+          const echo = Math.min(1, fr / .55) * .55, snap = fr > .55 ? (fr - .55) / .45 : 0;
+          for (let sx = 0; sx < W; sx += sw) {
+            const yA = lineY(st, sx), yB = lineY(Math.min(N - 1, st + 1), sx);
+            ctx.globalAlpha = 1; ctx.drawImage(frames[1], sx + M - bx, M - yA, sw, H, sx, 0, sw, H);
+            const a2 = snap > 0 ? .55 + snap * .45 : echo;
+            if (a2 > .01) { ctx.globalAlpha = a2; ctx.drawImage(frames[1], sx + M - bx, M - yB, sw, H, sx, 0, sw, H); }
           }
+          // The title, frame and mascot carry a faint lens echo too, offset with the tilt.
+          ctx.globalAlpha = .16; ctx.drawImage(topC, x * W * .014, -y * W * .006);
           ctx.globalAlpha = 1; ctx.drawImage(topC, 0, 0);
           ctx.save(); ctx.translate(((x * 2.5 * sw) % sw + sw) % sw, 0); ctx.fillStyle = ribs.pattern; ctx.globalAlpha = .5; ctx.fillRect(-sw, 0, W + 2 * sw, H); ctx.restore();
           const c = (1 - (x + 1) / 2) * W * 1.6 - W * .3, sh = ctx.createLinearGradient(c - W * .45, 0, c + W * .45, H * .25);
           sh.addColorStop(0, 'rgba(255,60,170,0)'); sh.addColorStop(.3, 'rgba(255,60,170,0.05)'); sh.addColorStop(.45, 'rgba(255,210,70,0.07)'); sh.addColorStop(.6, 'rgba(70,255,200,0.05)'); sh.addColorStop(.75, 'rgba(90,140,255,0.04)'); sh.addColorStop(1, 'rgba(90,140,255,0)');
           ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = sh; ctx.fillRect(0, 0, W, H);
           const gl = ctx.createRadialGradient((x + 1) / 2 * W, (y + 1) / 2 * H * .7, 0, (x + 1) / 2 * W, (y + 1) / 2 * H * .7, W * .75);
-          gl.addColorStop(0, 'rgba(255,255,255,0.10)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
+          gl.addColorStop(0, 'rgba(255,255,255,0.14)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
           ctx.globalCompositeOperation = 'source-over';
         }
         if (!build()) return;
