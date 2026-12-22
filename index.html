@@ -25,11 +25,32 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0b0b0c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500&text=%26&display=swap" rel="stylesheet"><!-- a plain & for phones without Georgia -->
-<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E8%96%9B%E9%9B%AF&display=swap" rel="stylesheet">
+<!-- Fonts are hosted on this site (no trip to Google first): the three main files load right away. -->
+<link rel="preload" href="assets/brush-top-ink.webp" as="image" fetchpriority="high"><!-- the hero brush stroke is the biggest thing on the first screen -->
+<link rel="preload" href="/assets/fonts/fraunces-latin-4feb3a.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-85f3b6.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-171e02.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url(/assets/fonts/fraunces-latin-ext-ed9882.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url(/assets/fonts/fraunces-latin-9637c4.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/fraunces-latin-ext-faea23.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/fraunces-latin-4feb3a.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Fraunces'; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/fraunces-latin-ext-faea23.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Fraunces'; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/fraunces-latin-4feb3a.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/ibm-plex-mono-latin-ext-95db3d.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/ibm-plex-mono-latin-171e02.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/ibm-plex-mono-latin-ext-ed3e8f.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/ibm-plex-mono-latin-db14f4.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/inter-latin-ext-8db985.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/inter-latin-85f3b6.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/inter-latin-ext-8db985.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/inter-latin-85f3b6.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url(/assets/fonts/inter-latin-ext-8db985.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url(/assets/fonts/inter-latin-85f3b6.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Source Serif 4'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/source-serif-4-text-ec3cbd.woff2) format('woff2'); unicode-range: U+26;}
+@font-face{font-family: 'Source Serif 4'; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/source-serif-4-text-ec3cbd.woff2) format('woff2'); unicode-range: U+26;}
+@font-face{font-family: 'Ma Shan Zheng'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/ma-shan-zheng-text-6b203e.woff2) format('woff2'); unicode-range: U+859b, U+96ef;}
+</style>
 <style>
   /* this site has its own fixed palette: ask browsers not to auto-darken it (Safari Adaptive Dark Mode) */
   :root{ color-scheme: light only; }
@@ -1688,11 +1709,8 @@
   .contact-side a{ color:var(--paper); border-bottom:1px solid var(--line-light); }
   .foot{ margin-top:9vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
     font-size:11px; color:var(--grey); flex-wrap:wrap; gap:10px; text-align:center; }
-  /* Montserrat has no true small caps (the browser faked them, which looked off), so the footer uses clean
-     uppercase set small with open letter-spacing: the same small-caps look, drawn properly. */
-  .foot, .foot span, .foot a{ font-family:'Montserrat','Inter',sans-serif; font-weight:400; text-transform:uppercase; font-variant-caps:normal; letter-spacing:.08em; font-size:10.5px; line-height:1.9; }
   /* Footer: sentence case and normal spacing (easier to read than tracked caps), small and quiet. */
-  .foot, .foot span, .foot a{ font-family:'Inter',sans-serif; text-transform:none; letter-spacing:0; font-size:12.5px; line-height:1.6; }
+  .foot, .foot span, .foot a{ font-family:'Inter',sans-serif; font-weight:400; font-variant-caps:normal; text-transform:none; letter-spacing:0; font-size:12.5px; line-height:1.6; }
   .foot{ gap:6px; }
   .foot .foot-c{ color:rgba(247,246,244,.72); }
   .foot .foot-legal{ color:rgba(247,246,244,.6); max-width:52ch; text-wrap:balance; }
@@ -1833,7 +1851,7 @@
   <svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
 
-<div class="preloader" id="preloader">
+<div class="preloader" id="preloader" aria-hidden="true">
   <div class="preloader-pct mono" id="preloaderPct">0%</div>
   <div class="preloader-label mono">Preparing the work</div>
   <div class="preloader-bar"><span id="preloaderBar"></span></div>
@@ -1868,6 +1886,7 @@
   <a data-rail="contact" tabindex="0" role="link" aria-label="Contact"><span>Contact</span></a>
 </nav>
 
+<main id="main">
 <section class="hero" id="hero">
   <h1 class="hero-name" id="heroName" aria-label="Naomi Schaefer">
     <span class="hero-name-row">
@@ -1899,28 +1918,28 @@
     <div class="specialties-head"><h2 class="mono" id="specialtiesLabel">Specialties</h2></div>
     <ul class="sp-grid" role="list">
       <li class="sp-col">
-        <a class="sp-link" data-scroll-to="work" role="link" tabindex="0" aria-label="Collectibles: jump to trading cards, displays, and print">
+        <a class="sp-link" data-scroll-to="work" role="link" tabindex="0">
           <div class="sp-top"><span class="sp-icon"><span class="spf spf-card" aria-hidden="true"><span class="spf-shadow"></span><span class="spf-bob"><span class="spf-p3"><span class="spf-d3"><i class="spf-edge" style="transform:translateZ(-3.15px)"></i><i class="spf-edge" style="transform:translateZ(-2.45px)"></i><i class="spf-edge" style="transform:translateZ(-1.75px)"></i><i class="spf-edge" style="transform:translateZ(-1.05px)"></i><i class="spf-edge" style="transform:translateZ(-0.35px)"></i><i class="spf-edge" style="transform:translateZ(0.35px)"></i><i class="spf-edge" style="transform:translateZ(1.05px)"></i><i class="spf-edge" style="transform:translateZ(1.75px)"></i><i class="spf-edge" style="transform:translateZ(2.45px)"></i><i class="spf-edge" style="transform:translateZ(3.15px)"></i><img class="spf-face" src="assets/specialties/nf6-front.webp" alt="" width="146" height="222" decoding="async" style="transform:translateZ(3.6px)"><img class="spf-face" src="assets/specialties/nf6-back.webp" alt="" width="146" height="222" decoding="async" style="transform:rotateY(180deg) translateZ(3.6px)"></span></span></span></span></span><span class="sp-go" aria-hidden="true">&rarr;</span></div>
           <h3 class="sp-title">Collectibles</h3>
           <p class="sp-desc">Trading cards, displays, and print.</p>
         </a>
       </li>
       <li class="sp-col">
-        <a class="sp-link" data-scroll-to="campaigns" role="link" tabindex="0" aria-label="Brand Displays and Campaigns: jump to large-format displays and campaign pieces">
+        <a class="sp-link" data-scroll-to="campaigns" role="link" tabindex="0">
           <div class="sp-top"><span class="sp-icon"><span class="spf spf-post" aria-hidden="true"><span class="spf-shadow"></span><span class="spf-bob"><span class="spf-p3"><span class="spf-d3"><i class="spf-pedge" style="transform:translateZ(-3.00px)"></i><i class="spf-pedge" style="transform:translateZ(-2.00px)"></i><i class="spf-pedge" style="transform:translateZ(-1.00px)"></i><i class="spf-pedge" style="transform:translateZ(0.00px)"></i><i class="spf-pedge" style="transform:translateZ(1.00px)"></i><i class="spf-pedge" style="transform:translateZ(2.00px)"></i><i class="spf-pedge" style="transform:translateZ(3.00px)"></i><span class="spf-frame"><span class="spf-mat"><img src="assets/specialties/space-jam.jpg" alt="" width="172" height="138" decoding="async"><b class="spf-glare"></b></span></span><i class="spf-back"></i></span></span></span></span></span><span class="sp-go" aria-hidden="true">&rarr;</span></div>
           <h3 class="sp-title">Brand Displays <span class="amp">&amp;</span> Campaigns</h3>
           <p class="sp-desc">Large-format displays and campaign pieces.</p>
         </a>
       </li>
       <li class="sp-col">
-        <a class="sp-link" data-scroll-to="branding" role="link" tabindex="0" aria-label="Branding and Illustration: jump to this section">
+        <a class="sp-link" data-scroll-to="branding" role="link" tabindex="0">
           <div class="sp-top"><span class="sp-icon"><span class="spf spf-glass" aria-hidden="true"><span class="spf-shadow"></span><span class="spf-bob"><span class="spf-p3"><span class="spf-d3"><i class="spf-gedge" style="transform:translateZ(-10.21px)"></i><i class="spf-gedge" style="transform:translateZ(-8.64px)"></i><i class="spf-gedge" style="transform:translateZ(-7.07px)"></i><i class="spf-gedge" style="transform:translateZ(-5.50px)"></i><i class="spf-gedge" style="transform:translateZ(-3.93px)"></i><i class="spf-gedge" style="transform:translateZ(-2.36px)"></i><i class="spf-gedge" style="transform:translateZ(-0.79px)"></i><i class="spf-gedge" style="transform:translateZ(0.79px)"></i><i class="spf-gedge" style="transform:translateZ(2.36px)"></i><i class="spf-gedge" style="transform:translateZ(3.93px)"></i><i class="spf-gedge" style="transform:translateZ(5.50px)"></i><i class="spf-gedge" style="transform:translateZ(7.07px)"></i><i class="spf-gedge" style="transform:translateZ(8.64px)"></i><i class="spf-gedge" style="transform:translateZ(10.21px)"></i><img class="spf-face spf-emb" src="assets/specialties/cephalo-front.webp" alt="" width="90" height="172" decoding="async" style="transform:translateZ(1.2px)"><img class="spf-face spf-emb" src="assets/specialties/cephalo-back.webp" alt="" width="90" height="172" decoding="async" style="transform:rotateY(180deg) translateZ(1.2px)"><i class="spf-gface" style="transform:translateZ(11px)"><b class="spf-sheen"></b></i><i class="spf-gface" style="transform:rotateY(180deg) translateZ(11px)"><b class="spf-sheen"></b></i></span></span></span></span></span><span class="sp-go" aria-hidden="true">&rarr;</span></div>
           <h3 class="sp-title">Branding <span class="amp">&amp;</span> Illustration</h3>
           <p class="sp-desc">Logos, brand identities, and illustration.</p>
         </a>
       </li>
       <li class="sp-col">
-        <a class="sp-link" data-scroll-to="motion" role="link" tabindex="0" aria-label="Motion and 3D: jump to this section">
+        <a class="sp-link" data-scroll-to="motion" role="link" tabindex="0">
           <div class="sp-top"><span class="sp-icon"><span class="spf spf-room" aria-hidden="true"><span class="spf-shadow"></span><span class="spf-bob"><img src="assets/specialties/room.webp" alt="" width="244" height="244" decoding="async"></span></span></span><span class="sp-go" aria-hidden="true">&rarr;</span></div>
           <h3 class="sp-title">Motion <span class="amp">&amp;</span> 3D</h3>
           <p class="sp-desc">Storyboards, animation, and 3D design.</p>
@@ -1941,7 +1960,7 @@
 
   <div class="vault-arena" id="vaultArena">
     <div class="vault-bar">
-      <div class="vault-tabs" id="vaultTabs" role="tablist" aria-label="Card collections"></div>
+      <div class="vault-tabs" id="vaultTabs" role="group" aria-label="Card sets"></div>
     </div>
     <div class="vault-counter mono" id="vaultCounter" aria-live="polite">01 / 01</div>
     <div class="vault-stage" id="vaultStage">
@@ -1952,7 +1971,7 @@
       <div class="vault-frame" id="vaultFrame">
         <div class="slab-side left" id="slabSideL" role="button" aria-label="Previous card"><img class="ss-img" alt="" draggable="false"><canvas class="ss-cv"></canvas><canvas class="ss-shade"></canvas><div class="slab-face front"><div class="slab-label-spacer"></div><div class="slab-art"><div class="art-slot fit-contain"></div></div></div><div class="slab-label"><span class="sl-coll"></span><img class="slab-wm" src="assets/logos/ns-watermark.png" alt="" width="480" height="402" decoding="async"><b class="sl-num"></b></div></div>
         <div class="slab-side right" id="slabSideR" role="button" aria-label="Next card"><img class="ss-img" alt="" draggable="false"><canvas class="ss-cv"></canvas><canvas class="ss-shade"></canvas><div class="slab-face front"><div class="slab-label-spacer"></div><div class="slab-art"><div class="art-slot fit-contain"></div></div></div><div class="slab-label"><span class="sl-coll"></span><img class="slab-wm" src="assets/logos/ns-watermark.png" alt="" width="480" height="402" decoding="async"><b class="sl-num"></b></div></div>
-        <div class="slab" id="slab" tabindex="0" role="button" aria-label="Turn card over">
+        <div class="slab" id="slab" tabindex="0" role="button" aria-label="Drag to turn the card over">
           <!-- 3-up: the two neighbouring cards, rendered as their own cases, turned inward -->
           <div class="slab-inner" id="slabInner">
             <div class="slab-face front">
@@ -2019,7 +2038,7 @@
     <p class="chapter-desc sub-desc">Athlete-autographed, large-format and framed work for leagues and licensors, taken from concept through approval to production.</p>
   </div>
 
-  <div class="vault-tabs" id="galleryTabs" role="tablist"></div>
+  <div class="vault-tabs" id="galleryTabs" role="group" aria-label="Filter displays by league"></div>
 
   <div class="gallery-stage" id="galleryStage">
     <button class="vault-arrow" id="galleryPrev" aria-label="Previous piece">
@@ -2104,6 +2123,8 @@
   </div>
   <div class="foot mono"><span class="foot-c">© 2026 Naomi Schaefer. All rights reserved.</span><span class="foot-legal">Licensed images remain the property of their respective owners. Portfolio work may not be reproduced or used without permission.</span><span><a href="privacy-policy.html" style="color:#a9a9a9; text-decoration:underline; text-underline-offset:2px; display:inline-block; padding:8px 6px; margin:-8px -6px;">Privacy Policy</a></span></div>
 </section>
+
+</main>
 
 <div class="cp-scrim" id="cpScrim"></div>
 <aside class="cp" id="contactPanel" role="dialog" aria-modal="true" aria-labelledby="cpTitle" aria-hidden="true">
@@ -2674,7 +2695,7 @@
       tabsEl.style.display = collections.length > 1 ? '' : 'none';
       collections.forEach((c, i) => {
         const b = document.createElement('button');
-        b.className = 'vault-tab' + (i === ci ? ' active' : '');
+        b.type = 'button'; b.className = 'vault-tab' + (i === ci ? ' active' : ''); b.setAttribute('aria-pressed', i === ci ? 'true' : 'false');
         b.textContent = labelOf(c.name);
         b.addEventListener('click', () => { if (i !== ci) nsTrack('card-set-select', { section:'cards', set: labelOf(c.name) }); ci = i; ki = 0; slab.classList.remove('flipped'); renderTabs(); renderCard(); gridView.refresh(); });
         tabsEl.appendChild(b);
@@ -4026,7 +4047,7 @@
       tabsEl.style.display = collections.length > 2 ? '' : 'none'; // ALL + only one real collection = no point showing tabs
       collections.forEach(name => {
         const b = document.createElement('button');
-        b.className = 'vault-tab' + (name === activeCollection ? ' active' : '');
+        b.type = 'button'; b.className = 'vault-tab' + (name === activeCollection ? ' active' : ''); b.setAttribute('aria-pressed', name === activeCollection ? 'true' : 'false');
         b.textContent = name;
         b.addEventListener('click', () => {
           if (name !== activeCollection) nsTrack('poster-set-select', { section:'posters', set: name });
