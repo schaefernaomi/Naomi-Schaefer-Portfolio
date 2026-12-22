@@ -28,6 +28,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - **Preview locally:** run `python3 -m http.server 8777` in the repo, then open http://localhost:8777/?notrack in **Safari**. Ask Naomi to look in Safari (and on her iPhone via the live site after go-live); most past bugs were Safari-only.
 - Tests from the old chat (Playwright scripts) weren't saved in the repo. Recreate small checks as needed, and keep them out of the published site (`tools/` is excluded in `_config.yml`).
 - Images she sends: copy them into the right `assets/` folder; keep the right-click/drag protection.
+- Keep images light: display posters at most 1600 px on the long side, JPG quality about 80. Card images used as CSS masks need `crossorigin="anonymous"` on their `<img>`/preload, or the browser downloads them twice.
 - At the end of each session, add a line to the Log below and update "Current state".
 
 ## Hard rules

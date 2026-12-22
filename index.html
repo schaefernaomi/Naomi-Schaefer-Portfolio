@@ -2831,7 +2831,7 @@
       const body = `left:${px(bx)};top:${py(by)};width:${bw / sl.width * 100}%;height:${bh / sl.height * 100}%`;
       const m = u => `-webkit-mask-image:url('${u}');mask-image:url('${u}')`;
       const alt = ((card.title || '') + (card.num ? ' · ' + card.num : '')).replace(/"/g, '&quot;');
-      const face = (u, k) => `<div class="t3-face ${k}"><img src="${u}" alt="${k === 'f' ? alt : ''}" draggable="false">` +
+      const face = (u, k) => `<div class="t3-face ${k}"><img crossorigin="anonymous" src="${u}" alt="${k === 'f' ? alt : ''}" draggable="false">` +
         (k === 'f' ? glowHtml : `<span class="t3-dim" style="${m(u)}"></span>`) +
         `<span class="t3-fx env" style="${m(u)}"></span><span class="t3-fx spec" style="${m(u)}"></span><span class="t3-fx spec2" style="${m(u)}"></span>` +
         `<span class="t3-bevel" style="${body}"></span></div>`;
@@ -3005,8 +3005,8 @@
       slab.classList.toggle('no-flip', !sl.back);
       slImg.innerHTML =
         `<div class="sl-tilt" id="slTilt"><div class="sl-flip">` +
-          `<div class="sl-face f"><img src="${sl.front}" alt="${alt.replace(/"/g,'&quot;')}" draggable="false">${glowHtml}${lentHtml}${sl.back ? '<div class="sl-cta" aria-hidden="true"><i class="sc-base"></i><i class="sc-ring"></i><i class="sc-ring r2"></i><i class="sc-mid"></i><i class="sc-dot"></i></div>' : ''}<div class="sl-glare" style="${mask(sl.front)}"></div></div>` +
-          (sl.back ? `<div class="sl-face b"><img src="${sl.back}" alt="" draggable="false"><div class="sl-glare" style="${mask(sl.back)}"></div></div>` : '') +
+          `<div class="sl-face f"><img crossorigin="anonymous" src="${sl.front}" alt="${alt.replace(/"/g,'&quot;')}" draggable="false">${glowHtml}${lentHtml}${sl.back ? '<div class="sl-cta" aria-hidden="true"><i class="sc-base"></i><i class="sc-ring"></i><i class="sc-ring r2"></i><i class="sc-mid"></i><i class="sc-dot"></i></div>' : ''}<div class="sl-glare" style="${mask(sl.front)}"></div></div>` +
+          (sl.back ? `<div class="sl-face b"><img crossorigin="anonymous" src="${sl.back}" alt="" draggable="false"><div class="sl-glare" style="${mask(sl.back)}"></div></div>` : '') +
           // four glass edge strips give the slab real thickness while it turns
           `<div class="sl-edge v" style="left:${px(SLAB_PAD.x)};top:${py(SLAB_PAD.t + SLAB_R)};height:${(bodyH - 2*SLAB_R) / sl.height * 100}%;width:var(--T);margin-left:calc(var(--T) / -2);transform:rotateY(90deg)"></div>` +
           `<div class="sl-edge v" style="left:${px(SLAB_PAD.x + bodyW)};top:${py(SLAB_PAD.t + SLAB_R)};height:${(bodyH - 2*SLAB_R) / sl.height * 100}%;width:var(--T);margin-left:calc(var(--T) / -2);transform:rotateY(90deg)"></div>` +
@@ -3149,6 +3149,8 @@
     const track = document.createElement('div'); track.className = 'vt-track'; track.setAttribute('aria-hidden', 'true');
     vaultFrame.insertBefore(track, vaultFrame.firstChild);
     const tCards = new Map();   // card -> { el, ar }
+    // Card images are also used as CSS masks (shine shaped to the card). Masks are fetched in CORS mode, so every
+    // <img>/preload of a card image says crossorigin="anonymous" too: otherwise the browser downloads each image twice.
     const D_GLIDE = 1050;
     const flatOf = (card) => { if (!card) return ''; const sl = card.slab;
       if (sl) return (sl.turn && sl.turn.front) || sl.front || '';
@@ -3157,7 +3159,7 @@
     function tCard(card){
       let t = tCards.get(card); if (t) return t;
       const src = flatOf(card), el = document.createElement('div'); el.className = 'vt-card';
-      el.innerHTML = src ? '<img alt="" draggable="false" decoding="async" src="' + src + '"><i style="-webkit-mask-image:url(&quot;' + src + '&quot;);mask-image:url(&quot;' + src + '&quot;)"></i>' : '<i></i>';
+      el.innerHTML = src ? '<img alt="" draggable="false" decoding="async" crossorigin="anonymous" src="' + src + '"><i style="-webkit-mask-image:url(&quot;' + src + '&quot;);mask-image:url(&quot;' + src + '&quot;)"></i>' : '<i></i>';
       el.addEventListener('click', () => { const d = Number(el.dataset.slot); if (d === 1 || d === -1) step(d); });
       t = { el }; tCards.set(card, t); return t;
     }
@@ -3251,8 +3253,8 @@
         el._sl = card.slab || null;
         el.classList.toggle('has-slab-img', !!card.slab);
         if (card.slab) loadSide(el, card.slab.front);
-        { const far = neighbour(dir * 2); if (far && far.card && far.card.slab && !turnPre[far.card.slab.front]) { const im = new Image(); im.src = far.card.slab.front; turnPre[far.card.slab.front] = im; } }
-        if (card.slab && card.slab.turn) [card.slab.turn.front, card.slab.turn.back].forEach(u => { if (!turnPre[u]) { const im = new Image(); im.decoding = 'async'; im.src = u; turnPre[u] = im; } });
+        { const far = neighbour(dir * 2); if (far && far.card && far.card.slab && !turnPre[far.card.slab.front]) { const im = new Image(); im.crossOrigin = 'anonymous'; im.src = far.card.slab.front; turnPre[far.card.slab.front] = im; } }
+        if (card.slab && card.slab.turn) [card.slab.turn.front, card.slab.turn.back].forEach(u => { if (!turnPre[u]) { const im = new Image(); im.crossOrigin = 'anonymous'; im.decoding = 'async'; im.src = u; turnPre[u] = im; } });
         el.querySelector('.sl-coll').textContent = labelOf(setOf(c, card));
         el.querySelector('.sl-num').textContent = card.num;
         const slot = el.querySelector('.art-slot');
