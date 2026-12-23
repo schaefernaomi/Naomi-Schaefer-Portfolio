@@ -8,6 +8,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - Put every change on a test branch first (use `revision-1`, or a new branch). Merge to `main` only when Naomi says **"go live"**. "Go live after" means go live as soon as the change is done and tested.
 - Small housekeeping changes (robots.txt, short links, this file) can go straight to `main`.
 - Test before saying something works:
+  - Local test scripts live only in the session scratchpad; recreate small Playwright checks as needed (regression: no sideways overflow, vault tabs, posters, modal, section jump, no console errors).
   - Use headless Chromium (Playwright) at 1920, 1440, 820 and 390 px.
   - Check for console errors, missing files and sideways overflow.
   - Check the card vault glide, turning a card by touch on a phone, the poster carousel, koi taps, project modals and section jumps.
@@ -89,9 +90,12 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - Black Diamond set in the card vault: 8 cards in slabs, all turnable, first tab before Parkhurst, its own cave background (live 2026-12-21).
 - Highlights tab first in the card vault (her 10 picks, plays on its own), stats strip under Specialties (editable in `data/site.json`); Black Diamond card info from her (live 2026-12-21). Collectibles and Brand Displays intros back to her original lines; Mascot Lenticular rebuilt as three moving layers (live 2026-12-23).
 - Vault bar thinner, card count above the middle card with a red Highlights timer line, Highlights on its own background (now the red tunnel, 2026-12-22), Pictured in Time added (11 highlights) (live 2026-12-21, evening).
+- Audit fixes, self-hosted fonts, accessibility 100, 404 page, first-person intros, magnetic buttons, glow dimming, framed displays without mat (live 2026-12-22/23).
 - KnowledgeCity case study (live 2026-12-15). Videos don't play on the raw.githack preview in Safari; check videos on the live site instead.
 
 **Waiting on Naomi:**
+- **iPhone/Safari check** of the 2026-12-22/23 changes: self-hosted fonts, quicker loading screen, Mascot Lenticular (three layers, slab tilt; the orange layer uses the 'lighten' blend), glow-in-the-dark dimming, frames without the pale mat.
+- **New portrait photo** (optional) if she wants a more styled About portrait.
 - **Updated résumé PDF.** Then add a résumé link in the nav and About, and possibly the timeline (About layout "A").
 - **Her university GIF project**, to add to Motion. More motion work is coming later.
 
