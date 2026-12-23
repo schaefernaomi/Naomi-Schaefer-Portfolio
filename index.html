@@ -1227,7 +1227,7 @@
   .poster-side .ps-frame{ width:100%; height:100%; box-sizing:border-box; padding:calc(var(--fp,20px)*.45);
     background:linear-gradient(150deg,#3a332c,#18150f 60%,#241f18); box-shadow:0 40px 70px -20px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.06); }
   .poster-side .ps-frame.frame-black{ background:linear-gradient(150deg,#232323,#050505 60%,#161616); }
-  .poster-side .ps-mat{ width:100%; height:100%; box-sizing:border-box; padding:calc(var(--fp,20px)*.55); background:#eeece6; box-shadow:inset 0 0 12px rgba(0,0,0,.2); }
+  .poster-side .ps-mat{ width:100%; height:100%; box-sizing:border-box; padding:0; background:#000; }
   .poster-side .ps-mat img{ width:100%; height:100%; object-fit:contain; display:block; box-shadow:0 2px 8px rgba(0,0,0,.35); }
   @media (prefers-reduced-motion: reduce){ .gallery-frame, .poster-side{ animation:none; } }
   @media (min-width:701px){
@@ -1334,8 +1334,8 @@
     --frame-pad:clamp(7px,2.2vw,16px); padding:var(--frame-pad);
     background:linear-gradient(150deg,#3a332c,#18150f 60%,#241f18); border-radius:3px;
     box-shadow:0 50px 100px -24px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.05); }
-  .poster-mat{ display:inline-flex; align-items:center; justify-content:center; background:#eeece6;
-    padding:clamp(9px,3vw,20px);
+  .poster-mat{ display:inline-flex; align-items:center; justify-content:center; background:#000;
+    padding:0;
     box-sizing:border-box; max-width:100%; max-height:100%;
     box-shadow:inset 0 0 14px rgba(0,0,0,.18); border-radius:1px; }
   /* Same floor as .poster-art:empty above, but for the framed treatment — without it, a
@@ -1411,7 +1411,7 @@
     background:linear-gradient(150deg,#3a332c,#18150f 60%,#241f18);
     box-shadow:0 50px 100px -24px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.05); --frame-pad:var(--fp,12px); }
   .gc-frame.frame-black{ background:linear-gradient(150deg,#232323,#050505 60%,#161616); box-shadow:0 50px 100px -24px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.07); }
-  .gc-mat{ width:100%; height:100%; box-sizing:border-box; padding:var(--mp,4px); background:#eeece6; box-shadow:inset 0 0 3px rgba(0,0,0,.25); }
+  .gc-mat{ width:100%; height:100%; box-sizing:border-box; padding:var(--mp,0px); background:#000; }
   .gc-mat img{ display:block; width:100%; height:100%; object-fit:cover; box-shadow:none; -webkit-user-drag:none; user-select:none; }
   .gc-card .art-slot.placeholder-fallback{ width:100%; height:100%; }
   .gc-card .p3d{ width:100%; height:100%; aspect-ratio:auto; }
@@ -2759,7 +2759,7 @@
     let lentRaf = 0, lentToken = 0, lentIO = null, lentCleanup = null, lentApi = null;
     const lentBox = document.getElementById('vaultLent'), lentRange = document.getElementById('vaultLentRange');
     let lentDragging = false;
-    function lentStop(){ lentToken++; lentApi = null; slab.classList.remove('lent-live'); if (lentCleanup) { lentCleanup(); lentCleanup = null; } cancelAnimationFrame(lentRaf); lentRaf = 0; if (lentIO) { lentIO.disconnect(); lentIO = null; } }
+    function lentStop(){ lentToken++; lentApi = null; slab.classList.remove('lent-live'); if (slTilt) slTilt.style.transform = ''; if (lentCleanup) { lentCleanup(); lentCleanup = null; } cancelAnimationFrame(lentRaf); lentRaf = 0; if (lentIO) { lentIO.disconnect(); lentIO = null; } }
     // Slider -> lenticular angle. Pointer/touch on the slider never reaches the card's swipe handler (it sits outside the stage).
     if (lentRange) {
       const fromSlider = () => { lentBox.classList.add('seen'); if (lentApi) lentApi.set(lentRange.value / 100); const c0 = collections[ci], k0 = c0 && c0.cards[ki]; if (k0) nsOnce('lent:' + k0.id, 'lenticular-tilt', cardProps(c0, k0)); };
@@ -2848,7 +2848,11 @@
             if (key !== last) {
               draw(cx, cy); last = key;
               // Without a cursor on the card, turn the whole slab with the lens angle so it reads as a card being tilted.
-              if (!hover && slTilt && !prefersReducedMotion) slTilt.style.transform = 'rotateX(' + (-cy * 3).toFixed(2) + 'deg) rotateY(' + (cx * 9).toFixed(2) + 'deg)';
+              if (slTilt && !prefersReducedMotion) {
+                // the whole slab turns with the lens angle (cursor, slider or idle sway), and the glare on the plastic slides with it
+                slTilt.style.transform = 'rotateX(' + (cy * 7).toFixed(2) + 'deg) rotateY(' + (-cx * 16).toFixed(2) + 'deg) scale(1.03)';
+                const gx = (cx + 1) / 2; slImg.style.setProperty('--gx', (gx * 100) + '%'); slImg.style.setProperty('--gxb', ((1 - gx) * 100) + '%'); slImg.style.setProperty('--gy', ((cy + 1) / 2 * 100) + '%');
+              }
               // The slider handle follows the sway, so it's obvious the two are linked.
               if (lentRange && !lentDragging) { const v = Math.round(cx * 100); if (v !== lastSlider) { lentRange.value = v; lastSlider = v; } }
             }
@@ -3429,6 +3433,7 @@
     }
     if (tiltEnabled) {
       slab.addEventListener('mousemove', (e) => {
+        if (slab.classList.contains('lent-live')) return;   // the lenticular card drives its own slab tilt from the lens angle
         slab.classList.add('is-tracking');
         const r = slab.getBoundingClientRect();
         const px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
@@ -3448,7 +3453,7 @@
         lastRx = 0; lastRy = 0; tgtRx = 0; tgtRy = 0;
         slabInner.style.transform = '';
         if (slabLabel) slabLabel.style.transform = '';
-        if (slTilt) slTilt.style.transform = '';
+        if (slTilt && !slab.classList.contains('lent-live')) slTilt.style.transform = '';
       });
     }
 
@@ -4106,9 +4111,8 @@
     function sizeCard(c){
       let ar = c.ar || .8;
       if (c.framed) {
-        // frame as thick as the original design (up to 16px); the artwork fills the frame, with only a
-        // slim pale fillet between art and frame
-        const fp = Math.round(Math.max(7, Math.min(16, window.innerWidth * .022))), mp = window.innerWidth < 700 ? 2 : 4;
+        // frame as thick as the original design (up to 16px); the artwork fills the frame edge to edge
+        const fp = Math.round(Math.max(7, Math.min(16, window.innerWidth * .022))), mp = 0;   // no pale fillet: the design meets the frame
         let iw = CW - 2 * (fp + mp), ih = iw / ar;
         if (ih > H - 2 * (fp + mp)) { ih = H - 2 * (fp + mp); iw = ih * ar; }
         const w = iw + 2 * (fp + mp), h = ih + 2 * (fp + mp);
