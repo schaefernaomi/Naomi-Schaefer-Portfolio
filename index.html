@@ -2807,8 +2807,13 @@
           }
           ctx.globalCompositeOperation = 'source-over';
           // The title, frame and mascot carry a faint lens echo too, offset with the tilt.
-          ctx.globalAlpha = .16; ctx.drawImage(topC, x * W * .014, -y * W * .006);
-          ctx.globalAlpha = 1; ctx.drawImage(topC, 0, 0);
+          // Top layer (title, frame, mascot) is the front plane: it steps too, a smaller amount and the same way as
+          // the orange lines, with its own soft echo. Drawn 3.5% larger so a shift never uncovers the card edge.
+          const TS = W * .003, tA = lineX(st) / d * TS, tB = lineX(Math.min(N - 1, st + 1)) / d * TS;
+          const tw = W * 1.035, th = H * 1.035, t0x = (W - tw) / 2, t0y = (H - th) / 2 - y * W * .004;
+          ctx.globalAlpha = 1; ctx.drawImage(topC, t0x - tA, t0y, tw, th);
+          if (a2 > .01) { ctx.globalAlpha = a2 * .5; ctx.drawImage(topC, t0x - tB, t0y, tw, th); }
+          ctx.globalAlpha = 1;
           ctx.save(); ctx.translate(((x * 2.5 * sw) % sw + sw) % sw, 0); ctx.fillStyle = ribs.pattern; ctx.globalAlpha = .5; ctx.fillRect(-sw, 0, W + 2 * sw, H); ctx.restore();
           const c = (1 - (x + 1) / 2) * W * 1.6 - W * .3, sh = ctx.createLinearGradient(c - W * .45, 0, c + W * .45, H * .25);
           sh.addColorStop(0, 'rgba(255,60,170,0)'); sh.addColorStop(.3, 'rgba(255,60,170,0.05)'); sh.addColorStop(.45, 'rgba(255,210,70,0.07)'); sh.addColorStop(.6, 'rgba(70,255,200,0.05)'); sh.addColorStop(.75, 'rgba(90,140,255,0.04)'); sh.addColorStop(1, 'rgba(90,140,255,0)');
