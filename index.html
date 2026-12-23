@@ -2850,7 +2850,7 @@
               // Without a cursor on the card, turn the whole slab with the lens angle so it reads as a card being tilted.
               if (slTilt && !prefersReducedMotion) {
                 // the whole slab turns with the lens angle (cursor, slider or idle sway), and the glare on the plastic slides with it
-                slTilt.style.transform = 'rotateX(' + (cy * 7).toFixed(2) + 'deg) rotateY(' + (-cx * 16).toFixed(2) + 'deg) scale(1.03)';
+                slTilt.style.transform = 'rotateX(' + (cy * 7).toFixed(2) + 'deg) rotateY(' + (cx * 16).toFixed(2) + 'deg) scale(1.03)';
                 const gx = (cx + 1) / 2; slImg.style.setProperty('--gx', (gx * 100) + '%'); slImg.style.setProperty('--gxb', ((1 - gx) * 100) + '%'); slImg.style.setProperty('--gy', ((cy + 1) / 2 * 100) + '%');
               }
               // The slider handle follows the sway, so it's obvious the two are linked.
