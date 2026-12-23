@@ -64,6 +64,11 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - `index.html`: one large file (~4,800 lines) with all CSS and JS inline. The sections, in order, are `hero`, `specialties`, `work` (card vault), the logo strip, `campaigns` (posters), `branding`, `motion`, `about` and `contact`.
 - `data/portfolio.json`: holds every project. Categories are `card`, `poster`, `archive` and `showcase`. Poster order comes from the `order` field.
 - **Card vault:** a glide track (`.vt-track`) hands over to the turnable 3D slab. Hide 3D elements with `visibility`, never `opacity`, because Safari flattens 3D under opacity. The vault waits to load until a visitor scrolls near it (`whenNear`, `nsAfterVault`).
+- **Live foil:** cards with a `foil` block in `data/portfolio.json` get moving foil in the vault (`mountFoil` in index.html, one shared WebGL canvas; without WebGL the plain card shows).
+  - Only cards whose chips list a foil get it (foilboard, rainbow foilboard, deco foil, etched deco foil, Silver Spectrum Light FX).
+  - `map` is a black-and-white picture in `assets/collectibles/foil/`, two halves stacked: top = foilboard (rainbow), bottom = deco foil (stamped metal). White = foil, black = plain print. Players and printed logos stay matte.
+  - `x y w h` = where the printed card sits in the `-3d` slab picture. `look` = rainbow, speckle or pattern. `strength` (1 = normal) is lower on gold and red versions so they keep their colour. `hue` = how far a rainbow already in the photo travels.
+  - The maps were traced from the card photos, so foil placement is a best reading. Naomi's own foil layers, if she sends them, replace them.
 - **Posters:** the `.gc-card` carousel with a sheen effect (no blend modes). On phones it uses the glide sweep.
 - **Koi:** canvas ponds. A tap calls the fish (touch-friendly).
 - **Analytics:**
@@ -94,6 +99,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - KnowledgeCity case study (live 2026-12-15). Videos don't play on the raw.githack preview in Safari; check videos on the live site instead.
 
 **Waiting on Naomi:**
+- **Live foil (on `revision-1`, not live yet):** her OK on the look and on where the foil sits (least certain: Hossa Capturing a Champion, Heise UD Portraits, Kaprizov Sizzle Reel), then "go live", then an iPhone/Safari check.
 - **iPhone/Safari check** of the 2026-12-22/23 changes: self-hosted fonts, quicker loading screen, Mascot Lenticular (three layers, slab tilt; the orange layer uses the 'lighten' blend), glow-in-the-dark dimming, frames without the pale mat.
 - **New portrait photo** (optional) if she wants a more styled About portrait.
 - **Updated résumé PDF.** Then add a résumé link in the nav and About, and possibly the timeline (About layout "A").
@@ -108,6 +114,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
+- 2026-12-23 (test branch): Live holographic foil on the 31 vault cards whose chips list a foil: rainbow on foilboard, metal shine on deco foil, moving with tilt, turn and a slow drift of light. Based on her foil prototype. See Live foil under Site structure.
 - 2026-12-23 (later, live): Framed displays (The Show) have no pale mat between design and frame (`mp = 0`, mats black). Stray edges trimmed: Swiatek Conquering the Clay (white top/left), Swiatek Game Set Match (white right), Wallace and Reddick The Show (dark top/left), Reddick Daytona (1px left). Lenticular: the whole slab turns with the lens angle, also under the cursor, and the plastic glare follows. Later the same day at her request: the slab turns the same way as the orange lines, about 24° each way.
 - 2026-12-23 (live): Mascot Lenticular rebuilt from her Sharkie card video: three layers stepping left/right with the tilt (11 steps, soft echo between steps): grey lines (frameA) one way, orange/yellow lines (frameC, laid over with 'lighten') the other way, top layer (title/frame/mascot, drawn 3.5% larger) a small amount as the front plane. Lines never vanish. Glow-in-the-dark: set backgrounds (`.arena-bg`, incl. the Highlights tunnel) and side cards dim with the lights. Magnetic buttons on desktop with a mouse (contact, LinkedIn, arrows, glow, back to top, view all, send); off on touch and reduced motion.
 - 2026-12-22 (later, live): Fonts hosted on the site (`assets/fonts/`, inlined @font-face; `fonts.css` for other pages), no Google Fonts; Montserrat dropped (was unused); hero brush preloaded. Screen readers: `<main>` landmark, set/league tabs are pressed buttons (role=group, aria-pressed), Specialties links read their visible text, preloader hidden. Lighthouse accessibility 100. Polish: first-person intros (Bolar, Cephalo, Steps, Campus Map, Crash), curly apostrophes/ellipsis in visible text, 'VIEW →' under Specialties, branded `404.html`, /li and /be titles, footnote 'More work to follow after official release.', 'Trading Card Design' sub-heading removed, About photo up to 300 px on tablet/phone, loading screen starts at DOMContentLoaded and counts faster. She decided against a Client · Year · Role line (most work is recent Upper Deck); résumé link waits for her updated PDF.
