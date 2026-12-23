@@ -690,15 +690,7 @@
         "C2S",
         "Coated cardstock",
         "Parallel variations"
-      ],
-      "foil": {
-        "map": "assets/collectibles/foil/aerin-frankel-spotlight-pink-spectrum-23401204.webp",
-        "x": 187,
-        "y": 395,
-        "w": 766,
-        "h": 1058,
-        "look": "rainbow"
-      }
+      ]
     },
     {
       "id": "maddie-rooney-postseason-standouts-ud-exclusives-23401206",
@@ -832,15 +824,7 @@
         "C2S",
         "Coated cardstock",
         "Parallel variations"
-      ],
-      "foil": {
-        "map": "assets/collectibles/foil/emily-clark-spotlight-b-w-gold-spectrum-23401208.webp",
-        "x": 187,
-        "y": 394,
-        "w": 764,
-        "h": 1069,
-        "look": "rainbow"
-      }
+      ]
     },
     {
       "id": "nicole-hensley-dazzlers-blue-23401209",
@@ -2407,15 +2391,7 @@
         "Acetate substrate",
         "Deco foil",
         "Thick cardstock"
-      ],
-      "foil": {
-        "map": "assets/collectibles/foil/connor-bedard-breaking-the-ice-53331940.webp",
-        "x": 183,
-        "y": 396,
-        "w": 1014,
-        "h": 744,
-        "look": "rainbow"
-      }
+      ]
     },
     {
       "id": "matthew-knies-signature-swatches-32611965",
@@ -2466,15 +2442,7 @@
         "Acetate substrate",
         "Die-cut window",
         "Parallel variations"
-      ],
-      "foil": {
-        "map": "assets/collectibles/foil/matthew-knies-signature-swatches-32611965.webp",
-        "x": 183,
-        "y": 396,
-        "w": 1014,
-        "h": 744,
-        "look": "rainbow"
-      }
+      ]
     },
     {
       "id": "matthew-schaefer-premieres-99074006",
@@ -4054,15 +4022,7 @@
       "specs": [
         "Deco foil",
         "Coated cardstock"
-      ],
-      "foil": {
-        "map": "assets/collectibles/foil/ud2-ivan-demidov-nhl-firsts.webp",
-        "x": 189,
-        "y": 394,
-        "w": 763,
-        "h": 1071,
-        "look": "rainbow"
-      }
+      ]
     },
     {
       "id": "ud2-seth-jarvis-glow-up-gold",
@@ -4510,15 +4470,7 @@
         "Autograph",
         "Numbered",
         "C2S cardstock"
-      ],
-      "foil": {
-        "map": "assets/collectibles/foil/ud-centennial-marian-hossa-capturing-a-champion-auto.webp",
-        "x": 189,
-        "y": 397,
-        "w": 761,
-        "h": 1068,
-        "look": "rainbow"
-      }
+      ]
     },
     {
       "id": "ud-centennial-aaron-voros-hey-hey-hey-auto",
@@ -5108,16 +5060,7 @@
         "Foilboard",
         "Coated cardstock",
         "Parallel variations"
-      ],
-      "foil": {
-        "map": "assets/collectibles/foil/pwhl-taylor-heise-ud-portraits.webp",
-        "x": 189,
-        "y": 394,
-        "w": 763,
-        "h": 1071,
-        "look": "rainbow",
-        "hue": 0.05
-      }
+      ]
     },
     {
       "id": "parkhurst-ryan-leonard-nuclear-fusion",
@@ -5622,16 +5565,7 @@
         "Pantone color variations",
         "Etched deco foil"
       ],
-      "orientation": "landscape",
-      "foil": {
-        "map": "assets/collectibles/foil/bd-james-hagens-gemography-auto.webp",
-        "x": 183,
-        "y": 396,
-        "w": 1014,
-        "h": 724,
-        "look": "rainbow",
-        "hue": 0.05
-      }
+      "orientation": "landscape"
     },
     {
       "id": "bd-matthews-knies-nylander-diamond-mine-triple-relics",
@@ -5867,16 +5801,7 @@
         "Laser die-cut PETG panel",
         "Deco foil"
       ],
-      "orientation": "landscape",
-      "foil": {
-        "map": "assets/collectibles/foil/bd-matthew-schaefer-diamond-might.webp",
-        "x": 183,
-        "y": 398,
-        "w": 1014,
-        "h": 724,
-        "look": "rainbow",
-        "strength": 0.4
-      }
+      "orientation": "landscape"
     },
     {
       "id": "bd-james-hagens-diamond-facet",
@@ -5923,15 +5848,7 @@
         "Die-cut PETG panel",
         "Etched deco foil"
       ],
-      "orientation": "landscape",
-      "foil": {
-        "map": "assets/collectibles/foil/bd-james-hagens-diamond-facet.webp",
-        "x": 183,
-        "y": 396,
-        "w": 1014,
-        "h": 728,
-        "look": "rainbow"
-      }
+      "orientation": "landscape"
     },
     {
       "id": "bd-adam-sykora-rookie-diamond-cutters",
@@ -5978,15 +5895,7 @@
         "Laser die-cut PETG panel",
         "Deco foil",
         "Numbered"
-      ],
-      "foil": {
-        "map": "assets/collectibles/foil/bd-adam-sykora-rookie-diamond-cutters.webp",
-        "x": 182,
-        "y": 395,
-        "w": 778,
-        "h": 1088,
-        "look": "rainbow"
-      }
+      ]
     }
   ]
 }
