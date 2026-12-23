@@ -3693,7 +3693,8 @@
         "w": 761,
         "h": 1068,
         "look": "pattern",
-        "hue": 0.05
+        "hue": 0.035,
+        "strength": 0.7
       }
     },
     {
@@ -3796,8 +3797,8 @@
         "w": 763,
         "h": 1071,
         "look": "rainbow",
-        "hue": 0.05,
-        "strength": 0.65
+        "hue": 0.03,
+        "strength": 0.45
       }
     },
     {
@@ -3854,8 +3855,8 @@
         "w": 1014,
         "h": 724,
         "look": "rainbow",
-        "hue": 0.1,
-        "strength": 0.75
+        "hue": 0.06,
+        "strength": 0.5
       }
     },
     {
@@ -3911,7 +3912,7 @@
         "w": 761,
         "h": 1068,
         "look": "rainbow",
-        "strength": 0.85
+        "strength": 0.6
       }
     },
     {
@@ -3967,7 +3968,8 @@
         "w": 1014,
         "h": 724,
         "look": "rainbow",
-        "hue": 0.45
+        "hue": 0.28,
+        "strength": 0.65
       }
     },
     {
@@ -4069,7 +4071,7 @@
         "w": 761,
         "h": 1068,
         "look": "rainbow",
-        "strength": 0.5
+        "strength": 0.35
       }
     },
     {
@@ -4126,7 +4128,8 @@
         "w": 766,
         "h": 1071,
         "look": "rainbow",
-        "hue": 0.4
+        "hue": 0.25,
+        "strength": 0.6
       }
     },
     {
@@ -4183,8 +4186,8 @@
         "w": 763,
         "h": 1071,
         "look": "rainbow",
-        "hue": 0.05,
-        "strength": 0.8
+        "hue": 0.03,
+        "strength": 0.5
       }
     },
     {
@@ -4241,8 +4244,8 @@
         "w": 761,
         "h": 1068,
         "look": "rainbow",
-        "hue": 0.25,
-        "strength": 0.8
+        "hue": 0.16,
+        "strength": 0.5
       }
     },
     {
@@ -4354,7 +4357,8 @@
         "w": 763,
         "h": 1071,
         "look": "rainbow",
-        "hue": 0.5
+        "hue": 0.32,
+        "strength": 0.65
       }
     },
     {
@@ -4412,8 +4416,8 @@
         "w": 763,
         "h": 1071,
         "look": "rainbow",
-        "hue": 0.15,
-        "strength": 0.5
+        "hue": 0.1,
+        "strength": 0.35
       }
     },
     {
@@ -5049,7 +5053,6 @@
         }
       },
       "specs": [
-        "Foilboard",
         "Coated cardstock",
         "Parallel variations"
       ]
@@ -5399,8 +5402,8 @@
         "w": 1014,
         "h": 724,
         "look": "rainbow",
-        "hue": 0.3,
-        "strength": 0.6
+        "hue": 0.18,
+        "strength": 0.4
       }
     },
     {
