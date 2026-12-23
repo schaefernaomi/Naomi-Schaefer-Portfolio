@@ -2539,15 +2539,7 @@
       "specs": [
         "Deco foil",
         "Acetate substrate"
-      ],
-      "foil": {
-        "map": "assets/collectibles/foil/ivan-demidov-tickle-the-twine-39057281.webp",
-        "x": 181,
-        "y": 395,
-        "w": 1017,
-        "h": 740,
-        "look": "rainbow"
-      }
+      ]
     },
     {
       "id": "cephalo-wellness-brand-identity-368510",
