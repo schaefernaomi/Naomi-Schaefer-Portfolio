@@ -968,6 +968,9 @@
   /* Glow-in-the-dark cards: lights go down, the card art dims, and the baked glow image is added back as light */
   .vault-arena::before{ transition:filter 1s ease; }
   .vault-arena.glow-on::before{ filter:brightness(.3); }
+  .vault-arena.glow-on > .arena-bg{ filter:brightness(.3); }
+  .vt-card > img, .vt-card > i{ transition:filter 1s ease; }
+  .vault-arena.glow-on .vt-card > img, .vault-arena.glow-on .vt-card > i{ filter:brightness(.4); }   /* side cards go dark too (filter on the flat image only, never on a 3D parent) */   /* each set's own background (incl. the Highlights tunnel) sits over ::before, so it dims too */
   .sl-glow{ position:absolute; overflow:hidden; pointer-events:none; border-radius:1.7% / 1.2%; }
   .sl-glow .sl-dim{ position:absolute; inset:0; background:#000; opacity:0; transition:opacity 1s ease; }
   .sl-glow .sl-lum{ position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; mix-blend-mode:screen; transition:opacity 1.6s ease .3s; }
@@ -986,7 +989,7 @@
   .vault-glow[aria-pressed="true"]{ color:#ffd0d0; border-color:#ff5a5a; background:rgba(60,8,10,.82);
     box-shadow:0 0 34px rgba(255,50,50,.9), 0 0 10px rgba(255,90,90,.8), 0 6px 18px rgba(0,0,0,.5), inset 0 0 16px rgba(255,60,60,.4); }
   .vault-glow:focus-visible{ outline:2px solid #ff8a8a; outline-offset:3px; }
-  @media (prefers-reduced-motion: reduce){ .slab.glow-on .sl-lum{ animation:none; } .sl-glow .sl-dim,.sl-glow .sl-lum,.vault-arena::before{ transition:none; } }
+  @media (prefers-reduced-motion: reduce){ .slab.glow-on .sl-lum{ animation:none; } .sl-glow .sl-dim,.sl-glow .sl-lum,.vault-arena::before,.vault-arena > .arena-bg{ transition:none; } }
   /* Call-to-action cues: a small sonar target on the card until the first flip, and soft red ripples off the Glow button */
   /* The sonar sits on the middle of the card art and only appears once the viewer has lingered without flipping (class .cta-ready, set in JS). */
   .sl-cta{ position:absolute; left:50%; top:54.5%; width:clamp(44px,15%,66px); aspect-ratio:1; transform:translate(-50%,-50%) translateZ(1px); pointer-events:none; opacity:0; }
@@ -1097,7 +1100,7 @@
      with a slow settle in scale — no more hard cut when the collection changes. */
   .vault-arena > .arena-bg{ position:absolute; inset:0; z-index:0; border-radius:inherit; pointer-events:none;
     background-size:cover; background-position:center; opacity:0; transform:scale(1.04);
-    transition:opacity 1.1s cubic-bezier(.4,0,.2,1), transform 2.4s cubic-bezier(.2,.7,.2,1); will-change:opacity, transform; }
+    transition:opacity 1.1s cubic-bezier(.4,0,.2,1), transform 2.4s cubic-bezier(.2,.7,.2,1), filter 1s ease; will-change:opacity, transform; }
   .vault-arena > .arena-bg.on{ opacity:1; transform:scale(1); }
   .vault-arena > .arena-bg::after{ content:''; position:absolute; inset:0;
     background:linear-gradient(180deg, rgba(10,10,12,.32) 0%, rgba(10,10,12,.1) 42%, rgba(10,10,12,.4) 100%); }
@@ -5053,6 +5056,31 @@
     const io = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('spf-on', en.isIntersecting)), { threshold: .35 });
     els.forEach(e => io.observe(e));
   })();
+</script>
+<script>
+/* Magnetic buttons: on a computer with a mouse, the main buttons lean a little toward the cursor when it comes near,
+   and spring back when it leaves. Off on touch screens and for visitors who ask for reduced motion. */
+(function(){
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const SEL = '.c-btn, .nav-contact, .vault-arrow, .vault-glow, .back-to-top, .view-all-link, .submit-btn, .ga-btn';
+  const PAD = 28, PULL = .32, MAX = 10, live = new Set();
+  let mx = -1e4, my = -1e4, raf = 0;
+  function prep(el){ if (el._mag) return; el._mag = 1; const cs = getComputedStyle(el), tp = cs.transitionProperty;
+    el.style.transition = (tp && tp !== 'all' && tp !== 'none' ? cs.transition + ', ' : '') + 'translate .45s cubic-bezier(.2,.8,.2,1)'; }
+  function frame(){ raf = 0;
+    document.querySelectorAll(SEL).forEach(el => {
+      const r = el.getBoundingClientRect(); if (!r.width) return;
+      const near = mx > r.left - PAD && mx < r.right + PAD && my > r.top - PAD && my < r.bottom + PAD;
+      if (near) { prep(el);
+        const dx = Math.max(-MAX, Math.min(MAX, (mx - (r.left + r.width / 2)) * PULL)), dy = Math.max(-MAX, Math.min(MAX, (my - (r.top + r.height / 2)) * PULL));
+        el.style.translate = dx.toFixed(1) + 'px ' + dy.toFixed(1) + 'px'; live.add(el); }
+      else if (live.has(el)) { el.style.translate = '0px 0px'; live.delete(el); }
+    });
+  }
+  addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(frame); }, { passive:true });
+  addEventListener('scroll', () => { if (live.size && !raf) raf = requestAnimationFrame(frame); }, { passive:true });
+  document.addEventListener('mouseleave', () => { mx = my = -1e4; if (!raf) raf = requestAnimationFrame(frame); });
+})();
 </script>
 </body>
 </html>
