@@ -4839,12 +4839,13 @@
       const text = lastNode.nodeValue;
       const trail = text.match(/[\s ]*$/)[0];
       const core = text.slice(0, text.length - trail.length);
+      const lead = core.match(/^[\s ]*/)[0];   // keep a space that follows a <span> or link
       // Re-derive from a normalized (nbsp-back-to-space) copy each time, so repeated
       // calls (the observer can fire often) stay idempotent instead of progressively
       // eating earlier spaces.
       const words = core.replace(/ /g, ' ').split(' ').filter(Boolean);
       if (words.length < 2) return;
-      const fixed = words.slice(0, -2).concat(words.slice(-2).join(' ')).join(' ') + trail;
+      const fixed = lead + words.slice(0, -2).concat(words.slice(-2).join(' ')).join(' ') + trail;
       if (fixed !== text) lastNode.nodeValue = fixed;
     }
 
