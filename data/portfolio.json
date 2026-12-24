@@ -55,6 +55,11 @@
         "h": 1089,
         "look": "pattern",
         "hue": 0.06
+      },
+      "thumb": {
+        "src": "assets/collectibles/thumbs/jesse-compher-dazzlers-pink-mtq1r0p2.jpg",
+        "width": 393,
+        "height": 560
       }
     },
     {
@@ -642,6 +647,11 @@
         "h": 1050,
         "look": "pattern",
         "hue": 0.06
+      },
+      "thumb": {
+        "src": "assets/collectibles/thumbs/denisa-k-ov-dazzlers-purple-23401201.jpg",
+        "width": 408,
+        "height": 560
       }
     },
     {
@@ -690,7 +700,12 @@
         "C2S",
         "Coated cardstock",
         "Parallel variations"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/aerin-frankel-spotlight-pink-spectrum-23401204.jpg",
+        "width": 405,
+        "height": 560
+      }
     },
     {
       "id": "maddie-rooney-postseason-standouts-ud-exclusives-23401206",
@@ -733,7 +748,12 @@
           "back": "assets/collectibles/pwhl/slabs/maddie-rooney-postseason-standouts-ud-exclusives-back-3d.webp"
         }
       },
-      "specs": []
+      "specs": [],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/maddie-rooney-postseason-standouts-ud-exclusives-23401206.jpg",
+        "width": 400,
+        "height": 560
+      }
     },
     {
       "id": "brianne-jenner-postseason-standouts-deluxe-23401207",
@@ -776,7 +796,12 @@
           "back": "assets/collectibles/pwhl/slabs/brianne-jenner-postseason-standouts-deluxe-back-3d.webp"
         }
       },
-      "specs": []
+      "specs": [],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/brianne-jenner-postseason-standouts-deluxe-23401207.jpg",
+        "width": 404,
+        "height": 560
+      }
     },
     {
       "id": "emily-clark-spotlight-b-w-gold-spectrum-23401208",
@@ -824,7 +849,12 @@
         "C2S",
         "Coated cardstock",
         "Parallel variations"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/emily-clark-spotlight-b-w-gold-spectrum-23401208.jpg",
+        "width": 401,
+        "height": 560
+      }
     },
     {
       "id": "nicole-hensley-dazzlers-blue-23401209",
@@ -880,6 +910,11 @@
         "h": 1069,
         "look": "pattern",
         "hue": 0.05
+      },
+      "thumb": {
+        "src": "assets/collectibles/thumbs/nicole-hensley-dazzlers-blue-23401209.jpg",
+        "width": 401,
+        "height": 560
       }
     },
     {
@@ -923,7 +958,12 @@
           "back": "assets/collectibles/pwhl/slabs/natalie-spooner-magnifique-back-3d.webp"
         }
       },
-      "specs": []
+      "specs": [],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/natalie-spooner-magnifique-23401210.jpg",
+        "width": 411,
+        "height": 560
+      }
     },
     {
       "id": "ivan-demidov-art-deco-07753300",
@@ -968,7 +1008,12 @@
       },
       "specs": [
         "Uncoated cardstock"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ivan-demidov-art-deco-07753300.jpg",
+        "width": 411,
+        "height": 560
+      }
     },
     {
       "id": "ivan-demidov-prominent-prospects-07753301",
@@ -1014,7 +1059,12 @@
       },
       "specs": [
         "Uncoated cardstock"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ivan-demidov-prominent-prospects-07753301.jpg",
+        "width": 560,
+        "height": 409
+      }
     },
     {
       "id": "connor-mcdavid-franchise-facts-07753302",
@@ -1059,7 +1109,12 @@
       },
       "specs": [
         "Uncoated cardstock"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/connor-mcdavid-franchise-facts-07753302.jpg",
+        "width": 412,
+        "height": 560
+      }
     },
     {
       "id": "connor-mcdavid-take-it-outside-07753303",
@@ -1104,7 +1159,12 @@
       },
       "specs": [
         "Uncoated cardstock"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/connor-mcdavid-take-it-outside-07753303.jpg",
+        "width": 412,
+        "height": 560
+      }
     },
     {
       "id": "kazuchika-okada-the-show",
@@ -2391,7 +2451,12 @@
         "Acetate substrate",
         "Deco foil",
         "Thick cardstock"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/connor-bedard-breaking-the-ice-53331940.jpg",
+        "width": 560,
+        "height": 411
+      }
     },
     {
       "id": "matthew-knies-signature-swatches-32611965",
@@ -2442,7 +2507,12 @@
         "Acetate substrate",
         "Die-cut window",
         "Parallel variations"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/matthew-knies-signature-swatches-32611965.jpg",
+        "width": 560,
+        "height": 411
+      }
     },
     {
       "id": "matthew-schaefer-premieres-99074006",
@@ -2492,7 +2562,12 @@
         "Die-cut window",
         "Acetate substrate",
         "Parallel variations"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/matthew-schaefer-premieres-99074006.jpg",
+        "width": 560,
+        "height": 411
+      }
     },
     {
       "id": "ivan-demidov-tickle-the-twine-39057281",
@@ -2539,7 +2614,12 @@
       "specs": [
         "Deco foil",
         "Acetate substrate"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ivan-demidov-tickle-the-twine-39057281.jpg",
+        "width": 560,
+        "height": 409
+      }
     },
     {
       "id": "cephalo-wellness-brand-identity-368510",
@@ -3581,6 +3661,11 @@
         "w": 1014,
         "h": 728,
         "look": "rainbow"
+      },
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud1-kirill-kaprizov-sizzle-reel.jpg",
+        "width": 560,
+        "height": 400
       }
     },
     {
@@ -3638,6 +3723,11 @@
         "h": 1071,
         "look": "speckle",
         "hue": 0.15
+      },
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud1-victor-eklund-debut-dates-speckle.jpg",
+        "width": 400,
+        "height": 560
       }
     },
     {
@@ -3695,6 +3785,11 @@
         "look": "pattern",
         "hue": 0.035,
         "strength": 0.7
+      },
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud1-connor-mcdavid-fan-faves-speckle.jpg",
+        "width": 400,
+        "height": 560
       }
     },
     {
@@ -3741,7 +3836,12 @@
       "specs": [
         "Coated cardstock",
         "Parallel variations"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud2-sidney-crosby-iykyk.jpg",
+        "width": 400,
+        "height": 560
+      }
     },
     {
       "id": "ud2-arber-xhekaj-boomtown-red",
@@ -3799,6 +3899,11 @@
         "look": "rainbow",
         "hue": 0.03,
         "strength": 0.45
+      },
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud2-arber-xhekaj-boomtown-red.jpg",
+        "width": 400,
+        "height": 560
       }
     },
     {
@@ -3857,6 +3962,11 @@
         "look": "rainbow",
         "hue": 0.06,
         "strength": 0.5
+      },
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud2-colton-parayko-slaps-red.jpg",
+        "width": 560,
+        "height": 400
       }
     },
     {
@@ -3913,6 +4023,11 @@
         "h": 1068,
         "look": "rainbow",
         "strength": 0.6
+      },
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud2-rickard-rakell-glow-up.jpg",
+        "width": 400,
+        "height": 560
       }
     },
     {
@@ -3970,6 +4085,11 @@
         "look": "rainbow",
         "hue": 0.28,
         "strength": 0.65
+      },
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud2-charlie-lindgren-vibing.jpg",
+        "width": 560,
+        "height": 400
       }
     },
     {
@@ -4016,7 +4136,12 @@
       "specs": [
         "Deco foil",
         "Coated cardstock"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud2-ivan-demidov-nhl-firsts.jpg",
+        "width": 400,
+        "height": 560
+      }
     },
     {
       "id": "ud2-seth-jarvis-glow-up-gold",
@@ -4072,6 +4197,11 @@
         "h": 1068,
         "look": "rainbow",
         "strength": 0.35
+      },
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud2-seth-jarvis-glow-up-gold.jpg",
+        "width": 400,
+        "height": 560
       }
     },
     {
@@ -4130,6 +4260,11 @@
         "look": "rainbow",
         "hue": 0.25,
         "strength": 0.6
+      },
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud-extended-matthew-schaefer-trilogy-rookie-premieres-level-1.jpg",
+        "width": 400,
+        "height": 560
       }
     },
     {
@@ -4188,6 +4323,11 @@
         "look": "rainbow",
         "hue": 0.03,
         "strength": 0.5
+      },
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud-extended-matthew-schaefer-trilogy-rookie-premieres-level-2.jpg",
+        "width": 400,
+        "height": 560
       }
     },
     {
@@ -4246,6 +4386,11 @@
         "look": "rainbow",
         "hue": 0.16,
         "strength": 0.5
+      },
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud-extended-matthew-schaefer-trilogy-rookie-premieres-level-3.jpg",
+        "width": 400,
+        "height": 560
       }
     },
     {
@@ -4301,6 +4446,11 @@
         "h": 1071,
         "look": "rainbow",
         "hue": 0.05
+      },
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud-extended-mitch-marner-all-world-team.jpg",
+        "width": 400,
+        "height": 560
       }
     },
     {
@@ -4359,6 +4509,11 @@
         "look": "rainbow",
         "hue": 0.32,
         "strength": 0.65
+      },
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud-extended-matthew-schaefer-rookie-reflections.jpg",
+        "width": 400,
+        "height": 560
       }
     },
     {
@@ -4418,6 +4573,11 @@
         "look": "rainbow",
         "hue": 0.1,
         "strength": 0.35
+      },
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud-extended-matthew-schaefer-rookie-reflections-gold.jpg",
+        "width": 400,
+        "height": 560
       }
     },
     {
@@ -4466,7 +4626,12 @@
         "Autograph",
         "Numbered",
         "C2S cardstock"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud-centennial-marian-hossa-capturing-a-champion-auto.jpg",
+        "width": 400,
+        "height": 560
+      }
     },
     {
       "id": "ud-centennial-aaron-voros-hey-hey-hey-auto",
@@ -4512,7 +4677,12 @@
       "specs": [
         "Autograph",
         "Parallel variations"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud-centennial-aaron-voros-hey-hey-hey-auto.jpg",
+        "width": 400,
+        "height": 560
+      }
     },
     {
       "id": "ud-centennial-jeff-beukeboom-pictured-in-time-auto",
@@ -4557,7 +4727,12 @@
       },
       "specs": [
         "Autograph"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud-centennial-jeff-beukeboom-pictured-in-time-auto.jpg",
+        "width": 400,
+        "height": 560
+      }
     },
     {
       "id": "ud-centennial-darius-kasparaitis-broadway-bruisers-blue",
@@ -4602,7 +4777,12 @@
       },
       "specs": [
         "Parallel variations"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud-centennial-darius-kasparaitis-broadway-bruisers-blue.jpg",
+        "width": 400,
+        "height": 560
+      }
     },
     {
       "id": "ud-centennial-aaron-voros-broadway-blue-signatures",
@@ -4647,7 +4827,12 @@
       },
       "specs": [
         "Autograph"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud-centennial-aaron-voros-broadway-blue-signatures.jpg",
+        "width": 400,
+        "height": 560
+      }
     },
     {
       "id": "ud-centennial-nick-fotiu-blue-seat-memories-auto",
@@ -4695,7 +4880,12 @@
         "Premium patch",
         "Die-cut window",
         "Parallel variations"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud-centennial-nick-fotiu-blue-seat-memories-auto.jpg",
+        "width": 560,
+        "height": 400
+      }
     },
     {
       "id": "ud-centennial-bobby-hull-retired-numbers-yellow",
@@ -4740,7 +4930,12 @@
       },
       "specs": [
         "Parallel variations"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud-centennial-bobby-hull-retired-numbers-yellow.jpg",
+        "width": 400,
+        "height": 560
+      }
     },
     {
       "id": "ice-matthew-schaefer-dry-ice",
@@ -4787,7 +4982,12 @@
         "Frosted plexi substrate",
         "Transparent substrate",
         "Thick cardstock"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ice-matthew-schaefer-dry-ice.jpg",
+        "width": 400,
+        "height": 560
+      }
     },
     {
       "id": "ahl-cole-guttman-auto-pink",
@@ -4834,7 +5034,12 @@
       "specs": [
         "Autograph",
         "Parallel variations"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ahl-cole-guttman-auto-pink.jpg",
+        "width": 400,
+        "height": 560
+      }
     },
     {
       "id": "ahl-dans-locmelis-star-rookies-auto-pink",
@@ -4880,7 +5085,12 @@
       "specs": [
         "Autograph",
         "Parallel variations"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ahl-dans-locmelis-star-rookies-auto-pink.jpg",
+        "width": 560,
+        "height": 400
+      }
     },
     {
       "id": "ahl-florian-xhekaj-impressive-debuts",
@@ -4923,7 +5133,12 @@
           "back": "assets/collectibles/ahl/slabs/florian-xhekaj-impressive-debuts-back-3d.webp"
         }
       },
-      "specs": []
+      "specs": [],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ahl-florian-xhekaj-impressive-debuts.jpg",
+        "width": 400,
+        "height": 560
+      }
     },
     {
       "id": "ahl-drew-commesso-tendys",
@@ -4966,7 +5181,12 @@
           "back": "assets/collectibles/ahl/slabs/drew-commesso-tendys-back-3d.webp"
         }
       },
-      "specs": []
+      "specs": [],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ahl-drew-commesso-tendys.jpg",
+        "width": 400,
+        "height": 560
+      }
     },
     {
       "id": "ahl-raphael-lavoie-squad-shades",
@@ -5009,7 +5229,12 @@
           "back": "assets/collectibles/ahl/slabs/raphael-lavoie-squad-shades-back-3d.webp"
         }
       },
-      "specs": []
+      "specs": [],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ahl-raphael-lavoie-squad-shades.jpg",
+        "width": 400,
+        "height": 560
+      }
     },
     {
       "id": "pwhl-taylor-heise-ud-portraits",
@@ -5055,7 +5280,12 @@
       "specs": [
         "Coated cardstock",
         "Parallel variations"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/pwhl-taylor-heise-ud-portraits.jpg",
+        "width": 400,
+        "height": 560
+      }
     },
     {
       "id": "parkhurst-ryan-leonard-nuclear-fusion",
@@ -5109,6 +5339,11 @@
         "h": 1070,
         "cardW": 740,
         "cardH": 1036
+      },
+      "thumb": {
+        "src": "assets/collectibles/thumbs/parkhurst-ryan-leonard-nuclear-fusion.jpg",
+        "width": 400,
+        "height": 560
       }
     },
     {
@@ -5404,6 +5639,11 @@
         "look": "rainbow",
         "hue": 0.18,
         "strength": 0.4
+      },
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud-mvp-macklin-celebrini-the-slot-gold.jpg",
+        "width": 560,
+        "height": 400
       }
     },
     {
@@ -5459,6 +5699,11 @@
         "look": "rainbow",
         "hue": 0.1,
         "strength": 0.65
+      },
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud-mvp-romanov-schaefer-paired-up-gold.jpg",
+        "width": 560,
+        "height": 400
       }
     },
     {
@@ -5508,7 +5753,12 @@
         "w": 764,
         "h": 1070
       },
-      "cardName": "Mascot Lenticular"
+      "cardName": "Mascot Lenticular",
+      "thumb": {
+        "src": "assets/collectibles/thumbs/ud-mvp-gritty-mascot-lenticular.jpg",
+        "width": 400,
+        "height": 560
+      }
     },
     {
       "id": "bd-james-hagens-gemography-auto",
@@ -5560,7 +5810,12 @@
         "Pantone color variations",
         "Etched deco foil"
       ],
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "thumb": {
+        "src": "assets/collectibles/thumbs/bd-james-hagens-gemography-auto.jpg",
+        "width": 560,
+        "height": 400
+      }
     },
     {
       "id": "bd-matthews-knies-nylander-diamond-mine-triple-relics",
@@ -5607,7 +5862,12 @@
         "Memorabilia swatches",
         "3 die-cut swatch windows"
       ],
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "thumb": {
+        "src": "assets/collectibles/thumbs/bd-matthews-knies-nylander-diamond-mine-triple-relics.jpg",
+        "width": 560,
+        "height": 400
+      }
     },
     {
       "id": "bd-jack-hughes-luke-hughes-diamond-mine-dual-relics",
@@ -5653,7 +5913,12 @@
       "specs": [
         "Memorabilia swatches",
         "2 die-cut swatch windows"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/bd-jack-hughes-luke-hughes-diamond-mine-dual-relics.jpg",
+        "width": 400,
+        "height": 560
+      }
     },
     {
       "id": "bd-cole-hutson-diamond-debut-relics-auto",
@@ -5702,7 +5967,12 @@
         "Die-cut swatch window",
         "Numbered"
       ],
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "thumb": {
+        "src": "assets/collectibles/thumbs/bd-cole-hutson-diamond-debut-relics-auto.jpg",
+        "width": 560,
+        "height": 400
+      }
     },
     {
       "id": "bd-sebastian-aho-diamond-mine-relics-premium",
@@ -5749,7 +6019,12 @@
         "Memorabilia swatch",
         "Numbered"
       ],
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "thumb": {
+        "src": "assets/collectibles/thumbs/bd-sebastian-aho-diamond-mine-relics-premium.jpg",
+        "width": 560,
+        "height": 399
+      }
     },
     {
       "id": "bd-matthew-schaefer-diamond-might",
@@ -5796,7 +6071,12 @@
         "Laser die-cut PETG panel",
         "Deco foil"
       ],
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "thumb": {
+        "src": "assets/collectibles/thumbs/bd-matthew-schaefer-diamond-might.jpg",
+        "width": 560,
+        "height": 400
+      }
     },
     {
       "id": "bd-james-hagens-diamond-facet",
@@ -5843,7 +6123,12 @@
         "Die-cut PETG panel",
         "Etched deco foil"
       ],
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "thumb": {
+        "src": "assets/collectibles/thumbs/bd-james-hagens-diamond-facet.jpg",
+        "width": 560,
+        "height": 400
+      }
     },
     {
       "id": "bd-adam-sykora-rookie-diamond-cutters",
@@ -5890,7 +6175,12 @@
         "Laser die-cut PETG panel",
         "Deco foil",
         "Numbered"
-      ]
+      ],
+      "thumb": {
+        "src": "assets/collectibles/thumbs/bd-adam-sykora-rookie-diamond-cutters.jpg",
+        "width": 400,
+        "height": 560
+      }
     }
   ]
 }

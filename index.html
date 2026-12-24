@@ -1126,8 +1126,26 @@
   .vault-foot .vault-hint{ padding:0; color:var(--grey); font-size:11px; }
   .vault-foot .view-all-link{ color:var(--ink); border-color:var(--line-dark); }
   @media (hover:hover){ .vault-foot .view-all-link:hover{ color:#fff; border-color:var(--red); } }
-  #vaultGrid.open{ grid-template-columns:repeat(auto-fit, minmax(92px,118px)); gap:10px; padding:0 clamp(16px,3vw,36px) 24px; }
-  @media (max-width:560px){ #vaultGrid.open{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:0 0 24px; } }
+  .card-wall{ margin-top:32px; }
+  .card-wall[hidden]{ display:none; }
+  .cw-filter{ display:flex; justify-content:center; gap:8px; margin-bottom:32px; }
+  .cw-filter .vault-tab{ min-height:36px; padding:0 18px; }
+  .cw-filter .vault-tab::before{ content:''; position:absolute; left:0; right:0; top:50%; height:44px; transform:translateY(-50%); }
+  .cw-filter .vault-tab.active{ box-shadow:none; }
+  .cw-grid{ --n:8; --m:6; --gap:20px; animation:gridFadeIn .5s var(--ease); }
+  .cw-row{ display:flex; flex-wrap:wrap; justify-content:center; gap:var(--gap); }
+  .cw-row + .cw-row{ margin-top:calc(var(--gap) * 1.8); }
+  .cw-card{ --c:var(--n); position:relative; display:block; flex:0 0 auto; width:calc((100% - var(--gap) * (var(--c) - 1)) / var(--c) - .1px); aspect-ratio:5/7; padding:0; border:0;
+    background:#e9e7e3; border-radius:3px; overflow:hidden; cursor:pointer; box-shadow:0 1px 2px rgba(0,0,0,.12), 0 12px 24px -14px rgba(0,0,0,.4); transition:transform .3s var(--ease), box-shadow .3s var(--ease); }
+  .cw-row.wide .cw-card{ --c:var(--m); aspect-ratio:7/5; }
+  .cw-card img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.02); }
+  .cw-card .nm{ position:absolute; left:0; right:0; bottom:0; padding:28px 9px 9px; text-align:left; font:500 11px/1.35 'Inter',sans-serif; color:#fff; background:linear-gradient(to top, rgba(0,0,0,.82), rgba(0,0,0,.5) 55%, transparent); opacity:0; transition:opacity .18s ease; }
+  .cw-card:focus-visible{ outline:2px solid var(--red); outline-offset:3px; border-radius:3px; }
+  .cw-card:focus-visible .nm{ opacity:1; }
+  @media (hover:hover){ .cw-card:hover{ transform:translateY(-4px); box-shadow:0 1px 2px rgba(0,0,0,.12), 0 20px 34px -16px rgba(0,0,0,.5); } .cw-card:hover .nm{ opacity:1; } }
+  @media (max-width:1000px){ .cw-grid{ --n:5; --m:3; --gap:16px; } }
+  @media (max-width:560px){ .card-wall{ margin-top:24px; } .cw-filter{ margin-bottom:24px; } .cw-grid{ --n:3; --m:2; --gap:10px; } }
+  @media (prefers-reduced-motion: reduce){ .cw-grid{ animation:none; } .cw-card{ transition:none; } .cw-card:hover{ transform:none; } }
   @media (min-width:641px){
     :root{ --card-w:clamp(220px, calc((100dvh - 330px) / 1.42), 390px); }
     .vault-frame, .slab{ width:var(--card-w); }
@@ -1233,6 +1251,12 @@
   .ss-shade{ opacity:.5; transition:opacity .3s ease; }
   .slab-side.has-slab-img:hover .ss-shade{ opacity:.08; }
   .slab-side .slab-label{ pointer-events:none; }
+  /* a slow, small float; it rests while the pointer is on the piece and while it is off screen */
+  @keyframes slabBob{ 0%,100%{ translate:0 0; } 50%{ translate:0 -6px; } }
+  .vault-frame{ animation:slabBob 8s ease-in-out infinite; }
+  .bob-off .vault-frame, .bob-off .gallery-frame, .bob-off .poster-side{ animation-play-state:paused !important; }
+  @media (hover:hover){ .vault-stage:hover .vault-frame, .gallery-stage:hover .gallery-frame, .gallery-stage:hover .poster-side{ animation-play-state:paused; } }
+  @media (prefers-reduced-motion: reduce){ .vault-frame{ animation:none; } }
   /* chevron arrows, edge of the stage, with a real border + drop shadow so they read on photo */
   #vaultStage .vault-arrow{ position:absolute; top:50%; margin-top:-24px; z-index:6; width:48px; height:48px;
     color:#fff; border:1px solid rgba(255,255,255,.6); background:rgba(14,14,16,.55);
@@ -1249,7 +1273,7 @@
   /* ---- 3-up posters: centre piece + two turned-in neighbours, same language as the cards ---- */
   .gallery-stage{ position:relative; overflow-x:clip; padding:0; margin-top:clamp(6px,1.2vh,14px); }
   .gallery-body{ position:relative; -webkit-perspective:1700px; perspective:1700px; }
-  .gallery-frame{ z-index:3; }
+  .gallery-frame{ z-index:3; animation:slabBob 8s ease-in-out infinite; }
   /* The frame is as wide as the whole stage, so it used to sit on top of the neighbouring posters and
      swallow their clicks. Only the poster itself takes the pointer now; the empty space around it lets
      clicks through to the neighbours (hover and tilt still work, since they bubble up from the poster). */
@@ -1258,7 +1282,7 @@
   .poster-side{ position:absolute; left:50%; top:50%; z-index:1; cursor:pointer; filter:blur(1.5px) brightness(.55);
     width:var(--sw,300px); height:var(--sh,400px);
     transform:translate(-50%,-50%) translateX(var(--ox,0px)) translateZ(-170px) rotateY(var(--rot,0deg));
-    transition:filter .3s ease; }
+    transition:filter .3s ease; animation:slabBob 8s ease-in-out infinite; }
   .poster-side.left{ --rot:26deg; } .poster-side.right{ --rot:-26deg; }
   .poster-side:hover, .poster-side:focus-visible{ filter:blur(.6px) brightness(.9); outline:none; }
   .poster-side .ps-img{ display:block; width:100%; height:100%; object-fit:contain; border-radius:2px;
@@ -2045,11 +2069,15 @@
 
     <div class="vault-caption" id="vaultCaption" aria-live="polite"><div><h3 class="vc-name" id="vcName"></h3><div class="vc-set" id="vcSet"></div></div><div class="vc-chips" id="vcChips"></div></div>
 
-    <div class="grid-panel" id="vaultGrid"></div>
   </div>
 
   <div class="vault-foot">
-    <button class="view-all-link mono" id="vaultViewAllBtn">View all →</button>
+    <button class="view-all-link mono" id="vaultViewAllBtn" aria-expanded="false" aria-controls="cardWall">View all cards →</button>
+  </div>
+  <!-- every card at once, on the page background; filled by the vault script -->
+  <div class="card-wall" id="cardWall" hidden>
+    <div class="cw-filter" id="cwFilter" role="group" aria-label="Filter cards by shape"></div>
+    <div class="cw-grid" id="cwGrid"></div>
   </div>
 
 </section>
@@ -2190,7 +2218,7 @@
   // screenshot defeats it — see the note in chat.
   // Artwork can't be saved with a right-click / long-press menu or dragged out. Pinch-zoom still works.
   // (Links keep their normal menu.) Covers pictures, canvases and the card/poster layers drawn over them.
-  const ART = 'img, video, canvas, picture, .gc-card, .vt-card, .slab, .slab-side, .t3, .spf, .arena-bg';
+  const ART = 'img, video, canvas, picture, .cw-card, .gc-card, .vt-card, .slab, .slab-side, .t3, .spf, .arena-bg';
   document.addEventListener('contextmenu', (e) => { if (e.target.closest && e.target.closest(ART) && !e.target.closest('a[href]:not(.gc-card)')) e.preventDefault(); });
   document.addEventListener('dragstart', (e) => { if (e.target.closest && e.target.closest(ART)) e.preventDefault(); });
 
@@ -2278,7 +2306,7 @@
     document.addEventListener('mouseleave', () => dot.classList.remove('visible'));
     document.addEventListener('mouseenter', () => { if (shown) dot.classList.add('visible'); });
 
-    const HOVER_SELECTOR = 'a, button, input, textarea, select, [role="button"], .slab, .sc-cover, .pv-video, .sp-link, .grid-tile, .poster-art, .gc-card, .logo-mark, .vault-tab, .nav-links span, .hero-sub-word';
+    const HOVER_SELECTOR = 'a, button, input, textarea, select, [role="button"], .slab, .sc-cover, .pv-video, .sp-link, .grid-tile, .cw-card, .poster-art, .gc-card, .logo-mark, .vault-tab, .nav-links span, .hero-sub-word';
     document.addEventListener('mouseover', (e) => {
       dot.classList.toggle('hovering', !!e.target.closest(HOVER_SELECTOR));
       dot.classList.toggle('on-red', !!e.target.closest('.c-btn, .view-all-link, .vault-tab.active'));
@@ -2647,6 +2675,7 @@
         slab: (p.slab && p.slab.front && p.slab.width && p.slab.height) ? p.slab : null,
         lenticular: (p.lenticular && p.lenticular.frames && p.lenticular.frames.length === 3 && p.lenticular.top) ? p.lenticular : null,
         frontSrc: front ? front.src : '',
+        thumb: (p.thumb && p.thumb.src) ? p.thumb : null,
         front: front ? imgTag(front.src, front.alt || p.title) : '',
         back: back ? imgTag(back.src, back.alt || p.title) : '<p class="slot-note mono">No back image yet</p>',
       });
@@ -2745,7 +2774,7 @@
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'vault-tab' + (i === ci ? ' active' : ''); b.setAttribute('aria-pressed', i === ci ? 'true' : 'false');
         b.textContent = labelOf(c.name);
-        b.addEventListener('click', () => { if (i !== ci) nsTrack('card-set-select', { section:'cards', set: labelOf(c.name) }); ci = i; ki = 0; slab.classList.remove('flipped'); renderTabs(); renderCard(); gridView.refresh(); });
+        b.addEventListener('click', () => { if (i !== ci) nsTrack('card-set-select', { section:'cards', set: labelOf(c.name) }); ci = i; ki = 0; slab.classList.remove('flipped'); renderTabs(); renderCard(); });
         tabsEl.appendChild(b);
       });
       const act = tabsEl.querySelector('.vault-tab.active');
@@ -3415,7 +3444,7 @@
       if (changed) renderTabs();
       glideDir = dir;
       slab.style.transition = vaultFrame.style.transition = 'none';   // final sizes at once, so the slots are right
-      renderCard(); gridView.refresh();
+      renderCard();
       requestAnimationFrame(() => requestAnimationFrame(() => { slab.style.transition = vaultFrame.style.transition = ''; }));
     }
     // Draw a neighbour's slab small on a canvas (that's the soft blur) + a black silhouette over it (that's the dim).
@@ -3615,15 +3644,42 @@
       });
     }
 
-    // "View all" grid — shows every card in the currently active collection; clicking a
-    // tile jumps the single-piece browser to that card (front/back, foil, tilt all still work).
-    const gridView = wireViewAll(
-      document.getElementById('vaultViewAllBtn'),
-      document.getElementById('vaultGrid'),
-      () => collections[ci].cards.map(c => ({ title: c.title, img: c.frontSrc })),
-      '2.6/3.7',
-      (idx) => { ki = idx; slab.classList.remove('flipped'); renderCard(); }
-    );
+    // "View all cards": every card from every set at once, in clean rows on the page background, with an
+    // All / Vertical / Horizontal filter. Picking one opens it in the vault above; the grid stays open below.
+    (function(){
+      const btn = document.getElementById('vaultViewAllBtn'), wall = document.getElementById('cardWall'), bar = document.getElementById('cwFilter'), grid = document.getElementById('cwGrid');
+      if (!btn || !wall) return;
+      const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const all = []; collections.forEach((c, i) => { if (!c.loop) c.cards.forEach((card, k) => all.push({ i, k, card, wide: card.thumb ? card.thumb.width > card.thumb.height : card.orientation === 'landscape' })); });
+      let open = false, show = 'All';
+      const fl = document.createElement('button'); fl.type = 'button'; fl.className = 'grid-float mono'; fl.textContent = 'Hide cards ↑'; document.body.appendChild(fl);
+      function pick(it){
+        nsTrack('card-grid-open', { section:'cards', card: it.card.title });
+        ci = it.i; ki = it.k; slab.classList.remove('flipped'); renderTabs(); renderCard();
+        arenaEl.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'center' });
+        slab.focus({ preventScroll: true });
+      }
+      function draw(){
+        bar.innerHTML = ''; grid.innerHTML = '';
+        ['All', 'Vertical', 'Horizontal'].forEach(name => { const b = document.createElement('button'); b.type = 'button'; b.className = 'vault-tab' + (name === show ? ' active' : ''); b.textContent = name; b.setAttribute('aria-pressed', name === show ? 'true' : 'false');
+          b.addEventListener('click', () => { if (name === show) return; show = name; nsTrack('card-grid-filter', { section:'cards', shape: name }); draw(); [...bar.children].find(x => x.textContent === name).focus({ preventScroll: true }); }); bar.appendChild(b); });
+        [false, true].forEach(wide => {
+          if ((show === 'Vertical' && wide) || (show === 'Horizontal' && !wide)) return;
+          const row = document.createElement('div'); row.className = 'cw-row' + (wide ? ' wide' : '');
+          all.filter(it => it.wide === wide).forEach(it => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cw-card'; b.setAttribute('aria-label', it.card.title);
+            const im = document.createElement('img'); im.loading = 'lazy'; im.decoding = 'async'; im.alt = ''; im.draggable = false; im.src = it.card.thumb ? it.card.thumb.src : it.card.frontSrc;
+            const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = it.card.title;
+            b.append(im, nm); b.addEventListener('click', () => pick(it)); row.appendChild(b); });
+          if (row.children.length) grid.appendChild(row);
+        });
+        grid.style.animation = 'none'; void grid.offsetWidth; grid.style.animation = '';
+      }
+      function sync(){ const b = btn.getBoundingClientRect(), w = wall.getBoundingClientRect(); fl.classList.toggle('show', open && b.bottom < 0 && w.bottom > innerHeight * .6); }
+      function set(v){ open = v; wall.hidden = !v; btn.textContent = v ? 'Hide cards ↑' : 'View all cards →'; btn.setAttribute('aria-expanded', v ? 'true' : 'false'); if (v) { draw(); nsTrack('card-grid-show', { section:'cards' }); } sync(); }
+      btn.addEventListener('click', () => set(!open));
+      fl.addEventListener('click', () => { set(false); btn.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'center' }); btn.focus({ preventScroll: true }); });
+      addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync);
+    })();
 
     // Highlights play on their own: the next card glides in every few seconds while the vault is on screen,
     // until the visitor touches anything in the vault; then it stays put (like the displays' slideshow).
@@ -3647,6 +3703,10 @@
     renderTabs();
     renderCard();
   });
+
+  // Cards and displays: the slow float only runs while they are on screen
+  if ('IntersectionObserver' in window) { const bobIo = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('bob-off', !en.isIntersecting)));
+    ['vaultStage', 'galleryStage'].forEach(id => { const el = document.getElementById(id); if (el) bobIo.observe(el); }); }
 
   // Specialties floating pieces: only animate while the section is on screen (saves battery on phones)
   (function(){
@@ -5232,7 +5292,7 @@
    is felt right away on a phone too. Uses the separate `scale` property, so it never fights other movement. */
 (function(){
   if (!Element.prototype.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const SEL = 'button:not(.pv-stage):not(.sc-cover):not(.grid-tile):not(:disabled), a.c-btn, .nav-li';
+  const SEL = 'button:not(.pv-stage):not(.sc-cover):not(.grid-tile):not(.cw-card):not(:disabled), a.c-btn, .nav-li';
   let el = null, an = null;
   addEventListener('pointerdown', e => { if (e.button) return; const t = e.target.closest && e.target.closest(SEL); if (!t) return;
     el = t; an = t.animate([{ scale:'1' }, { scale:'.96' }], { duration:120, easing:'ease-out', fill:'forwards' }); }, { passive:true });
