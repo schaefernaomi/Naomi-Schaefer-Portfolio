@@ -35,6 +35,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 ## Hard rules
 
 - **Ampersands must be the plain "&", never a fancy or decorative one.** Naomi dislikes the curly serif ampersand. The `AmpFix` font in the CSS swaps in a plain one wherever a serif font is used. Keep `AmpFix` first in any new serif font stack.
+- **The letter "f" must be the plain one**, not Fraunces' curly one (her request, 2026-12-24). Two tiny Source Serif 4 files in `assets/fonts/` replace only the f (they and the "&" sit under the family 'Source Serif 4'). Keep 'Source Serif 4' before 'Fraunces' in every font stack.
 - **Never show her email address** on the site or in any public file. The contact form (Formspree) is the only way to reach her. No copy-email button.
 - **Trading cards:**
   - Never name confidential card production technology or processes; keep process talk generic. Naomi cleared these chip terms as industry terms that Upper Deck uses publicly (2026-12-21): PETG, Pantone, Silver Spectrum Light FX, (etched) deco foil, laser die-cut.
@@ -116,6 +117,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
+- 2026-12-24 (test branch): Curly Fraunces "f" swapped for a plain one in all serif text (bio, titles, privacy and 404 pages).
 - 2026-12-23 (evening, live): Live holographic foil on 19 vault cards (first 31; 12 without foilboard taken off, and most others dialled back, at her request; Foilboard chip removed from Heise UD Portraits): rainbow on foilboard, metal shine on deco foil, moving with tilt, turn and a slow drift of light. Based on her foil prototype. See Live foil under Site structure.
 - 2026-12-23 (later, live): Framed displays (The Show) have no pale mat between design and frame (`mp = 0`, mats black). Stray edges trimmed: Swiatek Conquering the Clay (white top/left), Swiatek Game Set Match (white right), Wallace and Reddick The Show (dark top/left), Reddick Daytona (1px left). Lenticular: the whole slab turns with the lens angle, also under the cursor, and the plastic glare follows. Later the same day at her request: the slab turns the same way as the orange lines, about 24° each way.
 - 2026-12-23 (live): Mascot Lenticular rebuilt from her Sharkie card video: three layers stepping left/right with the tilt (11 steps, soft echo between steps): grey lines (frameA) one way, orange/yellow lines (frameC, laid over with 'lighten') the other way, top layer (title/frame/mascot, drawn 3.5% larger) a small amount as the front plane. Lines never vanish. Glow-in-the-dark: set backgrounds (`.arena-bg`, incl. the Highlights tunnel) and side cards dim with the lights. Magnetic buttons on desktop with a mouse (contact, LinkedIn, arrows, glow, back to top, view all, send); off on touch and reduced motion.
