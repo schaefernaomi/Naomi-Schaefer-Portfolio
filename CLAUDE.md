@@ -99,6 +99,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - Vault bar thinner, card count above the middle card with a red Highlights timer line, Highlights on its own background (now the red tunnel, 2026-12-22), Pictured in Time added (11 highlights) (live 2026-12-21, evening).
 - Audit fixes, self-hosted fonts, accessibility 100, 404 page, first-person intros, magnetic buttons, glow dimming, framed displays without mat (live 2026-12-22/23).
 - Live holographic foil on 19 vault cards (live 2026-12-23).
+- Plain "f" in all serif text (live 2026-12-24).
 - KnowledgeCity case study (live 2026-12-15). Videos don't play on the raw.githack preview in Safari; check videos on the live site instead.
 
 **Waiting on Naomi:**
@@ -117,7 +118,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
-- 2026-12-24 (test branch): Curly Fraunces "f" swapped for a plain one in all serif text (bio, titles, privacy and 404 pages).
+- 2026-12-24 (live): Curly Fraunces "f" swapped for a plain one in all serif text (bio, titles, privacy and 404 pages). She compared Source Serif and Newsreader on the site and chose to keep Fraunces with the plain f.
 - 2026-12-23 (evening, live): Live holographic foil on 19 vault cards (first 31; 12 without foilboard taken off, and most others dialled back, at her request; Foilboard chip removed from Heise UD Portraits): rainbow on foilboard, metal shine on deco foil, moving with tilt, turn and a slow drift of light. Based on her foil prototype. See Live foil under Site structure.
 - 2026-12-23 (later, live): Framed displays (The Show) have no pale mat between design and frame (`mp = 0`, mats black). Stray edges trimmed: Swiatek Conquering the Clay (white top/left), Swiatek Game Set Match (white right), Wallace and Reddick The Show (dark top/left), Reddick Daytona (1px left). Lenticular: the whole slab turns with the lens angle, also under the cursor, and the plastic glare follows. Later the same day at her request: the slab turns the same way as the orange lines, about 24° each way.
 - 2026-12-23 (live): Mascot Lenticular rebuilt from her Sharkie card video: three layers stepping left/right with the tilt (11 steps, soft echo between steps): grey lines (frameA) one way, orange/yellow lines (frameC, laid over with 'lighten') the other way, top layer (title/frame/mascot, drawn 3.5% larger) a small amount as the front plane. Lines never vanish. Glow-in-the-dark: set backgrounds (`.arena-bg`, incl. the Highlights tunnel) and side cards dim with the lights. Magnetic buttons on desktop with a mouse (contact, LinkedIn, arrows, glow, back to top, view all, send); off on touch and reduced motion.
