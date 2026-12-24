@@ -733,12 +733,27 @@
      "View all" grid is open they stick just under the slim nav, to filter a long grid. */
   #galleryTabs{ justify-content:center; gap:8px; margin-bottom:5vh; position:relative; z-index:20;
     padding:10px 12px; border-radius:999px; width:fit-content; max-width:100%; margin-left:auto; margin-right:auto; }
+  /* Athlete filter: the phone's or computer's own list, dressed as a pill */
+  #galleryTabs{ margin-bottom:10px; }
+  .ath-row{ display:flex; justify-content:center; margin-bottom:4vh; }
+  .ath{ position:relative; display:inline-flex; align-items:center; min-height:36px; border:1px solid var(--line-light); border-radius:999px; color:rgba(255,255,255,.88);
+    font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:500; letter-spacing:.04em; text-transform:uppercase; transition:border-color .18s, color .18s; }
+  .ath-l{ padding-left:18px; color:rgba(255,255,255,.6); pointer-events:none; }
+  .ath-n{ padding:0 38px 0 9px; white-space:nowrap; pointer-events:none; }
+  /* the real list sits invisibly over the whole pill (16px text, so iPhones don't zoom in when it opens) */
+  .ath select{ position:absolute; left:0; top:-4px; width:100%; height:calc(100% + 8px); opacity:0; font-size:16px; border:0; cursor:pointer; -webkit-appearance:none; appearance:none; }
+  .ath select option, .ath select optgroup{ color:#0b0b0c; background:#fff; text-transform:none; }
+  .ath svg{ position:absolute; right:16px; width:11px; height:11px; pointer-events:none; }
+  .ath:focus-within:has(:focus-visible){ outline:2px solid #fff; outline-offset:3px; }
+  .ath.on{ border-color:#c43b30; background:#c43b30; color:#fff; } .ath.on .ath-l{ color:rgba(255,255,255,.85); }
+  @media (hover:hover){ .ath:hover{ border-color:#fff; color:#fff; } }
+  #galleryStage.solo .vault-arrow{ visibility:hidden; }   /* one piece: nothing to page through */
   #campaigns:has(#galleryGrid.open) #galleryTabs{ position:sticky; top:47px; background:rgba(10,10,12,.78); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
   #galleryTabs .vault-tab{ padding:6px 14px; font-size:11px; letter-spacing:.04em; }
   @media (max-width:900px){
     /* one slim swipeable row instead of a stack of pills; the right edge fades while more leagues are waiting */
     #galleryTabs{ flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; -webkit-overflow-scrolling:touch;
-      scrollbar-width:none; padding:8px 5vw; margin:0 -5vw 2.5vh; width:auto; max-width:none; border-radius:0; }
+      scrollbar-width:none; padding:8px 5vw; margin:0 -5vw 8px; width:auto; max-width:none; border-radius:0; }
     #galleryTabs.more{ -webkit-mask-image:linear-gradient(to left, transparent, #000 48px); mask-image:linear-gradient(to left, transparent, #000 48px); }
     #galleryTabs::-webkit-scrollbar{ display:none; }
     #galleryTabs .vault-tab{ flex-shrink:0; }
@@ -1251,12 +1266,6 @@
   .ss-shade{ opacity:.5; transition:opacity .3s ease; }
   .slab-side.has-slab-img:hover .ss-shade{ opacity:.08; }
   .slab-side .slab-label{ pointer-events:none; }
-  /* a slow, small float; it rests while the pointer is on the piece and while it is off screen */
-  @keyframes slabBob{ 0%,100%{ translate:0 0; } 50%{ translate:0 -6px; } }
-  .vault-frame{ animation:slabBob 8s ease-in-out infinite; }
-  .bob-off .vault-frame, .bob-off .gallery-frame, .bob-off .poster-side{ animation-play-state:paused !important; }
-  @media (hover:hover){ .vault-stage:hover .vault-frame, .gallery-stage:hover .gallery-frame, .gallery-stage:hover .poster-side{ animation-play-state:paused; } }
-  @media (prefers-reduced-motion: reduce){ .vault-frame{ animation:none; } }
   /* chevron arrows, edge of the stage, with a real border + drop shadow so they read on photo */
   #vaultStage .vault-arrow{ position:absolute; top:50%; margin-top:-24px; z-index:6; width:48px; height:48px;
     color:#fff; border:1px solid rgba(255,255,255,.6); background:rgba(14,14,16,.55);
@@ -1273,7 +1282,7 @@
   /* ---- 3-up posters: centre piece + two turned-in neighbours, same language as the cards ---- */
   .gallery-stage{ position:relative; overflow-x:clip; padding:0; margin-top:clamp(6px,1.2vh,14px); }
   .gallery-body{ position:relative; -webkit-perspective:1700px; perspective:1700px; }
-  .gallery-frame{ z-index:3; animation:slabBob 8s ease-in-out infinite; }
+  .gallery-frame{ z-index:3; }
   /* The frame is as wide as the whole stage, so it used to sit on top of the neighbouring posters and
      swallow their clicks. Only the poster itself takes the pointer now; the empty space around it lets
      clicks through to the neighbours (hover and tilt still work, since they bubble up from the poster). */
@@ -1282,7 +1291,7 @@
   .poster-side{ position:absolute; left:50%; top:50%; z-index:1; cursor:pointer; filter:blur(1.5px) brightness(.55);
     width:var(--sw,300px); height:var(--sh,400px);
     transform:translate(-50%,-50%) translateX(var(--ox,0px)) translateZ(-170px) rotateY(var(--rot,0deg));
-    transition:filter .3s ease; animation:slabBob 8s ease-in-out infinite; }
+    transition:filter .3s ease; }
   .poster-side.left{ --rot:26deg; } .poster-side.right{ --rot:-26deg; }
   .poster-side:hover, .poster-side:focus-visible{ filter:blur(.6px) brightness(.9); outline:none; }
   .poster-side .ps-img{ display:block; width:100%; height:100%; object-fit:contain; border-radius:2px;
@@ -2103,10 +2112,11 @@
 <section class="chapter dark" id="campaigns">
   <div class="chapter-head">
     <div><h2 class="chapter-title holo-title"><span class="ct-base">Brand Displays &amp; Campaigns</span><span class="ct-holo" aria-hidden="true">Brand Displays &amp; Campaigns</span><span class="ct-sheen" aria-hidden="true">Brand Displays &amp; Campaigns</span></h2></div>
-    <p class="chapter-desc sub-desc">Athlete-autographed, large-format and framed work for leagues and licensors, taken from concept through approval to production.</p>
+    <p class="chapter-desc sub-desc">Limited-edition, framed and athlete-autographed pieces for leagues and licensors, taken from concept through approval to production.</p>
   </div>
 
   <div class="vault-tabs" id="galleryTabs" role="group" aria-label="Filter displays by league"></div>
+  <div class="ath-row"><label class="ath"><span class="ath-l" aria-hidden="true">Athlete</span><span class="ath-n" id="athleteName" aria-hidden="true">All</span><select id="athleteSelect" aria-label="Filter displays by athlete"></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></label></div>
 
   <div class="gallery-stage" id="galleryStage">
     <button class="vault-arrow" id="galleryPrev" aria-label="Previous piece">
@@ -2340,6 +2350,34 @@
       strip.hidden = false;
     }
   });
+  // Slow float for the cards and displays. Every piece keeps its own rhythm (start point, speed, height), so
+  // neighbours never rise and fall together. It rests while the pointer is on the middle piece and off screen.
+  // All pieces in a group share one clock, so two layers given the same rhythm always match exactly.
+  function makeFloat(stageEl, holdSel){
+    const off = !Element.prototype.animate || !document.timeline || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const live = new Map(), why = new Set(); let n = 0, shift = 0, heldAt = 0;
+    const now = () => document.timeline.currentTime || 0;
+    const set = (a) => { const st = shift - a.beat.at * a.beat.dur; if (why.size) { a.an.pause(); a.an.currentTime = heldAt - st; } else a.an.startTime = st; };
+    const hold = (key, on) => { if (on === why.has(key)) return;
+      if (on) { if (!why.size) heldAt = now(); why.add(key); } else { why.delete(key); if (!why.size) shift += now() - heldAt; }
+      live.forEach(set); };
+    if (!off) {
+      new IntersectionObserver(es => hold('away', !es[es.length - 1].isIntersecting)).observe(stageEl);
+      if (matchMedia('(hover:hover)').matches) {
+        stageEl.addEventListener('mouseover', (e) => hold('hover', !!(e.target.closest && e.target.closest(holdSel))));
+        stageEl.addEventListener('mouseleave', () => hold('hover', false));
+      }
+    }
+    return {
+      beat(){ const k = n++; return { at: (k * .382) % 1, dur: 7000 + (k * 1300) % 3100, up: 5 + (k * 2) % 4 }; },
+      on(el, beat){ if (off) return; const cur = live.get(el); if (cur && cur.beat === beat) return; if (cur) cur.an.cancel();
+        const y = (beat.up / 2);
+        const an = el.animate([{ translate: '0 ' + y + 'px', easing: 'ease-in-out' }, { translate: '0 ' + -y + 'px', easing: 'ease-in-out' }, { translate: '0 ' + y + 'px' }], { duration: beat.dur, iterations: Infinity });
+        const a = { an, beat }; live.set(el, a); set(a); },
+      drop(el){ const cur = live.get(el); if (cur) { cur.an.cancel(); live.delete(el); } },
+      y(el){ return live.has(el) ? parseFloat((getComputedStyle(el).translate || '').split(' ')[1]) || 0 : 0; }
+    };
+  }
   function fetchPortfolioData(){
     if (!_portfolioDataPromise) {
       _portfolioDataPromise = fetch('data/portfolio.json')
@@ -3374,7 +3412,8 @@
     const vtStage = document.getElementById('vaultStage');
     const track = document.createElement('div'); track.className = 'vt-track'; track.setAttribute('aria-hidden', 'true');
     vaultFrame.insertBefore(track, vaultFrame.firstChild);
-    const tCards = new Map();   // card -> { el, ar }
+    const vFloat = makeFloat(vtStage, '.slab');
+    const tCards = new Map();   // card -> { el, ar, beat }
     // Card images are also used as CSS masks (shine shaped to the card). Masks are fetched in CORS mode, so every
     // <img>/preload of a card image says crossorigin="anonymous" too: otherwise the browser downloads each image twice.
     const D_GLIDE = 1050;
@@ -3387,14 +3426,14 @@
       const src = flatOf(card), el = document.createElement('div'); el.className = 'vt-card';
       el.innerHTML = src ? '<img alt="" draggable="false" decoding="async" crossorigin="anonymous" src="' + src + '"><i style="-webkit-mask-image:url(&quot;' + src + '&quot;);mask-image:url(&quot;' + src + '&quot;)"></i>' : '<i></i>';
       el.addEventListener('click', () => { const d = Number(el.dataset.slot); if (d === 1 || d === -1) step(d); });
-      t = { el }; tCards.set(card, t); return t;
+      t = { el, beat: vFloat.beat() }; tCards.set(card, t); return t;
     }
     const BASE = 300;   // every picture is laid out at 300px wide and scaled into its slot
     // a slot as one fixed list of steps: translate3d · rotateY · scale (identical for every slot, so the
     // browser just eases the numbers — the same thing the poster carousel does)
     function slot(d, card){
       if (d === 0) { const r = slab.getBoundingClientRect(), f = vaultFrame.getBoundingClientRect();
-        return { x: (r.left + r.width / 2) - (f.left + f.width / 2), y: (r.top + r.height / 2) - (f.top + f.height / 2), z: 0, r: 0, w: slab.offsetWidth, h: slab.offsetHeight, s: 1, o: 1, v: 0 }; }
+        return { x: (r.left + r.width / 2) - (f.left + f.width / 2), y: (r.top + r.height / 2) - (f.top + f.height / 2) - vFloat.y(slab), z: 0, r: 0, w: slab.offsetWidth, h: slab.offsetHeight, s: 1, o: 1, v: 0 }; }
       const side = d < 0 ? sideL : sideR, sg = Math.sign(d);
       if (side.style.display === 'none') return null;
       const cs = getComputedStyle(side);
@@ -3405,7 +3444,7 @@
     }
     const tf = (sl, ar) => `translate3d(${sl.x.toFixed(1)}px,${sl.y.toFixed(1)}px,${sl.z}px) rotateY(${sl.r}deg) scale(${(sl.s * sl.w / BASE).toFixed(4)},${(sl.s * sl.h / (BASE / ar)).toFixed(4)})`;
     let glideDir = 0, settleT = 0, turnReady = true;
-    function showReal(on){ slab.classList.toggle('vt-hide', !on); const c = tCards.get(nth(0)); if (c) c.el.classList.toggle('vt-under', on); }
+    function showReal(on){ slab.classList.toggle('vt-hide', !on); const c = tCards.get(nth(0)); if (c) { if (on) vFloat.on(slab, c.beat); c.el.classList.toggle('vt-under', on); } }   // the slab takes over the card's own float
     function placeTrack(){
       const dir = glideDir; glideDir = 0;
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3422,6 +3461,7 @@
           t.el.style.transform = tf({ ...pre, o: 0 }, ar); t.el.style.opacity = 0; t.ar = ar;
           track.appendChild(t.el); void t.el.offsetWidth; t.el.style.transition = '';
         }
+        vFloat.on(t.el, t.beat);
         if (!dir || reduce) t.el.style.transition = 'none';
         t.el.style.transform = tf(sl, t.ar); t.el.style.opacity = sl.o; t.el.style.setProperty('--veil', sl.v);
         t.el.style.zIndex = d === 0 ? 3 : Math.abs(d) === 1 ? 2 : 1; t.el.dataset.slot = d;
@@ -3429,7 +3469,7 @@
         if (!dir || reduce) { void t.el.offsetWidth; t.el.style.transition = ''; }
       });
       tCards.forEach((t) => { if (!keep.has(t) && t.el.isConnected) { t.el.style.opacity = 0; t.el.dataset.slot = 'x';
-        setTimeout(() => { if (t.el.dataset.slot === 'x') t.el.remove(); }, dir ? D_GLIDE + 100 : 0); } });
+        setTimeout(() => { if (t.el.dataset.slot === 'x') { t.el.remove(); vFloat.drop(t.el); } }, dir ? D_GLIDE + 100 : 0); } });
       // the interactive slab: hidden while gliding, back once settled and ready
       clearTimeout(settleT);
       if (dir && !reduce) { showReal(false); settleT = setTimeout(() => { settleT = 0; if (turnReady) showReal(true); }, D_GLIDE); }
@@ -3703,10 +3743,6 @@
     renderTabs();
     renderCard();
   });
-
-  // Cards and displays: the slow float only runs while they are on screen
-  if ('IntersectionObserver' in window) { const bobIo = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('bob-off', !en.isIntersecting)));
-    ['vaultStage', 'galleryStage'].forEach(id => { const el = document.getElementById(id); if (el) bobIo.observe(el); }); }
 
   // Specialties floating pieces: only animate while the section is on screen (saves battery on phones)
   (function(){
@@ -4228,6 +4264,8 @@
           // specs strip under the caption: Format · Size · Materials · License (empty ones are skipped)
           specs: [['Format', p.format], ['Size', p.size], ['Materials', p.materials], ['License', p.license]].filter(x => x[1]),
           collection: p.collection || '',
+          // who is on the piece: the names before the dash in the title (or an "athletes" list in the data)
+          athletes: Array.isArray(p.athletes) ? p.athletes : String(p.title || '').split(' — ')[0].split(' & ').map(x => x.trim()).filter(Boolean),
           treatment: p.displayTreatment || 'standard',
           frameColor: p.frameColor || '',
           model3d: (p.model3d && p.model3d.print) ? p.model3d : null,
@@ -4281,6 +4319,25 @@
       requestAnimationFrame(() => { sheenResizePending = false; syncPosterSheen(); });
     }, { passive: true });
 
+    // Athlete filter, next to the leagues: it lists the athletes of the chosen league (all of them, by league, on "All")
+    let athlete = '';
+    const athEl = document.getElementById('athleteSelect');
+    const inLeague = () => activeCollection === 'ALL' ? allPosters : allPosters.filter(p => p.collection === activeCollection);
+    function applyFilter(){
+      posters = inLeague().filter(p => !athlete || p.athletes.includes(athlete));
+      pi = 0; renderTabs(); renderAthletes(); render(); gridView.refresh();
+    }
+    function renderAthletes(){
+      const last = (n) => n.split(' ').pop(), names = (list) => [...new Set(list.flatMap(p => p.athletes))].sort((a, b) => last(a).localeCompare(last(b)) || a.localeCompare(b));
+      const opt = (n) => { const o = document.createElement('option'); o.value = n; o.textContent = n || 'All'; return o; };
+      athEl.innerHTML = ''; athEl.appendChild(opt(''));
+      if (activeCollection === 'ALL') collections.slice(1).forEach(c => { const g = document.createElement('optgroup'); g.label = c; names(allPosters.filter(p => p.collection === c)).forEach(n => g.appendChild(opt(n))); athEl.appendChild(g); });
+      else names(inLeague()).forEach(n => athEl.appendChild(opt(n)));
+      athEl.value = athlete; document.getElementById('athleteName').textContent = athlete || 'All'; athEl.parentElement.classList.toggle('on', !!athlete);
+      document.getElementById('galleryStage').classList.toggle('solo', posters.length < 2);
+    }
+    athEl.addEventListener('change', () => { athlete = athEl.value; if (athlete) nsTrack('poster-athlete-select', { section:'posters', athlete }); applyFilter(); });
+
     function renderTabs(){
       tabsEl.innerHTML = '';
       tabsEl.style.display = collections.length > 2 ? '' : 'none'; // ALL + only one real collection = no point showing tabs
@@ -4290,12 +4347,8 @@
         b.textContent = name;
         b.addEventListener('click', () => {
           if (name !== activeCollection) nsTrack('poster-set-select', { section:'posters', set: name });
-          activeCollection = name;
-          posters = name === 'ALL' ? allPosters : allPosters.filter(p => p.collection === name);
-          pi = 0;
-          renderTabs();
-          render();
-          gridView.refresh();
+          activeCollection = name; athlete = '';
+          applyFilter();
         });
           tabsEl.appendChild(b);
       });
@@ -4315,6 +4368,7 @@
     const track = document.createElement('div'); track.className = 'gc-track'; frameEl.appendChild(track);
     const phoneMQ = window.matchMedia('(max-width:700px)');
     const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const gFloat = makeFloat(stageEl, '.gc-card.is-centre');
     const cards = new Map();     // poster -> { el, inner, img, ar, framed }
     let H = 500, CW = 640;       // stage height and centre box width (px)
     const esc = (s) => String(s || '').replace(/"/g, '&quot;');
@@ -4416,6 +4470,7 @@
           c.el.style.transition = 'none'; c.el.style.transform = st.t; c.el.style.opacity = 0;
           track.appendChild(c.el); void c.el.offsetWidth; c.el.style.transition = '';
         }
+        if (phoneMQ.matches) gFloat.drop(c.el); else gFloat.on(c.el, c.beat || (c.beat = gFloat.beat()));
         const st = slotStyle(c, d, centre);
         if (!animate || reduceMQ.matches) { c.el.style.transition = 'none'; }
         c.el.style.transform = st.t; c.el.style.opacity = st.o; c.el.style.zIndex = st.z;
@@ -4432,8 +4487,8 @@
         if (animate && !reduceMQ.matches) {
           const st = slotStyle(c, d + (d >= 0 ? 1 : -1) * 1, centre);
           c.el.style.transform = st.t; c.el.style.opacity = 0; c.el.dataset.slot = 9;
-          setTimeout(() => { if (c.el.dataset.slot === '9') c.el.remove(); }, 1200);
-        } else c.el.remove();
+          setTimeout(() => { if (c.el.dataset.slot === '9') { c.el.remove(); gFloat.drop(c.el); } }, 1200);
+        } else { c.el.remove(); gFloat.drop(c.el); }
       });
       if (silent) return;
       // warm up the next few images so they're decoded before they come into view
@@ -4608,14 +4663,14 @@
       () => {
         // grouped by sport, in the same order as the tabs; original order kept inside each sport
         const order = collections.filter(c => c !== 'ALL');
-        return posters.map((p, idx) => ({ title: p.title, img: p.imgSrc, group: activeCollection === 'ALL' ? p.collection : '', idx }))
+        return posters.map((p, idx) => ({ title: p.title, img: p.imgSrc, group: activeCollection === 'ALL' && !athlete ? p.collection : '', idx }))
           .sort((a, b) => (order.indexOf(a.group) - order.indexOf(b.group)) || (a.idx - b.idx));
       },
       '3/4',
       (idx) => { pi = idx; render(); }
     );
 
-    renderTabs();
+    renderTabs(); renderAthletes();
     { const tb = document.getElementById('galleryTabs');   // fade the row's right edge until its last league is in view
       const more = () => tb.classList.toggle('more', tb.scrollLeft + tb.clientWidth < tb.scrollWidth - 6);
       tb.addEventListener('scroll', more, { passive:true }); window.addEventListener('resize', more); more();
