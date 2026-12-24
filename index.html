@@ -749,7 +749,7 @@
   @media (hover:hover){ .ath:hover{ border-color:#fff; color:#fff; } }
   @media (max-width:860px){ .ath{ min-height:26px; border-color:rgba(255,255,255,.12); color:rgba(255,255,255,.72); } .ath-l{ padding-left:12px; color:rgba(255,255,255,.55); } .ath-n{ padding:0 27px 0 7px; }
     .ath svg{ right:10px; width:9px; height:9px; } .ath select{ top:-9px; height:calc(100% + 18px); } .ath.on{ border-color:rgba(255,255,255,.35); } }
-  #galleryStage.solo .vault-arrow{ visibility:hidden; }   /* one piece: nothing to page through */
+  #galleryStage.solo .vault-arrow{ visibility:hidden; } #campaigns:has(#galleryStage.solo) .gal-auto{ visibility:hidden; }   /* one piece: nothing to page through */
   #campaigns:has(#galleryGrid.open) #galleryTabs{ position:sticky; top:47px; background:rgba(10,10,12,.78); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
   #galleryTabs .vault-tab{ padding:6px 14px; font-size:11px; letter-spacing:.04em; }
   @media (max-width:900px){
@@ -1521,7 +1521,7 @@
   @keyframes gcSweep{ from{ background-position:100% 0; } to{ background-position:0% 0; } }
   .gc-card:has(.p3d) .gc-sheen{ display:none; }
   @media (prefers-reduced-motion: reduce){ .gc-card, .gc-in, .gc-veil{ transition:none; } }
-  @media (max-width:700px){ .gallery-frame{ animation:none; } }
+  @media (max-width:700px){ .gallery-frame{ animation:none; } #galleryStage{ margin-left:-5vw; margin-right:-5vw; } }   /* the stage reaches the screen edges */
   @media (max-width:860px){
     .gallery-stage{ gap:12px; }
     .gallery-frame{ height:58vh; }
@@ -4377,13 +4377,16 @@
 
     function measure(){
       const sw = stageEl.clientWidth, vh = window.innerHeight;
-      if (phoneMQ.matches) { CW = sw * .8; H = Math.round(Math.min(vh * .52, CW * 1.25)); }
+      if (phoneMQ.matches) { CW = window.innerWidth * .72; H = Math.round(Math.min(vh * .52, CW * 1.25)); }
       else { CW = Math.min(sw * .58, 1100); H = Math.round(Math.max(380, Math.min(vh * .74, vh - 290, 840, CW * 1.3))); }   // CW*1.3: on tablets the centre box is narrow, so a tall stage left big empty bands above and below the poster
       frameEl.style.height = H + 'px';
     }
+    // phones: very wide pieces (The Show, 46 × 20 in) run almost edge to edge, so they don't look smaller than the verticals
+    const boxW = (ar) => phoneMQ.matches && ar >= 2 ? stageEl.clientWidth - 16 : CW;
     // fit a card (and its frame + mat, which stay a slim, even border) into the centre box
     function sizeCard(c){
       let ar = c.ar || .8;
+      const CW = boxW(ar);
       if (c.framed) {
         // frame as thick as the original design (up to 16px); the artwork fills the frame edge to edge
         const fp = Math.round(Math.max(7, Math.min(16, window.innerWidth * .022))), mp = 0;   // no pale fillet: the design meets the frame
