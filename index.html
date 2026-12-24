@@ -4381,8 +4381,12 @@
       else { CW = Math.min(sw * .58, 1100); H = Math.round(Math.max(380, Math.min(vh * .74, vh - 290, 840, CW * 1.3))); }   // CW*1.3: on tablets the centre box is narrow, so a tall stage left big empty bands above and below the poster
       frameEl.style.height = H + 'px';
     }
-    // phones: very wide pieces (The Show, 46 × 20 in) run almost edge to edge, so they don't look smaller than the verticals
-    const boxW = (ar) => phoneMQ.matches && ar >= 2 ? stageEl.clientWidth - 16 : CW;
+    // very wide pieces (The Show, 46 × 20 in) get a wider box, so they don't look smaller than the verticals: almost edge to edge on phones, a bit wider on tablet and laptop
+    const boxW = (ar) => {
+      if (ar < 2) return CW;
+      const sw = stageEl.clientWidth;
+      return phoneMQ.matches ? sw - 16 : Math.min(sw * (window.innerWidth <= 1100 ? .8 : .66), 1240);
+    };
     // fit a card (and its frame + mat, which stay a slim, even border) into the centre box
     function sizeCard(c){
       let ar = c.ar || .8;
