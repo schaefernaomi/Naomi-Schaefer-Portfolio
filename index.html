@@ -4511,6 +4511,7 @@
       };
       prevBtn.style.visibility = multi ? 'visible' : 'hidden'; nextBtn.style.visibility = multi ? 'visible' : 'hidden';
       const cap = document.querySelector('#campaigns .poster-caption');
+      if (cap) clearTimeout(cap._t);   // a title still waiting to change must never land after this one
       if (!animate || !cap || reduceMQ.matches) { set(); return; }
       // one continuous animation: fade the old title out, swap the text at the dip, fade the new one in.
       // (no "forwards" fill, so the title can never get stuck invisible)
