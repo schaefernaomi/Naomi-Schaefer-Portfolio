@@ -745,8 +745,10 @@
   .ath select option, .ath select optgroup{ color:#0b0b0c; background:#fff; text-transform:none; }
   .ath svg{ position:absolute; right:16px; width:11px; height:11px; pointer-events:none; }
   .ath:focus-within:has(:focus-visible){ outline:2px solid #fff; outline-offset:3px; }
-  .ath.on{ border-color:#c43b30; background:#c43b30; color:#fff; } .ath.on .ath-l{ color:rgba(255,255,255,.85); }
+  .ath.on{ border-color:rgba(255,255,255,.5); color:#fff; }   /* quiet on purpose: an option, not a headline */
   @media (hover:hover){ .ath:hover{ border-color:#fff; color:#fff; } }
+  @media (max-width:860px){ .ath{ min-height:26px; border-color:rgba(255,255,255,.12); color:rgba(255,255,255,.72); } .ath-l{ padding-left:12px; color:rgba(255,255,255,.55); } .ath-n{ padding:0 27px 0 7px; }
+    .ath svg{ right:10px; width:9px; height:9px; } .ath select{ top:-9px; height:calc(100% + 18px); } .ath.on{ border-color:rgba(255,255,255,.35); } }
   #galleryStage.solo .vault-arrow{ visibility:hidden; }   /* one piece: nothing to page through */
   #campaigns:has(#galleryGrid.open) #galleryTabs{ position:sticky; top:47px; background:rgba(10,10,12,.78); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
   #galleryTabs .vault-tab{ padding:6px 14px; font-size:11px; letter-spacing:.04em; }
