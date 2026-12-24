@@ -104,18 +104,22 @@
   .back-to-top{ position:fixed; right:20px; bottom:20px; z-index:90; width:42px; height:42px;
     border-radius:50%; border:1px solid var(--line-dark); background:var(--paper); color:var(--ink);
     display:flex; align-items:center; justify-content:center; cursor:pointer;
-    opacity:0; transform:translateY(8px); pointer-events:none;
-    transition:opacity .3s ease, transform .3s ease, background .3s ease, color .3s ease; }
-  .back-to-top.visible{ opacity:.9; transform:translateY(0); pointer-events:auto; }
+    opacity:0; visibility:hidden; transform:translateY(8px); pointer-events:none;
+    transition:opacity .3s ease, transform .3s ease, visibility .3s, background .3s ease, color .3s ease; }
+  .back-to-top.visible{ visibility:visible; opacity:.9; transform:translateY(0); pointer-events:auto; }
   .back-to-top svg{ width:16px; height:16px; }
   @media (hover:hover){ .back-to-top:hover{ opacity:1; background:var(--ink); color:var(--paper); border-color:var(--ink); } }
   @media (prefers-reduced-motion: reduce){ .back-to-top{ transition:opacity .2s ease; } }
+  @media (min-width:1000px) and (hover:hover){ .back-to-top{ display:none; } }   /* the side dots already have Top */
 
   .cursor-dot{ position:fixed; top:0; left:0; width:9px; height:9px; border-radius:50%;
     background:var(--red); pointer-events:none; z-index:9999; opacity:0;
-    transform:translate(-50%,-50%); transition:width .2s var(--ease), height .2s var(--ease), opacity .3s ease; }
+    transform:translate(-50%,-50%); transition:width .2s var(--ease), height .2s var(--ease), background .15s ease, opacity .3s ease; }
   .cursor-dot.visible{ opacity:1; }
-  .cursor-dot.hovering{ width:16px; height:16px; }
+  /* over anything clickable the dot opens into a ring, so it never covers the label or icon under it
+     (the thin white edges keep it visible on red buttons and dark art) */
+  .cursor-dot.hovering{ width:28px; height:28px; background:transparent; box-shadow:inset 0 0 0 1px rgba(255,255,255,.55), inset 0 0 0 2.5px var(--red), 0 0 0 1px rgba(255,255,255,.35); }
+  .cursor-dot.hovering.on-red{ box-shadow:inset 0 0 0 1px rgba(255,255,255,.75); }   /* on buttons that turn red: just a thin white line */
   @media (prefers-reduced-motion: reduce){ .cursor-dot{ transition:opacity .3s ease; } }
   .serif{font-family:'AmpFix','Source Serif 4','Fraunces',serif;}
   .mono{font-family:'IBM Plex Mono',monospace; letter-spacing:.04em; text-transform:uppercase;}
@@ -146,7 +150,7 @@
 
   /* ---------- NAV — quiet, almost invisible ---------- */
   .nav{ position:fixed; top:0; left:0; right:0; z-index:100; display:flex; justify-content:space-between; align-items:center;
-    padding:15px 5vw; background:rgba(247,246,244,.82); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    padding:15px 5vw; background:rgba(247,246,244,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
     border-bottom:1px solid rgba(0,0,0,.06); color:var(--ink); }
   .nav-mark{ display:flex; align-items:baseline; gap:10px; opacity:.9; }
   .nav-mark .zh{ font-family:'Ma Shan Zheng', cursive; font-size:22px; line-height:1; }
@@ -375,8 +379,9 @@
   .nav-mark .ns-logo{ transition:height .35s ease; }
   .nav.compact .nav-mark .ns-logo{ height:24px; }
   @media (max-width:700px){ .nav.compact .nav-mark .ns-logo{ height:21px; } }
-  .nav.on-dark{ background:rgba(11,11,12,.6); color:var(--paper); border-bottom-color:rgba(255,255,255,.07); }
+  .nav.on-dark{ background:rgba(11,11,12,.72); color:var(--paper); border-bottom-color:rgba(255,255,255,.07); }
   .nav.on-dark .nav-dropdown{ color:var(--ink); }
+  .nav-mark:focus-visible{ outline:2px solid currentColor; outline-offset:5px; border-radius:2px; }
   /* NS logo in the nav (replaces the 薛雯 + name text). Drawn as a mask filled with the nav's
      text colour, so it's white over the black hero and black over the light sections. */
   .nav-mark .ns-logo{ display:block; height:28px; aspect-ratio:271/150; background:currentColor;
@@ -482,16 +487,17 @@
   .sp-go{ display:none; font-family:'IBM Plex Mono',monospace; font-size:15px; line-height:1; color:var(--grey); transition:transform .35s var(--ease), color .3s; }
   .sp-link::after{ content:'View \2192'; display:block; margin-top:18px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; line-height:1; color:var(--grey); transition:transform .35s var(--ease), color .3s; }
   .sp-icon{ transition:transform .45s var(--ease); }
-  .sp-title{ background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat; transition:background-size .45s var(--ease); width:fit-content; padding-bottom:2px; }
+  .sp-title{ width:fit-content; padding-bottom:2px; }
+  .sp-u{ background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat; transition:background-size .45s var(--ease); padding-bottom:2px; }
   @media (hover:hover){
     .sp-link:hover::after{ transform:translateX(5px); color:var(--red); }
     .sp-link:hover .sp-title{ color:var(--red); }
     .sp-link:hover .sp-icon{ transform:translateY(-3px); }
-    .sp-link:hover .sp-title{ background-size:100% 1px; }
+    .sp-link:hover .sp-u{ background-size:100% 1px; }
   }
   .sp-link:focus-visible::after{ color:var(--red); } .sp-link:focus-visible .sp-title{ color:var(--red); }
-  @media (prefers-reduced-motion:reduce){ .sp-go, .sp-icon, .sp-title{ transition:none; } }
-  .sp-title{ transition:color .3s var(--ease), background-size .45s var(--ease); font-family:'AmpFix','Source Serif 4','Fraunces',serif; font-weight:500; font-size:var(--fs-title-md); line-height:1.15; margin:0 auto 10px; text-wrap:balance; }
+  @media (prefers-reduced-motion:reduce){ .sp-go, .sp-icon, .sp-title, .sp-u{ transition:none; } }
+  .sp-title{ transition:color .3s var(--ease); font-family:'AmpFix','Source Serif 4','Fraunces',serif; font-weight:500; font-size:var(--fs-title-md); line-height:1.15; margin:0 auto 10px; text-wrap:balance; }
   /* a plain, circle-free ampersand in every serif heading: only the & glyph comes from a classic serif */
   @font-face{ font-family:'AmpFix'; src:local('Georgia'),local('Times New Roman'),local('Times'); unicode-range:U+0026; }
   .amp{ font-family:Georgia,'Times New Roman',serif; font-weight:400; }
@@ -706,17 +712,20 @@
   .dark .vault-tab{ color:rgba(255,255,255,.65); border-color:var(--line-light); }
   @media (hover:hover){ .dark .vault-tab:hover{ color:#fff; border-color:#fff; } }
   .dark .vault-tab.active{ color:#fff; background:#c43b30; border-color:#c43b30; }
-  /* Sticky just under the nav, so the tabs (ALL, NBA, ...) are always reachable and can never
-     end up hidden behind the fixed nav bar while you scroll through the posters. */
-  #galleryTabs{ justify-content:center; gap:8px; margin-bottom:5vh; position:sticky; top:56px; z-index:20;
-    padding:10px 12px; background:rgba(10,10,12,.78); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-radius:999px; width:fit-content; max-width:100%; margin-left:auto; margin-right:auto; }
+  /* The league tabs scroll away with the carousel, so they never cover the artwork. While the
+     "View all" grid is open they stick just under the slim nav, to filter a long grid. */
+  #galleryTabs{ justify-content:center; gap:8px; margin-bottom:5vh; position:relative; z-index:20;
+    padding:10px 12px; border-radius:999px; width:fit-content; max-width:100%; margin-left:auto; margin-right:auto; }
+  #campaigns:has(#galleryGrid.open) #galleryTabs{ position:sticky; top:47px; background:rgba(10,10,12,.78); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
   #galleryTabs .vault-tab{ padding:6px 14px; font-size:11px; letter-spacing:.06em; }
-  @media (max-width:700px){
-    /* one slim swipeable row instead of a stack of fat pills eating the screen */
+  @media (max-width:900px){
+    /* one slim swipeable row instead of a stack of pills; the right edge fades while more leagues are waiting */
     #galleryTabs{ flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; -webkit-overflow-scrolling:touch;
-      scrollbar-width:none; padding:8px 5vw; margin:0 -5vw 2.5vh; width:auto; max-width:none; border-radius:0; top:60px; }
+      scrollbar-width:none; padding:8px 5vw; margin:0 -5vw 2.5vh; width:auto; max-width:none; border-radius:0; }
+    #galleryTabs.more{ -webkit-mask-image:linear-gradient(to left, transparent, #000 48px); mask-image:linear-gradient(to left, transparent, #000 48px); }
     #galleryTabs::-webkit-scrollbar{ display:none; }
     #galleryTabs .vault-tab{ flex-shrink:0; }
+    #galleryTabs .vault-tab:first-child{ margin-left:auto; } #galleryTabs .vault-tab:last-child{ margin-right:auto; }
   }
 
   .vault-frame{ width:340px; max-width:70vw; position:relative; -webkit-perspective:1700px; perspective:1700px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
@@ -1145,7 +1154,7 @@
     .slab.orientation-landscape{ width:min(262px, 68vw); }
     .vault-frame.is-landscape{ width:min(262px, 68vw); }
     .slab-side.left, .slab-side.right{ --rot:0deg; filter:brightness(.7); }
-    #vaultStage .vault-arrow.vault-arrow{ width:38px; height:38px; margin-top:-19px; border-width:1.5px; }
+    #vaultStage .vault-arrow.vault-arrow{ width:38px; height:38px; margin-top:-19px; }
     #vaultStage #vaultPrev.vault-arrow{ left:8px; } #vaultStage #vaultNext.vault-arrow{ right:8px; }
     #vaultStage .vault-arrow.vault-arrow svg{ width:15px; height:15px; }
     .vault-arena{ padding:0; border-radius:10px; }
@@ -1203,7 +1212,7 @@
   @media (prefers-reduced-motion: reduce){ .vault-frame{ animation:none; } }
   /* chevron arrows, edge of the stage, with a real border + drop shadow so they read on photo */
   #vaultStage .vault-arrow{ position:absolute; top:50%; margin-top:-24px; z-index:6; width:48px; height:48px;
-    color:#fff; border:2px solid #fff; background:rgba(14,14,16,.55);
+    color:#fff; border:1px solid rgba(255,255,255,.6); background:rgba(14,14,16,.55);
     box-shadow:0 8px 22px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.4);
     -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
   #vaultStage #vaultPrev{ left:0; } #vaultStage #vaultNext{ right:0; }
@@ -1240,7 +1249,7 @@
   @media (min-width:701px){
     /* arrows sit at the stage edges on a fixed-height stage, so they never move between posters */
     #galleryStage .vault-arrow{ position:absolute; top:50%; margin-top:-24px; z-index:6; width:48px; height:48px;
-      color:#fff; border:2px solid #fff; background:rgba(14,14,16,.55);
+      color:#fff; border:1px solid rgba(255,255,255,.6); background:rgba(14,14,16,.55);
       box-shadow:0 8px 22px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.4); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
     #galleryStage #galleryPrev{ left:3%; } #galleryStage #galleryNext{ right:3%; }
     #galleryStage .vault-arrow svg{ width:18px; height:18px; }
@@ -1485,8 +1494,8 @@
   .sc-cover.contain .face img{ inset:9%; width:82%; height:82%; object-fit:contain; box-shadow:0 1px 2px rgba(0,0,0,.07), 0 18px 36px -14px rgba(0,0,0,.3); }
   .sc-cover .view{ position:absolute; right:12px; bottom:12px; font-size:11px; letter-spacing:.07em; text-transform:uppercase; padding:8px 13px; border-radius:99px;
     background:rgba(255,255,255,.92); color:#111; opacity:0; transform:translateY(6px); transition:opacity .35s var(--ease), transform .35s var(--ease); pointer-events:none; }
-  .sc-cover .meta{ display:block; padding-top:16px; }
-  .sc-cover .k{ display:block; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--sc-mut); }
+  .sc-cover .meta{ display:block; padding-top:14px; }
+  .sc-cover .k{ display:block; margin-bottom:6px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--sc-mut); }
   .sc-cover .t{ transition:color .3s var(--ease), background-size .5s var(--ease); display:block; font-family:'AmpFix','Source Serif 4','Fraunces',serif; font-weight:500; font-size:var(--fs-title-sm); line-height:1.2; letter-spacing:-.005em; margin-top:6px;
     background:linear-gradient(currentColor,currentColor) 0 100% / 0 1px no-repeat; transition:background-size .5s var(--ease); padding-bottom:2px; display:inline; }
   @media (hover:hover){
@@ -1643,15 +1652,13 @@
   /* Brands — an infinite marquee, not a static row, since this will grow to "a good
      amount" of logos. The HTML only lists the logos once — JS clones that set once more
      for a seamless loop, so adding/removing a logo later only ever means editing one list. */
-  .marquee-wrap{ position:relative; overflow:hidden; padding:8vh 0;
-    border-top:1px solid var(--line-dark); border-bottom:1px solid var(--line-dark); }
+  .marquee-wrap{ position:relative; overflow:hidden; padding:56px 0;
+    /* the logos themselves fade out at the edges (nothing is painted over the paper, so no faint seams) */
+    -webkit-mask-image:linear-gradient(to right, transparent, #000 min(14vw,180px), #000 calc(100% - min(14vw,180px)), transparent); mask-image:linear-gradient(to right, transparent, #000 min(14vw,180px), #000 calc(100% - min(14vw,180px)), transparent); }
   /* Moved by JS (pixel-exact, enough copies to cover any screen width) — the old CSS
      -50% loop left an empty gap on screens wider than one logo set, then jumped back. */
   .marquee-track{ display:flex; align-items:center; gap:0; width:max-content; will-change:transform;
     transform:translate3d(0,0,0); backface-visibility:hidden; }
-  .marquee-fade{ position:absolute; top:0; bottom:0; width:14vw; max-width:180px; z-index:2; pointer-events:none; }
-  .marquee-fade.left{ left:0; background:linear-gradient(to right, var(--paper), transparent); }
-  .marquee-fade.right{ right:0; background:linear-gradient(to left, var(--paper), transparent); }
 
   .brand-item{ display:flex; flex-direction:column; align-items:center; gap:10px; flex-shrink:0; margin-right:56px; }
   .logo-mark{ width:76px; height:76px; border-radius:50%;
@@ -1729,7 +1736,8 @@
   @media (max-width:860px){
     .about, .contact-grid{ grid-template-columns:1fr; }
     .about-portrait{ width:min(300px, 64vw); max-width:none; margin-left:auto; margin-right:auto; }
-    .about{ text-align:center; justify-items:center; }
+    .about{ justify-items:center; }
+    .about-text{ max-width:34em; text-align:left; }
     .chapter-desc{ max-width:400px; }
     .chapter-desc.nowrap-desktop{ white-space:normal; max-width:400px; }
     .footnote-lead{ white-space:normal; }
@@ -1742,6 +1750,7 @@
        nav's semi-transparent background let big serif headings bleed through and
        collide with the logo/links, so make it read as solid here. */
     .nav{ background:rgba(247,246,244,.97); }
+    .nav.on-dark{ background:rgba(11,11,12,.94); }
     .contact-sub{ margin-bottom:4vh; }
     .contact{ padding-top:10vh; }
   }
@@ -1873,7 +1882,7 @@
     <div class="nav-item has-dropdown">
       <span role="link" tabindex="0" data-scroll-to="work">Work</span>
       <div class="nav-dropdown">
-        <span role="link" tabindex="0" data-scroll-to="work">Collections</span>
+        <span role="link" tabindex="0" data-scroll-to="work">Collectibles</span>
         <span role="link" tabindex="0" data-scroll-to="campaigns">Brand Displays &amp; Campaigns</span>
         <span role="link" tabindex="0" data-scroll-to="branding">Branding &amp; Illustration</span>
         <span role="link" tabindex="0" data-scroll-to="motion">Motion &amp; 3D</span>
@@ -1930,28 +1939,28 @@
       <li class="sp-col">
         <a class="sp-link" data-scroll-to="work" role="link" tabindex="0">
           <div class="sp-top"><span class="sp-icon"><span class="spf spf-card" aria-hidden="true"><span class="spf-shadow"></span><span class="spf-bob"><span class="spf-p3"><span class="spf-d3"><i class="spf-edge" style="transform:translateZ(-3.15px)"></i><i class="spf-edge" style="transform:translateZ(-2.45px)"></i><i class="spf-edge" style="transform:translateZ(-1.75px)"></i><i class="spf-edge" style="transform:translateZ(-1.05px)"></i><i class="spf-edge" style="transform:translateZ(-0.35px)"></i><i class="spf-edge" style="transform:translateZ(0.35px)"></i><i class="spf-edge" style="transform:translateZ(1.05px)"></i><i class="spf-edge" style="transform:translateZ(1.75px)"></i><i class="spf-edge" style="transform:translateZ(2.45px)"></i><i class="spf-edge" style="transform:translateZ(3.15px)"></i><img class="spf-face" src="assets/specialties/nf6-front.webp" alt="" width="146" height="222" decoding="async" style="transform:translateZ(3.6px)"><img class="spf-face" src="assets/specialties/nf6-back.webp" alt="" width="146" height="222" decoding="async" style="transform:rotateY(180deg) translateZ(3.6px)"></span></span></span></span></span><span class="sp-go" aria-hidden="true">&rarr;</span></div>
-          <h3 class="sp-title">Collectibles</h3>
+          <h3 class="sp-title"><span class="sp-u">Collectibles</span></h3>
           <p class="sp-desc">Trading cards, displays, and print.</p>
         </a>
       </li>
       <li class="sp-col">
         <a class="sp-link" data-scroll-to="campaigns" role="link" tabindex="0">
           <div class="sp-top"><span class="sp-icon"><span class="spf spf-post" aria-hidden="true"><span class="spf-shadow"></span><span class="spf-bob"><span class="spf-p3"><span class="spf-d3"><i class="spf-pedge" style="transform:translateZ(-3.00px)"></i><i class="spf-pedge" style="transform:translateZ(-2.00px)"></i><i class="spf-pedge" style="transform:translateZ(-1.00px)"></i><i class="spf-pedge" style="transform:translateZ(0.00px)"></i><i class="spf-pedge" style="transform:translateZ(1.00px)"></i><i class="spf-pedge" style="transform:translateZ(2.00px)"></i><i class="spf-pedge" style="transform:translateZ(3.00px)"></i><span class="spf-frame"><span class="spf-mat"><img src="assets/specialties/space-jam.jpg" alt="" width="172" height="138" decoding="async"><b class="spf-glare"></b></span></span><i class="spf-back"></i></span></span></span></span></span><span class="sp-go" aria-hidden="true">&rarr;</span></div>
-          <h3 class="sp-title">Brand Displays <span class="amp">&amp;</span> Campaigns</h3>
+          <h3 class="sp-title"><span class="sp-u">Brand Displays <span class="amp">&amp;</span> Campaigns</span></h3>
           <p class="sp-desc">Large-format displays and campaign pieces.</p>
         </a>
       </li>
       <li class="sp-col">
         <a class="sp-link" data-scroll-to="branding" role="link" tabindex="0">
           <div class="sp-top"><span class="sp-icon"><span class="spf spf-glass" aria-hidden="true"><span class="spf-shadow"></span><span class="spf-bob"><span class="spf-p3"><span class="spf-d3"><i class="spf-gedge" style="transform:translateZ(-10.21px)"></i><i class="spf-gedge" style="transform:translateZ(-8.64px)"></i><i class="spf-gedge" style="transform:translateZ(-7.07px)"></i><i class="spf-gedge" style="transform:translateZ(-5.50px)"></i><i class="spf-gedge" style="transform:translateZ(-3.93px)"></i><i class="spf-gedge" style="transform:translateZ(-2.36px)"></i><i class="spf-gedge" style="transform:translateZ(-0.79px)"></i><i class="spf-gedge" style="transform:translateZ(0.79px)"></i><i class="spf-gedge" style="transform:translateZ(2.36px)"></i><i class="spf-gedge" style="transform:translateZ(3.93px)"></i><i class="spf-gedge" style="transform:translateZ(5.50px)"></i><i class="spf-gedge" style="transform:translateZ(7.07px)"></i><i class="spf-gedge" style="transform:translateZ(8.64px)"></i><i class="spf-gedge" style="transform:translateZ(10.21px)"></i><img class="spf-face spf-emb" src="assets/specialties/cephalo-front.webp" alt="" width="90" height="172" decoding="async" style="transform:translateZ(1.2px)"><img class="spf-face spf-emb" src="assets/specialties/cephalo-back.webp" alt="" width="90" height="172" decoding="async" style="transform:rotateY(180deg) translateZ(1.2px)"><i class="spf-gface" style="transform:translateZ(11px)"><b class="spf-sheen"></b></i><i class="spf-gface" style="transform:rotateY(180deg) translateZ(11px)"><b class="spf-sheen"></b></i></span></span></span></span></span><span class="sp-go" aria-hidden="true">&rarr;</span></div>
-          <h3 class="sp-title">Branding <span class="amp">&amp;</span> Illustration</h3>
+          <h3 class="sp-title"><span class="sp-u">Branding <span class="amp">&amp;</span> Illustration</span></h3>
           <p class="sp-desc">Logos, brand identities, and illustration.</p>
         </a>
       </li>
       <li class="sp-col">
         <a class="sp-link" data-scroll-to="motion" role="link" tabindex="0">
           <div class="sp-top"><span class="sp-icon"><span class="spf spf-room" aria-hidden="true"><span class="spf-shadow"></span><span class="spf-bob"><img src="assets/specialties/room.webp" alt="" width="244" height="244" decoding="async"></span></span></span><span class="sp-go" aria-hidden="true">&rarr;</span></div>
-          <h3 class="sp-title">Motion <span class="amp">&amp;</span> 3D</h3>
+          <h3 class="sp-title"><span class="sp-u">Motion <span class="amp">&amp;</span> 3D</span></h3>
           <p class="sp-desc">Storyboards, animation, and 3D design.</p>
         </a>
       </li>
@@ -2037,8 +2046,6 @@
     <div class="brand-item"><div class="logo-mark"><img src="assets/logos/tgr-logo.png" alt="TGR" loading="lazy"></div></div>
     <div class="brand-item"><div class="logo-mark"><img src="assets/logos/usa-hockey-logo.png" alt="USA Hockey" loading="lazy"></div></div>
   </div>
-  <div class="marquee-fade left"></div>
-  <div class="marquee-fade right"></div>
 </div>
 
 <section class="chapter dark" id="campaigns">
@@ -2115,7 +2122,7 @@
       <div class="about-portrait"><div class="art-slot"><img src="assets/about/naomi-portrait.jpg" alt="Naomi Schaefer" width="600" height="800" loading="lazy" decoding="async"></div></div>
     </div>
     <div class="about-text">
-        <p>I’m Naomi Schaefer, a graphic designer with 7+ years of experience making work people want to keep: officially licensed trading cards, hard-signed commemorative pieces, brand identities, and motion.</p>
+        <p>I’m Naomi Schaefer, a graphic designer with 7+ years of experience making work people want to keep: officially licensed trading cards, <span style="white-space:nowrap">hard-signed</span> commemorative pieces, brand identities, and motion.</p>
         <p>Today I design at Upper Deck, creating cards and collectibles for sports and entertainment properties. Before that, at KnowledgeCity, I grew from designer to leading a creative team, shaping the illustration, motion, and storyboards behind online courses.</p>
         <p>Born and raised in Taiwan and based in Southern California, I bring a cross-cultural perspective to everything I make.</p>
       </div>
@@ -2245,11 +2252,12 @@
       if (!shown) { shown = true; dot.classList.add('visible'); }
     });
     document.addEventListener('mouseleave', () => dot.classList.remove('visible'));
-    document.addEventListener('mouseenter', () => dot.classList.add('visible'));
+    document.addEventListener('mouseenter', () => { if (shown) dot.classList.add('visible'); });
 
     const HOVER_SELECTOR = 'a, button, input, textarea, select, [role="button"], .slab, .sc-cover, .pv-video, .sp-link, .grid-tile, .poster-art, .gc-card, .logo-mark, .vault-tab, .nav-links span, .hero-sub-word';
     document.addEventListener('mouseover', (e) => {
       dot.classList.toggle('hovering', !!e.target.closest(HOVER_SELECTOR));
+      dot.classList.toggle('on-red', !!e.target.closest('.c-btn, .view-all-link, .vault-tab.active'));
     });
   })();
 
@@ -2433,14 +2441,19 @@
     window.addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(chk); }, { passive: true, capture: true }); chk();
   })();
 
-  // Nav turns dark while it's over the black hero (until the brush stroke passes under it).
+  // Nav turns dark while it's over the black hero (until the brush stroke passes under it), and over every
+  // other black section (Brand Displays, Motion & 3D, Contact), so it never mixes into a flat grey.
   (function(){
     const nav = document.querySelector('.nav'), brush = document.querySelector('.hero-brush');
     if (!nav || !brush) return;
+    const darks = [...document.querySelectorAll('.chapter.dark, .contact')], foot = document.querySelector('.foot-brush');
     let ticking = false;
     const check = () => { ticking = false;
       const r = brush.getBoundingClientRect();
-      nav.classList.toggle('on-dark', r.top + r.height * 0.45 > nav.offsetHeight); };
+      const mid = nav.offsetHeight / 2;
+      const over = darks.some(d => { const b = d.getBoundingClientRect(); return b.top <= mid && b.bottom > mid; });
+      const f = foot && foot.getBoundingClientRect(), overFoot = !!f && f.top + f.height * 0.5 <= mid && f.bottom > mid;
+      nav.classList.toggle('on-dark', r.top + r.height * 0.45 > nav.offsetHeight || over || overFoot); };
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } };
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
@@ -4519,6 +4532,10 @@
     );
 
     renderTabs();
+    { const tb = document.getElementById('galleryTabs');   // fade the row's right edge until its last league is in view
+      const more = () => tb.classList.toggle('more', tb.scrollLeft + tb.clientWidth < tb.scrollWidth - 6);
+      tb.addEventListener('scroll', more, { passive:true }); window.addEventListener('resize', more); more();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(more); }
     // build the carousel only when the visitor gets near it, so its posters don't compete with the top of the page
     let galStarted = false;
     const startGal = () => { if (galStarted) return; galStarted = true; render(); };
@@ -4782,13 +4799,16 @@
       if (list.length) buildGrid(root, list);
     });
   });
-  // Back-to-top: mainly for anyone deep in an expanded "View all" grid (which only grows
+  // Back-to-top (phone and tablet): mainly for anyone deep in an expanded "View all" grid (which only grows
   // over time) so they aren't stuck scrolling back up by hand to keep browsing.
   (function(){
     const btn = document.getElementById('backToTop');
     if (!btn) return;
     const overArt = new Set();
-    const show = () => btn.classList.toggle('visible', window.scrollY > window.innerHeight * 0.8 && !overArt.size);
+    // only while scrolling back up, so it never sits on text someone is reading on the way down
+    let lastY = window.scrollY, up = false;
+    const show = () => { const y = window.scrollY; if (Math.abs(y - lastY) > 6) { up = y < lastY; lastY = y; }
+      btn.classList.toggle('visible', up && y > window.innerHeight * 0.8 && !overArt.size); };
     if ('IntersectionObserver' in window && matchMedia('(max-width: 860px)').matches) {
       const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? overArt.add(e.target) : overArt.delete(e.target)); show(); }, { rootMargin: '-35% 0px -35% 0px' });
       ['vaultArena', 'galleryStage'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
@@ -4808,7 +4828,7 @@
     const WIDOW_SELECTOR = [
       '.chapter-desc', '.contact-sub', '.foot span', '.poster-caption .t', '.poster-caption .m',
       '.sc-d', '.sc-t', '.grid-tile .cap span', '.slab-caption', '.hero-tagline',
-      '.footnote-lead', '.footnote-fine', '.hero-sub', '.sp-desc', '.hero-statement'
+      '.footnote-lead', '.footnote-fine', '.hero-sub', '.sp-desc', '.hero-statement', '.about-text p'
     ].join(', ');
 
     function fixWidow(el){
@@ -5183,6 +5203,20 @@
   })();
 </script>
 <script>
+/* Pressed state: every button dips slightly while a mouse or finger is down and eases back on release, so a tap
+   is felt right away on a phone too. Uses the separate `scale` property, so it never fights other movement. */
+(function(){
+  if (!Element.prototype.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const SEL = 'button:not(.pv-stage):not(.sc-cover):not(.grid-tile):not(:disabled), a.c-btn, .nav-li';
+  let el = null, an = null;
+  addEventListener('pointerdown', e => { if (e.button) return; const t = e.target.closest && e.target.closest(SEL); if (!t) return;
+    el = t; an = t.animate([{ scale:'1' }, { scale:'.96' }], { duration:120, easing:'ease-out', fill:'forwards' }); }, { passive:true });
+  const up = () => { if (!el) return; const t = el, a = an; el = an = null;
+    t.animate([{ scale:'.96' }, { scale:'1' }], { duration:200, easing:'cubic-bezier(.22,.61,.36,1)' }); a.cancel(); };
+  ['pointerup', 'pointercancel', 'blur'].forEach(n => addEventListener(n, up, { passive:true }));
+})();
+</script>
+<script>
 /* Magnetic buttons: on a computer with a mouse, the main buttons lean a little toward the cursor when it comes near,
    and spring back when it leaves. Off on touch screens and for visitors who ask for reduced motion. */
 (function(){
@@ -5191,7 +5225,7 @@
   const PAD = 28, PULL = .32, MAX = 10, live = new Set();
   let mx = -1e4, my = -1e4, raf = 0;
   function prep(el){ if (el._mag) return; el._mag = 1; const cs = getComputedStyle(el), tp = cs.transitionProperty;
-    el.style.transition = (tp && tp !== 'all' && tp !== 'none' ? cs.transition + ', ' : '') + 'translate .45s cubic-bezier(.2,.8,.2,1)'; }
+    el.style.transition = (tp && tp !== 'none' ? cs.transition + ', ' : '') + 'translate .45s cubic-bezier(.2,.8,.2,1)'; }
   function frame(){ raf = 0;
     document.querySelectorAll(SEL).forEach(el => {
       const r = el.getBoundingClientRect(); if (!r.width) return;
