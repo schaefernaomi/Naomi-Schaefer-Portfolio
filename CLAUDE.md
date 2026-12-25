@@ -123,6 +123,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 **On the test branch (`revision-1`), not live yet:**
 - Card foil on her name in the header, lit by the koi (she likes it), with six textures that take turns.
 - Branch `foil-lab`: her brief for 12 header materials, to compare before anything is replaced.
+- Branch `site-edits`: U.S. Soccer crest in the logo strip and a moving KnowledgeCity cover (runner scene from BUS1712).
 
 **Waiting on Naomi:**
 - **Her pick for the header foil**, then her "go live". Safari/iPhone: does the foil show and run smoothly.
@@ -142,6 +143,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
+- 2026-12-25 (branch `site-edits`): U.S. Soccer crest added to the logo strip (her file, 108 px square like the others). KnowledgeCity cover is the delivery scene from her BUS1712 clip (`cover-delivery.webp`), with the orange caption left out of the preview only.
 - 2026-12-25 (test branch): Header name in card foil that reacts to the cursor, koi and taps, with six changing textures (her request).
 - 2026-12-25 (live): CSUSM GIF cover is now the dancing 8-bit cougar (`cover.webp`; `still` = the picture for visitors with motion turned off). Red labels on project pages 11 to 13 px. No orphan words site-wide.
 - 2026-12-25 (late night, live): Koi tap fix: the brush strips between sections ignored taps (`strip`, `inkAt` in index.html); fish now also reach spots near an edge. 4 more CSUSM GIFs and two process pieces (outfit tests, numbered poses). Bleed Blue came in two versions; only the one with the larger ending is used.
