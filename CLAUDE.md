@@ -71,10 +71,11 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - `data/portfolio.json`: holds every project. Categories are `card`, `poster`, `archive` and `showcase`. Poster order comes from the `order` field.
 - **Card vault:** a glide track (`.vt-track`) hands over to the turnable 3D slab. Hide 3D elements with `visibility`, never `opacity`, because Safari flattens 3D under opacity. The vault waits to load until a visitor scrolls near it (`whenNear`, `nsAfterVault`).
 - **Live foil:** cards with a `foil` block in `data/portfolio.json` get moving foil in the vault (`mountFoil` in index.html, one shared WebGL canvas; without WebGL the plain card shows).
+  - **The foil only adds light on top of the card** (white glint on deco foil, soft rainbow glow on foilboard). Never draw a copy of the card photo in it: Apple's Safari put that copy in the wrong place, so designs looked broken or see-through (2026-12-25). Naomi: a glow that feels metallic, without changing her designs.
   - It is for foilboard cards. On 2026-12-23 Naomi took it off 12 cards that aren't foilboard (Spotlight, NHL Firsts, Capturing a Champion, UD Portraits, Rookie Diamond Cutters, Breaking the Ice, Gemography, Signature Swatches, Diamond Might, Diamond Facet, Tickle the Twine); don't add rainbow foil back there. Sizzle Reel (deco foil only) keeps it.
   - Deco foil only (metal shine, no rainbow), at her request 2026-12-25: both Spotlights (gold title and Upper Deck logo), Diamond Facet (Black Diamond bar, outer PETG border, team logo, name; not the 'Diamond Facet' title), Breaking the Ice (silver ice cracks and Ice logo). Dazzlers: title is deco foil, not foilboard; player and team name plain, no foil.
   - `map` is a black-and-white picture in `assets/collectibles/foil/`, two halves stacked: top = foilboard (rainbow), bottom = deco foil (stamped metal). White = foil, black = plain print. Players and printed logos stay matte.
-  - `x y w h` = where the printed card sits in the `-3d` slab picture. `look` = rainbow, speckle or pattern. `strength` (1 = normal) is lower on gold and red versions so they keep their colour. `hue` = how far a rainbow already in the photo travels.
+  - `x y w h` = where the printed card sits in the `-3d` slab picture. `look` = rainbow, speckle or pattern. `strength` (1 = normal) is lower on gold and red versions so they keep their colour.
   - Dialled back 2026-12-23 at her request (keep it subtle): The Slot, Fan Faves, Boomtown, Glow-Ups, Slaps, Vibing, Rookie Reflections, Trilogy. No foil on: The Slot's callout, player name and MVP logo; Paired Up's white design areas; the Trilogy logo panel at the top. Trilogy foil is fainter outside the circle; Boomtown fades out towards the player's legs.
   - The maps were traced from the card photos, so foil placement is a best reading. Naomi's own foil layers, if she sends them, replace them.
 - **Foil on her name:** `NF` in "Card foil on the name" (index.html), one WebGL canvas over the header name. The letters are traced from the real text. Mostly white at rest with a quiet sweep every 9 s; a round, soft glow follows the cursor (her request 2026-12-25, it was a slanted band); letters light up where the koi pass (`nsHeroKoi`); a tap sends a ring. Six foil textures take turns (`surf` in the same script: fine grain, cracked ice, etched lines, halftone, prism, pixels): each sweep leaves the next one behind it, a tap spreads the next one out. Colours are her holo set, no hard green. 薛雯 stays close to white. The older soft holo layers are the backup when WebGL is missing.
@@ -124,7 +125,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - Card foil on her name with a round cursor glow and six textures; inventory scene as the KnowledgeCity cover; moving vending machine as the Personal Illustration cover (live 2026-12-25).
 - Deco foil on Spotlight, Diamond Facet, Breaking the Ice and the Dazzlers title, new card tags, wider contact buttons gap, © 2027 (live 2026-12-25).
 
-**On the test branch (`revision-1`), not live yet:** nothing.
+**On the test branch (`revision-1`), not live yet:** foil as light only (Safari fix, all 23 foil cards) and the Magnifique tag.
 
 **Waiting on Naomi:**
 - **Safari/iPhone check of the new deco foil** (live 2026-12-25).
@@ -145,6 +146,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
+- 2026-12-25 (test branch): Foil rebuilt as light only on all 23 foil cards. The earlier version repainted the card photo in the foil areas, and on her Safari that copy was shifted (Diamond Facet silver looked see-through, Ice logo moved, Fan Faves, Dazzlers and Spotlight broken). Magnifique tag from her: Ultra-rare case hit.
 - 2026-12-25 (live): Deco foil shine on both Spotlights, Diamond Facet and Breaking the Ice, and on the Dazzlers title (names left plain). Tags from her: Etched deco foil (UD Portraits), Clay-coated cardstock (all Parkhurst, was Uncoated, and Nuclear Fusion), Numbered (Paired Up). Contact and LinkedIn buttons further apart on computers (32 px) so the magnetic pull can't make them touch. Legal line © 2027.
 - 2026-12-25 (live): KnowledgeCity cover is now the inventory tablet scene from BUS1712 (`cover-inventory.webp`, pauses shortened for the preview); she didn't like how the delivery person was animated to walk, so don't use that scene as a preview. Personal Illustration cover is her moving vending machine (`vending-machine-cover.webp`).
 - 2026-12-25 (not used): 12 header materials tried on branch `foil-lab`. She found them not visible enough and prefers the earlier header foil (six textures, on `revision-1`). Don't build the lab materials into the header.

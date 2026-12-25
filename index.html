@@ -3156,42 +3156,32 @@
     // foil.map is one grey picture in two halves: the top half marks foilboard (rainbow), the bottom half marks deco foil
     // (stamped metal). White = foil, black = plain print, so players and small print stay matte.
     // x, y, w, h = where the printed card sits in the slab picture. look: rainbow | speckle | pattern.
-    // hue = how far a rainbow already in the photo travels as the card tilts; strength = overall brightness (1 = normal).
+    // strength = overall brightness of the light (1 = normal).
     // One WebGL canvas is shared by all cards and only draws while the vault is on screen. No WebGL: the plain card shows.
     const FOIL_VS = 'attribute vec2 p; varying vec2 v; void main(){ v=vec2(p.x*.5+.5,.5-p.y*.5); gl_Position=vec4(p,0.,1.); }';
+    // The foil only ever ADDS LIGHT on top of the card (see-through white and rainbow). It never repaints the design:
+    // an earlier version drew a copy of the card photo here, and Safari put that copy in the wrong place.
     const FOIL_FS = `precision highp float;
-      varying vec2 v; uniform sampler2D uArt, uMap; uniform vec2 uTilt, uSize; uniform float uLook, uHue, uAmt, uTime;
+      varying vec2 v; uniform sampler2D uMap; uniform vec2 uTilt, uSize; uniform float uLook, uAmt, uTime;
       float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
       vec3 spectrum(float t){ return .5+.5*cos(6.28318*(t+vec3(0.,.33,.67))); }
-      vec3 turnHue(vec3 c, float a){ vec3 k=vec3(.57735); return c*cos(a)+cross(k,c)*sin(a)+k*dot(k,c)*(1.-cos(a)); }
-      vec3 flecks(vec2 uv, float n){
+      vec4 flecks(vec2 uv, float n){
         vec2 g=uv*n, id=floor(g), f=fract(g)-.5; float a=hash(id), b=hash(id+7.13), c=hash(id+13.71);
         vec2 d=f-(vec2(b,c)-.5)*.5; float ang=a*6.28318;
-        float face=pow(.5+.5*cos(dot(uTilt,vec2(cos(ang),sin(ang)))*9.+b*6.28318+uTime*.12),14.);
-        return mix(vec3(1.),spectrum(c+dot(uTilt,vec2(.4,.3))),.85)*face*smoothstep(.34,.12,length(d)); }
+        float face=pow(.5+.5*cos(dot(uTilt,vec2(cos(ang),sin(ang)))*9.+b*6.28318+uTime*.12),14.)*smoothstep(.34,.12,length(d));
+        return vec4(mix(vec3(1.),spectrum(c+dot(uTilt,vec2(.4,.3))),.6),1.)*face; }
       void main(){
-        vec3 art=texture2D(uArt,v).rgb;
         float mr=texture2D(uMap,vec2(v.x,v.y*.5)).r, md=texture2D(uMap,vec2(v.x,.5+v.y*.5)).r;
-        vec2 q=(v-.5)*uSize/max(uSize.x,uSize.y); float L=dot(art,vec3(.3,.59,.11));
-        // foilboard: ink is see-through, so the reflection takes the printed colour; dark ink stays dark
+        vec2 q=(v-.5)*uSize/max(uSize.x,uSize.y);
+        // foilboard: a soft rainbow glow that crosses the card
         float ph=dot(q,vec2(1.,.6))*1.3+uTilt.x*.8-uTilt.y*.6+.05*sin(dot(q,vec2(-.6,1.))*9.+uTilt.x*2.);
-        if(uLook>1.5) ph+=(L-.5)*.8;
-        vec3 sp=spectrum(ph);
-        float b1=dot(q,vec2(.8,.6))-uTilt.x*.55+uTilt.y*.45, band=exp(-b1*b1*16.);
-        vec3 base=turnHue(art,uTilt.x*uHue*2.2-uTilt.y*uHue*1.6);
-        base=max(base,0.);
-        vec3 refl=mix(vec3(1.),sp*1.65,.27*uAmt)*(.90+.38*band*uAmt);
-        vec3 rb=base*refl + sp*(.03+.15*band)*(.25+L)*uAmt*(1.-base*.7);
-        if(uLook>.5&&uLook<1.5) rb+=(flecks(v*uSize/uSize.x,95.)*.7+flecks(v*uSize/uSize.x+3.7,57.)*.6)*uAmt;
-        // deco foil: stamped metal in the colour it already has, with a bright band that runs across it
-        float b2=dot(q,vec2(.75,.66))-uTilt.x*.6+uTilt.y*.5, broad=exp(-b2*b2*9.), sharp=exp(-b2*b2*120.);
-        float peak=max(max(art.r,art.g),max(art.b,.12)); vec3 tint=mix(art/peak,vec3(1.),.35);
-        float ga=hash(floor(v*uSize/uSize.x*300.))*6.28318, grain=pow(.5+.5*cos(dot(uTilt,vec2(cos(ga),sin(ga)))*11.+ga),24.);
-        // the metal rests a little darker than the print, so there is room for the shine and its lettering stays readable
-        vec3 metal=art*(.78+.36*broad*uAmt+.12*grain)+tint*.07*broad*(1.-L)+(sp-.5)*.12*broad*uAmt;
-        metal=1.-(1.-clamp(metal,0.,1.))*(1.-tint*(.50*sharp+.20*grain*broad)*uAmt);
-        float m=max(mr,md); vec3 col=clamp(mix(rb,metal,md/max(m,.001)),0.,1.);
-        gl_FragColor=vec4(col*m,m);
+        float b1=dot(q,vec2(.8,.6))-uTilt.x*.7+uTilt.y*.5, band=exp(-b1*b1*14.);
+        float ar=(.05+.24*band)*uAmt; vec4 rb=vec4(mix(vec3(1.),spectrum(ph),.72),1.)*ar;
+        if(uLook>.5&&uLook<1.5){ vec4 k=clamp(flecks(v*uSize/uSize.x,95.)*.6+flecks(v*uSize/uSize.x+3.7,57.)*.5,0.,1.)*uAmt; rb=k+rb*(1.-k.a); }
+        // deco foil: a white glint that runs across the metal, with a soft glow around it
+        float b2=dot(q,vec2(.75,.66))-uTilt.x*.8+uTilt.y*.6, broad=exp(-b2*b2*12.), sharp=exp(-b2*b2*160.);
+        float ad=clamp((.20*broad+.50*sharp)*uAmt,0.,.75); vec4 dc=vec4(mix(vec3(1.),spectrum(ph),.10),1.)*ad;
+        rb*=mr; dc*=md; gl_FragColor=dc+rb*(1.-dc.a);
       }`;
     const foilImgs = {};
     const foilImg = (url) => foilImgs[url] || (foilImgs[url] = new Promise(res => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = () => { delete foilImgs[url]; res(null); }; im.src = url; }));
@@ -3205,13 +3195,13 @@
       if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
       gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
       const at = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
-      const tex = [0, 1].map(i => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t);
-        [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([k, val]) => gl.texParameteri(gl.TEXTURE_2D, k, val)); return t; });
-      const u = {}; ['uArt', 'uMap', 'uTilt', 'uSize', 'uLook', 'uHue', 'uAmt', 'uTime'].forEach(n => { u[n] = gl.getUniformLocation(pr, n); });
-      gl.uniform1i(u.uArt, 0); gl.uniform1i(u.uMap, 1);
+      const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+      [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([k, val]) => gl.texParameteri(gl.TEXTURE_2D, k, val));
+      const u = {}; ['uMap', 'uTilt', 'uSize', 'uLook', 'uAmt', 'uTime'].forEach(n => { u[n] = gl.getUniformLocation(pr, n); });
+      gl.uniform1i(u.uMap, 0);
       // if the phone takes the graphics memory back, drop the foil quietly (the plain card is still underneath); the next card starts afresh
       cv.addEventListener('webglcontextlost', () => { if (foilGL && foilGL.cv === cv) foilGL = null; cv.remove(); });
-      return (foilGL = { cv, gl, u, tex });
+      return (foilGL = { cv, gl, u });
     }
     function mountFoil(img, sl, card, reduce){
       const F = card.foil, G = F && foilContext(); if (!G) return null;
@@ -3223,11 +3213,10 @@
       const ok = () => alive && ready && foilGL === G && !gl.isContextLost();
       function size(){
         const w = Math.min(F.w, Math.round(cv.offsetWidth * Math.min(window.devicePixelRatio || 1, 2))); if (!w || !map) return false;
-        const h = Math.round(w * F.h / F.w), c = document.createElement('canvas'); c.width = w; c.height = h;
-        const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(img, F.x, F.y, F.w, F.h, 0, 0, w, h);
+        const h = Math.round(w * F.h / F.w);
         cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); key = '';
-        [c, map].forEach((s, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, G.tex[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, s); });
-        gl.uniform2f(u.uSize, w, h); gl.uniform1f(u.uLook, { speckle:1, pattern:2 }[F.look] || 0); gl.uniform1f(u.uHue, F.hue || 0); gl.uniform1f(u.uAmt, F.strength || 1);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, map);
+        gl.uniform2f(u.uSize, w, h); gl.uniform1f(u.uLook, { speckle:1, pattern:2 }[F.look] || 0); gl.uniform1f(u.uAmt, F.strength || 1);
         return true;
       }
       function draw(now){

@@ -53,8 +53,7 @@
         "y": 395,
         "w": 766,
         "h": 1089,
-        "look": "pattern",
-        "hue": 0.06
+        "look": "pattern"
       },
       "thumb": {
         "src": "assets/collectibles/thumbs/jesse-compher-dazzlers-pink-mtq1r0p2.jpg",
@@ -645,8 +644,7 @@
         "y": 394,
         "w": 766,
         "h": 1050,
-        "look": "pattern",
-        "hue": 0.06
+        "look": "pattern"
       },
       "thumb": {
         "src": "assets/collectibles/thumbs/denisa-k-ov-dazzlers-purple-23401201.jpg",
@@ -924,8 +922,7 @@
         "y": 394,
         "w": 761,
         "h": 1069,
-        "look": "pattern",
-        "hue": 0.05
+        "look": "pattern"
       },
       "thumb": {
         "src": "assets/collectibles/thumbs/nicole-hensley-dazzlers-blue-23401209.jpg",
@@ -974,7 +971,9 @@
           "back": "assets/collectibles/pwhl/slabs/natalie-spooner-magnifique-back-3d.webp"
         }
       },
-      "specs": [],
+      "specs": [
+        "Ultra-rare case hit"
+      ],
       "thumb": {
         "src": "assets/collectibles/thumbs/natalie-spooner-magnifique-23401210.jpg",
         "width": 411,
@@ -3940,8 +3939,7 @@
         "y": 394,
         "w": 763,
         "h": 1071,
-        "look": "speckle",
-        "hue": 0.15
+        "look": "speckle"
       },
       "thumb": {
         "src": "assets/collectibles/thumbs/ud1-victor-eklund-debut-dates-speckle.jpg",
@@ -4002,7 +4000,6 @@
         "w": 761,
         "h": 1068,
         "look": "pattern",
-        "hue": 0.035,
         "strength": 0.7
       },
       "thumb": {
@@ -4116,7 +4113,6 @@
         "w": 763,
         "h": 1071,
         "look": "rainbow",
-        "hue": 0.03,
         "strength": 0.45
       },
       "thumb": {
@@ -4179,7 +4175,6 @@
         "w": 1014,
         "h": 724,
         "look": "rainbow",
-        "hue": 0.06,
         "strength": 0.5
       },
       "thumb": {
@@ -4302,7 +4297,6 @@
         "w": 1014,
         "h": 724,
         "look": "rainbow",
-        "hue": 0.28,
         "strength": 0.65
       },
       "thumb": {
@@ -4477,7 +4471,6 @@
         "w": 766,
         "h": 1071,
         "look": "rainbow",
-        "hue": 0.25,
         "strength": 0.6
       },
       "thumb": {
@@ -4540,7 +4533,6 @@
         "w": 763,
         "h": 1071,
         "look": "rainbow",
-        "hue": 0.03,
         "strength": 0.5
       },
       "thumb": {
@@ -4603,7 +4595,6 @@
         "w": 761,
         "h": 1068,
         "look": "rainbow",
-        "hue": 0.16,
         "strength": 0.5
       },
       "thumb": {
@@ -4663,8 +4654,7 @@
         "y": 394,
         "w": 763,
         "h": 1071,
-        "look": "rainbow",
-        "hue": 0.05
+        "look": "rainbow"
       },
       "thumb": {
         "src": "assets/collectibles/thumbs/ud-extended-mitch-marner-all-world-team.jpg",
@@ -4726,7 +4716,6 @@
         "w": 763,
         "h": 1071,
         "look": "rainbow",
-        "hue": 0.32,
         "strength": 0.65
       },
       "thumb": {
@@ -4790,7 +4779,6 @@
         "w": 763,
         "h": 1071,
         "look": "rainbow",
-        "hue": 0.1,
         "strength": 0.35
       },
       "thumb": {
@@ -5858,7 +5846,6 @@
         "w": 1014,
         "h": 724,
         "look": "rainbow",
-        "hue": 0.18,
         "strength": 0.4
       },
       "thumb": {
@@ -5919,7 +5906,6 @@
         "w": 1014,
         "h": 728,
         "look": "rainbow",
-        "hue": 0.1,
         "strength": 0.65
       },
       "thumb": {
