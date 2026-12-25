@@ -2602,7 +2602,7 @@
     set();
   })();
 
-  // Card foil on the name: grain, a crisp band of light that follows the cursor, small glints, and letters that light up
+  // Card foil on the name: grain, a round glow that follows the cursor, small glints, and letters that light up
   // and ripple where a koi swims behind them or where someone taps. The letters are traced from the real text, so the
   // text itself is untouched. Six foil textures take turns (`surf`): each quiet light sweep leaves the next one behind it,
   // and a tap spreads the next one out from the finger. If anything is missing (no WebGL, letters that don't line up), the soft version stays.
@@ -2641,7 +2641,8 @@
           float k=exp(-e*e)*r.w; ring+=k; push+=k*e*.35+r.w*.25*exp(-d*d/(R*R*.5+1.)); } }
         ring=min(ring,1.);
         vec2 dir=vec2(.86,.51); float a=dot(q,dir), wob=.012*sin(q.y*34.+uT*.6);
-        float b=a-dot(uLight,dir)+wob, broad=exp(-b*b*26.)*uNear, sharp=exp(-b*b*900.)*uNear;
+        // the cursor is a round, soft glow: g = distance from it, 1 = the glow's radius
+        float g=length(q-uLight)*uSize.x/max(uSize.x*.125,42.), halo=exp(-g*g*.62)*uNear, broad=halo, sharp=exp(-g*g*2.6)*uNear*.95;
         float s=a-uSweep+wob; broad=max(broad,exp(-s*s*60.)*uSweepAmt); sharp=max(sharp,exp(-s*s*1100.)*uSweepAmt*.7);
         // the texture: the new one shows where the light sweep or the tap ring has already passed
         float turn=dot(uLight,vec2(3.,2.))+uT*.05, passed=uTap.z>0.?smoothstep(uTap.z+3.,uTap.z-3.,distance(px,uTap.xy)):smoothstep(uSweep+.006,uSweep-.006,a);
@@ -2649,12 +2650,13 @@
         if(passed<1.) sf+=surf(uOld,tp,turn,a)*(1.-passed); if(passed>0.) sf+=surf(uNew,tp,turn,a)*passed;
         float lit=clamp(broad+heat*.95+ring,0.,1.);
         float ph=a*2.3-dot(uLight,dir)*1.5+q.y*.9+uT*.018+heat*.55+push+sf.x*mix(.6,1.,lit);
-        vec3 rb=spec(ph), pastel=mix(vec3(1.),rb,.62), deep=mix(vec3(.80),rb,.9);
+        // inside the glow the colours run in rings around the cursor instead of diagonally
+        vec3 rb=mix(spec(ph),spec(.98+g*.27+sf.x*.6+uT*.018),smoothstep(.04,.4,halo)), pastel=mix(vec3(1.),rb,.62), deep=mix(vec3(.80),rb,.9);
         vec3 base=vec3(.95,.941,.925);
-        vec3 col=mix(base,pastel,uRest+.16*uNear);
+        vec3 col=mix(base,pastel,uRest+.05*uNear);
         col=mix(col,deep,lit*mix(.34,.9,full));
-        // light next to shade is what reads as metal: a slim darker edge on each side of the bright line
-        float shade=exp(-pow((abs(b)-.085)*22.,2.))*uNear*.26; float warm=smoothstep(.12,.5,col.r-col.b); shade*=1.-.75*warm; col*=1.-shade;
+        // light next to shade is what reads as metal: the letters dim a little just outside the glow
+        float shade=exp(-pow((g-2.2)*1.2,2.))*uNear*.10; float warm=smoothstep(.12,.5,col.r-col.b); shade*=1.-.75*warm; col*=1.-shade;
         col*=1.-(sf.w*mix(.6,1.,full)+.14*lit)*sf.y*(1.-.6*warm);
         col+=vec3(1.)*sf.z*(.08+.42*lit);
         col=mix(col,vec3(1.),clamp(sharp*.92+pow(ring,3.)*.6,0.,1.));
