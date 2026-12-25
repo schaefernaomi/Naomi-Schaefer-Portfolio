@@ -143,6 +143,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
+- 2026-12-25 (branch `foil-lab`): 12 header materials to compare (`foil-lab.js`, loads only with `?foillab` in the address; the normal page is unchanged). The panel switches material, light effects, black or white, and compares all 12. Three suggested sets are under Picks. Nothing is replaced until she picks; after that, build only the chosen ones into the header and drop the lab file.
 - 2026-12-25 (branch `site-edits`): U.S. Soccer crest added to the logo strip (her file, 108 px square like the others). KnowledgeCity cover is the delivery scene from her BUS1712 clip (`cover-delivery.webp`), with the orange caption left out of the preview only.
 - 2026-12-25 (test branch): Header name in card foil that reacts to the cursor, koi and taps, with six changing textures (her request).
 - 2026-12-25 (live): CSUSM GIF cover is now the dancing 8-bit cougar (`cover.webp`; `still` = the picture for visitors with motion turned off). Red labels on project pages 11 to 13 px. No orphan words site-wide.
