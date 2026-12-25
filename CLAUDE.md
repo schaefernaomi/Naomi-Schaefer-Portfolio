@@ -76,7 +76,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
   - `x y w h` = where the printed card sits in the `-3d` slab picture. `look` = rainbow, speckle or pattern. `strength` (1 = normal) is lower on gold and red versions so they keep their colour. `hue` = how far a rainbow already in the photo travels.
   - Dialled back 2026-12-23 at her request (keep it subtle): The Slot, Fan Faves, Boomtown, Glow-Ups, Slaps, Vibing, Rookie Reflections, Trilogy. No foil on: The Slot's callout, player name and MVP logo; Paired Up's white design areas; the Trilogy logo panel at the top. Trilogy foil is fainter outside the circle; Boomtown fades out towards the player's legs.
   - The maps were traced from the card photos, so foil placement is a best reading. Naomi's own foil layers, if she sends them, replace them.
-- **Foil on her name (test branch only):** `NF` in "Card foil on the name" (index.html), one WebGL canvas over the header name. The letters are traced from the real text. Mostly white at rest with a quiet sweep every 9 s; a round, soft glow follows the cursor (her request 2026-12-25, it was a slanted band); letters light up where the koi pass (`nsHeroKoi`); a tap sends a ring. Six foil textures take turns (`surf` in the same script: fine grain, cracked ice, etched lines, halftone, prism, pixels): each sweep leaves the next one behind it, a tap spreads the next one out. Colours are her holo set, no hard green. 薛雯 stays close to white. The older soft holo layers are the backup when WebGL is missing.
+- **Foil on her name:** `NF` in "Card foil on the name" (index.html), one WebGL canvas over the header name. The letters are traced from the real text. Mostly white at rest with a quiet sweep every 9 s; a round, soft glow follows the cursor (her request 2026-12-25, it was a slanted band); letters light up where the koi pass (`nsHeroKoi`); a tap sends a ring. Six foil textures take turns (`surf` in the same script: fine grain, cracked ice, etched lines, halftone, prism, pixels): each sweep leaves the next one behind it, a tap spreads the next one out. Colours are her holo set, no hard green. 薛雯 stays close to white. The older soft holo layers are the backup when WebGL is missing.
 - **Posters:** the `.gc-card` carousel with a sheen effect (no blend modes). On phones it uses the glide sweep.
 - **Koi:** canvas ponds. A tap calls the fish (touch-friendly). Her own drawing (Procreate, Dec 2026): a white koi with red markings, and a dark one with two looks: on black sections white-to-grey with black patches and white lines (`koi-ink.webp`), on the light About section black with white spots and red lines (`koi-black.webp`). The dark koi's fins and tail fade out towards the tips (`melt` in `tools/make_koi.py`), at her request.
   - `tools/make_koi.py` cuts her .procreate file into moving parts and makes `assets/koi-white.webp`, `koi-black.webp` and `koi-ink.webp`; its printout is `KOI_PARTS` in index.html. Keep her source file out of this public repo.
@@ -120,12 +120,12 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 - Dancing 8-bit cougar as the moving CSUSM cover, larger red labels on project pages, no orphan words (live 2026-12-25).
 - U.S. Soccer crest in the logo strip and a moving KnowledgeCity cover (live 2026-12-25).
+- Card foil on her name with a round cursor glow and six textures; inventory scene as the KnowledgeCity cover; moving vending machine as the Personal Illustration cover (live 2026-12-25).
 
-**On the test branch (`revision-1`), not live yet:**
-- Card foil on her name in the header, lit by the koi (she likes it), with six textures that take turns.
+**On the test branch (`revision-1`), not live yet:** nothing.
 
 **Waiting on Naomi:**
-- **Her pick for the header foil**, then her "go live". Safari/iPhone: does the foil show and run smoothly.
+- **Safari/iPhone check of the header foil** (live 2026-12-25): does it show, does the round glow follow a finger, does it run smoothly.
 - **Safari/iPhone check of the new koi** (live 2026-12-25): do they show, and do they swim smoothly.
 - **iPhone/iPad/Safari check** of the 2026-12-24 changes: athlete filter list, separate floating, larger Show displays.
 - **iPhone/Safari check of the live foil** (live 2026-12-23): does it show, and does it run smoothly.
@@ -142,10 +142,10 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
-- 2026-12-25 (branch `covers`): KnowledgeCity cover is now the inventory tablet scene from BUS1712 (`cover-inventory.webp`, pauses shortened for the preview); she didn't like how the delivery person was animated to walk, so don't use that scene as a preview. Personal Illustration cover is her moving vending machine (`vending-machine-cover.webp`).
+- 2026-12-25 (live): KnowledgeCity cover is now the inventory tablet scene from BUS1712 (`cover-inventory.webp`, pauses shortened for the preview); she didn't like how the delivery person was animated to walk, so don't use that scene as a preview. Personal Illustration cover is her moving vending machine (`vending-machine-cover.webp`).
 - 2026-12-25 (not used): 12 header materials tried on branch `foil-lab`. She found them not visible enough and prefers the earlier header foil (six textures, on `revision-1`). Don't build the lab materials into the header.
 - 2026-12-25 (live): U.S. Soccer crest added to the logo strip (her file, 108 px square like the others). KnowledgeCity cover is the delivery scene from her BUS1712 clip (`cover-delivery.webp`), with the orange caption left out of the preview only.
-- 2026-12-25 (test branch): Header name in card foil that reacts to the cursor, koi and taps, with six changing textures (her request).
+- 2026-12-25 (live): Header name in card foil that reacts to the cursor (round glow, was a slanted band), koi and taps, with six changing textures (her request).
 - 2026-12-25 (live): CSUSM GIF cover is now the dancing 8-bit cougar (`cover.webp`; `still` = the picture for visitors with motion turned off). Red labels on project pages 11 to 13 px. No orphan words site-wide.
 - 2026-12-25 (late night, live): Koi tap fix: the brush strips between sections ignored taps (`strip`, `inkAt` in index.html); fish now also reach spots near an edge. 4 more CSUSM GIFs and two process pieces (outfit tests, numbered poses). Bleed Blue came in two versions; only the one with the larger ending is used.
 - 2026-12-25 (night, live): CSUSM GIF project went live. One 'Swipe up!' GIF added (paw ending, from her .mov, wide sky-blue tile) and the CSUSM text rewritten with her role and the Instagram search tip.
