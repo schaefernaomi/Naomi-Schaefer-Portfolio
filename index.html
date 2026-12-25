@@ -1569,6 +1569,9 @@
   @media (max-width:980px){ .sc-covers{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media (max-width:560px){ .sc-covers{ grid-template-columns:1fr; } }
 
+  /* No single word left alone on the last line of a sentence (see noOrphans in the script). Centred lines are evened out too. */
+  p, li, figcaption, blockquote{ text-wrap:pretty; }
+  .pv-head p, .pv-text p, .chapter-desc{ text-wrap:balance; }
   /* scroll-in */
   .sc-rv{ opacity:0; transform:translateY(12px); transition:opacity .6s var(--ease), transform .6s var(--ease); transition-delay:calc(var(--i,0) * 80ms); }
   .sc-rv.in{ opacity:1; transform:none; }
@@ -1587,9 +1590,9 @@
   .pv-nav{ display:flex; gap:10px; }
   .pv-body{ width:min(1180px, 100% - 2 * max(5vw,20px)); margin:0 auto; padding:clamp(40px,8vh,96px) 0 clamp(60px,10vh,120px); }
   .pv-head{ max-width:760px; margin:0 auto clamp(40px,7vh,80px); text-align:center; }
-  .pv-head .k{ font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--red); }
+  .pv-head .k{ font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--red); }
   .pv-head h2{ font-family:'AmpFix','Source Serif 4','Fraunces',serif; font-weight:500; font-size:var(--fs-title-lg); line-height:1.12; letter-spacing:-.015em; margin:12px 0 0; }
-  .pv-head p{ font-size:var(--fs-body); line-height:1.65; color:var(--mut); margin:18px auto 0; max-width:620px; text-wrap:pretty; }
+  .pv-head p{ font-size:var(--fs-body); line-height:1.65; color:var(--mut); margin:18px auto 0; max-width:620px; }
   .pv-blk{ margin-top:clamp(14px,2vw,26px); }
   .pv-stage{ --tone:rgba(128,128,128,.14); display:flex; align-items:center; justify-content:center; width:100%; padding:clamp(16px,3.4vw,52px); background:var(--tone); border:0; border-radius:3px; cursor:zoom-in; color:inherit; transition:background .5s var(--ease); }
   .pv-stage img{ display:block; width:auto; max-width:min(100%, var(--mw,100%)); height:auto; max-height:86vh; box-shadow:var(--sh-rest); }
@@ -1630,7 +1633,7 @@
   /* case-study pieces: section text, columns/steps, colour legend, scene beats */
   .pv-text{ max-width:620px; margin-left:auto; margin-right:auto; text-align:center; }
   .pv-blk.pv-text{ margin-top:clamp(56px,10vh,110px); margin-bottom:clamp(6px,1vw,12px); }
-  .pv-text .k{ font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--red); }
+  .pv-text .k{ font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--red); }
   .pv-text h3{ font-family:'AmpFix','Source Serif 4','Fraunces',serif; font-weight:500; font-size:var(--fs-title-md); line-height:1.2; letter-spacing:-.01em; margin:10px 0 0; }
   .pv-text p{ font-size:var(--fs-body); line-height:1.65; color:var(--mut); margin:12px auto 0; }
   .pv-text.rule{ padding-top:clamp(40px,7vh,72px); border-top:1px solid var(--line); max-width:none; }
@@ -2470,6 +2473,19 @@
   }
 
   document.documentElement.classList.add('is-loading');
+
+  // No orphans: the last two words of every sentence block stay together, also in text added later
+  // (project pages, captions). Headlines are left alone.
+  (function noOrphans(){
+    const SEL = 'p, li, figcaption, blockquote, .foot-legal, .stats-strip span';
+    const tie = (el) => { if (el.querySelector('p, li, figcaption, blockquote, input, button')) return;
+      if (el.textContent.trim().split(/\s+/).length < 3) return;
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, last = null; while ((n = w.nextNode())) if (n.data.trim()) last = n;
+      if (!last) return; const t = last.data.replace(/(\S)[ \n\t]+(\S+\s*)$/, '$1\u00a0$2'); if (t !== last.data) last.data = t; };
+    const all = (root) => { if (root.nodeType !== 1) root = root.parentElement; if (!root) return; const up = root.closest(SEL); if (up) tie(up); root.querySelectorAll(SEL).forEach(tie); };
+    const go = () => { all(document.body); new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(all))).observe(document.body, { childList: true, subtree: true }); };
+    if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+  })();
 
   // Cinematic preloader — simulated progress, ties into real asset loading if desired later.
   (function(){
@@ -4929,7 +4945,7 @@
         b.className = 'sc-cover sc-rv ' + (c.fit === 'contain' ? 'contain' : 'cover'); if (/cephalo|vending/i.test((p.id||'')+' '+(p.title||'')+' '+((p.cover&&p.cover.src)||''))) b.classList.add('zoom'); b.style.setProperty('--i', i % 3);
         b.setAttribute('aria-label', 'Open project: ' + p.title);
         b.innerHTML = '<span class="face"></span><span class="meta"><span class="k mono">' + esc(p.kicker) + '</span><span class="t">' + esc(p.title) + '</span></span>';
-        const face = b.querySelector('.face'), img = mk(c.src, p.title); img.loading = 'lazy';
+        const face = b.querySelector('.face'), img = mk(calm && c.still || c.src, p.title); img.loading = 'lazy';
         if (c.pos) img.style.objectPosition = c.pos;
         img.addEventListener('load', () => tint(img, face, isDark)); img.addEventListener('error', () => b.remove());
         face.appendChild(img); face.insertAdjacentHTML('beforeend', '<span class="view mono">View project</span>');

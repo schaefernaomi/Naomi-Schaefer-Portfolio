@@ -3619,11 +3619,12 @@
       "title": "CSUSM — Animated GIFs",
       "description": "I created this set of animated GIFs for Cal State San Marcos while I was the design and media assistant at the Office of Communications. They bring school spirit to life through playful icons, bold lettering, and the university’s signature blues. You can find them on Instagram by searching “csusm” in the GIF section.",
       "cover": {
-        "src": "assets/showcase/csusm-gifs/cover.jpg",
-        "alt": "Blue megaphone with the CSUSM cougar, sound lines bursting out",
+        "src": "assets/showcase/csusm-gifs/cover.webp",
+        "alt": "Animated 8-bit cougar dancing in a black SM shirt",
         "label": "CSUSM — Animated GIFs",
         "ratio": 1.333,
-        "fit": "cover"
+        "fit": "cover",
+        "still": "assets/showcase/csusm-gifs/cover.jpg"
       },
       "blocks": [
         {
