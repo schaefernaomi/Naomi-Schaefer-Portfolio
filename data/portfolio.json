@@ -3617,7 +3617,7 @@
       "order": 3,
       "kicker": "Motion graphics",
       "title": "CSUSM — Animated GIFs",
-      "description": "I created a set of animated GIFs for California State University San Marcos, bringing school spirit to life through playful icons, bold lettering, and the university’s signature blues.",
+      "description": "I created this set of animated GIFs for Cal State San Marcos while I was the design and media assistant at the Office of Communications. They bring school spirit to life through playful icons, bold lettering, and the university’s signature blues. You can find them on Instagram by searching “csusm” in the GIF section.",
       "cover": {
         "src": "assets/showcase/csusm-gifs/cover.jpg",
         "alt": "Blue megaphone with the CSUSM cougar, sound lines bursting out",
@@ -3712,6 +3712,24 @@
               "label": "CSUSM — Staying Paw-sitive",
               "alt": "Animated lettering, Staying Paw-sitive, with a wiggling paw print",
               "ratio": 1.607
+            }
+          ]
+        },
+        {
+          "type": "pair",
+          "flat": true,
+          "items": [
+            {
+              "src": "assets/showcase/csusm-gifs/swipe-up-paw.webp",
+              "label": "CSUSM — Swipe Up",
+              "alt": "Animated Swipe Up lettering with rising arrows that ends on a paw print",
+              "ratio": 1.2
+            },
+            {
+              "src": "assets/showcase/csusm-gifs/swipe-up-csusm.webp",
+              "label": "CSUSM — Swipe Up",
+              "alt": "Animated Swipe Up lettering with rising arrows that ends on the CSUSM logo",
+              "ratio": 1.2
             }
           ]
         }

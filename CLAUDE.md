@@ -108,19 +108,20 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - Separate floating for cards and displays, athlete filter, new Displays intro line (live 2026-12-24).
 - The Show and other very wide displays larger on every screen (live 2026-12-24).
 - KnowledgeCity case study (live 2026-12-15). Videos don't play on the raw.githack preview in Safari; check videos on the live site instead.
+- New koi from her own drawing, with her edits: white spots and red lines on the light section, fins fading to the tips, gentler turns (live 2026-12-25).
 
 **On the test branch (`revision-1`), not live yet:**
-- New koi from her own drawing (2026-12-25), with her edits: new look for the black koi (white spots, fins fading to the tips), gentler turns.
-- CSUSM — Animated GIFs in Motion & 3D (2026-12-25): 11 of her GIFs. The text is a draft for her to check. She has not said "go live" for either.
+- CSUSM — Animated GIFs in Motion & 3D (2026-12-25): 13 of her GIFs. Made while she was design and media assistant at the Office of Communications, Cal State San Marcos; on Instagram they come up in the GIF section under "csusm" (her info). She has not said "go live" for the GIFs yet.
 
 **Waiting on Naomi:**
-- **Her OK on the edited koi and the GIF project**, then her "go live". After that, a Safari/iPhone check of the new koi.
+- **Her OK on the GIF project**, then her "go live".
+- **Safari/iPhone check of the new koi** (live 2026-12-25): do they show, and do they swim smoothly.
 - **iPhone/iPad/Safari check** of the 2026-12-24 changes: athlete filter list, separate floating, larger Show displays.
 - **iPhone/Safari check of the live foil** (live 2026-12-23): does it show, and does it run smoothly.
 - **iPhone/Safari check** of the 2026-12-22/23 changes: self-hosted fonts, quicker loading screen, Mascot Lenticular (three layers, slab tilt; the orange layer uses the 'lighten' blend), glow-in-the-dark dimming, frames without the pale mat.
 - **New portrait photo** (optional) if she wants a more styled About portrait.
 - **Updated résumé PDF.** Then add a résumé link in the nav and About, and possibly the timeline (About layout "A").
-- **The last university GIFs**: the thumbs up, 'Swipe up!' and one blank picture arrive as stills (attached as images they lose their animation; a zip, .psd or .mp4 works). Add them to `showcase-csusm-gifs`. More motion work is coming later.
+- **The last university GIFs**: the thumbs up and one blank picture arrive as stills (attached as images they lose their animation; a zip, .psd, .mov or .mp4 works). Add them to `showcase-csusm-gifs`. More motion work is coming later.
 
 **Still to do:**
 - New page pieces available for any project: text, cols, steps, legend, beats, scenes.
@@ -131,7 +132,9 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
-- 2026-12-25 (evening, test branch): Black koi on the light section has white spots; the dark koi's fins and tail fade out towards the tips on both backgrounds. Four more CSUSM GIFs: 8-bit cougar and 8-bit graduate (rebuilt from her Photoshop files, her 0.2 s a pose), This Week at CSUSM, Staying Paw-sitive.
+- 2026-12-25 (night, test branch): Two 'Swipe up!' GIFs added (paw and CSUSM endings, from her .mov files, sky-blue tiles) and the CSUSM text rewritten with her role and the Instagram search tip.
+- 2026-12-25 (night): New koi went live on her OK (the GIF project stays on `revision-1`).
+- 2026-12-25 (evening, koi live, GIFs on the test branch): Black koi on the light section has white spots; the dark koi's fins and tail fade out towards the tips on both backgrounds. Four more CSUSM GIFs: 8-bit cougar and 8-bit graduate (rebuilt from her Photoshop files, her 0.2 s a pose), This Week at CSUSM, Staying Paw-sitive.
 - 2026-12-25 (later, test branch): Her koi edits: the black koi is now white-to-grey with black patches and white lines on black, and black with red lines on the light section (from her reference picture); turns are wider, with the body bend capped at about 60° (it reached 117 to 147° on desktop); no more laps around her name. New Motion project 'CSUSM — Animated GIFs' (7 GIFs on paper or navy tiles, animated WebP in `assets/showcase/csusm-gifs/`); Motion intro now mentions animated GIFs.
 - 2026-12-25 (test branch): New koi from her own Procreate drawing, white and black, with separately moving fins, tail, back fin and whiskers; a bit larger and stronger than before. Contact shows the white one (stands out best on black). Old koi pictures removed.
 - 2026-12-24 (latest, live): Very wide displays (twice as wide as tall or more: The Show, Balance Beam) are shown larger (`boxW` in index.html): almost edge to edge on phones, 80% of the row on tablets, 66% on laptop and up, so they don't look smaller than the verticals. Slideshow timer hidden when an athlete has one piece. Naomi plans a true-to-size mockup for the case study section, so people can see how big The Show really is.
