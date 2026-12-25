@@ -5215,6 +5215,15 @@
     cx.drawImage(G.cv, ox, oy, S, S);
   }
 
+  // is this point of a brush strip black (true) or paper (false)? Read from a tiny copy of the stroke's own picture
+  const strokes = new Map();
+  function stroke(el, src, topIsInk){ const o = { topIsInk, w: 60, h: 14, a: null }; strokes.set(el, o); const im = new Image();
+    im.onload = () => { try { const c = document.createElement('canvas'); c.width = o.w; c.height = o.h; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, o.w, o.h); o.a = x.getImageData(0, 0, o.w, o.h).data; } catch (_) {} };
+    im.src = src; }
+  function inkAt(el, e){ const o = strokes.get(el), r = el.getBoundingClientRect(), u = clamp((e.clientX - r.left) / r.width, 0, .999), v = clamp((e.clientY - r.top) / r.height, 0, .999);
+    if (!o || !o.a) return (v < .5) === !!(o && o.topIsInk);
+    return o.a[((v * o.h | 0) * o.w + (u * o.w | 0)) * 4 + 3] < 140; }
+
   // ---------- a pond = one section's canvas, its fish and its behaviour ----------
   class Pond {
     constructor(sec, opts){
@@ -5234,23 +5243,37 @@
         if (opts.seam) { this.ev.style.top = -opts.seam + 'px'; this.ev.style.height = 'calc(100% + ' + opts.seam + 'px)'; this.evBg = getComputedStyle(opts.ext).backgroundColor; } }
       this.dims = []; this.dimT = 0;
       this.size(); new ResizeObserver(() => this.size()).observe(sec);
-      sec.addEventListener('pointermove', (e) => { const o = this.origin(); this.mouse = { x: e.clientX - o.x, y: e.clientY - o.y, t: performance.now() }; });
-      sec.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') this.mouse = null; });   // a finger lifting also 'leaves'; that mustn't cancel a tap
+      // the brush strip next to a section belongs to its water too. The dark ponds own its black side, the light one its paper side
+      const strip = opts.strip, mine = (e) => !strip || inkAt(strip, e) === !!opts.dark;
+      const spot = (e) => { const o = this.origin(); return { x: e.clientX - o.x, y: Math.min(e.clientY - o.y, this.H - (opts.floor || 0)), t: performance.now() }; };
+      const move = (e) => { this.mouse = spot(e); }, leave = (e) => { if (e.pointerType !== 'touch') this.mouse = null; };   // a finger lifting also 'leaves'; that mustn't cancel a tap
       // a click in the water calls the fish over, wherever they are
-      sec.addEventListener('pointerdown', (e) => { if (e.target.closest('a, button, input, textarea, select')) return; const o = this.origin(), now = performance.now();
+      const call = (e) => { if (e.target.closest('a, button, input, textarea, select')) return; const now = performance.now();
         // taps in quick succession make them hurry more (up to four)
         this.callN = this.call && now - this.call.t < 1600 ? Math.min(4, (this.callN || 1) + 1) : 1;
-        this.call = { x: e.clientX - o.x, y: e.clientY - o.y, t: now }; this.mouse = { ...this.call }; this.kick();
+        this.call = spot(e); this.mouse = { ...this.call };
+        if (!this.visible && this.near) this.wake();   // only the strip is on screen so far
+        if (opts.onCall) opts.onCall(this); this.kick();
         try { const sec_ = sec.id || 'hero', dev = e.pointerType === 'touch' ? 'touch' : 'mouse';
           window.nsOnce && nsOnce('koi:' + sec_, 'koi-call', { section: sec_, input: dev });
           if (this.callN >= 3) window.nsOnce && nsOnce('koi3:' + sec_, 'koi-call-repeat', { section: sec_, input: dev }); } catch (_) {}
-        { const rp = document.createElement('span'); rp.className = 'koi-ripple' + (opts.dark ? ' on-dark' : ''); const sr = sec.getBoundingClientRect();
-          rp.style.left = (e.clientX - sr.left) + 'px'; rp.style.top = (e.clientY - sr.top) + 'px'; sec.appendChild(rp); setTimeout(() => rp.remove(), 1500); } });
-      new IntersectionObserver((es) => { const on = es[0].isIntersecting && es[0].intersectionRatio >= (opts.enterRatio || .05);
-        if (on && !this.visible) { this.visible = true; this.lastT = 0; if (opts.onEnter) opts.onEnter(this); this.kick(); }
-        else if (!on && this.visible && !es[0].isIntersecting) { this.visible = false; this.koi = []; this.cx.clearRect(0, 0, this.W, this.H); }
-      }, { threshold: [0, .02, .05, .1, .2], rootMargin: '0px 0px 80px 0px' }).observe(sec);   // starts just before the section scrolls in
+        // the ring sits in whichever of the two is painted on top, so the line between them never cuts it
+        const sr = sec.getBoundingClientRect(), br = strip && strip.getBoundingClientRect(), below = br && br.top > sr.top;
+        const host = br && (below ? e.clientY > br.top - 68 : e.clientY < sr.top - 68) ? strip : sec, hr = host.getBoundingClientRect();
+        const rp = document.createElement('span'); rp.className = 'koi-ripple' + (opts.dark ? ' on-dark' : '');
+        rp.style.left = (e.clientX - hr.left) + 'px'; rp.style.top = (e.clientY - hr.top) + 'px'; host.appendChild(rp); setTimeout(() => rp.remove(), 1500); };
+      sec.addEventListener('pointermove', move); sec.addEventListener('pointerleave', leave); sec.addEventListener('pointerdown', call);
+      if (strip) { strip.addEventListener('pointermove', (e) => { if (mine(e)) move(e); else leave(e); }); strip.addEventListener('pointerleave', leave);
+        strip.addEventListener('pointerdown', (e) => { if (mine(e)) call(e); }); }
+      // starts just before the section scrolls in; stops once neither the section nor its brush strip is on screen
+      let inSec = false, inStrip = false;
+      const gone = () => { this.near = inSec || inStrip; if (!this.near && this.visible) { this.visible = false; this.koi = []; this.kick(); } };
+      new IntersectionObserver((es) => { const l = es[es.length - 1]; inSec = l.isIntersecting; gone();
+        if (inSec && l.intersectionRatio >= (opts.enterRatio || .05) && !this.visible) this.wake();
+      }, { threshold: [0, .02, .05, .1, .2], rootMargin: '0px 0px 80px 0px' }).observe(sec);
+      if (opts.ext) new IntersectionObserver((es) => { inStrip = es[es.length - 1].isIntersecting; gone(); }).observe(opts.ext);
     }
+    wake(){ this.visible = true; this.lastT = 0; if (this.o.onEnter) this.o.onEnter(this); this.kick(); }
     size(){ const R = this.R = Math.min(LOW ? 1.5 : 2, devicePixelRatio || 1); this.W = this.sec.clientWidth; this.secH = this.sec.clientHeight; this.H = this.secH;
       this.cv.width = this.W * R; this.cv.height = this.secH * R;
       this.secOff = 0;
@@ -5283,13 +5306,13 @@
         if (k.leaving) { const h = k.head(), m = k.len * .5, edge = h.x < m || h.x > W - m || h.y < m || h.y > H - m;
           speed = .7 * clamp(W / 1300, .7, 1) * 2.2 * (edge ? 1.9 : 1); } // dive under the brush: same pace as before
         // the cursor wins: swim over and circle it
-        const called = this.call && t - this.call.t < 4000;
+        const called = this.call && t - this.call.t < 7000;
         const m = called && !(this.mouse && this.mouse.t >= this.call.t) ? this.call : this.mouse;   // a tap still counts after the finger lifts
         const urge = called ? 1 + ((this.callN || 1) - 1) * .16 : 1;
-        if (m && t - m.t < (called ? 4000 : 2200) && !k.leaving) { const h = k.head(), d = Math.hypot(m.x - h.x, m.y - h.y);
+        if (m && t - m.t < (called ? 7000 : 2200) && !k.leaving) { const h = k.head(), d = Math.hypot(m.x - h.x, m.y - h.y);
           if (d < (called ? 1e9 : 560)) { const ro = clamp(W / 1100, .55, 1);   // passes closer on a phone, so they visibly come to the spot
             want = passBy(k, m, 46 * ro);
-            speed *= called ? (1.8 + 1.5 * clamp((d - 50 * ro) / (200 * ro), 0, 1)) * urge : (d > 220 ? 1.75 : 1.2); /* called: brisk all the way in, easing only once there */ k.chasing = true; k.hurry = called; } else { k.chasing = false; k.hurry = false; } }
+            speed *= called ? (1.8 + 1.5 * clamp((d - 50 * ro) / (200 * ro), 0, 1) + 2.4 * clamp((d - 160 * ro) / (320 * ro), 0, 1)) * urge : (d > 220 ? 1.75 : 1.2); /* called: brisk all the way in, easing only once there */ k.chasing = true; k.hurry = called; } else { k.chasing = false; k.hurry = false; } }
         else { k.chasing = false; k.hurry = false; }
         // obstacles: always swim around "hard" ones (the photo); swim around "soft" ones (text) unless drawn there by the cursor
         if (this.obs && this.obs.length && !k.leaving) { const h = k.head(), look = k.len * .8 + 34;
@@ -5301,7 +5324,10 @@
         // keep clear of the edges: ease back into the water before the body reaches them. When a big turn is needed,
         // go round on the side with more room
         if (!k.leaving && k.arrived) { const h = k.head(), wy = Math.min(k.len * 1.3, H * .3), wx = Math.min(k.len * 1.3, W * .3), r = k.len / (LOOK.bend * Math.PI / 180);
-          const px = clamp((wx - h.x) / wx, 0, 1) - clamp((h.x - (W - wx)) / wx, 0, 1), py = clamp((wy - h.y) / wy, 0, 1) - clamp((h.y - (H - wy)) / wy, 0, 1), push = Math.min(1, Math.hypot(px, py));
+          // called to a spot close to an edge: let them go that far, instead of turning them back before they get there
+          const to = k.hurry && m ? m : null, near = (w, gap) => to ? clamp(gap * .7, 14, w) : w;
+          const wl = near(wx, to && to.x), wr = near(wx, to && W - to.x), wt = near(wy, to && to.y), wb = near(wy, to && H - to.y);
+          const px = clamp((wl - h.x) / wl, 0, 1) - clamp((h.x - (W - wr)) / wr, 0, 1), py = clamp((wt - h.y) / wt, 0, 1) - clamp((h.y - (H - wb)) / wb, 0, 1), push = Math.min(1, Math.hypot(px, py));
           const outward = Math.cos(k.a) * px + Math.sin(k.a) * py < .25 * push;
           if (push && outward) want += wrap(Math.atan2(py, px) - want) * Math.min(1, push * (k.chasing ? .7 : 1.4));
           const room = (g) => { const x = h.x - Math.sin(k.a) * r * g * 2, y = h.y + Math.cos(k.a) * r * g * 2; return Math.min(x, W - x, y, H - y); };
@@ -5345,9 +5371,14 @@
 
   const hero = document.getElementById('hero'), about = document.getElementById('about'), contact = document.getElementById('contact');
 
+  const hBrush = document.querySelector('.hero-brush'), fBrush = document.querySelector('.foot-brush');
+  if (hBrush) stroke(hBrush, 'assets/brush-top-ink.webp', true);
+  if (fBrush) stroke(fBrush, 'assets/brush-foot-ink.webp', false);
+
   // Header: swim in from both sides, roam behind the name; dive under the brush on scroll.
   if (hero) {
-    const hp = new Pond(hero, { dark: true, scale: .9, enterRatio: .2, ext: document.querySelector('.hero-brush'), seam: 3,
+    const hp = new Pond(hero, { dark: true, scale: .9, enterRatio: .2, ext: hBrush, strip: hBrush, seam: 3,
+      onCall(p){ if (!left) return; left = false; p.koi.forEach(k => { k.leaving = false; k.dead = false; }); if (!p.koi.length) spawnBottom(p); },   // already dived: a tap brings them back
       dimSel: '.hero-name .line:not(.line-holo):not(.line-sheen):not(.line-sweep), .hero-cn-side, .hero-sub-word, .hero-focus span, .hero-hint',
       avoid(p){ const els = ['.hero-name', '.hero-cn-side', '.hero-sub', '.hero-focus'].map(q => hero.querySelector(q)).filter(Boolean).map(e => p.rel(e)).filter(r => r.w); if (!els.length) return [];
         const x0 = Math.min(...els.map(r => r.x)), y0 = Math.min(...els.map(r => r.y)), x1 = Math.max(...els.map(r => r.x + r.w)), y1 = Math.max(...els.map(r => r.y + r.h));
@@ -5377,7 +5408,7 @@
   }
 
   // About: swim in from the left and roam the light section.
-  if (about) new Pond(about, { dark: false, enterRatio: .05, scale: .7, fade: 70, dimSel: '.about-text, .chapter-title',
+  if (about) new Pond(about, { dark: false, enterRatio: .05, scale: .7, fade: 70, strip: fBrush, floor: 80, dimSel: '.about-text, .chapter-title',
     obstacles(p){ const o = []; const ph = about.querySelector('.about-portrait'), tx = about.querySelector('.about-text'), ti = about.querySelector('.chapter-title');
       const P = ph && p.rel(ph), T = tx && p.rel(tx);
       // close the narrow gap between the photo and the text so the fish go round, not through it
@@ -5387,7 +5418,7 @@
     behave(p, k, t){ return roam(p, k, t); } });
 
   // Contact: swim down into the section and circle the buttons.
-  if (contact) new Pond(contact, { dark: true, scale: .85, enterRatio: .05, ext: document.querySelector('.foot-brush'), dimSel: '.contact-title, .contact-sub, .foot span',
+  if (contact) new Pond(contact, { dark: true, scale: .85, enterRatio: .05, ext: fBrush, strip: fBrush, dimSel: '.contact-title, .contact-sub, .foot span',
     // the text block (title, line, buttons, footer) is one area the fish swims around, so it roams the open black on both sides
     obstacles(p){ const els = ['.contact-title', '.contact-sub', '.contact-actions', '.foot'].map(q => contact.querySelector(q)).filter(Boolean).map(e => p.rel(e)).filter(r => r.w);
       if (!els.length) return []; const x0 = Math.min(...els.map(r => r.x)), y0 = Math.min(...els.map(r => r.y)), x1 = Math.max(...els.map(r => r.x + r.w)), y1 = Math.max(...els.map(r => r.y + r.h));

@@ -3716,6 +3716,42 @@
           ]
         },
         {
+          "type": "pair",
+          "flat": true,
+          "items": [
+            {
+              "src": "assets/showcase/csusm-gifs/bleed-blue.webp",
+              "label": "CSUSM — Stay True, Bleed Blue",
+              "alt": "Animated brush strokes circle in and open into the words Stay True, Bleed Blue",
+              "ratio": 1
+            },
+            {
+              "src": "assets/showcase/csusm-gifs/paw-print.webp",
+              "label": "CSUSM — Paw prints",
+              "alt": "Animated paw prints walking up one by one, spelling CSUSM",
+              "ratio": 1
+            }
+          ]
+        },
+        {
+          "type": "pair",
+          "flat": true,
+          "items": [
+            {
+              "src": "assets/showcase/csusm-gifs/cougar-family.webp",
+              "label": "CSUSM — Cougar Family",
+              "alt": "Animated script lettering that writes out Cougar Family, with a paw print",
+              "ratio": 1.607
+            },
+            {
+              "src": "assets/showcase/csusm-gifs/thumbs-up.webp",
+              "label": "CSUSM — Thumbs up",
+              "alt": "Animated cougar glove giving a thumbs up",
+              "ratio": 1.607
+            }
+          ]
+        },
+        {
           "type": "image",
           "flat": true,
           "cls": "sheet",
@@ -3724,6 +3760,84 @@
             "label": "CSUSM — Swipe Up",
             "alt": "Animated Swipe Up lettering with rising arrows that ends on a paw print",
             "ratio": 2.107
+          }
+        },
+        {
+          "type": "steps",
+          "kicker": "Process",
+          "title": "From first poses to finished loop",
+          "items": [
+            {
+              "k": "Draw",
+              "t": "I draw every character, icon, and letter as vector art in Illustrator."
+            },
+            {
+              "k": "Explore",
+              "t": "I try out colors, outfits, and lettering until the design feels right."
+            },
+            {
+              "k": "Pose",
+              "t": "I plan the key poses and number them in the order they play."
+            },
+            {
+              "k": "Animate",
+              "t": "I bring it to life in After Effects, or frame by frame in Photoshop."
+            },
+            {
+              "k": "Export",
+              "t": "I export on a transparent background, so it can sit on top of any photo or story."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "kicker": "Character",
+          "title": "Finding the cougar’s look",
+          "text": "I tested the 8-bit cougar in different outfits and colors before landing on the black SM shirt."
+        },
+        {
+          "type": "image",
+          "flat": true,
+          "cls": "sheet",
+          "item": {
+            "src": "assets/showcase/csusm-gifs/process-looks.jpg",
+            "label": "CSUSM — Exploring outfits",
+            "alt": "Six versions of the 8-bit cougar in blue, white, and black outfits, ending with the final black SM shirt",
+            "ratio": 1.472
+          }
+        },
+        {
+          "type": "text",
+          "kicker": "Frame by frame",
+          "title": "Four poses, one dance",
+          "text": "Four numbered poses play in a loop. The graduate uses the same dance, redrawn in a cap and gown."
+        },
+        {
+          "type": "image",
+          "flat": true,
+          "cls": "sheet",
+          "item": {
+            "src": "assets/showcase/csusm-gifs/process-poses.jpg",
+            "label": "CSUSM — Numbered poses",
+            "alt": "The four numbered poses of the 8-bit cougar, with the graduate’s four poses below",
+            "ratio": 1.761
+          }
+        },
+        {
+          "type": "text",
+          "kicker": "Lettering",
+          "title": "Words that write themselves",
+          "text": "For Cougar Family, the script is revealed stroke by stroke, as if a pen were writing it. The paw lands last."
+        },
+        {
+          "type": "image",
+          "flat": true,
+          "cls": "sheet",
+          "item": {
+            "src": "assets/showcase/csusm-gifs/process-write-on.jpg",
+            "label": "CSUSM — Writing on",
+            "alt": "Six moments from the Cougar Family animation, from the first letters to the finished words and paw print",
+            "ratio": 2.053
           }
         }
       ],
