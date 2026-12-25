@@ -444,6 +444,7 @@
   @media (prefers-reduced-motion: reduce){ .hero-name .line-sweep{ display:none; } }
   /* Card foil on the name (see "Card foil on the name" in the script): once it is running it replaces the soft
      colour layers above, which stay as the backup when it can't run. */
+  .hero-name{ -webkit-tap-highlight-color:transparent; }
   .name-foil{ position:absolute; pointer-events:none; z-index:3; }
   .hero-name.foil-on .line-holo, .hero-name.foil-on .line-sheen, .hero-name.foil-on .line-sweep, .hero-name.foil-on .cn-holo{ display:none; }
   @media (max-width:640px){ .hero-focus{ font-size:12px; letter-spacing:.04em; gap:4px 9px; } }
@@ -2602,16 +2603,35 @@
 
   // Card foil on the name: grain, a crisp band of light that follows the cursor, small glints, and letters that light up
   // and ripple where a koi swims behind them or where someone taps. The letters are traced from the real text, so the
-  // text itself is untouched. If anything is missing (no WebGL, letters that don't line up), the soft version stays.
+  // text itself is untouched. Six foil textures take turns (`surf`): each quiet light sweep leaves the next one behind it,
+  // and a tap spreads the next one out from the finger. If anything is missing (no WebGL, letters that don't line up), the soft version stays.
   (function(){
     const name = document.getElementById('heroName'), hero = document.getElementById('hero'); if (!name || !hero) return;
-    const NF = { rest:.15, glints:1, koi:1, sweepEvery:9, pad:10 };   // rest = colour when nothing happens; sweepEvery = seconds between quiet light sweeps
+    const NF = { rest:.15, glints:1, koi:1, sweepEvery:9, textures:6, pad:10 };   // rest = colour when nothing happens; sweepEvery = seconds between quiet light sweeps
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches, GW = 72, GH = 28, RN = 6;
-    const FS = `precision highp float; varying vec2 v; uniform sampler2D uMask, uHeat; uniform vec2 uSize, uLight; uniform float uT, uNear, uSweep, uSweepAmt, uRest, uGl; uniform vec4 uRip[${RN}];
+    const FS = `precision highp float; varying vec2 v; uniform sampler2D uMask, uHeat; uniform vec2 uSize, uLight; uniform float uT, uNear, uSweep, uSweepAmt, uRest, uGl, uOld, uNew; uniform vec3 uTap; uniform vec4 uRip[${RN}];
       float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
       // her holo colours in a loop: pink, violet, blue, aqua, pale gold, coral (no hard green)
       vec3 spec(float t){ t=fract(t)*6.; vec3 a=vec3(1.,.44,.85), b=vec3(.62,.52,1.), c=vec3(.40,.68,1.), d=vec3(.42,.88,.93), e=vec3(1.,.89,.47), f=vec3(1.,.60,.45);
         float k=smoothstep(0.,1.,fract(t)); return t<1.?mix(a,b,k):t<2.?mix(b,c,k):t<3.?mix(c,d,k):t<4.?mix(d,mix(e,vec3(1.),.15),k):t<5.?mix(e,f,k):mix(f,a,k); }
+      // one foil texture. x = colour shift, y = shade, z = sparkle, w = how much it shows while nothing happens
+      vec4 surf(float k, vec2 p, float turn, float a){
+        if(k<.5){ float g1=hash(floor(p*vec2(.7,1.9)+.5)), g2=hash(floor(p*1.6)+9.);                       // 0 fine grain
+          return vec4((g1-.5)*.07, .55*(.5+.5*cos(6.28318*(g1+turn))), pow(.5+.5*cos(6.28318*(g2+turn*1.7)),22.), .10); }
+        if(k<1.5){ vec2 c=mat2(.93,-.37,.60,1.05)*p/25., id=floor(c), f=fract(c), best=vec2(0.), at=vec2(0.); float d1=9., d2=9.;                // 1 cracked ice: flat shards at their own angles
+          for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ vec2 o=vec2(float(x),float(y)), q=o+vec2(hash(id+o),hash(id+o+4.7))-f; float d=dot(q,q); if(d<d1){ d2=d1; d1=d; best=id+o; at=q; } else if(d<d2) d2=d; }
+          float w=hash(best+8.8)*6.283, cut=dot(at,vec2(cos(w),sin(w)))-.06, n=fract(hash(best+2.3)+(cut>0.?.37:0.)), e=min(sqrt(d2)-sqrt(d1),abs(cut)*1.3), face=.5+.5*cos(6.28318*(n+turn*1.2));
+          return vec4((n-.5)*.62, face*.95, (1.-smoothstep(.0,.05,e))*.42+pow(1.-face,8.)*.45, .20); }
+        if(k<2.5){ float y=p.y+p.x*.22+5.*sin(p.x*.022+turn*1.5), l=.5+.5*cos(6.28318*y/5.2);               // 2 etched lines
+          return vec4((l-.5)*.16+.10*sin(p.x*.022), l*.95, pow(1.-l,8.)*.22, .24); }
+        if(k<3.5){ vec2 c=mat2(.7071,-.7071,.7071,.7071)*p/6.4, f=fract(c)-.5;                              // 3 halftone dots, larger and smaller across the letters
+          float rad=.30+.13*sin(a*13.+turn*5.), d=smoothstep(rad+.09,rad-.09,length(f));
+          return vec4(d*.20, d*.95, (1.-d)*.12, .24); }
+        if(k<4.5){ vec2 c=mat2(.7071,-.7071,.7071,.7071)*p/19., id=floor(c), f=fract(c)-.5;                 // 4 prism: small pyramids, four faces each
+          float n=abs(f.x)>abs(f.y)?(f.x>0.?0.:.5):(f.y>0.?.25:.75), face=.5+.5*cos(6.28318*(n+turn*1.3+hash(id)*.12)), e=min(abs(abs(f.x)-abs(f.y)),.5-max(abs(f.x),abs(f.y)));
+          return vec4(n*.36-.14, face*.95, (1.-smoothstep(.0,.06,e))*.32, .20); }
+        vec2 c=p/8.5, id=floor(c), f=abs(fract(c)-.5); float n=hash(id+6.1), n2=hash(id+1.9), gap=smoothstep(.40,.47,max(f.x,f.y));   // 5 pixels
+        return vec4(floor(n*4.)*.15-.22, max(gap,.8*floor((.5+.5*cos(6.28318*(n2+turn*1.4)))*3.)/2.), step(.93,.5+.5*cos(6.28318*(n+turn*1.1)))*.5*(1.-gap), .18); }
       void main(){
         float m=texture2D(uMask,v).a; if(m<.004){ gl_FragColor=vec4(0.); return; } float full=texture2D(uMask,v).g/m;   // 1 = NAOMI SCHAEFER, 0 = 薛雯, which stays close to white
        
@@ -2622,19 +2642,20 @@
         vec2 dir=vec2(.86,.51); float a=dot(q,dir), wob=.012*sin(q.y*34.+uT*.6);
         float b=a-dot(uLight,dir)+wob, broad=exp(-b*b*26.)*uNear, sharp=exp(-b*b*900.)*uNear;
         float s=a-uSweep+wob; broad=max(broad,exp(-s*s*60.)*uSweepAmt); sharp=max(sharp,exp(-s*s*1100.)*uSweepAmt*.7);
-        // fine foil grain: short brushed flecks that catch the light at their own angle
-        float g1=hash(floor(px*vec2(.7,1.9)+.5)), g2=hash(floor(px*1.6)+9.), turn=dot(uLight,vec2(3.,2.))+uT*.05;
-        float grain=.5+.5*cos(6.28318*(g1+turn)); float spark=pow(.5+.5*cos(6.28318*(g2+turn*1.7)),22.);
+        // the texture: the new one shows where the light sweep or the tap ring has already passed
+        float turn=dot(uLight,vec2(3.,2.))+uT*.05, passed=uTap.z>0.?smoothstep(uTap.z+3.,uTap.z-3.,distance(px,uTap.xy)):smoothstep(uSweep+.006,uSweep-.006,a);
+        vec2 tp=px/max(uSize.x/800.,.62); vec4 sf=vec4(0.);
+        if(passed<1.) sf+=surf(uOld,tp,turn,a)*(1.-passed); if(passed>0.) sf+=surf(uNew,tp,turn,a)*passed;
         float lit=clamp(broad+heat*.95+ring,0.,1.);
-        float ph=a*2.3-dot(uLight,dir)*1.5+q.y*.9+uT*.018+heat*.55+push+(g1-.5)*.07;
+        float ph=a*2.3-dot(uLight,dir)*1.5+q.y*.9+uT*.018+heat*.55+push+sf.x*mix(.6,1.,lit);
         vec3 rb=spec(ph), pastel=mix(vec3(1.),rb,.62), deep=mix(vec3(.80),rb,.9);
         vec3 base=vec3(.95,.941,.925);
         vec3 col=mix(base,pastel,uRest+.16*uNear);
         col=mix(col,deep,lit*mix(.34,.9,full));
         // light next to shade is what reads as metal: a slim darker edge on each side of the bright line
-        float shade=exp(-pow((abs(b)-.085)*22.,2.))*uNear*.26; col*=1.-shade;
-        col*=1.-(.05+.13*lit)*grain;
-        col+=vec3(1.)*spark*(.06+.42*lit);
+        float shade=exp(-pow((abs(b)-.085)*22.,2.))*uNear*.26; float warm=smoothstep(.12,.5,col.r-col.b); shade*=1.-.75*warm; col*=1.-shade;
+        col*=1.-(sf.w*mix(.6,1.,full)+.14*lit)*sf.y*(1.-.6*warm);
+        col+=vec3(1.)*sf.z*(.08+.42*lit);
         col=mix(col,vec3(1.),clamp(sharp*.92+pow(ring,3.)*.6,0.,1.));
         // a few glints: tiny four-point stars that open and close
         vec2 c=px/(uSize.x*.034), id=floor(c), f=fract(c)-.5; float h=hash(id+3.1), tw=fract(h*17.+uT*(.05+.05*h)); f-=(vec2(hash(id+1.7),hash(id+5.3))-.5)*.5;
@@ -2643,7 +2664,7 @@
         col=clamp(col,0.,1.); gl_FragColor=vec4(col*m,m); }`;
     const cv = document.createElement('canvas'); cv.className = 'name-foil'; cv.setAttribute('aria-hidden', 'true');
     let gl = null, u = {}, tex = [], W = 0, H = 0, letters = [], raf = 0, seen = true, last = 0, on = false, dead = false;
-    let ex = -1e4, ey = -1e4, lx = 0, ly = 0, near = 0, t0 = performance.now(), sweep0 = 0;
+    let ex = -1e4, ey = -1e4, lx = 0, ly = 0, near = 0, t0 = performance.now(), sweep0 = 0, texOld = 0, texNew = 0, turnNo = 0, tap = null;
     const heat = new Float32Array(GW * GH), bytes = new Uint8Array(GW * GH), rips = [], where = new Map();
     function start(){
       gl = cv.getContext('webgl', { alpha:true, premultipliedAlpha:true, antialias:false, powerPreference:'low-power' }); if (!gl) return false;
@@ -2654,7 +2675,7 @@
       const at = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
       tex = [0, 1].map(i => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t);
         [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([k, x]) => gl.texParameteri(gl.TEXTURE_2D, k, x)); return t; });
-      ['uMask','uHeat','uSize','uLight','uT','uNear','uSweep','uSweepAmt','uRest','uGl','uRip'].forEach(n => { u[n] = gl.getUniformLocation(pr, n); });
+      ['uMask','uHeat','uSize','uLight','uT','uNear','uSweep','uSweepAmt','uRest','uGl','uRip','uOld','uNew','uTap'].forEach(n => { u[n] = gl.getUniformLocation(pr, n); });
       gl.uniform1i(u.uMask, 0); gl.uniform1i(u.uHeat, 1); gl.uniform1f(u.uRest, NF.rest); gl.uniform1f(u.uGl, NF.glints); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
       return true;
     }
@@ -2696,6 +2717,12 @@
       for (let i = 0; i < heat.length; i++) bytes[i] = Math.min(255, heat[i] * 255);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[1]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, GW, GH, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, bytes);
       const rp = new Float32Array(RN * 4); rips.forEach((r, i) => { const a = (now - r.t) / 1000; rp.set([r.x, r.y, a, a < 2.4 ? r.a * Math.exp(-a * 1.9) * Math.min(1, a * 12) : 0], i * 4); });
+      // which texture shows: a tap spreads the next one out; otherwise every light sweep after the first brings the next one along
+      const no = sweep0 && now > sweep0 ? Math.floor((now - sweep0) / 1000 / NF.sweepEvery) : 0;
+      if (no !== turnNo) { turnNo = no; if (!still && !tap && near < .3) { texOld = texNew; texNew = (texNew + 1) % NF.textures; } }
+      const far = tap ? (now - tap.t) / 1000 * W * .42 + 6 : 0; if (tap && far > W * 1.15) { tap = null; texOld = texNew; }
+      if (!tap && sweep0 && ((now - sweep0) / 1000) % NF.sweepEvery > 2.6) texOld = texNew;
+      gl.uniform1f(u.uOld, texOld); gl.uniform1f(u.uNew, texNew); gl.uniform3f(u.uTap, tap ? tap.x : 0, tap ? tap.y : 0, tap ? far : 0);
       const st = sweep0 ? ((now - sweep0) / 1000) % NF.sweepEvery / 2.6 : 2, first = sweep0 && now - sweep0 < NF.sweepEvery * 1000;
       gl.uniform2f(u.uLight, lx, ly); gl.uniform1f(u.uT, t); gl.uniform1f(u.uNear, near); gl.uniform4fv(u.uRip, rp);
       gl.uniform1f(u.uSweep, -.75 + 1.5 * Math.min(1, st)); gl.uniform1f(u.uSweepAmt, still || st >= 1 ? 0 : (first ? .85 : .6) * (1 - near));
@@ -2717,7 +2744,9 @@
     const finger = e => { const p = e.touches[0]; if (p) { ex = p.clientX; ey = p.clientY; } };
     name.addEventListener('touchstart', finger, { passive:true }); name.addEventListener('touchmove', finger, { passive:true });
     ['touchend', 'touchcancel'].forEach(n => name.addEventListener(n, () => { ex = ey = -1e4; }, { passive:true }));
-    name.addEventListener('pointerdown', e => { if (still) return; const b = name.getBoundingClientRect(); ripple(e.clientX - b.left + NF.pad, e.clientY - b.top + NF.pad, 1); kick(); });
+    name.addEventListener('click', e => { if (!on) return; const b = name.getBoundingClientRect(), x = e.clientX - b.left + NF.pad, y = e.clientY - b.top + NF.pad;
+      texOld = texNew; texNew = (texNew + 1) % NF.textures; if (still) { texOld = texNew; draw(performance.now()); return; }
+      tap = { x, y, t: performance.now() }; ripple(x, y, 1); kick(); });
   })();
 
   // Single hero interaction: the holo layer's mask follows the cursor across the whole name.
