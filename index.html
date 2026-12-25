@@ -5015,8 +5015,8 @@
     }
   })();
 </script>
-<!-- ===== Koi journey — Naomi's own koi drawing, in ink and in red (assets/koi-ink.png, assets/koi-red.png) =====
-     Two original ink-wash koi travel down the page with the visitor:
+<!-- ===== Koi journey — Naomi's own koi drawing, white and black (assets/koi-white.webp, assets/koi-black.webp) =====
+     Two koi travel down the page with the visitor:
        • Header (black): they swim in from the sides and roam behind the name. When the visitor
          scrolls down, they dive and disappear under the brush stroke. Scrolling back up brings
          them back up from under it.
@@ -5042,23 +5042,22 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   /* ---------- LOOK: edit these to change the fish ----------
-     The fish are Naomi's own koi drawing (unbent into a straight swimming sprite): one in black ink, one in red.
-     length:     size in px (snout to tail) on a large screen; smaller screens scale down
+     The fish are Naomi's own koi drawing (Procreate, Dec 2026): a white one with red markings, and the same drawing
+     with its white layers turned black. tools/make_koi.py cuts the drawing into moving parts.
+     length:     size in px (snout to tail tip) on a large screen; smaller screens scale down
      speed:      cruising speed
      lightAlpha: strength on the light About section (0-1)
      darkAlpha:  strength on the black sections (0-1)
+     lift:       how much the black fish is lifted to charcoal on the black sections, so its body can be seen (0 = pure black)
      wiggle:     how much the body bends while swimming (0 = stiff)
-     slim:       how much narrower the tail's base is drawn than in the drawing (0 = as drawn)
      dimUnder:   how much a fish fades while it is under text (0 = not at all, 1 = vanishes)
      turn:       how sharply they can turn (smaller = wider, smoother loops)
-     whisker:    how much the whiskers sway
-     fins:       how much the side fins flap / spread when turning                              */
-  const LOOK = { length: 170, speed: .5, lightAlpha: .55, darkAlpha: .62, wiggle: .03, slim: .3, dimUnder: .55, turn: .009, whisker: .12, fins: .07 };
-  const SPRITES = { white: { src: 'assets/koi-ink.png', ...{"w": 560, "h": 293, "spineY": 126.0, "snoutX": 519.7, "tailX": 4.6, "whiskers": [{"px": 526.5, "py": 114.2, "x0": 526, "y0": 89, "x1": 560, "y1": 123, "side": 1}, {"px": 492.4, "py": 170.5, "x0": 484, "y0": 170, "x1": 501, "y1": 234, "side": -1}]} }, black: { src: 'assets/koi-red.png', ...{"w": 560, "h": 293, "spineY": 167.0, "snoutX": 519.7, "tailX": 4.6, "whiskers": [{"px": 526.5, "py": 178.8, "x0": 526, "x1": 560, "y0": 170, "y1": 204, "side": -1}, {"px": 492.4, "py": 122.5, "x0": 484, "x1": 501, "y0": 59, "y1": 123, "side": 1}], "scale": 0.93} } };  // the red koi is a mirror image, a touch smaller, so the pair doesn't look copied
-  for (const k in SPRITES) { const sp = SPRITES[k], img = new Image(); img.onload = () => {
-      sp.img = img; const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0);
-      const d = x.getImageData(0, 0, c.width, c.height), p = d.data; for (let i = 0; i < p.length; i += 4) { if (p[i] - p[i+1] > 60) continue; /* keep the red */ p[i] = 255 - p[i]; p[i+1] = 255 - p[i+1]; p[i+2] = 255 - p[i+2]; }
-      x.putImageData(d, 0, 0); sp.neg = c; }; img.src = sp.src; }
+     row:        how far the front fins row (radians)
+     flow:       how much the back fin and tail trail and ripple (1 = normal)
+     whisker:    how much the whiskers sway                                                      */
+  const LOOK = { length: 235, speed: .5, lightAlpha: .92, darkAlpha: .92, lift: .08, wiggle: .036, dimUnder: .72, turn: .0075, row: .17, flow: 1, whisker: .16 };
+  const SPRITES = { white: { src: 'assets/koi-white.webp', flip: 1, scale: 1 }, black: { src: 'assets/koi-black.webp', flip: -1, scale: .93 } };   // the black koi is a mirror image, a touch smaller, so the pair doesn't look copied
+  for (const k in SPRITES) { const sp = SPRITES[k], img = new Image(); img.onload = () => { sp.img = img; }; img.src = sp.src; }
   const LOW = window.matchMedia('(pointer: coarse)').matches; // phones/tablets: draw at 30fps on a lighter canvas
   const TAU = Math.PI * 2, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -5095,11 +5094,6 @@
     return Math.atan2(ty - h.y, tx - h.x);
   }
 
-  // Draw one koi as a continuous mesh: the straight drawing is cut into a grid of cells and each
-  // cell is mapped (as two triangles) onto the fish's current bent spine. Neighbouring cells share
-  // their corners, so the drawing bends smoothly without gaps. The outer rows (the side fins) can
-  // stretch a little on their own, which gives the fins a gentle flap and spread on turns.
-  const COLS = 24;
   function drawTri(cx, img, s, d){
     const [s0, s1, s2] = s, [d0, d1, d2] = d;
     const den = (s1[0]-s0[0])*(s2[1]-s0[1]) - (s2[0]-s0[0])*(s1[1]-s0[1]); if (!den) return;
@@ -5116,48 +5110,103 @@
     const x1 = Math.max(s0[0], s1[0], s2[0]) + 1, y1 = Math.max(s0[1], s1[1], s2[1]) + 1;
     cx.drawImage(img, x0, y0, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0); cx.restore();
   }
-  // which grid cells actually contain drawing (skip the empty ones)
-  function cellMap(sp){ if (sp.cells) return sp.cells; const c = document.createElement('canvas'); c.width = sp.w; c.height = sp.h;
-    const x = c.getContext('2d'); x.drawImage(sp.img, 0, 0); const d = x.getImageData(0, 0, sp.w, sp.h).data, rows = sp.rows, cells = [];
-    for (let j = 0; j < COLS; j++) { const xa = Math.floor(j * sp.w / COLS), xb = Math.ceil((j + 1) * sp.w / COLS); cells.push(rows.slice(0, -1).map((ya, r) => {
-      const yb = rows[r + 1]; for (let yy = Math.floor(ya); yy < Math.min(sp.h, Math.ceil(yb)); yy += 2) for (let xx = xa; xx < Math.min(sp.w, xb); xx += 2) if (d[(yy * sp.w + xx) * 4 + 3] > 8) return true; return false; })); }
-    return (sp.cells = cells); }
+  // ---------- drawing one koi ----------
+  // The drawing comes in parts (tail, small fin, front fins, whiskers, body, back fin). Each part is a small grid of points.
+  // Every frame the points are moved (fins row, tail and back fin trail behind) and then laid along the fish's bent
+  // spine, so everything stays attached. Drawn with WebGL on one small shared canvas, so the see-through fins have no
+  // seams; without WebGL the same grid is drawn as triangles.
+  // part: box in the drawing (x0, y0, x1, y1), then its place in the picture (x, y, w, h). From tools/make_koi.py.
+  const KOI_PARTS = {body: [826, 690, 2672, 1156, 2, 2, 646, 163], finL: [1590, 150, 2068, 776, 668, 2, 167, 219], back: [770, 664, 1976, 993, 2, 176, 422, 115], tail: [42, 931, 1042, 1503, 2, 300, 350, 200], finR: [1586, 1085, 2086, 1693, 668, 230, 175, 213], small: [962, 1049, 1632, 1237, 432, 176, 234, 66], whU: [2500, 687, 2599, 848, 432, 256, 35, 56], whD: [2527, 1025, 2611, 1153, 482, 256, 29, 45]};
+  const GRID = { small: [7, 3], finL: [5, 8], finR: [5, 8], whU: [2, 5], whD: [2, 5], body: [24, 2], tail: [12, 5], back: [16, 4] };   // drawn in this order, bottom to top
+  const SNOUT = 2655, FISH = 2600, AW = 1024, AH = 512;
+  // the middle of the fish in the drawing, from tail tip to snout
+  const MID = [[0, 1128], [200, 1110], [400, 1085], [600, 1055], [800, 1028], [950, 1015], [1200, 998], [1500, 957], [1800, 935], [2100, 922], [2700, 930]];
+  const midY = (x) => { let i = 0; while (i < MID.length - 2 && x > MID[i + 1][0]) i++; const [a, b] = [MID[i], MID[i + 1]]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); };
+  const ease = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+  const PIVOT = { finL: [1960, 752], finR: [1985, 1098], small: [1570, 1075], whU: [2582, 842], whD: [2582, 1030] };
+  const MESH = (() => { const v = [], idx = [], range = {};
+    for (const name in GRID) { const [x0, y0, x1, y1, ax, ay, aw, ah] = KOI_PARTS[name], [nx, ny] = GRID[name], base = v.length, from = idx.length;
+      for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const x = x0 + (x1 - x0) * i / nx, y = y0 + (y1 - y0) * j / ny;
+        v.push({ name, x, y: y - midY(x), tx: ax + aw * i / nx, ty: ay + ah * j / ny }); }
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = base + j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1; idx.push(a, b, d, a, d, c); }
+      range[name] = [from, idx.length - from]; }
+    for (const n in PIVOT) PIVOT[n][1] -= midY(PIVOT[n][0]);
+    return { v, idx, range, xy: new Float32Array(v.length * 2) }; })();
 
-  function drawKoi(cx, k, t, dark){
-    const sp = SPRITES[k.patt];
-    const img = sp.img; if (!img) return;
-    const P = k.pts, n = P.length, L = k.len, bodyPx = sp.snoutX - sp.tailX, sc = L / bodyPx * (sp.scale || 1), w = sp.w, h = sp.h, sY = sp.spineY;
-    const BH = 46; if (!sp.rows) sp.rows = [0, Math.max(1, sY - BH), sY, Math.min(h - 1, sY + BH), h];
-    const cells = cellMap(sp);
+  function poseKoi(k, t){   // where every point of the grid is right now, in pond pixels
+    const sp = SPRITES[k.patt], flip = sp.flip, P = k.pts, n = P.length, L = k.len * sp.scale, sc = L / FISH, ph = k.phase;
     // swimming bend: a little at the head, most at the tail
     const Q = P.map((p, i) => { const u = i / (n - 1), a = P[Math.max(0, i-1)], b = P[Math.min(n-1, i+1)];
       let dx = a.x - b.x, dy = a.y - b.y; const d = Math.hypot(dx, dy) || 1; dx /= d; dy /= d;
-      const amp = .3 * Math.pow(1 - u, 3) + u * u; const off = Math.sin(k.phase - i * .42) * L * LOOK.wiggle * amp; return { x: p.x - dy * off, y: p.y + dx * off }; });
-    const pos = (u) => { const f = clamp(u, 0, 1) * (n - 1), i = Math.min(n - 2, Math.floor(f)), r = f - i;
+      const amp = .3 * Math.pow(1 - u, 3) + u * u, off = Math.sin(ph - i * .4) * k.len * LOOK.wiggle * amp; return { x: p.x - dy * off, y: p.y + dx * off }; });
+    const pos = (u) => { const f = clamp(u, 0, 1) * (n - 1) * sp.scale, i = Math.min(n - 2, Math.floor(f)), r = f - i;
       return { x: Q[i].x + (Q[i+1].x - Q[i].x) * r, y: Q[i].y + (Q[i+1].y - Q[i].y) * r }; };
-    const frame = (u) => { // position + smoothed direction at u (extends straight past the snout / tail tip)
-      const da = .07, A = pos(u - da), B = pos(u + da), ang = Math.atan2(A.y - B.y, A.x - B.x), p = pos(u);
+    const frame = (u) => { const da = .07, A = pos(u - da), B = pos(u + da), ang = Math.atan2(A.y - B.y, A.x - B.x), p = pos(u);
       const ext = (u < 0 ? u : u > 1 ? u - 1 : 0) * L; return { x: p.x - Math.cos(ang) * ext, y: p.y - Math.sin(ang) * ext, ang }; };
-    const bump = (u) => Math.exp(-Math.pow((u - .27) / .09, 2)) + .6 * Math.exp(-Math.pow((u - .5) / .07, 2));
-    const finK = (u, side) => 1 + bump(u) * (LOOK.fins * Math.sin(k.phase * .45 + side * 1.3) + clamp(side * k.turn * 14, -.16, .16));
-    const R = sp.rows, colX = [], F = [];
-    for (let j = 0; j <= COLS; j++) { const x = j * w / COLS, u = (sp.snoutX - x) / bodyPx; colX.push(x); F.push({ ...frame(u), u }); }
-    const V = (j, y) => { const f = F[j], u = f.u, sy = 1 - LOOK.slim * Math.exp(-Math.pow((u - .66) / .09, 2));
-      let off; if (y < R[1]) off = -BH * sy - (R[1] - y) * finK(u, -1); else if (y > R[3]) off = BH * sy + (y - R[3]) * finK(u, 1); else off = (y - sY) * sy;
-      off *= sc; return [f.x - Math.sin(f.ang) * off, f.y + Math.cos(f.ang) * off]; };
-    for (let j = 0; j < COLS; j++) for (let r = 0; r < R.length - 1; r++) { if (!cells[j][r]) continue;
-      const xa = colX[j], xb = colX[j+1], ya = R[r], yb = R[r+1];
-      const A = V(j, ya), B = V(j+1, ya), C = V(j+1, yb), D = V(j, yb);
-      drawTri(cx, img, [[xa, ya], [xb, ya], [xb, yb]], [A, B, C]); drawTri(cx, img, [[xa, ya], [xb, yb], [xa, yb]], [A, C, D]); }
-    // whiskers: slow, gentle sway from their roots
-    for (const wk of sp.whiskers || []) {
-      const u = (sp.snoutX - wk.px) / bodyPx, f = frame(u), off = (wk.py - sY) * sc;
-      const rx = f.x - Math.sin(f.ang) * off, ry = f.y + Math.cos(f.ang) * off;
-      const sway = Math.sin(t * .0016 + (wk.side > 0 ? 0 : 1.9)) * LOOK.whisker - clamp(k.turn * 4 * wk.side, -.12, .12);
-      cx.save(); cx.translate(rx, ry); cx.rotate(f.ang + sway);
-      cx.drawImage(img, wk.x0, h + wk.y0, wk.x1 - wk.x0, wk.y1 - wk.y0, (wk.x0 - wk.px) * sc, (wk.y0 - wk.py) * sc, (wk.x1 - wk.x0) * sc, (wk.y1 - wk.y0) * sc);
-      cx.restore();
-    }
+    const NF = 64, F = []; for (let i = 0; i <= NF; i++) F.push(frame(i / NF));
+    const turn = k.turn * flip, fast = clamp((k.v - .5) * .2, 0, .3), out = MESH.xy;
+    for (let q = 0; q < MESH.v.length; q++) { const m = MESH.v[q]; let x = m.x, y = m.y;
+      const pv = PIVOT[m.name];
+      if (pv) { const side = pv[1] < 0 ? -1 : 1, dx = x - pv[0], dy = y - pv[1], reach = Math.max(0, dy * side); let a, s = 1;
+        if (m.name === 'whU' || m.name === 'whD') a = ease(reach / 90) * (Math.sin(t * .0016 + side - reach * .012) * LOOK.whisker + turn * 9 * side);
+        else { const big = m.name !== 'small', far = Math.hypot(dx, dy), beat = ph * .55 + side * .35 * flip;
+          // rowing: the tip follows the root a moment later; the fins fold back with speed, and spread on the inside of a turn
+          a = big ? ease(reach / 260) * (Math.sin(beat - reach * .0026) * LOOK.row + fast - clamp(turn * side * 22, -.24, .24))
+                  : ease((1540 - x) / 500) * (Math.sin(beat * 1.3 - far * .003 + 1) * LOOK.row * .55 + fast * .3);
+          if (big) s = 1 - .09 * ease(reach / 300) * (1 + Math.sin(beat - 1.2)); }
+        a *= side; const c = Math.cos(a), z = Math.sin(a); x = pv[0] + dx * c - dy * s * z; y = pv[1] + dx * z + dy * s * c; }
+      else if (m.name === 'back') { const w = ease((1620 - x) / 850), u = (SNOUT - x) / FISH;
+        y = -20 + (y + 20) * (1 + .1 * w * LOOK.flow * Math.sin(ph * .5 + 2)) + w * LOOK.flow * (Math.sin(ph - 1.9 - u * 6.4) * 30 - clamp(turn * 3600, -45, 45)); }
+      else if (m.name === 'tail') { const e = clamp((950 - x) / 900, 0, 1), u = (SNOUT - x) / FISH;
+        y = y * (1 + .1 * e * LOOK.flow * Math.sin(ph * .5)) + e * e * LOOK.flow * (Math.sin(ph - 1 - u * 6.6 - Math.abs(y) * .0022) * 95 - clamp(turn * 5000, -60, 60)); }
+      // fins and whiskers hang from the one spot where they are attached, so a bend in the body never squashes them
+      let along = 0; if (pv) { along = x - pv[0]; x = pv[0]; }
+      const u = (SNOUT - x) / FISH, g = clamp(u, 0, 1) * NF, i = Math.min(NF - 1, Math.floor(g)), r = g - i, A = F[i], B = F[i + 1], ang = A.ang + wrap(B.ang - A.ang) * r;
+      const ex = (u < 0 ? -u : u > 1 ? 1 - u : 0) * L + along * sc, off = y * sc * flip, c = Math.cos(ang), z = Math.sin(ang);
+      out[q * 2] = A.x + (B.x - A.x) * r + c * ex - z * off; out[q * 2 + 1] = A.y + (B.y - A.y) * r + z * ex + c * off; }
+    return out;
+  }
+
+  // the shared WebGL canvas (null when the browser has no WebGL)
+  let GLK; function glKoi(){
+    if (GLK !== undefined) return GLK;
+    try {
+      const cv = document.createElement('canvas'); cv.width = cv.height = 64;
+      const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false }); if (!gl) return (GLK = null);
+      const init = () => {
+        const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+        const pr = gl.createProgram();
+        gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p,q;uniform vec3 o;varying vec2 v;void main(){v=q;vec2 c=(p-o.xy)/o.z*2.-1.;gl_Position=vec4(c.x,-c.y,0.,1.);}'));
+        gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision mediump float;uniform sampler2D s;uniform float lift,pale;varying vec2 v;void main(){vec4 c=texture2D(s,v,-.6);float m=max(c.r,max(c.g,c.b));c.rgb+=lift*max(0.,c.a-m);c.rgb=mix(c.rgb,vec3(.93,.88,.87)*c.a,pale);gl_FragColor=c;}'));
+        gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error('koi shader'); gl.useProgram(pr);
+        const uv = new Float32Array(MESH.v.length * 2); MESH.v.forEach((m, i) => { uv[i * 2] = m.tx / AW; uv[i * 2 + 1] = m.ty / AH; });
+        const attr = (name, data, use) => { const b = gl.createBuffer(), l = gl.getAttribLocation(pr, name); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, use); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); return b; };
+        attr('q', uv, gl.STATIC_DRAW); GLK.pos = attr('p', MESH.xy, gl.DYNAMIC_DRAW);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(MESH.idx), gl.STATIC_DRAW);
+        gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+        for (const n of ['o', 'lift', 'pale']) GLK[n] = gl.getUniformLocation(pr, n); GLK.tex = {}; };
+      GLK = { cv, gl }; init();
+      cv.addEventListener('webglcontextlost', (e) => e.preventDefault()); cv.addEventListener('webglcontextrestored', () => { try { init(); } catch (_) { GLK = null; } });
+    } catch (_) { GLK = null; }
+    return GLK;
+  }
+
+  function drawKoi(cx, k, t, dark, R){
+    const sp = SPRITES[k.patt], img = sp.img; if (!img) return;
+    const xy = poseKoi(k, t), G = glKoi(), R_ = MESH.range;
+    if (!G) { const p = (i) => [xy[i * 2], xy[i * 2 + 1]], s = (i) => [MESH.v[i].tx, MESH.v[i].ty], I = MESH.idx;
+      for (let i = 0; i < I.length; i += 3) drawTri(cx, img, [s(I[i]), s(I[i+1]), s(I[i+2])], [p(I[i]), p(I[i+1]), p(I[i+2])]); return; }
+    const gl = G.gl; if (gl.isContextLost()) return;
+    const size = Math.ceil(k.len * 1.6 * R / 16) * 16; if (G.cv.width < size) G.cv.width = G.cv.height = size;
+    if (!G.tex[k.patt]) { const x = G.tex[k.patt] = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); }
+    const c = k.pts[k.pts.length >> 1], S = G.cv.width / R, ox = Math.round((c.x - S / 2) * R) / R, oy = Math.round((c.y - S / 2) * R) / R;
+    gl.viewport(0, 0, G.cv.width, G.cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.bindTexture(gl.TEXTURE_2D, G.tex[k.patt]); gl.bindBuffer(gl.ARRAY_BUFFER, G.pos); gl.bufferSubData(gl.ARRAY_BUFFER, 0, xy);
+    gl.uniform3f(G.o, ox, oy, S); gl.uniform1f(G.lift, dark && k.patt === 'black' ? LOOK.lift : 0);
+    const run = (a, b, pale) => { gl.uniform1f(G.pale, pale); gl.drawElements(gl.TRIANGLES, R_[b][0] + R_[b][1] - R_[a][0], gl.UNSIGNED_SHORT, R_[a][0] * 2); };
+    run('small', 'finR', 0); run('whU', 'whD', dark ? 1 : 0); run('body', 'back', 0);   // black whiskers would vanish on the black sections, so they are pale there
+    cx.drawImage(G.cv, ox, oy, S, S);
   }
 
   // ---------- a pond = one section's canvas, its fish and its behaviour ----------
@@ -5250,7 +5299,7 @@
         // keep the two fish apart
         for (const o of this.koi) if (o !== k) { const a = k.head(), b = o.head(), d = Math.hypot(a.x - b.x, a.y - b.y);
           if (d < k.len * .8) { const away = Math.atan2(a.y - b.y, a.x - b.x); want += wrap(away - want) * .25; } }
-        k.swimToward(want, speed, t, dt); drawKoi(this.lx, k, t, !!this.o.dark);
+        k.swimToward(want, speed, t, dt); drawKoi(this.lx, k, t, !!this.o.dark, this.R);
         if (k.leaving) { const h = k.head(), pad = k.len * 1.6; if (h.x < -pad || h.x > W + pad || h.y < -pad || h.y > H + pad) k.dead = true; }
       }
       this.koi = this.koi.filter(k => !k.dead);
@@ -5337,7 +5386,7 @@
     obstacles(p){ const els = ['.contact-title', '.contact-sub', '.contact-actions', '.foot'].map(q => contact.querySelector(q)).filter(Boolean).map(e => p.rel(e)).filter(r => r.w);
       if (!els.length) return []; const x0 = Math.min(...els.map(r => r.x)), y0 = Math.min(...els.map(r => r.y)), x1 = Math.max(...els.map(r => r.x + r.w)), y1 = Math.max(...els.map(r => r.y + r.h));
       return [{ x: x0 - 30, y: y0 - 20, w: x1 - x0 + 60, h: y1 - y0 + 40, hard: false }]; },
-    onEnter(p){ if (!p.koi.length) { const L = p.fishLen(), left = Math.random() < .5; p.add(left ? -L * .1 : p.W + L * .1, p.secOff + p.secH * .45, left ? .1 : Math.PI - .1, 'black'); } },
+    onEnter(p){ if (!p.koi.length) { const L = p.fishLen(), left = Math.random() < .5; p.add(left ? -L * .1 : p.W + L * .1, p.secOff + p.secH * .45, left ? .1 : Math.PI - .1, 'white'); } },   // the white one: it stands out best on the black
     behave(p, k, t){ return roam(p, k, t, p.secOff + 40, 40); } });
 })();
 </script>
