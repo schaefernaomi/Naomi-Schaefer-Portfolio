@@ -109,7 +109,12 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - The Show and other very wide displays larger on every screen (live 2026-12-24).
 - KnowledgeCity case study (live 2026-12-15). Videos don't play on the raw.githack preview in Safari; check videos on the live site instead.
 
+**On the test branch (`revision-1`), not live yet:**
+- New koi from her own drawing (2026-12-25). She has seen the clip and has edits; she has not said "go live" for it.
+
 **Waiting on Naomi:**
+- **Her koi edits**, then her "go live". After that, a Safari/iPhone check of the new koi.
+- **iPhone/iPad/Safari check** of the 2026-12-24 changes: athlete filter list, separate floating, larger Show displays.
 - **iPhone/Safari check of the live foil** (live 2026-12-23): does it show, and does it run smoothly.
 - **iPhone/Safari check** of the 2026-12-22/23 changes: self-hosted fonts, quicker loading screen, Mascot Lenticular (three layers, slab tilt; the orange layer uses the 'lighten' blend), glow-in-the-dark dimming, frames without the pale mat.
 - **New portrait photo** (optional) if she wants a more styled About portrait.
