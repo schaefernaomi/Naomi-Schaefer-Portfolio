@@ -2728,7 +2728,7 @@
       gl.uniform1f(u.uSweep, -.75 + 1.5 * Math.min(1, st)); gl.uniform1f(u.uSweepAmt, still || st >= 1 ? 0 : (first ? .85 : .6) * (1 - near));
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
-    function tick(now){ raf = 0; if (dead || !on || !seen || document.hidden) return;
+    function tick(now){ raf = 0; if (dead || !on || !seen || document.hidden) return; if (window.nsFoilHold) { last = 0; raf = requestAnimationFrame(tick); return; }
       if (!sweep0 && hero.classList.contains('loaded')) sweep0 = now + 700 - (still ? 1e6 : 0);
       if (now - last > (near > .02 || rips.length && now - rips[rips.length - 1].t < 2400 ? 14 : 30)) draw(now);   // half speed while nothing much is happening
       if (!still) raf = requestAnimationFrame(tick); }
@@ -2748,6 +2748,9 @@
       texOld = texNew; texNew = (texNew + 1) % NF.textures; if (still) { texOld = texNew; draw(performance.now()); return; }
       tap = { x, y, t: performance.now() }; ripple(x, y, 1); kick(); });
   })();
+
+  // Foil lab (test branch only): add ?foillab to the address to compare 12 materials on this header
+  if (/[?&]foillab/.test(location.search)) { const f = document.createElement('script'); f.src = 'foil-lab.js?' + Date.now(); document.head.appendChild(f); }
 
   // Single hero interaction: the holo layer's mask follows the cursor across the whole name.
   // Touch gets the same treatment via touchstart/touchmove — swiping a finger across the
