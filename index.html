@@ -27,31 +27,31 @@
 <meta name="theme-color" content="#0b0b0c">
 <!-- Fonts are hosted on this site (no trip to Google first): the three main files load right away. -->
 <link rel="preload" href="assets/brush-top-ink.webp" as="image" fetchpriority="high"><!-- the hero brush stroke is the biggest thing on the first screen -->
-<link rel="preload" href="/assets/fonts/fraunces-latin-4feb3a.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-latin-85f3b6.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-171e02.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-latin-4feb3a.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-85f3b6.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-mono-latin-171e02.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url(/assets/fonts/fraunces-latin-ext-ed9882.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url(/assets/fonts/fraunces-latin-9637c4.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/fraunces-latin-ext-faea23.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/fraunces-latin-4feb3a.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family: 'Fraunces'; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/fraunces-latin-ext-faea23.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family: 'Fraunces'; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/fraunces-latin-4feb3a.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/ibm-plex-mono-latin-ext-95db3d.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/ibm-plex-mono-latin-171e02.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/ibm-plex-mono-latin-ext-ed3e8f.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/ibm-plex-mono-latin-db14f4.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/inter-latin-ext-8db985.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/inter-latin-85f3b6.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/inter-latin-ext-8db985.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/inter-latin-85f3b6.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url(/assets/fonts/inter-latin-ext-8db985.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url(/assets/fonts/inter-latin-85f3b6.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family: 'Source Serif 4'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/source-serif-4-text-ec3cbd.woff2) format('woff2'); unicode-range: U+26;}
-@font-face{font-family: 'Source Serif 4'; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/source-serif-4-text-ec3cbd.woff2) format('woff2'); unicode-range: U+26;}
-@font-face{font-family: 'Source Serif 4'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/source-serif-4-f-400-a48d06.woff2) format('woff2'); size-adjust: 103%; unicode-range: U+66;}
-@font-face{font-family: 'Source Serif 4'; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/source-serif-4-f-500-2f22e6.woff2) format('woff2'); size-adjust: 103%; unicode-range: U+66;}
-@font-face{font-family: 'Ma Shan Zheng'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/ma-shan-zheng-text-6b203e.woff2) format('woff2'); unicode-range: U+859b, U+96ef;}
+@font-face{font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url(assets/fonts/fraunces-latin-ext-ed9882.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url(assets/fonts/fraunces-latin-9637c4.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/fraunces-latin-ext-faea23.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/fraunces-latin-4feb3a.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Fraunces'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/fraunces-latin-ext-faea23.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Fraunces'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/fraunces-latin-4feb3a.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/ibm-plex-mono-latin-ext-95db3d.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/ibm-plex-mono-latin-171e02.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/ibm-plex-mono-latin-ext-ed3e8f.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/ibm-plex-mono-latin-db14f4.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/inter-latin-ext-8db985.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/inter-latin-85f3b6.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/inter-latin-ext-8db985.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/inter-latin-85f3b6.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url(assets/fonts/inter-latin-ext-8db985.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url(assets/fonts/inter-latin-85f3b6.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Source Serif 4'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/source-serif-4-text-ec3cbd.woff2) format('woff2'); unicode-range: U+26;}
+@font-face{font-family: 'Source Serif 4'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/source-serif-4-text-ec3cbd.woff2) format('woff2'); unicode-range: U+26;}
+@font-face{font-family: 'Source Serif 4'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/source-serif-4-f-400-a48d06.woff2) format('woff2'); size-adjust: 103%; unicode-range: U+66;}
+@font-face{font-family: 'Source Serif 4'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/source-serif-4-f-500-2f22e6.woff2) format('woff2'); size-adjust: 103%; unicode-range: U+66;}
+@font-face{font-family: 'Ma Shan Zheng'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/ma-shan-zheng-text-6b203e.woff2) format('woff2'); unicode-range: U+859b, U+96ef;}
 </style>
 <style>
   /* this site has its own fixed palette: ask browsers not to auto-darken it (Safari Adaptive Dark Mode) */
@@ -442,6 +442,11 @@
   .hero.loaded .hero-name > .stack .line-sweep{ animation-delay:1.25s; }
   @keyframes heroSweep{ from{ background-position:100% 0; } to{ background-position:0% 0; } }
   @media (prefers-reduced-motion: reduce){ .hero-name .line-sweep{ display:none; } }
+  /* Card foil on the name (see "Card foil on the name" in the script): once it is running it replaces the soft
+     colour layers above, which stay as the backup when it can't run. */
+  .hero-name{ -webkit-tap-highlight-color:transparent; }
+  .name-foil{ position:absolute; pointer-events:none; z-index:3; }
+  .hero-name.foil-on .line-holo, .hero-name.foil-on .line-sheen, .hero-name.foil-on .line-sweep, .hero-name.foil-on .cn-holo{ display:none; }
   @media (max-width:640px){ .hero-focus{ font-size:12px; letter-spacing:.04em; gap:4px 9px; } }
   @media (hover:none){ .hero-sub-word .cn-holo{ display:none; } }
   .nav.on-dark .nav-links .nav-li:focus-visible, .nav.on-dark .nav-links .nav-contact:focus-visible, .nav.on-dark .nav-links span[tabindex]:focus-visible{ outline-color:var(--paper); }
@@ -2595,6 +2600,156 @@
     name.addEventListener('touchstart', () => { nearT = 1; hrT = 240; kick(); }, { passive: true });
     name.addEventListener('touchend', () => { nearT = 0; kick(); }, { passive: true });
     set();
+  })();
+
+  // Card foil on the name: grain, a round glow that follows the cursor, small glints, and letters that light up
+  // and ripple where a koi swims behind them or where someone taps. The letters are traced from the real text, so the
+  // text itself is untouched. Six foil textures take turns (`surf`): each quiet light sweep leaves the next one behind it,
+  // and a tap spreads the next one out from the finger. If anything is missing (no WebGL, letters that don't line up), the soft version stays.
+  (function(){
+    const name = document.getElementById('heroName'), hero = document.getElementById('hero'); if (!name || !hero) return;
+    const NF = { rest:.15, glints:1, koi:1, sweepEvery:9, textures:6, pad:10 };   // rest = colour when nothing happens; sweepEvery = seconds between quiet light sweeps
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches, GW = 72, GH = 28, RN = 6;
+    const FS = `precision highp float; varying vec2 v; uniform sampler2D uMask, uHeat; uniform vec2 uSize, uLight; uniform float uT, uNear, uSweep, uSweepAmt, uRest, uGl, uOld, uNew; uniform vec3 uTap; uniform vec4 uRip[${RN}];
+      float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+      // her holo colours in a loop: pink, violet, blue, aqua, pale gold, coral (no hard green)
+      vec3 spec(float t){ t=fract(t)*6.; vec3 a=vec3(1.,.44,.85), b=vec3(.62,.52,1.), c=vec3(.40,.68,1.), d=vec3(.42,.88,.93), e=vec3(1.,.89,.47), f=vec3(1.,.60,.45);
+        float k=smoothstep(0.,1.,fract(t)); return t<1.?mix(a,b,k):t<2.?mix(b,c,k):t<3.?mix(c,d,k):t<4.?mix(d,mix(e,vec3(1.),.15),k):t<5.?mix(e,f,k):mix(f,a,k); }
+      // one foil texture. x = colour shift, y = shade, z = sparkle, w = how much it shows while nothing happens
+      vec4 surf(float k, vec2 p, float turn, float a){
+        if(k<.5){ float g1=hash(floor(p*vec2(.7,1.9)+.5)), g2=hash(floor(p*1.6)+9.);                       // 0 fine grain
+          return vec4((g1-.5)*.07, .55*(.5+.5*cos(6.28318*(g1+turn))), pow(.5+.5*cos(6.28318*(g2+turn*1.7)),22.), .10); }
+        if(k<1.5){ vec2 c=mat2(.93,-.37,.60,1.05)*p/25., id=floor(c), f=fract(c), best=vec2(0.), at=vec2(0.); float d1=9., d2=9.;                // 1 cracked ice: flat shards at their own angles
+          for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ vec2 o=vec2(float(x),float(y)), q=o+vec2(hash(id+o),hash(id+o+4.7))-f; float d=dot(q,q); if(d<d1){ d2=d1; d1=d; best=id+o; at=q; } else if(d<d2) d2=d; }
+          float w=hash(best+8.8)*6.283, cut=dot(at,vec2(cos(w),sin(w)))-.06, n=fract(hash(best+2.3)+(cut>0.?.37:0.)), e=min(sqrt(d2)-sqrt(d1),abs(cut)*1.3), face=.5+.5*cos(6.28318*(n+turn*1.2));
+          return vec4((n-.5)*.62, face*.95, (1.-smoothstep(.0,.05,e))*.42+pow(1.-face,8.)*.45, .20); }
+        if(k<2.5){ float y=p.y+p.x*.22+5.*sin(p.x*.022+turn*1.5), l=.5+.5*cos(6.28318*y/5.2);               // 2 etched lines
+          return vec4((l-.5)*.16+.10*sin(p.x*.022), l*.95, pow(1.-l,8.)*.22, .24); }
+        if(k<3.5){ vec2 c=mat2(.7071,-.7071,.7071,.7071)*p/6.4, f=fract(c)-.5;                              // 3 halftone dots, larger and smaller across the letters
+          float rad=.30+.13*sin(a*13.+turn*5.), d=smoothstep(rad+.09,rad-.09,length(f));
+          return vec4(d*.20, d*.95, (1.-d)*.12, .24); }
+        if(k<4.5){ vec2 c=mat2(.7071,-.7071,.7071,.7071)*p/19., id=floor(c), f=fract(c)-.5;                 // 4 prism: small pyramids, four faces each
+          float n=abs(f.x)>abs(f.y)?(f.x>0.?0.:.5):(f.y>0.?.25:.75), face=.5+.5*cos(6.28318*(n+turn*1.3+hash(id)*.12)), e=min(abs(abs(f.x)-abs(f.y)),.5-max(abs(f.x),abs(f.y)));
+          return vec4(n*.36-.14, face*.95, (1.-smoothstep(.0,.06,e))*.32, .20); }
+        vec2 c=p/8.5, id=floor(c), f=abs(fract(c)-.5); float n=hash(id+6.1), n2=hash(id+1.9), gap=smoothstep(.40,.47,max(f.x,f.y));   // 5 pixels
+        return vec4(floor(n*4.)*.15-.22, max(gap,.8*floor((.5+.5*cos(6.28318*(n2+turn*1.4)))*3.)/2.), step(.93,.5+.5*cos(6.28318*(n+turn*1.1)))*.5*(1.-gap), .18); }
+      void main(){
+        float m=texture2D(uMask,v).a; if(m<.004){ gl_FragColor=vec4(0.); return; } float full=texture2D(uMask,v).g/m;   // 1 = NAOMI SCHAEFER, 0 = 薛雯, which stays close to white
+       
+        vec2 px=v*uSize, q=(px-uSize*.5)/uSize.x; float heat=texture2D(uHeat,v).r, ring=0., push=0.;
+        for(int i=0;i<${RN};i++){ vec4 r=uRip[i]; if(r.w>0.){ float d=distance(px,r.xy), R=r.z*uSize.x*.42+6., w=uSize.x*(.022+.03*r.z), e=(d-R)/w;
+          float k=exp(-e*e)*r.w; ring+=k; push+=k*e*.35+r.w*.25*exp(-d*d/(R*R*.5+1.)); } }
+        ring=min(ring,1.);
+        vec2 dir=vec2(.86,.51); float a=dot(q,dir), wob=.012*sin(q.y*34.+uT*.6);
+        // the cursor is a round, soft glow: g = distance from it, 1 = the glow's radius
+        float g=length(q-uLight)*uSize.x/max(uSize.x*.125,42.), halo=exp(-g*g*.62)*uNear, broad=halo, sharp=exp(-g*g*2.6)*uNear*.95;
+        float s=a-uSweep+wob; broad=max(broad,exp(-s*s*60.)*uSweepAmt); sharp=max(sharp,exp(-s*s*1100.)*uSweepAmt*.7);
+        // the texture: the new one shows where the light sweep or the tap ring has already passed
+        float turn=dot(uLight,vec2(3.,2.))+uT*.05, passed=uTap.z>0.?smoothstep(uTap.z+3.,uTap.z-3.,distance(px,uTap.xy)):smoothstep(uSweep+.006,uSweep-.006,a);
+        vec2 tp=px/max(uSize.x/800.,.62); vec4 sf=vec4(0.);
+        if(passed<1.) sf+=surf(uOld,tp,turn,a)*(1.-passed); if(passed>0.) sf+=surf(uNew,tp,turn,a)*passed;
+        float lit=clamp(broad+heat*.95+ring,0.,1.);
+        float ph=a*2.3-dot(uLight,dir)*1.5+q.y*.9+uT*.018+heat*.55+push+sf.x*mix(.6,1.,lit);
+        // inside the glow the colours run in rings around the cursor instead of diagonally
+        vec3 rb=mix(spec(ph),spec(.98+g*.27+sf.x*.6+uT*.018),smoothstep(.04,.4,halo)), pastel=mix(vec3(1.),rb,.62), deep=mix(vec3(.80),rb,.9);
+        vec3 base=vec3(.95,.941,.925);
+        vec3 col=mix(base,pastel,uRest+.05*uNear);
+        col=mix(col,deep,lit*mix(.34,.9,full));
+        // light next to shade is what reads as metal: the letters dim a little just outside the glow
+        float shade=exp(-pow((g-2.2)*1.2,2.))*uNear*.10; float warm=smoothstep(.12,.5,col.r-col.b); shade*=1.-.75*warm; col*=1.-shade;
+        col*=1.-(sf.w*mix(.6,1.,full)+.14*lit)*sf.y*(1.-.6*warm);
+        col+=vec3(1.)*sf.z*(.08+.42*lit);
+        col=mix(col,vec3(1.),clamp(sharp*.92+pow(ring,3.)*.6,0.,1.));
+        // a few glints: tiny four-point stars that open and close
+        vec2 c=px/(uSize.x*.034), id=floor(c), f=fract(c)-.5; float h=hash(id+3.1), tw=fract(h*17.+uT*(.05+.05*h)); f-=(vec2(hash(id+1.7),hash(id+5.3))-.5)*.5;
+        float life=smoothstep(0.,.03,tw)*smoothstep(.09,.03,tw), star=(.012/(abs(f.x*f.y)*14.+.012))*smoothstep(.42,.0,length(f))+smoothstep(.1,.0,length(f));
+        col+=vec3(1.,.99,.96)*star*life*step(.45,h)*uGl*(.75+lit);
+        col=clamp(col,0.,1.); gl_FragColor=vec4(col*m,m); }`;
+    const cv = document.createElement('canvas'); cv.className = 'name-foil'; cv.setAttribute('aria-hidden', 'true');
+    let gl = null, u = {}, tex = [], W = 0, H = 0, letters = [], raf = 0, seen = true, last = 0, on = false, dead = false;
+    let ex = -1e4, ey = -1e4, lx = 0, ly = 0, near = 0, t0 = performance.now(), sweep0 = 0, texOld = 0, texNew = 0, turnNo = 0, tap = null;
+    const heat = new Float32Array(GW * GH), bytes = new Uint8Array(GW * GH), rips = [], where = new Map();
+    function start(){
+      gl = cv.getContext('webgl', { alpha:true, premultipliedAlpha:true, antialias:false, powerPreference:'low-power' }); if (!gl) return false;
+      const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return x; }, pr = gl.createProgram();
+      gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p; varying vec2 v; void main(){ v=vec2(p.x*.5+.5,.5-p.y*.5); gl_Position=vec4(p,0.,1.); }')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;
+      gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+      const at = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+      tex = [0, 1].map(i => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t);
+        [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([k, x]) => gl.texParameteri(gl.TEXTURE_2D, k, x)); return t; });
+      ['uMask','uHeat','uSize','uLight','uT','uNear','uSweep','uSweepAmt','uRest','uGl','uRip','uOld','uNew','uTap'].forEach(n => { u[n] = gl.getUniformLocation(pr, n); });
+      gl.uniform1i(u.uMask, 0); gl.uniform1i(u.uHeat, 1); gl.uniform1f(u.uRest, NF.rest); gl.uniform1f(u.uGl, NF.glints); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+      return true;
+    }
+    // trace the letters: each one is drawn exactly where the browser put it. false = they don't match, so leave the name alone
+    function trace(){
+      const box = name.getBoundingClientRect(), P = NF.pad, R = Math.min(devicePixelRatio || 1, 2); if (!box.width) return false;
+      W = box.width + P * 2; H = box.height + P * 2; cv.style.cssText = `left:${-P}px;top:${-P}px;width:${W}px;height:${H}px`;
+      const mk = document.createElement('canvas'); cv.width = mk.width = Math.round(W * R); cv.height = mk.height = Math.round(H * R);
+      const x = mk.getContext('2d'); x.scale(R, R); letters = []; let ok = true;
+      name.querySelectorAll('.stack .line:first-child, .cn-base').forEach(el => {
+        const st = getComputedStyle(el), node = el.firstChild, mark = document.createElement('span'); mark.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+        el.appendChild(mark); const base = mark.getBoundingClientRect().bottom - box.top + P; mark.remove();
+        x.font = `${st.fontStyle} ${st.fontWeight} ${st.fontSize} ${st.fontFamily}`; x.fillStyle = el.className === 'cn-base' ? '#f00' : '#fff'; const sp = parseFloat(st.letterSpacing) || 0;
+        for (let i = 0; i < node.length; i++) { const g = document.createRange(); g.setStart(node, i); g.setEnd(node, i + 1); const b = g.getBoundingClientRect(), ch = node.data[i], left = b.left - box.left + P;
+          if (Math.abs(x.measureText(ch).width + sp - b.width) > Math.max(1.5, b.width * .04)) ok = false;
+          x.fillText(ch, left, base); letters.push({ x: left, y: base - parseFloat(st.fontSize) * .75, w: b.width, h: parseFloat(st.fontSize) * .8 }); } });
+      if (!ok) return false;
+      gl.viewport(0, 0, cv.width, cv.height); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex[0]); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mk); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.uniform2f(u.uSize, W, H); return true;
+    }
+    const ripple = (x, y, a) => { rips.push({ x, y, a, t: performance.now() }); if (rips.length > RN) rips.shift(); };
+    function koi(box, dt){   // warm the letters where a fish is; they cool down again over about a second and a half
+      const cool = Math.pow(.972, dt); for (let i = 0; i < heat.length; i++) heat[i] *= cool;
+      const p = window.nsHeroKoi; if (!p || !p.visible || !NF.koi) return; const o = p.origin(), ax = o.x - box.left + NF.pad, ay = o.y - box.top + NF.pad;
+      for (const k of p.koi) { const rad = k.len * .2;
+        for (const i of [0, 4, 8, 12]) { const q = k.pts[i], fx = q.x + ax, fy = q.y + ay; if (fx < -rad * 2 || fx > W + rad * 2 || fy < -rad * 2 || fy > H + rad * 2) continue;
+          const x0 = Math.max(0, (fx - rad * 2) / W * GW | 0), x1 = Math.min(GW - 1, (fx + rad * 2) / W * GW | 0), y0 = Math.max(0, (fy - rad * 2) / H * GH | 0), y1 = Math.min(GH - 1, (fy + rad * 2) / H * GH | 0);
+          for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const dx = (x + .5) / GW * W - fx, dy = (y + .5) / GH * H - fy, g = Math.exp(-(dx * dx + dy * dy) / (rad * rad)), c = y * GW + x; heat[c] += Math.max(0, g - heat[c]) * Math.min(1, .16 * dt); } }
+        const h = k.pts[0], hx = h.x + ax, hy = h.y + ay, at = letters.findIndex(l => hx > l.x && hx < l.x + l.w && hy > l.y && hy < l.y + l.h);
+        if (at >= 0 && where.get(k) !== at) ripple(hx, hy, .5); where.set(k, at); }
+    }
+    function draw(now){
+      const dt = Math.min(4, (now - (last || now)) / 16.7); last = now; const t = still ? 0 : (now - t0) / 1000, box = name.getBoundingClientRect();
+      const dx = Math.max(box.left - ex, 0, ex - box.right), dy = Math.max(box.top - ey, 0, ey - box.bottom), z = Math.max(0, 1 - Math.hypot(dx, dy) / 260), want = z * z * (3 - 2 * z);
+      // the light glides after the cursor and drifts slowly by itself when there is none
+      const gx = want > .01 ? (ex - box.left - box.width / 2) / W : .3 * Math.sin(t * .23), gy = want > .01 ? (ey - box.top - box.height / 2) / W : .08 * Math.sin(t * .31), e = Math.min(1, (want > .01 ? .16 : .02) * dt);
+      lx += (gx - lx) * e; ly += (gy - ly) * e; near += (want - near) * Math.min(1, .1 * dt);
+      if (!still) koi(box, dt);
+      for (let i = 0; i < heat.length; i++) bytes[i] = Math.min(255, heat[i] * 255);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[1]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, GW, GH, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, bytes);
+      const rp = new Float32Array(RN * 4); rips.forEach((r, i) => { const a = (now - r.t) / 1000; rp.set([r.x, r.y, a, a < 2.4 ? r.a * Math.exp(-a * 1.9) * Math.min(1, a * 12) : 0], i * 4); });
+      // which texture shows: a tap spreads the next one out; otherwise every light sweep after the first brings the next one along
+      const no = sweep0 && now > sweep0 ? Math.floor((now - sweep0) / 1000 / NF.sweepEvery) : 0;
+      if (no !== turnNo) { turnNo = no; if (!still && !tap && near < .3) { texOld = texNew; texNew = (texNew + 1) % NF.textures; } }
+      const far = tap ? (now - tap.t) / 1000 * W * .42 + 6 : 0; if (tap && far > W * 1.15) { tap = null; texOld = texNew; }
+      if (!tap && sweep0 && ((now - sweep0) / 1000) % NF.sweepEvery > 2.6) texOld = texNew;
+      gl.uniform1f(u.uOld, texOld); gl.uniform1f(u.uNew, texNew); gl.uniform3f(u.uTap, tap ? tap.x : 0, tap ? tap.y : 0, tap ? far : 0);
+      const st = sweep0 ? ((now - sweep0) / 1000) % NF.sweepEvery / 2.6 : 2, first = sweep0 && now - sweep0 < NF.sweepEvery * 1000;
+      gl.uniform2f(u.uLight, lx, ly); gl.uniform1f(u.uT, t); gl.uniform1f(u.uNear, near); gl.uniform4fv(u.uRip, rp);
+      gl.uniform1f(u.uSweep, -.75 + 1.5 * Math.min(1, st)); gl.uniform1f(u.uSweepAmt, still || st >= 1 ? 0 : (first ? .85 : .6) * (1 - near));
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    function tick(now){ raf = 0; if (dead || !on || !seen || document.hidden) return;
+      if (!sweep0 && hero.classList.contains('loaded')) sweep0 = now + 700 - (still ? 1e6 : 0);
+      if (now - last > (near > .02 || rips.length && now - rips[rips.length - 1].t < 2400 ? 14 : 30)) draw(now);   // half speed while nothing much is happening
+      if (!still) raf = requestAnimationFrame(tick); }
+    const kick = () => { if (!raf && on) raf = requestAnimationFrame(tick); };
+    const off = () => { dead = true; on = false; name.classList.remove('foil-on'); cv.remove(); };
+    cv.addEventListener('webglcontextlost', off);
+    const refit = () => { if (dead || !gl) return; if (trace()) { if (!on) { on = true; name.appendChild(cv); name.classList.add('foil-on'); new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; last = 0; kick(); }).observe(name); }
+      draw(performance.now()); kick(); } else if (on) off(); };
+    (document.fonts && document.fonts.ready || Promise.resolve()).then(() => { try { if (!start()) return; refit(); let w = 0; new ResizeObserver(() => { clearTimeout(w); w = setTimeout(refit, 80); }).observe(name); } catch (_) { off(); } });
+    document.addEventListener('visibilitychange', () => { last = 0; kick(); });
+    if (matchMedia('(hover:hover)').matches) { addEventListener('mousemove', e => { ex = e.clientX; ey = e.clientY; if (still) kick(); }, { passive:true }); document.addEventListener('mouseleave', () => { ex = ey = -1e4; }); }
+    // a finger on the name moves the light; a tap or click on it sends a bright ring through the letters
+    const finger = e => { const p = e.touches[0]; if (p) { ex = p.clientX; ey = p.clientY; } };
+    name.addEventListener('touchstart', finger, { passive:true }); name.addEventListener('touchmove', finger, { passive:true });
+    ['touchend', 'touchcancel'].forEach(n => name.addEventListener(n, () => { ex = ey = -1e4; }, { passive:true }));
+    name.addEventListener('click', e => { if (!on) return; const b = name.getBoundingClientRect(), x = e.clientX - b.left + NF.pad, y = e.clientY - b.top + NF.pad;
+      texOld = texNew; texNew = (texNew + 1) % NF.textures; if (still) { texOld = texNew; draw(performance.now()); return; }
+      tap = { x, y, t: performance.now() }; ripple(x, y, 1); kick(); });
   })();
 
   // Single hero interaction: the holo layer's mask follows the cursor across the whole name.
@@ -5406,6 +5561,7 @@
         // wander through the open black around the name, sometimes passing behind it; no laps
         return roam(p, k, t, Math.min(110, p.H * .2), (p.H - p.secH) + 50);
       } });
+    window.nsHeroKoi = hp;   // the foil on the name lights up where these fish pass
     // arrival: one from the top-left, one from the bottom-right; they meet and circle each other
     // (like the pair in Naomi's drawing) for a few seconds, then drift apart and roam
     const spawnSides = (p) => { const L = p.fishLen();
