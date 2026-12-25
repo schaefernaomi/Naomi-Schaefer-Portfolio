@@ -3170,9 +3170,10 @@
       "title": "Personal Illustration",
       "description": "Original illustrations and visual experiments exploring different styles, subjects, and creative approaches.",
       "cover": {
-        "src": "assets/showcase/illustration/vending-machine-cover.jpg",
+        "src": "assets/showcase/illustration/vending-machine-cover.webp",
         "fit": "cover",
-        "alt": "Vending machine illustration"
+        "alt": "Animated vending machine illustration: a coin goes in, a button is pressed and a can drops",
+        "still": "assets/showcase/illustration/vending-machine-still.jpg"
       },
       "blocks": [
         {
@@ -3299,12 +3300,12 @@
       "title": "KnowledgeCity — eLearning Courses",
       "description": "I translated course scripts into visual storyboards, developing each scene with licensed Shutterstock assets and detailed animation direction timed to the narration. I also reviewed animated cuts, provided revision notes, and maintained quality through final publishing. Courses spanned business, finance, management, onboarding, remote work, and safety, supporting employee training across organizations.",
       "cover": {
-        "src": "assets/showcase/storyboards/cover-delivery.webp",
-        "alt": "Animated scene from BUS1712: a delivery person runs to the door with a package",
+        "src": "assets/showcase/storyboards/cover-inventory.webp",
+        "alt": "Animated scene from BUS1712: a tablet checks the inventory and flags one item",
         "label": "BUS1712 · Basic Principles of Logistics",
         "fit": "cover",
         "pos": "50% 50%",
-        "still": "assets/showcase/storyboards/cover-delivery.jpg"
+        "still": "assets/showcase/storyboards/cover-inventory.jpg"
       },
       "blocks": [
         {

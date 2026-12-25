@@ -142,6 +142,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
+- 2026-12-25 (branch `covers`): KnowledgeCity cover is now the inventory tablet scene from BUS1712 (`cover-inventory.webp`, pauses shortened for the preview); she didn't like how the delivery person was animated to walk, so don't use that scene as a preview. Personal Illustration cover is her moving vending machine (`vending-machine-cover.webp`).
 - 2026-12-25 (not used): 12 header materials tried on branch `foil-lab`. She found them not visible enough and prefers the earlier header foil (six textures, on `revision-1`). Don't build the lab materials into the header.
 - 2026-12-25 (live): U.S. Soccer crest added to the logo strip (her file, 108 px square like the others). KnowledgeCity cover is the delivery scene from her BUS1712 clip (`cover-delivery.webp`), with the orange caption left out of the preview only.
 - 2026-12-25 (test branch): Header name in card foil that reacts to the cursor, koi and taps, with six changing textures (her request).
