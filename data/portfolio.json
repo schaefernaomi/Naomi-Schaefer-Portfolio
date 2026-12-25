@@ -3716,22 +3716,15 @@
           ]
         },
         {
-          "type": "pair",
+          "type": "image",
           "flat": true,
-          "items": [
-            {
-              "src": "assets/showcase/csusm-gifs/swipe-up-paw.webp",
-              "label": "CSUSM — Swipe Up",
-              "alt": "Animated Swipe Up lettering with rising arrows that ends on a paw print",
-              "ratio": 1.2
-            },
-            {
-              "src": "assets/showcase/csusm-gifs/swipe-up-csusm.webp",
-              "label": "CSUSM — Swipe Up",
-              "alt": "Animated Swipe Up lettering with rising arrows that ends on the CSUSM logo",
-              "ratio": 1.2
-            }
-          ]
+          "cls": "sheet",
+          "item": {
+            "src": "assets/showcase/csusm-gifs/swipe-up.webp",
+            "label": "CSUSM — Swipe Up",
+            "alt": "Animated Swipe Up lettering with rising arrows that ends on a paw print",
+            "ratio": 2.107
+          }
         }
       ],
       "category": "showcase",
