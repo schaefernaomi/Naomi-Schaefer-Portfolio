@@ -3638,6 +3638,24 @@
           }
         },
         {
+          "type": "pair",
+          "flat": true,
+          "items": [
+            {
+              "src": "assets/showcase/csusm-gifs/8-bit-cougar.webp",
+              "label": "CSUSM — 8-bit cougar",
+              "alt": "Animated 8-bit cougar dancing in a black SM shirt",
+              "ratio": 1
+            },
+            {
+              "src": "assets/showcase/csusm-gifs/8-bit-grad.webp",
+              "label": "CSUSM — 8-bit graduate",
+              "alt": "Animated 8-bit cougar dancing in a graduation cap and gown",
+              "ratio": 1
+            }
+          ]
+        },
+        {
           "type": "grid",
           "cols": 3,
           "items": [
@@ -3676,6 +3694,24 @@
               "label": "CSUSM — Pointing hand",
               "alt": "Animated blue gloved hand pointing to the left",
               "ratio": 1.2
+            }
+          ]
+        },
+        {
+          "type": "pair",
+          "flat": true,
+          "items": [
+            {
+              "src": "assets/showcase/csusm-gifs/this-week.webp",
+              "label": "CSUSM — This Week at CSUSM",
+              "alt": "Animated lettering that writes out This Week at CSUSM",
+              "ratio": 1.607
+            },
+            {
+              "src": "assets/showcase/csusm-gifs/staying-pawsitive.webp",
+              "label": "CSUSM — Staying Paw-sitive",
+              "alt": "Animated lettering, Staying Paw-sitive, with a wiggling paw print",
+              "ratio": 1.607
             }
           ]
         }

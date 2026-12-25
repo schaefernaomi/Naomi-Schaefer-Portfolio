@@ -6,7 +6,7 @@ Her drawing is head-up on a 2000 x 3000 canvas, with lines / red / white on sepa
 turns the head to the right, converts the colours from Display P3 to sRGB, sorts everything into moving parts
 (tail, side fins, small fin, body, back fin, whiskers), completes the body where the back fin hides it, and packs the
 parts into one picture per fish. The dark fish comes in two versions, so it reads on both backgrounds:
-  black = for the light About section: black body, every line red
+  black = for the light About section: black body, white spots, every line red
   ink   = for the black sections: white head, white-to-grey body, black patches, every line white
 The part boxes printed at the end are the ones in KOI_PARTS in index.html. Her source file stays out of this public repo.
 """
@@ -20,6 +20,7 @@ SCALE = .35
 INK = (13, 13, 15)          # the black fish's body, and the ink fish's patches
 RED = (226, 30, 34)         # the black fish's lines
 LINE = (250, 248, 245)      # the ink fish's lines
+SPOTS = (252, 247, 244)     # the black fish's spots
 
 def unpack(b, n):           # Apple's lz4 framing
     out, i = b'', 0
@@ -85,6 +86,14 @@ rough = np.asarray(Image.fromarray((np.random.default_rng(7).random((hh // 6 + 1
 shade = 246 - fade * 118 + (rough - .5) * 34 * (.25 + fade)
 def grey(v): return np.dstack([v * 1.0, v * .995, v * .985]).clip(0, 255)
 
+# how far a point is along its fin: 0 where the fin leaves the body, 1 at the tip. The dark koi's fins melt away towards the tip
+def soft(t): t = np.clip(t, 0, 1); return t * t * (3 - 2 * t)
+tip = {'finL': np.hypot(xx - 1960, yy - 752) / 640, 'finR': np.hypot(xx - 1985, yy - 1098) / 640, 'small': (1580 - xx) / 600., 'back': (1650 - xx) / 860., 'tail': np.hypot(xx - 940, yy - 1010) / 860}
+def melt(k, n):
+    if k == 'body': return soft((xx - 830) / 120.)       # no hard end under the tail
+    if k not in tip: return 1
+    line = n in LINES; f = 1 - (.72 if line else .97) * soft((tip[k] - (.35 if line else .12)) / (.65 if line else .8))
+    return f * (soft((1040 - xx) / 90.) if k == 'tail' else 1)      # and the tail eases into the body
 def layer(n, k, skin):
     a = L[n].copy().astype(float); al = a[..., 3]
     if n in ('Top Flowy Fine Red Shading', 'Red Outline Overall'): al = al * zone[k]
@@ -95,8 +104,8 @@ def layer(n, k, skin):
     if skin == 'black':
         if n in WHITE: a[..., :3] = INK
         elif n in LINES: a[..., :3] = RED
-        elif n == 'Red Spots': a[..., :3] = INK            # solid black body; the red outlines of the spots stay
-        elif n in ('Body Red', 'Red Outline Overall'): al = al * (1 - patch) * (.75 if k == 'body' else .6)
+        elif n == 'Red Spots': a[..., :3] = SPOTS          # white spots, with their red outlines
+        elif n in ('Body Red', 'Red Outline Overall'): a[..., :3] = np.where(patch[..., None] > .5, np.array(SPOTS, float), a[..., :3]); al = np.maximum(al * (1 - patch) * (.75 if k == 'body' else .6), patch * 255 if k == 'body' else 0)
         elif n not in ('Red Eyes', 'White Eyes'): al = al * .6
     if skin == 'ink':
         if n in WHITE:
@@ -109,6 +118,7 @@ def layer(n, k, skin):
             a[..., :3] = np.where(patch[..., None] > .5, np.array(INK, float), np.array((70, 70, 72), float)); al = np.maximum(al * .5 * (1 - patch), patch * 255)
         elif n in ('Red Eyes', 'White Eyes'): a[..., :3] = INK
         else: a[..., :3] = LINE; al = al * .45
+    if skin != 'white': al = al * melt(k, n)
     a[..., 3] = al
     return Image.fromarray(a.round().clip(0, 255).astype(np.uint8))
 def part(k, skin):
