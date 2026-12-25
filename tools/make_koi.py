@@ -1,12 +1,14 @@
-"""Builds the two swimming koi (assets/koi-white.webp, assets/koi-black.webp) from Naomi's Procreate file.
+"""Builds the swimming koi (assets/koi-white.webp, koi-black.webp and koi-ink.webp) from Naomi's Procreate file.
 
     python3 tools/make_koi.py "Koi fish.procreate"        (needs numpy, pillow, lz4)
 
 Her drawing is head-up on a 2000 x 3000 canvas, with lines / red / white on separate layers. This reads the layers,
 turns the head to the right, converts the colours from Display P3 to sRGB, sorts everything into moving parts
 (tail, side fins, small fin, body, back fin, whiskers), completes the body where the back fin hides it, and packs the
-parts into one picture per fish. In the black fish the white layers are black. The part boxes printed at the end
-are the ones in KOI_PARTS in index.html. Her source file stays out of this public repo.
+parts into one picture per fish. The dark fish comes in two versions, so it reads on both backgrounds:
+  black = for the light About section: black body, every line red
+  ink   = for the black sections: white head, white-to-grey body, black patches, every line white
+The part boxes printed at the end are the ones in KOI_PARTS in index.html. Her source file stays out of this public repo.
 """
 import sys, os, struct, zipfile, plistlib
 import numpy as np, lz4.block
@@ -15,7 +17,9 @@ from PIL import Image, ImageDraw, ImageFilter
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H, T = 2000, 3000, 256
 SCALE = .35
-INK = (13, 13, 15)          # what "white" becomes on the black fish
+INK = (13, 13, 15)          # the black fish's body, and the ink fish's patches
+RED = (226, 30, 34)         # the black fish's lines
+LINE = (250, 248, 245)      # the ink fish's lines
 
 def unpack(b, n):           # Apple's lz4 framing
     out, i = b'', 0
@@ -71,33 +75,61 @@ OWN = {
     'back': ['Top Flowy Fin Lines', 'Top Flowy Fine Red', 'Top Flowy Fin White'],
     'body': ['Body Spot Lines', 'Body', 'Body Red', 'Red Spots', 'Red Eyes', 'White Eyes', 'White Body'],
 }
-def layer(n, k, dark):
-    a = L[n].copy(); al = a[..., 3].astype(float)
-    if n in ('Top Flowy Fine Red Shading', 'Red Outline Overall'): al *= zone[k]
-    if k in ('body', 'small'): al *= yy < 1240            # stray marks
-    if k == 'tail': al *= xx < 1040                       # a stray speck further up
-    if n == 'Top Flowy Fin White': al *= finOnly
-    if n == 'Body': al *= ~(whU | whD)
-    a[..., 3] = al.round()
-    if dark and n in WHITE: a[..., :3] = INK
-    return Image.fromarray(a)
-def part(k, dark):
+LINES = {'Body Spot Lines', 'Right Tiny Fin', 'Left Fin Lines', 'Right Fin Lines', 'Top Flowy Fin Lines', 'Tail Lines', 'Body'}
+def blur(m, r): return np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r))) / 255.
+# the one big patch that is painted into the 'Body Red' line layer: solid paint, not lines
+patch = np.clip((blur(L['Body Red'][..., 3] > 170, 9) - .62) * 8, 0, 1); patch = blur(np.asarray(Image.fromarray((patch * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9))) / 255., 2) * (xx > 2150) * (xx < 2520)
+# ink fish: white at the head, greyer towards the tail, a little brushy
+fade = np.clip((2420 - xx) / 1100., 0, 1); fade = fade * fade * (3 - 2 * fade)
+rough = np.asarray(Image.fromarray((np.random.default_rng(7).random((hh // 6 + 1, ww // 90 + 1)) * 255).astype(np.uint8)).resize((ww, hh), Image.BICUBIC)) / 255.
+shade = 246 - fade * 118 + (rough - .5) * 34 * (.25 + fade)
+def grey(v): return np.dstack([v * 1.0, v * .995, v * .985]).clip(0, 255)
+
+def layer(n, k, skin):
+    a = L[n].copy().astype(float); al = a[..., 3]
+    if n in ('Top Flowy Fine Red Shading', 'Red Outline Overall'): al = al * zone[k]
+    if k in ('body', 'small'): al = al * (yy < 1240)       # stray marks
+    if k == 'tail': al = al * (xx < 1040)                  # a stray speck further up
+    if n == 'Top Flowy Fin White': al = al * finOnly
+    if n == 'Body': al = al * ~(whU | whD)
+    if skin == 'black':
+        if n in WHITE: a[..., :3] = INK
+        elif n in LINES: a[..., :3] = RED
+        elif n == 'Red Spots': a[..., :3] = INK            # solid black body; the red outlines of the spots stay
+        elif n in ('Body Red', 'Red Outline Overall'): al = al * (1 - patch) * (.75 if k == 'body' else .6)
+        elif n not in ('Red Eyes', 'White Eyes'): al = al * .6
+    if skin == 'ink':
+        if n in WHITE:
+            if k == 'body': a[..., :3] = grey(shade)
+            elif k == 'back': a[..., :3] = grey(shade * .8); al = al * .62
+            else: a[..., :3] = grey(np.full((hh, ww), 118.)); al = al * .5     # dusky see-through fins, so the white lines stand out
+        elif n == 'Red Spots': a[..., :3] = INK
+        elif n in LINES: a[..., :3] = LINE if n != 'Body Spot Lines' else INK
+        elif n in ('Body Red', 'Red Outline Overall') and k == 'body':
+            a[..., :3] = np.where(patch[..., None] > .5, np.array(INK, float), np.array((70, 70, 72), float)); al = np.maximum(al * .5 * (1 - patch), patch * 255)
+        elif n in ('Red Eyes', 'White Eyes'): a[..., :3] = INK
+        else: a[..., :3] = LINE; al = al * .45
+    a[..., 3] = al
+    return Image.fromarray(a.round().clip(0, 255).astype(np.uint8))
+def part(k, skin):
     im = Image.new('RGBA', (ww, hh))
     if k in ('whU', 'whD'):
-        a = L['Body'].copy(); a[..., 3] = a[..., 3] * (whU if k == 'whU' else whD); return Image.fromarray(a)
+        a = L['Body'].copy(); a[..., 3] = a[..., 3] * (whU if k == 'whU' else whD)
+        if skin != 'white': a[..., :3] = RED if skin == 'black' else LINE
+        return Image.fromarray(a)
     if k == 'body':
-        f = np.zeros((hh, ww, 4), np.uint8); f[..., :3] = INK if dark else (255, 236, 237); f[..., 3] = under * 255; 
-        im.alpha_composite(Image.fromarray(f))
+        f = np.zeros((hh, ww, 4)); f[..., :3] = {'white': (255, 236, 237), 'black': INK}.get(skin, 0) if skin != 'ink' else grey(shade); f[..., 3] = under * 255
+        im.alpha_composite(Image.fromarray(f.astype(np.uint8)))
     for n in reversed(order):
-        if n in OWN[k] or n in ('Top Flowy Fine Red Shading', 'Red Outline Overall'): im.alpha_composite(layer(n, k, dark))
+        if n in OWN[k] or n in ('Top Flowy Fine Red Shading', 'Red Outline Overall'): im.alpha_composite(layer(n, k, skin))
     return im
 AT = (1024, 512); SPOT = {'body': (2, 2), 'back': (2, 176), 'tail': (2, 300), 'finL': (668, 2), 'finR': (668, 230), 'small': (432, 176), 'whU': (432, 256), 'whD': (482, 256)}   # where each part sits in the picture
 place = {}; atlas = {}
-for dark in (False, True):
+for skin in ('white', 'black', 'ink'):
     A = Image.new('RGBA', AT)
     for k in ['body', 'finL', 'back', 'tail', 'finR', 'small', 'whU', 'whD']:
-        im = part(k, dark)
-        if not dark:
+        im = part(k, skin)
+        if skin == 'white':
             m = np.asarray(im)[..., 3] > 6; ys, xs = np.nonzero(m); place[k] = [xs.min() - 6, ys.min() - 6, xs.max() + 7, ys.max() + 7]
         b = place[k]; c = im.crop(b); pm = np.asarray(c).astype(float); pm[..., :3] *= pm[..., 3:] / 255.       # shrink in premultiplied colour: no dark or light fringe
         w, h = round(c.width * SCALE), round(c.height * SCALE)
@@ -105,5 +137,5 @@ for dark in (False, True):
         al = ch[..., 3:]; ch[..., :3] = np.where(al > 0, np.minimum(255, ch[..., :3] * 255 / np.maximum(al, .5)), 0); c = Image.fromarray(ch.round().astype(np.uint8))
         x, y = SPOT[k]; assert x + w <= AT[0] and y + h <= AT[1], (k, w, h)
         A.paste(c, (x, y)); atlas[k] = [x, y, w, h]
-    A.save(os.path.join(HERE, 'assets', 'koi-black.webp' if dark else 'koi-white.webp'), quality=86, alpha_quality=90, method=6)
+    A.save(os.path.join(HERE, 'assets', 'koi-' + skin + '.webp'), quality=86, alpha_quality=90, method=6)
 print('KOI_PARTS = {' + ', '.join(f"{k}: [{', '.join(str(int(v)) for v in place[k] + atlas[k])}]" for k in place) + '}')

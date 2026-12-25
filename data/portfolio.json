@@ -3612,6 +3612,78 @@
       "layout": "project"
     },
     {
+      "id": "showcase-csusm-gifs",
+      "chapter": "motion",
+      "order": 3,
+      "kicker": "Motion graphics",
+      "title": "CSUSM — Animated GIFs",
+      "description": "I created a set of animated GIFs for California State University San Marcos, bringing school spirit to life through playful icons, bold lettering, and the university’s signature blues.",
+      "cover": {
+        "src": "assets/showcase/csusm-gifs/cover.jpg",
+        "alt": "Blue megaphone with the CSUSM cougar, sound lines bursting out",
+        "label": "CSUSM — Animated GIFs",
+        "ratio": 1.333,
+        "fit": "cover"
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "flat": true,
+          "cls": "sheet",
+          "item": {
+            "src": "assets/showcase/csusm-gifs/future-cougar.webp",
+            "label": "CSUSM — Future Cougar",
+            "alt": "Animated lettering that writes out Future Cougar!",
+            "ratio": 2.107
+          }
+        },
+        {
+          "type": "grid",
+          "cols": 3,
+          "items": [
+            {
+              "src": "assets/showcase/csusm-gifs/megaphone.webp",
+              "label": "CSUSM — Megaphone",
+              "alt": "Animated blue megaphone with the CSUSM cougar and sound lines bursting out",
+              "ratio": 1.2
+            },
+            {
+              "src": "assets/showcase/csusm-gifs/lets-go-cougars.webp",
+              "label": "CSUSM — Let’s Go Cougars!",
+              "alt": "Animated lettering, Let’s Go Cougars!, popping in word by word",
+              "ratio": 1.2
+            },
+            {
+              "src": "assets/showcase/csusm-gifs/heart.webp",
+              "label": "CSUSM — CSUSM heart",
+              "alt": "Animated blue heart with CSUSM in script lettering",
+              "ratio": 1.2
+            },
+            {
+              "src": "assets/showcase/csusm-gifs/proud-student.webp",
+              "label": "CSUSM — Proud CSUSM Student",
+              "alt": "Animated lettering, Proud CSUSM Student, lighting up line by line",
+              "ratio": 1.2
+            },
+            {
+              "src": "assets/showcase/csusm-gifs/cougar-bubble.webp",
+              "label": "CSUSM — Cougar bubble",
+              "alt": "Animated speech bubble with the CSUSM cougar popping up",
+              "ratio": 1.2
+            },
+            {
+              "src": "assets/showcase/csusm-gifs/pointing-hand.webp",
+              "label": "CSUSM — Pointing hand",
+              "alt": "Animated blue gloved hand pointing to the left",
+              "ratio": 1.2
+            }
+          ]
+        }
+      ],
+      "category": "showcase",
+      "layout": "project"
+    },
+    {
       "id": "ud1-kirill-kaprizov-sizzle-reel",
       "title": "Kirill Kaprizov — Sizzle Reel",
       "category": "card",

@@ -73,9 +73,9 @@ Read this whole file before making any change to the site. Naomi is the owner an
   - Dialled back 2026-12-23 at her request (keep it subtle): The Slot, Fan Faves, Boomtown, Glow-Ups, Slaps, Vibing, Rookie Reflections, Trilogy. No foil on: The Slot's callout, player name and MVP logo; Paired Up's white design areas; the Trilogy logo panel at the top. Trilogy foil is fainter outside the circle; Boomtown fades out towards the player's legs.
   - The maps were traced from the card photos, so foil placement is a best reading. Naomi's own foil layers, if she sends them, replace them.
 - **Posters:** the `.gc-card` carousel with a sheen effect (no blend modes). On phones it uses the glide sweep.
-- **Koi:** canvas ponds. A tap calls the fish (touch-friendly). Her own drawing (Procreate, Dec 2026): a white koi with red markings, and a duplicate with the white layers turned black.
-  - `tools/make_koi.py` cuts her .procreate file into moving parts and makes `assets/koi-white.webp` and `koi-black.webp`; its printout is `KOI_PARTS` in index.html. Keep her source file out of this public repo.
-  - `poseKoi` moves the parts (fins row, back fin and tail trail, whiskers sway), drawn with WebGL (triangles as a fallback). Size, strength and movement are set in `LOOK`.
+- **Koi:** canvas ponds. A tap calls the fish (touch-friendly). Her own drawing (Procreate, Dec 2026): a white koi with red markings, and a dark one with two looks: on black sections white-to-grey with black patches and white lines (`koi-ink.webp`), on the light About section black with red lines (`koi-black.webp`).
+  - `tools/make_koi.py` cuts her .procreate file into moving parts and makes `assets/koi-white.webp`, `koi-black.webp` and `koi-ink.webp`; its printout is `KOI_PARTS` in index.html. Keep her source file out of this public repo.
+  - `poseKoi` moves the parts (fins row, back fin and tail trail, whiskers sway), drawn with WebGL (triangles as a fallback). Size, strength and movement are set in `LOOK`. `LOOK.bend` caps how far the body may curve in a turn (she doesn't want them bending round in a full circle); called fish glide past the spot and sweep back (`passBy`), and `roam` picks spots ahead of them.
 - **Analytics:**
   - Umami, through `nsTrack`/`nsOnce`/`nsView`.
   - Visiting `/?notrack` stops Naomi's own visits from being counted.
@@ -110,16 +110,17 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - KnowledgeCity case study (live 2026-12-15). Videos don't play on the raw.githack preview in Safari; check videos on the live site instead.
 
 **On the test branch (`revision-1`), not live yet:**
-- New koi from her own drawing (2026-12-25). She has seen the clip and has edits; she has not said "go live" for it.
+- New koi from her own drawing (2026-12-25), with her edits: new look for the black koi, gentler turns.
+- CSUSM — Animated GIFs in Motion & 3D (2026-12-25): 7 of her GIFs. The text is a draft for her to check. She has not said "go live" for either.
 
 **Waiting on Naomi:**
-- **Her koi edits**, then her "go live". After that, a Safari/iPhone check of the new koi.
+- **Her OK on the edited koi and the GIF project**, then her "go live". After that, a Safari/iPhone check of the new koi.
 - **iPhone/iPad/Safari check** of the 2026-12-24 changes: athlete filter list, separate floating, larger Show displays.
 - **iPhone/Safari check of the live foil** (live 2026-12-23): does it show, and does it run smoothly.
 - **iPhone/Safari check** of the 2026-12-22/23 changes: self-hosted fonts, quicker loading screen, Mascot Lenticular (three layers, slab tilt; the orange layer uses the 'lighten' blend), glow-in-the-dark dimming, frames without the pale mat.
 - **New portrait photo** (optional) if she wants a more styled About portrait.
 - **Updated résumé PDF.** Then add a résumé link in the nav and About, and possibly the timeline (About layout "A").
-- **Her university GIF project**, to add to Motion. More motion work is coming later.
+- **The rest of her university GIFs in a zip**: the 8-bit cougar, the 8-bit graduate cougar, the thumbs up and at least 3 more arrived as still or blank pictures (attached as images they lose their animation). Add them to `showcase-csusm-gifs`. More motion work is coming later.
 
 **Still to do:**
 - New page pieces available for any project: text, cols, steps, legend, beats, scenes.
@@ -130,6 +131,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
+- 2026-12-25 (later, test branch): Her koi edits: the black koi is now white-to-grey with black patches and white lines on black, and black with red lines on the light section (from her reference picture); turns are wider, with the body bend capped at about 60° (it reached 117 to 147° on desktop); no more laps around her name. New Motion project 'CSUSM — Animated GIFs' (7 GIFs on paper or navy tiles, animated WebP in `assets/showcase/csusm-gifs/`); Motion intro now mentions animated GIFs.
 - 2026-12-25 (test branch): New koi from her own Procreate drawing, white and black, with separately moving fins, tail, back fin and whiskers; a bit larger and stronger than before. Contact shows the white one (stands out best on black). Old koi pictures removed.
 - 2026-12-24 (latest, live): Very wide displays (twice as wide as tall or more: The Show, Balance Beam) are shown larger (`boxW` in index.html): almost edge to edge on phones, 80% of the row on tablets, 66% on laptop and up, so they don't look smaller than the verticals. Slideshow timer hidden when an athlete has one piece. Naomi plans a true-to-size mockup for the case study section, so people can see how big The Show really is.
 - 2026-12-24 (late, live): Cards and displays float one by one, each with its own rhythm (`makeFloat` in index.html; the turnable slab copies its card's rhythm); displays still don't float on phones. Athlete filter under the league tabs (kept small and quiet, no red, extra small on phones, at her request): lists the athletes of the chosen league, names read from the titles (an `athletes` list in `data/portfolio.json` overrides, used so Taylor Fox (Heise) sits under Taylor Heise). Displays intro now 'Limited-edition, framed and athlete-autographed pieces for leagues and licensors, ...' because the first piece (Jordan, Chaos Court) isn't signed.
