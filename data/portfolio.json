@@ -705,6 +705,14 @@
         "src": "assets/collectibles/thumbs/aerin-frankel-spotlight-pink-spectrum-23401204.jpg",
         "width": 405,
         "height": 560
+      },
+      "foil": {
+        "map": "assets/collectibles/foil/aerin-frankel-spotlight-pink-spectrum-23401204.webp",
+        "x": 189,
+        "y": 396,
+        "w": 762,
+        "h": 1059,
+        "look": "rainbow"
       }
     },
     {
@@ -854,6 +862,14 @@
         "src": "assets/collectibles/thumbs/emily-clark-spotlight-b-w-gold-spectrum-23401208.jpg",
         "width": 401,
         "height": 560
+      },
+      "foil": {
+        "map": "assets/collectibles/foil/emily-clark-spotlight-b-w-gold-spectrum-23401208.webp",
+        "x": 189,
+        "y": 396,
+        "w": 762,
+        "h": 1069,
+        "look": "rainbow"
       }
     },
     {
@@ -1007,7 +1023,7 @@
         }
       },
       "specs": [
-        "Uncoated cardstock"
+        "Clay-coated cardstock"
       ],
       "thumb": {
         "src": "assets/collectibles/thumbs/ivan-demidov-art-deco-07753300.jpg",
@@ -1058,7 +1074,7 @@
         }
       },
       "specs": [
-        "Uncoated cardstock"
+        "Clay-coated cardstock"
       ],
       "thumb": {
         "src": "assets/collectibles/thumbs/ivan-demidov-prominent-prospects-07753301.jpg",
@@ -1108,7 +1124,7 @@
         }
       },
       "specs": [
-        "Uncoated cardstock"
+        "Clay-coated cardstock"
       ],
       "thumb": {
         "src": "assets/collectibles/thumbs/connor-mcdavid-franchise-facts-07753302.jpg",
@@ -1158,7 +1174,7 @@
         }
       },
       "specs": [
-        "Uncoated cardstock"
+        "Clay-coated cardstock"
       ],
       "thumb": {
         "src": "assets/collectibles/thumbs/connor-mcdavid-take-it-outside-07753303.jpg",
@@ -2459,6 +2475,14 @@
         "src": "assets/collectibles/thumbs/connor-bedard-breaking-the-ice-53331940.jpg",
         "width": 560,
         "height": 411
+      },
+      "foil": {
+        "map": "assets/collectibles/foil/connor-bedard-breaking-the-ice-53331940.webp",
+        "x": 183,
+        "y": 396,
+        "w": 1014,
+        "h": 744,
+        "look": "rainbow"
       }
     },
     {
@@ -5473,6 +5497,7 @@
         }
       },
       "specs": [
+        "Etched deco foil",
         "Coated cardstock",
         "Parallel variations"
       ],
@@ -5524,7 +5549,8 @@
         }
       },
       "specs": [
-        "Glow-in-the-dark"
+        "Glow-in-the-dark",
+        "Clay-coated cardstock"
       ],
       "glow": {
         "src": "assets/collectibles/parkhurst/ryan-leonard-nuclear-fusion-glow-glow.webp",
@@ -5883,7 +5909,8 @@
         }
       },
       "specs": [
-        "Rainbow foilboard"
+        "Rainbow foilboard",
+        "Numbered"
       ],
       "foil": {
         "map": "assets/collectibles/foil/ud-mvp-romanov-schaefer-paired-up-gold.webp",
@@ -6323,6 +6350,14 @@
         "src": "assets/collectibles/thumbs/bd-james-hagens-diamond-facet.jpg",
         "width": 560,
         "height": 400
+      },
+      "foil": {
+        "map": "assets/collectibles/foil/bd-james-hagens-diamond-facet.webp",
+        "x": 183,
+        "y": 396,
+        "w": 1014,
+        "h": 728,
+        "look": "rainbow"
       }
     },
     {
