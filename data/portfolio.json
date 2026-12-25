@@ -3299,11 +3299,12 @@
       "title": "KnowledgeCity — eLearning Courses",
       "description": "I translated course scripts into visual storyboards, developing each scene with licensed Shutterstock assets and detailed animation direction timed to the narration. I also reviewed animated cuts, provided revision notes, and maintained quality through final publishing. Courses spanned business, finance, management, onboarding, remote work, and safety, supporting employee training across organizations.",
       "cover": {
-        "src": "assets/showcase/storyboards/sheet-bus1712.jpg",
-        "alt": "Storyboard sheet for BUS1712, Basic Principles of Logistics",
+        "src": "assets/showcase/storyboards/cover-delivery.webp",
+        "alt": "Animated scene from BUS1712: a delivery person runs to the door with a package",
         "label": "BUS1712 · Basic Principles of Logistics",
         "fit": "cover",
-        "pos": "50% 0%"
+        "pos": "50% 50%",
+        "still": "assets/showcase/storyboards/cover-delivery.jpg"
       },
       "blocks": [
         {
