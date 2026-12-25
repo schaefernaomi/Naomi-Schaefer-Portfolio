@@ -122,10 +122,12 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - Dancing 8-bit cougar as the moving CSUSM cover, larger red labels on project pages, no orphan words (live 2026-12-25).
 - U.S. Soccer crest in the logo strip and a moving KnowledgeCity cover (live 2026-12-25).
 - Card foil on her name with a round cursor glow and six textures; inventory scene as the KnowledgeCity cover; moving vending machine as the Personal Illustration cover (live 2026-12-25).
+- Deco foil on Spotlight, Diamond Facet, Breaking the Ice and the Dazzlers title, new card tags, wider contact buttons gap, © 2027 (live 2026-12-25).
 
-**On the test branch (`revision-1`), not live yet:** card tags and deco foil round, wider contact buttons gap, © 2027 (2026-12-25, see Log).
+**On the test branch (`revision-1`), not live yet:** nothing.
 
 **Waiting on Naomi:**
+- **Safari/iPhone check of the new deco foil** (live 2026-12-25).
 - **Safari/iPhone check of the header foil** (live 2026-12-25): does it show, does the round glow follow a finger, does it run smoothly.
 - **Safari/iPhone check of the new koi** (live 2026-12-25): do they show, and do they swim smoothly.
 - **iPhone/iPad/Safari check** of the 2026-12-24 changes: athlete filter list, separate floating, larger Show displays.
@@ -143,7 +145,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
-- 2026-12-25 (test branch): Deco foil shine on both Spotlights, Diamond Facet and Breaking the Ice, and on the Dazzlers title (names left plain). Tags from her: Etched deco foil (UD Portraits), Clay-coated cardstock (all Parkhurst, was Uncoated, and Nuclear Fusion), Numbered (Paired Up). Contact and LinkedIn buttons further apart on computers (32 px) so the magnetic pull can't make them touch. Legal line © 2027.
+- 2026-12-25 (live): Deco foil shine on both Spotlights, Diamond Facet and Breaking the Ice, and on the Dazzlers title (names left plain). Tags from her: Etched deco foil (UD Portraits), Clay-coated cardstock (all Parkhurst, was Uncoated, and Nuclear Fusion), Numbered (Paired Up). Contact and LinkedIn buttons further apart on computers (32 px) so the magnetic pull can't make them touch. Legal line © 2027.
 - 2026-12-25 (live): KnowledgeCity cover is now the inventory tablet scene from BUS1712 (`cover-inventory.webp`, pauses shortened for the preview); she didn't like how the delivery person was animated to walk, so don't use that scene as a preview. Personal Illustration cover is her moving vending machine (`vending-machine-cover.webp`).
 - 2026-12-25 (not used): 12 header materials tried on branch `foil-lab`. She found them not visible enough and prefers the earlier header foil (six textures, on `revision-1`). Don't build the lab materials into the header.
 - 2026-12-25 (live): U.S. Soccer crest added to the logo strip (her file, 108 px square like the others). KnowledgeCity cover is the delivery scene from her BUS1712 clip (`cover-delivery.webp`), with the orange caption left out of the preview only.
