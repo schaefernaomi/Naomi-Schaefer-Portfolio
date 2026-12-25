@@ -3763,33 +3763,6 @@
           }
         },
         {
-          "type": "steps",
-          "kicker": "Process",
-          "title": "From first poses to finished loop",
-          "items": [
-            {
-              "k": "Draw",
-              "t": "I draw every character, icon, and letter as vector art in Illustrator."
-            },
-            {
-              "k": "Explore",
-              "t": "I try out colors, outfits, and lettering until the design feels right."
-            },
-            {
-              "k": "Pose",
-              "t": "I plan the key poses and number them in the order they play."
-            },
-            {
-              "k": "Animate",
-              "t": "I bring it to life in After Effects, or frame by frame in Photoshop."
-            },
-            {
-              "k": "Export",
-              "t": "I export on a transparent background, so it can sit on top of any photo or story."
-            }
-          ]
-        },
-        {
           "type": "text",
           "kicker": "Character",
           "title": "Finding the cougar’s look",
@@ -3821,23 +3794,6 @@
             "label": "CSUSM — Numbered poses",
             "alt": "The four numbered poses of the 8-bit cougar, with the graduate’s four poses below",
             "ratio": 1.761
-          }
-        },
-        {
-          "type": "text",
-          "kicker": "Lettering",
-          "title": "Words that write themselves",
-          "text": "For Cougar Family, the script is revealed stroke by stroke, as if a pen were writing it. The paw lands last."
-        },
-        {
-          "type": "image",
-          "flat": true,
-          "cls": "sheet",
-          "item": {
-            "src": "assets/showcase/csusm-gifs/process-write-on.jpg",
-            "label": "CSUSM — Writing on",
-            "alt": "Six moments from the Cougar Family animation, from the first letters to the finished words and paw print",
-            "ratio": 2.053
           }
         }
       ],

@@ -109,14 +109,11 @@ Read this whole file before making any change to the site. Naomi is the owner an
 - The Show and other very wide displays larger on every screen (live 2026-12-24).
 - KnowledgeCity case study (live 2026-12-15). Videos don't play on the raw.githack preview in Safari; check videos on the live site instead.
 - New koi from her own drawing, with her edits: white spots and red lines on the light section, fins fading to the tips, gentler turns (live 2026-12-25).
-- CSUSM — Animated GIFs in Motion & 3D: 12 of her GIFs (live 2026-12-25). Made while she was design and media assistant at the Office of Communications, Cal State San Marcos; on Instagram they come up in the GIF section under "csusm" (her info). Only one Swipe Up (the paw ending): the version ending on the CSUSM logo looked like a duplicate to her.
-
-**On the test branch (`revision-1`), not live yet:**
-- Koi taps work on the brush strips too: black side = header or contact fish, white side under the bio = bio fish. Called fish swim faster from far away and keep coming for 7 s.
-- CSUSM GIFs: 4 more (Stay True Bleed Blue, paw prints, Cougar Family, thumbs up; 16 in all) and a process section built from her Illustrator, Photoshop and After Effects files. The process text is a draft for her to check.
+- CSUSM — Animated GIFs in Motion & 3D: her university GIFs (first live 2026-12-25). Made while she was design and media assistant at the Office of Communications, Cal State San Marcos; on Instagram they come up in the GIF section under "csusm" (her info). Only one Swipe Up (the paw ending): the version ending on the CSUSM logo looked like a duplicate to her.
+- Koi taps work on the brush strips too: black side = header or contact fish, white side under the bio = bio fish. Called fish swim faster from far away and keep coming for 7 s (live 2026-12-25).
+- CSUSM GIFs: 16 in all, with two process pieces below them, outfit tests and numbered poses (live 2026-12-25). She took out the five process steps and the Cougar Family lettering breakdown; don't add them back.
 
 **Waiting on Naomi:**
-- **Her OK on the process section, new GIFs and koi tap fix**, then her "go live".
 - **Safari/iPhone check of the new koi** (live 2026-12-25): do they show, and do they swim smoothly.
 - **iPhone/iPad/Safari check** of the 2026-12-24 changes: athlete filter list, separate floating, larger Show displays.
 - **iPhone/Safari check of the live foil** (live 2026-12-23): does it show, and does it run smoothly.
@@ -133,7 +130,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
-- 2026-12-25 (late night, test branch): Koi tap fix: the brush strips between sections ignored taps (`strip`, `inkAt` in index.html); fish now also reach spots near an edge. 4 more CSUSM GIFs and a process section (steps, outfit tests, numbered poses, write-on lettering). Bleed Blue came in two versions; only the one with the larger ending is used.
+- 2026-12-25 (late night, live): Koi tap fix: the brush strips between sections ignored taps (`strip`, `inkAt` in index.html); fish now also reach spots near an edge. 4 more CSUSM GIFs and two process pieces (outfit tests, numbered poses). Bleed Blue came in two versions; only the one with the larger ending is used.
 - 2026-12-25 (night, live): CSUSM GIF project went live. One 'Swipe up!' GIF added (paw ending, from her .mov, wide sky-blue tile) and the CSUSM text rewritten with her role and the Instagram search tip.
 - 2026-12-25 (night): New koi went live on her OK (the GIF project followed later that night).
 - 2026-12-25 (evening, live): Black koi on the light section has white spots; the dark koi's fins and tail fade out towards the tips on both backgrounds. Four more CSUSM GIFs: 8-bit cougar and 8-bit graduate (rebuilt from her Photoshop files, her 0.2 s a pose), This Week at CSUSM, Staying Paw-sitive.
