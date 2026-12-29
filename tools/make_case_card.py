@@ -9,7 +9,7 @@ the signature is only ever saved as part of that card, never as a separate pictu
 """
 import io, os, re, sys
 import numpy as np, pymupdf
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageFilter
 from psd_tools import PSDImage
 
 AI, PSD = sys.argv[1:3]
@@ -70,7 +70,21 @@ pic.putalpha(ImageChops.multiply(pic.getchannel('A'), gm))
 save(Image.alpha_composite(art, pic).convert('RGB'), 'art.webp', quality=84)
 
 save(as_mask(full_mask(top['OPW for PMS'])), 'dots.webp', lossless=True)
-save(as_mask(layer(1, FOIL).getchannel('A')), 'foil.webp', quality=80, alpha_quality=90)
+# white ink (OPW) plan from her 'rotation' group: 100% behind player and pattern, 50% behind the photo background
+rot = {l.name: l for l in top['rotation']}
+def solid(l):  # the same stray hairline sits in these masks: close it, keep the outline
+    return np.asarray(full_mask(l).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5))).astype(float) / 255
+back, body, pat = solid(rot['OPW for foilboard']), solid(rot['OPW for player']), np.asarray(full_mask(rot['OPW for PMS copy'])) / 255.
+plan = np.maximum(np.maximum(back * .5, body * back), pat)
+save(as_mask(Image.fromarray((plan * 255).round().astype('uint8'))), 'opw.webp', lossless=True)
+fade = np.asarray(canvas(opw).getchannel('A')) / 255. * back   # the black card's white fade is white ink too
+plan_black = np.maximum(plan, fade)
+deco = layer(1, FOIL).getchannel('A'); save(as_mask(deco), 'foil.webp', quality=80, alpha_quality=90)
+# live foil map, four grey pictures in one: ink (dark ink lets less foil through) | white ink plan / black card's plan | deco foil
+lum = np.asarray(Image.alpha_composite(art, pic).convert('L')) / 255.
+quad = lambda x: np.asarray(Image.fromarray((np.clip(x, 0, 1) * 255).round().astype('uint8')).resize((734, 1000), Image.LANCZOS))
+atlas = np.vstack([np.hstack([quad(.42 + .58 * lum ** .6), quad(plan)]), np.hstack([quad(plan_black), quad(np.asarray(deco) / 255.)])])
+save(Image.fromarray(atlas).convert('RGB'), 'foil-map.webp', quality=82)
 # black card: its own photo, over the clean one from above (the placed picture has the hairline)
 ai = pymupdf.open(AI); x, sm = max(ai[0].get_images(full=True), key=lambda i: i[2] * i[3])[:2]
 pix = lambda n: Image.open(io.BytesIO(pymupdf.Pixmap(ai, n).tobytes('png')))
