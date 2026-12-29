@@ -66,7 +66,7 @@ g = np.asarray(art.convert('L')).astype(float)
 out = Image.fromarray(np.where(g > 150, 255, 0).astype('uint8')).copy(); ImageDraw.floodfill(out, (2, 2), 128)
 print('back texture covers %d%% of the card' % (100 * (np.asarray(out) == 128).mean()))
 out = np.asarray(Image.fromarray(((np.asarray(out) == 128) * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5))) > 0
-tone = np.interp(g, [18, 30, 72, 255], [158, 172, 216, 255])[..., None] * [.992, 1., 1.012]
+tone = np.interp(g, [18, 30, 46, 72, 255], [118, 138, 172, 218, 255])[..., None] * [.992, 1., 1.012]
 near = Image.fromarray(((np.asarray(out) == 0) * 255).astype('uint8'))   # soft shadow round the frame and tabs, so they stand off the foil
 near = np.maximum(np.asarray(near.filter(ImageFilter.GaussianBlur(5))), np.asarray(near.filter(ImageFilter.GaussianBlur(12)))) / 255.
 tone = tone * np.where(g > 150, 1, 1 - .62 * near)[..., None]
@@ -93,11 +93,19 @@ plan_black = np.maximum(plan, fade)
 deco = layer(1, FOIL).getchannel('A'); save(as_mask(deco), 'foil.webp', quality=80, alpha_quality=90)
 # where the foilboard shows (made by make_foilboards.js): light ink lets it through, black hides it, white ink holds it back
 lum = np.asarray(Image.alpha_composite(art, pic).convert('L')) / 255.
-x = np.clip((lum - .12) / .43, 0, 1); through = .9 * x * x * (3 - 2 * x) * (1 - np.asarray(deco) / 255.)
+x = np.clip((lum - .12) / .43, 0, 1); through = .92 * x * x * (3 - 2 * x)
+through = np.where(out, .94, through)                                    # back texture: full foil, shaded below
+through = np.where(back > .5, .64 * np.minimum(1, lum * 1.05), through)  # photo background: the plan's 50%, multiplied by the photo; .64 so it reads as half next to the shaded back
+through = through * (1 - np.asarray(deco) / 255.)
+soft = lambda m, r: np.asarray(Image.fromarray((np.clip(m, 0, 1) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(r))) / 255.
+wide = np.asarray(Image.fromarray((pat * 255).astype('uint8')).filter(ImageFilter.MaxFilter(3))) / 255.   # the dots, knocked out a hair wider
 small = lambda m, name: save(as_mask(Image.fromarray((np.clip(m, 0, 1) * 255).round().astype('uint8'))).resize((734, 1001), Image.LANCZOS), name, quality=60, alpha_quality=80)
-small(through * (1 - plan), 'board-mask.webp'); small(through * (1 - plan_black), 'board-mask-black.webp')
-# the gray shapes of the back texture, laid over the board as a soft shade (outside the photo only)
-small(through * (1 - plan) * (back < .5) * (1 - np.minimum(1, lum * 1.12 + .06)), 'board-shade.webp')
+small(through * (1 - np.maximum(plan, wide)), 'board-mask.webp'); small(through * (1 - np.maximum(plan_black, wide)), 'board-mask-black.webp')
+# multiply: a black layer of (1 - texture) over the foil is the same as multiplying the foil by her back texture, and works in every browser
+tex = np.asarray(art.convert('L')) / 218.
+shade = np.where(out, 1 - np.minimum(1, tex) ** 1.15, 0)
+shade = np.where(out, np.maximum(shade, 1 - (1 - shade) * (1 - .55 * soft(pat, 3.2))), 0)   # and a thin dark edge round the PMS dots
+small(shade, 'board-shade.webp')
 # black card: its own photo, over the clean one from above (the placed picture has the hairline)
 ai = pymupdf.open(AI); x, sm = max(ai[0].get_images(full=True), key=lambda i: i[2] * i[3])[:2]
 pix = lambda n: Image.open(io.BytesIO(pymupdf.Pixmap(ai, n).tobytes('png')))
