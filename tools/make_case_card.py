@@ -4,7 +4,8 @@
 
 Needs: pymupdf, psd-tools, pillow, numpy. The source files stay OUT of this public repo.
 Everything is exported on the same 2.75 x 3.75 in artboard (with bleed), so all layers line up.
-The signature layer in the Photoshop file is deliberately not exported.
+The black card's photo (white fade and mockup signature) comes from its own artboard in the Illustrator file;
+the signature is only ever saved as part of that card, never as a separate picture.
 """
 import io, os, re, sys
 import numpy as np, pymupdf
@@ -16,7 +17,7 @@ OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 W, H = 978, 1334
 # layer order inside every Illustrator artboard
 ART, PATCH, FOIL, DIE, LOGO = 0, 3, 4, 6, 7
-# artboards: 0 die-cut, 1 blue with memorabilia window, 2 gold, 3 red, 4 numbered
+# artboards: 0 black (die-cut, window, signature), 1 blue with memorabilia window, 2 gold, 3 red, 4 numbered
 
 def layer(board, k, sub=None):
     """One Illustrator layer of one artboard, on transparent."""
@@ -70,9 +71,21 @@ save(Image.alpha_composite(art, pic).convert('RGB'), 'art.webp', quality=84)
 
 save(as_mask(full_mask(top['OPW for PMS'])), 'dots.webp', lossless=True)
 save(as_mask(layer(1, FOIL).getchannel('A')), 'foil.webp', quality=80, alpha_quality=90)
-save(as_mask(ImageChops.multiply(canvas(opw).getchannel('A'), gm)), 'auto-white.webp', quality=80, alpha_quality=80)
-save(layer(1, LOGO), 'logo.webp', quality=88)
+# black card: its own photo, over the clean one from above (the placed picture has the hairline)
+ai = pymupdf.open(AI); x, sm = max(ai[0].get_images(full=True), key=lambda i: i[2] * i[3])[:2]
+pix = lambda n: Image.open(io.BytesIO(pymupdf.Pixmap(ai, n).tobytes('png')))
+own = pix(x).convert('RGB').resize((W, H)).convert('RGBA')
+if sm: own.putalpha(pix(sm).convert('L').resize((W, H)))
+own = Image.alpha_composite(art, own).convert('RGB')
+base = Image.alpha_composite(art, pic).convert('RGB')
+o, b = np.asarray(own).astype(int), np.asarray(base).astype(int)
+t = np.clip((np.arange(H) - 700) / 90, 0, 1)[:, None, None]  # clean photo above, easing into the white fade below
+mix = Image.fromarray((b * (1 - t) + o * t).round().astype('uint8'))
+black = base.copy(); black.paste(mix, (0, 0), gm); save(black, 'art-black.webp', quality=84)
+save(layer(0, PATCH), 'window-black.webp', quality=84)
+logo = np.asarray(layer(1, LOGO)).copy(); logo[..., :3] = (logo[..., :3].astype(float) - 36).clip(0) * 255 / 219  # true black, like her export
+save(Image.fromarray(logo), 'logo.webp', quality=88)
 save(layer(1, PATCH), 'window.webp', quality=84)
-save(layer(1, DIE), 'window-die.webp', lossless=True)
+save(layer(0, DIE), 'window-die.webp', lossless=True)
 num = layer(4, PATCH); print('number box', num.getchannel('A').point(lambda v: 255 * (v > 30)).getbbox())
 save(as_mask(num.getchannel('A')), 'number.webp', quality=80)

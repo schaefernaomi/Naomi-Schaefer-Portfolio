@@ -72,11 +72,11 @@ p{ color:var(--soft); text-wrap:pretty; }
 .dots{ --m:url(../assets/case-study/dots.webp); background:var(--pms); transition:background-color .5s; }
 .foil{ --m:url(../assets/case-study/foil.webp); background:var(--metal) var(--sx,50%) 0/240% 100%; }
 .num{ --m:url(../assets/case-study/number.webp); background:#d9dde1; }
-.window,.num{ visibility:hidden; }
+.window,.blackonly,.num{ visibility:hidden; }
 .card[data-v=diecut]{ --pms:var(--black); } .card[data-v=blue]{ --pms:var(--blue); } .card[data-v=gold]{ --pms:var(--yellow); } .card[data-v=red]{ --pms:var(--redpms); } .card[data-v=num],.card[data-v=black]{ --pms:var(--black); }
 .card{ --metal:var(--silver); } .card.goldfoil{ --metal:var(--gold); }
-.card[data-v=blue] .window,.card[data-v=num] .num{ visibility:visible; }
-.card[data-v=diecut] .trim{ border-radius:1.6cqw 42.6% 1.6cqw 42.6%/1.6cqw 30.4% 1.6cqw 30.4%; }
+.card[data-v=blue] .window,.card[data-v=diecut] .blackonly,.card[data-v=num] .num{ visibility:visible; }
+.card[data-v=diecut] .trim{ border-radius:1.6cqw 43% 1.6cqw 43%/1.6cqw 31.7% 1.6cqw 31.7%; }
 .shade{ filter:drop-shadow(0 26px 26px rgba(0,0,0,.55)); }
 
 /* ---- opening ---- */
@@ -125,17 +125,16 @@ p{ color:var(--soft); text-wrap:pretty; }
 #card .hl,#card .file>*{ opacity:0; transition:opacity .35s; }
 #card .file{ background:#fff; opacity:0; transition:opacity .35s; } #card .file>*{ position:absolute; inset:0; width:100%; height:100%; }
 #card[data-s=white] .dim,#card[data-s=pms] .dim,#card[data-s=foil] .dim,#card[data-s=window] .dim,#card[data-s=num] .dim{ opacity:.72; }
-#card[data-s=white] .hl.w,#card[data-s=pms] .hl.p,#card[data-s=foil] .hl.f,#card[data-s=window] .hl.d,#card[data-s=num] .hl.n,#card[data-s=sig] .hl.s{ opacity:1; }
+#card[data-s=white] .hl.w,#card[data-s=pms] .hl.p,#card[data-s=foil] .hl.f,#card[data-s=window] .hl.d,#card[data-s=num] .hl.n{ opacity:1; }
 #card .hl.w{ background:#fff; } #card .hl.f{ animation:sweep 4s ease-in-out infinite; }
 @keyframes sweep{ 0%,100%{ background-position:100% 0; } 50%{ background-position:0 0; } }
-#card .aw{ --m:url(../assets/case-study/auto-white.webp); background:#fff; } #card .sg{ position:absolute; left:25%; top:66%; width:48%; height:15%; }
 #card.prod .file{ opacity:1; } #card.prod .file .on{ opacity:1; }
-.file .k{ background:#0b0b0c; } .file .zone{ inset:auto!important; left:21%!important; top:63%!important; width:58%!important; height:18%!important; border:1.5px dashed #0b0b0c; border-radius:6px; background:repeating-linear-gradient(45deg,rgba(0,0,0,.22) 0 1.5px,transparent 1.5px 9px); }
+.file .k{ background:#0b0b0c; } .file .zone{ inset:auto!important; left:21%!important; top:68.5%!important; width:58%!important; height:12%!important; border:1.5px dashed #0b0b0c; border-radius:6px; background:repeating-linear-gradient(45deg,rgba(0,0,0,.22) 0 1.5px,transparent 1.5px 9px); }
 /* print setup shows the whole artboard, bleed included */
 #card[data-s=setup] .trim{ overflow:visible; border-radius:0; background:none; } #card[data-s=setup] .full{ box-shadow:0 0 0 1px rgba(255,255,255,.35); }
 .gd{ position:absolute; z-index:5; border:1.5px dashed; opacity:0; transition:opacity .4s; pointer-events:none; } #card[data-s=setup] .gd{ opacity:1; }
 .gd.t{ inset:0; color:var(--redtxt); } .gd.s{ inset:3.586% 5%; color:#7fd0ff; } .gd span{ position:absolute; font:500 12px/1 'Inter',sans-serif; padding:4px 6px; border-radius:4px; background:#0b0b0c; } .gd.t span{ left:10px; top:-11px; } .gd.s span{ right:10px; bottom:-11px; }
-.cutline{ position:absolute; inset:0; z-index:5; opacity:0; border:2px dashed var(--redtxt); border-radius:1.6cqw 42.6% 1.6cqw 42.6%/1.6cqw 30.4% 1.6cqw 30.4%; transition:opacity .4s; } #card[data-s=shape] .cutline{ opacity:1; }
+.cutline{ position:absolute; inset:0; z-index:5; opacity:0; border:2px dashed var(--redtxt); border-radius:1.6cqw 43% 1.6cqw 43%/1.6cqw 31.7% 1.6cqw 31.7%; transition:opacity .4s; } #card[data-s=shape] .cutline{ opacity:1; }
 #card[data-s=shape].prod .trim{ border-radius:0; } #card[data-s=shape].prod .cutline{ border-color:#d8463a; }
 
 .shows{ border-top:1px solid var(--line); padding-top:40px; } .shows .three{ margin-top:32px; } .shows .three h3{ margin-top:0; }
@@ -204,7 +203,7 @@ p{ color:var(--soft); text-wrap:pretty; }
       <h3>Composition</h3><p>How the athlete, typography and supporting elements work together.</p></article>
     <article><div class="vis" aria-hidden="true"><span class="sw" style="background:#1d1d1d"></span><span class="sw" style="background:var(--blue)"></span><span class="sw" style="background:var(--yellow)"></span><span class="sw" style="background:var(--redpms)"></span><span class="sw" style="background:var(--silver);background-size:300% 100%"></span></div>
       <h3>Visual identity</h3><p>How color, framing and graphic details establish the card’s personality.</p></article>
-    <article><div class="vis crop" aria-hidden="true"><span class="c"><span data-card="blue"></span><span class="guide" style="left:24%;top:65.5%;width:52%;height:16%"></span></span></div>
+    <article><div class="vis crop" aria-hidden="true"><span class="c"><span data-card="diecut"></span><span class="guide" style="left:24%;top:53%;width:54%;height:16%"></span><span class="guide" style="left:24%;top:71%;width:54%;height:11%"></span></span></div>
       <h3>Collectibility</h3><p>How the design makes room for memorabilia, signatures and alternate versions.</p></article>
   </div>
 </section>
@@ -232,7 +231,7 @@ p{ color:var(--soft); text-wrap:pretty; }
     </div>
     <div class="cta"><a href="../#work">See released work</a><a href="../#contact">Start a conversation</a></div>
   </div>
-  <p class="legal">Original concept project, not a licensed or released product, and not affiliated with or endorsed by any league, team or athlete. Techniques are described in general terms; no client or production specifics are shown. Photo by Sarah Stierch, retouched and cropped for this concept. The signature is a placeholder.</p>
+  <p class="legal">This is a concept card, not a licensed or released product. The signature is a facsimile for the mockup. Techniques are described in general terms; no client or production specifics are shown.</p>
 </section>
 </main>
 <script>
@@ -240,15 +239,15 @@ p{ color:var(--soft); text-wrap:pretty; }
   'use strict';
   var A = '../assets/case-study/', $ = function(id){ return document.getElementById(id); };
   var VERS = [
-    { k:'diecut', name:'Die-cut', ds:'Black, shaped edge', dot:'#000' },
+    { k:'diecut', name:'Black', ds:'Die-cut, window and signature', dot:'#000' },
     { k:'blue', name:'Blue', ds:'Memorabilia window', dot:'var(--blue)' },
     { k:'gold', name:'Gold', ds:'Color shift', dot:'var(--yellow)' },
     { k:'red', name:'Red', ds:'Color shift', dot:'var(--redpms)' },
-    { k:'num', name:'Numbered', ds:'Black, 01/05', dot:'linear-gradient(135deg,#000 50%,#d9dde1 50%)' }
+    { k:'num', name:'Numbered', ds:'Black pattern, 01/05', dot:'linear-gradient(135deg,#000 50%,#d9dde1 50%)' }
   ];
   function track(n, d){ try { if (!localStorage.getItem('umami.disabled') && window.umami) window.umami.track(n, d); } catch (e) {} }
   function img(f, c){ return '<img src="' + A + f + '" alt="" draggable="false"' + (c ? ' class="' + c + '"' : '') + '>'; }
-  function layers(){ return img('art.webp') + '<i class="m dots"></i><i class="m foil"></i>' + img('window.webp', 'window') + '<i class="m num"></i>' + img('logo.webp'); }
+  function layers(){ return img('art.webp') + img('art-black.webp', 'blackonly') + '<i class="m dots"></i><i class="m foil"></i>' + img('window.webp', 'window') + img('window-black.webp', 'blackonly') + '<i class="m num"></i>' + img('logo.webp'); }
   function fill(el, v){ el.className = 'card'; el.dataset.v = v; el.innerHTML = '<span class="trim"><span class="full">' + layers() + '</span></span>'; }
   document.querySelectorAll('[data-card]').forEach(function(el){ fill(el, el.dataset.card); });
 
@@ -268,8 +267,8 @@ p{ color:var(--soft); text-wrap:pretty; }
     { k:'pms', t:'Spot color', v:'gold', what:'One pattern, printed as its own Pantone (PMS) color.', card:'Change one ink and the whole mood of the card shifts.', file:'The pattern on its own layer, with one color per version.', note:'Pick a color. Everything else on the card stays the same.', pn:'Spot color layer: one ink at a time.', opts:'pms' },
     { k:'foil', t:'Deco foil', v:'num', what:'Metallic foil applied to selected details.', card:'The frame and names flash as the card moves.', file:'Foil mask: one solid shape per foil area.', note:'Tilt the card to move the light. Switch between silver and gold.', pn:'Foil mask: black receives foil.', opts:'foil' },
     { k:'shape', t:'Die-cut shape', v:'diecut', what:'Two rounded corners give the card its own outline.', card:'A silhouette you notice before the design.', file:'Die line: the cut path around the card.', note:'The dashed line is the cut.', pn:'Die line: red is the cut path.' },
-    { k:'window', t:'Memorabilia window', v:'blue', what:'A cutout that holds a piece of material.', card:'A real piece of material, framed by the design.', file:'Die line: the cut path, plus space for the insert.', note:'The foil ring frames the opening.', pn:'Die line: green is the opening, red is the space for the insert.' },
-    { k:'sig', t:'Signature area', v:'red', what:'Space reserved for a physical autograph.', card:'A soft white fade, so the signature reads clearly.', file:'A white ink area fades in behind the signature.', note:'Placeholder signature.', pn:'Reserved area: keep it calm for the autograph.' },
+    { k:'window', t:'Memorabilia window', v:'diecut', what:'A cutout that holds a piece of material.', card:'A real piece of material, framed by the design.', file:'Die line: the cut path, plus space for the insert.', note:'The foil ring frames the opening.', pn:'Die line: green is the opening, red is the space for the insert.' },
+    { k:'sig', t:'Signature area', v:'diecut', what:'Space reserved for a physical autograph.', card:'A soft white fade, so the signature reads clearly.', file:'A white ink area fades in behind the signature.', note:'Facsimile signature, for the mockup only.', pn:'Reserved area: keep it calm for the autograph.' },
     { k:'num', t:'Numbering', v:'num', what:'Individual card numbering.', card:'Shows collectors how rare their copy is.', file:'A reserved spot: same position, a new number on every copy.', note:'Copy 01 of 05.', pn:'Reserved spot: the number changes on every copy.' },
     { k:'vers', t:'Versions', v:'diecut', what:'Alternate versions of the same card design.', card:'Color, shape, window and numbering change. The system holds.', file:'One layered file, with each version on its own artboard.', note:'', opts:'vers', solo:1 }
   ];
@@ -277,8 +276,7 @@ p{ color:var(--soft); text-wrap:pretty; }
   var card = $('card'); fill(card, 'gold');
   card.setAttribute('role', 'img');
   card.querySelector('.full').insertAdjacentHTML('beforeend',
-    '<i class="dim"></i><i class="hl w m dots"></i><i class="hl p m dots"></i><i class="hl f m foil"></i>' + img('window.webp', 'hl d') + '<i class="hl n m num"></i>' +
-    '<span class="hl s"><i class="m aw" style="position:absolute;inset:0"></i><svg class="sg" viewBox="0 0 100 30" aria-hidden="true"><path d="M20 21 C24 12 29 4 31 6 C33 9 25 21 26 22 C28 23 33 13 36 14 C38 15 34 21 37 21 C40 21 41 15 44 15 C46 15 43 21 46 21 C50 21 51 9 55 7 C58 6 52 20 54 21 C57 22 59 16 62 16 C64 16 62 20 65 20 C69 20 72 17 82 15" fill="none" stroke="#104ab4" stroke-width="1" stroke-linecap="round"/></svg></span>' +
+    '<i class="dim"></i><i class="hl w m dots"></i><i class="hl p m dots"></i><i class="hl f m foil"></i>' + img('window-black.webp', 'hl d') + '<i class="hl n m num"></i>' +
     '<span class="file"><i data-f="white" class="m dots" style="background:#0b0b0c"></i><i data-f="pms" class="m dots"></i><i data-f="foil" class="m foil" style="background:#0b0b0c"></i>' + img('window-die.webp', 'die') + '<i data-f="num" class="m num" style="background:#0b0b0c;visibility:visible"></i><i data-f="sig" class="zone"></i></span>');
   card.querySelector('.die').dataset.f = 'window';
   card.querySelector('.hl.n').style.visibility = 'visible'; card.querySelector('.hl.n').style.background = '#fff';

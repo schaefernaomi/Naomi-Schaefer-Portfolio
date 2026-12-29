@@ -88,8 +88,9 @@ Read this whole file before making any change to the site. Naomi is the owner an
   - Visiting `/?notrack` stops Naomi's own visits from being counted.
   - Short links `/li` (LinkedIn) and `/be` (Behance) add UTM tags.
 - **Card case study:** its own page, `inside-the-card/index.html` (all CSS and JS inline, relative links), opened from the white panel under the vault (`.case-door` in index.html). Dark studio look, text from the concept she picked.
-  - The card is built live from her layers in `assets/case-study/`: `art`, `dots` (white ink and PMS pattern), `foil`, `window`, `window-die`, `auto-white`, `number`, `logo`. All on the same artboard with bleed, so they line up. `tools/make_case_card.py card.ai card.psd` makes them again from her files. Keep the source files out of this public repo.
-  - Only show steps for layers that are really in her file. Player, team and logo stay neutral placeholders; the athlete is not named. The signature is a drawn placeholder; the one in her file is not exported.
+  - The card is built live from her layers in `assets/case-study/`: `art`, `art-black` (the black card's photo with white fade and signature), `dots` (white ink and PMS pattern), `foil`, `window`, `window-black`, `window-die`, `number`, `logo`. All on the same artboard with bleed, so they line up. `tools/make_case_card.py card.ai card.psd` makes them again from her files. Keep the source files out of this public repo.
+  - Only show steps for layers that are really in her file. Player, team and logo stay neutral placeholders; the athlete is not named. The signature is a facsimile for the mockup, labelled that way, and only saved as part of the card picture.
+  - Naomi decided (2026-12-29): no photo credit, just the note that it is a concept card. Don't ask her about permission or licensing for this card again.
 - **Other files:**
   - `privacy-policy.html` describes analytics in general terms only; keep it short.
   - `robots.txt` blocks AI crawlers.
@@ -132,7 +133,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 **On a test branch, not live yet:** trading card case study, "Inside the card" (branch `claude/festive-goodall-sdretf`).
 
 **Waiting on Naomi:**
-- **Card case study, before go-live:** the photo's licence and its web page (credit line is at the bottom of the page), her OK on using a real athlete's photo publicly, and an iPhone/Safari check.
+- **Card case study, before go-live:** an iPhone/Safari check, then her "go live".
 - **Safari/iPhone check of the light-only foil** (live 2026-12-25): designs intact on Diamond Facet, Breaking the Ice, Fan Faves, Dazzlers, Spotlight.
 - **Safari/iPhone check of the header foil** (live 2026-12-25): does it show, does the round glow follow a finger, does it run smoothly.
 - **Safari/iPhone check of the new koi** (live 2026-12-25): do they show, and do they swim smoothly.
@@ -151,7 +152,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
-- 2026-12-29 (test branch): Trading card case study page "Inside the card" built from her concept card files: five versions, nine layer steps with a printed / production file switch, and a panel under the card vault that opens it. Links to a home page section (such as /#work) now land there.
+- 2026-12-29 (test branch): Trading card case study page "Inside the card" built from her concept card files: five versions, nine layer steps with a printed / production file switch, and a panel under the card vault that opens it. Later the same day: her updated black card (die-cut to the trim, window, white fade, facsimile signature) leads the line-up; credit line removed. Links to a home page section (such as /#work) now land there.
 - 2026-12-25 (live): Foil rebuilt as light only on all 23 foil cards. The earlier version repainted the card photo in the foil areas, and on her Safari that copy was shifted (Diamond Facet silver looked see-through, Ice logo moved, Fan Faves, Dazzlers and Spotlight broken). Magnifique tag from her: Ultra-rare case hit.
 - 2026-12-25 (live): Deco foil shine on both Spotlights, Diamond Facet and Breaking the Ice, and on the Dazzlers title (names left plain). Tags from her: Etched deco foil (UD Portraits), Clay-coated cardstock (all Parkhurst, was Uncoated, and Nuclear Fusion), Numbered (Paired Up). Contact and LinkedIn buttons further apart on computers (32 px) so the magnetic pull can't make them touch. Legal line © 2027.
 - 2026-12-25 (live): KnowledgeCity cover is now the inventory tablet scene from BUS1712 (`cover-inventory.webp`, pauses shortened for the preview); she didn't like how the delivery person was animated to walk, so don't use that scene as a preview. Personal Illustration cover is her moving vending machine (`vending-machine-cover.webp`).
