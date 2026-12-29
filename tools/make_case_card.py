@@ -91,11 +91,13 @@ save(as_mask(Image.fromarray((plan * 255).round().astype('uint8'))), 'opw.webp',
 fade = np.asarray(canvas(opw).getchannel('A')) / 255. * back   # the black card's white fade is white ink too
 plan_black = np.maximum(plan, fade)
 deco = layer(1, FOIL).getchannel('A'); save(as_mask(deco), 'foil.webp', quality=80, alpha_quality=90)
-# live foil map, four grey pictures in one: ink (dark ink hides the foil) | white ink plan / black card's plan | deco foil
+# where the foilboard shows (made by make_foilboards.js): light ink lets it through, black hides it, white ink holds it back
 lum = np.asarray(Image.alpha_composite(art, pic).convert('L')) / 255.
-quad = lambda x: np.asarray(Image.fromarray((np.clip(x, 0, 1) * 255).round().astype('uint8')).resize((734, 1000), Image.LANCZOS))
-atlas = np.vstack([np.hstack([quad(lum), quad(plan)]), np.hstack([quad(plan_black), quad(np.asarray(deco) / 255.)])])
-save(Image.fromarray(atlas).convert('RGB'), 'foil-map.webp', quality=82)
+x = np.clip((lum - .12) / .43, 0, 1); through = .9 * x * x * (3 - 2 * x) * (1 - np.asarray(deco) / 255.)
+small = lambda m, name: save(as_mask(Image.fromarray((np.clip(m, 0, 1) * 255).round().astype('uint8'))).resize((734, 1001), Image.LANCZOS), name, quality=60, alpha_quality=80)
+small(through * (1 - plan), 'board-mask.webp'); small(through * (1 - plan_black), 'board-mask-black.webp')
+# the gray shapes of the back texture, laid over the board as a soft shade (outside the photo only)
+small(through * (1 - plan) * (back < .5) * (1 - np.minimum(1, lum * 1.12 + .06)), 'board-shade.webp')
 # black card: its own photo, over the clean one from above (the placed picture has the hairline)
 ai = pymupdf.open(AI); x, sm = max(ai[0].get_images(full=True), key=lambda i: i[2] * i[3])[:2]
 pix = lambda n: Image.open(io.BytesIO(pymupdf.Pixmap(ai, n).tobytes('png')))
