@@ -6,6 +6,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://naomischaefer.com/inside-the-card/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://naomischaefer.com/privacy-policy.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inside the Card — Naomi Schaefer</title>
+<meta name="description" content="A trading card case study by Naomi Schaefer: one original concept card, shown layer by layer from print setup to numbered versions.">
+<link rel="canonical" href="https://naomischaefer.com/inside-the-card/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Inside the Card — Naomi Schaefer">
+<meta property="og:description" content="One original concept card, shown layer by layer from print setup to numbered versions.">
+<meta property="og:url" content="https://naomischaefer.com/inside-the-card/">
+<meta property="og:image" content="https://naomischaefer.com/assets/share-card.jpg">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/fraunces-latin-4feb3a.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-85f3b6.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/case-study/art.webp" as="image">
+<style>
+/* Self-hosted fonts (SIL Open Font License), latin + latin-ext only. Same rules are inlined in index.html. */
+@font-face{font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/fraunces-latin-ext-faea23.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/fraunces-latin-4feb3a.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Fraunces'; font-style: normal; font-weight: 500; font-display: swap; src: url(../assets/fonts/fraunces-latin-ext-faea23.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Fraunces'; font-style: normal; font-weight: 500; font-display: swap; src: url(../assets/fonts/fraunces-latin-4feb3a.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/ibm-plex-mono-latin-ext-95db3d.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/ibm-plex-mono-latin-171e02.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(../assets/fonts/ibm-plex-mono-latin-ext-ed3e8f.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(../assets/fonts/ibm-plex-mono-latin-db14f4.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/inter-latin-ext-8db985.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/inter-latin-85f3b6.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url(../assets/fonts/inter-latin-ext-8db985.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url(../assets/fonts/inter-latin-85f3b6.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url(../assets/fonts/inter-latin-ext-8db985.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url(../assets/fonts/inter-latin-85f3b6.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Source Serif 4'; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/source-serif-4-text-ec3cbd.woff2) format('woff2'); unicode-range: U+26;}
+@font-face{font-family: 'Source Serif 4'; font-style: normal; font-weight: 500; font-display: swap; src: url(../assets/fonts/source-serif-4-text-ec3cbd.woff2) format('woff2'); unicode-range: U+26;}
+@font-face{font-family: 'Source Serif 4'; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/source-serif-4-f-400-a48d06.woff2) format('woff2'); size-adjust: 103%; unicode-range: U+66;}
+@font-face{font-family: 'Source Serif 4'; font-style: normal; font-weight: 500; font-display: swap; src: url(../assets/fonts/source-serif-4-f-500-2f22e6.woff2) format('woff2'); size-adjust: 103%; unicode-range: U+66;}
+@font-face{ font-family:'AmpFix'; src:local('Georgia'),local('Times New Roman'),local('Times'); unicode-range:U+0026; }
+:root{ color-scheme:light only;
+  --ink:#0b0b0c; --panel:#161618; --raise:#232326; --line:rgba(255,255,255,.13); --txt:#f7f6f4; --soft:#c9c5bd; --mute:#a09c95; --red:#d8463a; --redtxt:#ff8f83;
+  --serif:'AmpFix','Source Serif 4','Fraunces',serif; --ease:cubic-bezier(.22,.61,.36,1);
+  --silver:linear-gradient(105deg,#8d9196 0%,#f4f6f8 22%,#a9adb2 40%,#fff 52%,#9da1a6 68%,#e9ecef 84%,#8d9196 100%);
+  --gold:linear-gradient(105deg,#9c7b2f 0%,#f7e7a8 22%,#b8933d 40%,#fff5cf 52%,#a88a3c 68%,#f3dc8b 84%,#9c7b2f 100%);
+  /* the PMS shifts, picked from her exports */
+  --blue:#66b0ff; --yellow:#ecb51d; --redpms:#fe1f1f; --black:#000; }
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; }
+body{ background:var(--ink); color:var(--txt); font:400 15px/1.55 'Inter',sans-serif; -webkit-font-smoothing:antialiased; overflow-x:clip; }
+a{ color:inherit; } button{ font:inherit; color:inherit; }
+:focus-visible{ outline:2px solid var(--redtxt); outline-offset:3px; border-radius:4px; }
+.skip{ position:absolute; left:-999px; } .skip:focus{ left:16px; top:12px; z-index:50; background:#fff; color:#000; padding:10px 14px; }
+.wrap{ max-width:1240px; margin:0 auto; padding:0 40px; }
+.mono{ font:400 12px/1.4 'IBM Plex Mono',monospace; color:var(--mute); }
+h1,h2,h3{ font-family:var(--serif); font-weight:400; letter-spacing:-.015em; text-wrap:balance; }
+h2{ font-size:clamp(32px,4vw,52px); line-height:1.08; }
+h3{ font-size:24px; line-height:1.2; letter-spacing:-.01em; }
+p{ color:var(--soft); text-wrap:pretty; }
+.top{ display:flex; justify-content:space-between; align-items:center; gap:16px; padding-top:20px; padding-bottom:20px; }
+.top a{ display:inline-flex; align-items:center; min-height:44px; text-decoration:none; font-size:13px; color:var(--soft); transition:color .2s; }
+.top a:hover{ color:#fff; }
+
+/* ---- the card: every layer is one of her files, stacked on the same artboard ---- */
+.card{ position:relative; display:block; width:100%; aspect-ratio:180/252; container-type:inline-size; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+.trim{ position:absolute; inset:0; overflow:hidden; border-radius:1.6cqw; background:#1d1d1d; }
+.full{ position:absolute; left:-5%; top:-3.586%; width:110%; height:107.171%; }
+.full>*{ position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; }
+.m{ -webkit-mask:var(--m) 0 0/100% 100% no-repeat; mask:var(--m) 0 0/100% 100% no-repeat; }
+.dots{ --m:url(../assets/case-study/dots.webp); background:var(--pms); transition:background-color .5s; }
+.foil{ --m:url(../assets/case-study/foil.webp); background:var(--metal) var(--sx,50%) 0/240% 100%; }
+.num{ --m:url(../assets/case-study/number.webp); background:#d9dde1; }
+.window,.num{ visibility:hidden; }
+.card[data-v=diecut]{ --pms:var(--black); } .card[data-v=blue]{ --pms:var(--blue); } .card[data-v=gold]{ --pms:var(--yellow); } .card[data-v=red]{ --pms:var(--redpms); } .card[data-v=num],.card[data-v=black]{ --pms:var(--black); }
+.card{ --metal:var(--silver); } .card.goldfoil{ --metal:var(--gold); }
+.card[data-v=blue] .window,.card[data-v=num] .num{ visibility:visible; }
+.card[data-v=diecut] .trim{ border-radius:1.6cqw 42.6% 1.6cqw 42.6%/1.6cqw 30.4% 1.6cqw 30.4%; }
+.shade{ filter:drop-shadow(0 26px 26px rgba(0,0,0,.55)); }
+
+/* ---- opening ---- */
+.hero{ padding-top:clamp(28px,5vw,64px); text-align:center; }
+.hero h1{ font-size:clamp(48px,8vw,104px); line-height:1; letter-spacing:-.03em; }
+.hero p{ max-width:640px; margin:22px auto 0; font-size:clamp(16px,1.4vw,19px); }
+.orig{ display:inline-block; margin-top:22px; padding:9px 15px; border-radius:999px; background:var(--panel); box-shadow:inset 0 0 0 1px var(--line); font-size:13px; line-height:1.35; color:var(--soft); }
+.lineup{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(12px,2vw,28px); margin-top:clamp(44px,6vw,76px); }
+.lineup button{ border:0; background:none; cursor:pointer; text-align:center; transition:transform .5s var(--ease); }
+.lineup .nm{ display:block; margin-top:20px; font-size:15px; } .lineup .ds{ display:block; font-size:13px; color:var(--mute); }
+@media (hover:hover){ .lineup button:hover{ transform:translateY(-8px); } }
+
+.sec{ padding-top:clamp(72px,9vw,128px); }
+.brief{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--line); }
+.brief div{ padding:22px 24px 0 0; } .brief dt{ font-size:13px; color:var(--mute); margin-bottom:8px; } .brief dd{ color:var(--txt); }
+
+.three{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px 32px; margin-top:44px; }
+.three h3{ margin:22px 0 10px; }
+.vis{ position:relative; height:300px; border-radius:20px; background:radial-gradient(ellipse 60% 60% at 50% 45%,#2a2a2e,#161618 80%); display:flex; align-items:center; justify-content:center; gap:14px; overflow:hidden; }
+.vis .c{ position:relative; flex:none; }
+.flow .c{ width:25%; } .flow figcaption{ margin-top:10px; font-size:12px; text-align:center; color:var(--mute); }
+.flow .mk{ position:absolute; border:2px solid var(--redtxt); border-radius:50%; z-index:3; }
+.flow .bdg{ position:absolute; right:-9px; top:-9px; z-index:3; width:24px; height:24px; border-radius:50%; background:#3a3a3e; font-size:12px; display:flex; align-items:center; justify-content:center; } .flow .ok{ background:#2f8a5b; }
+.sys .c{ width:19%; }
+.explode{ position:relative; width:250px; height:230px; }
+.explode .sh{ position:absolute; top:26px; width:128px; aspect-ratio:198/270; transform:skewY(-10deg); border-radius:4px; overflow:hidden; box-shadow:0 0 0 1px rgba(255,255,255,.22),-14px 18px 24px -14px rgba(0,0,0,.7); }
+.explode .sh>*{ position:absolute; inset:0; width:100%; height:100%; }
+.crop .c{ width:176px; } .guide{ position:absolute; z-index:4; border:1.5px dashed var(--redtxt); border-radius:3px; }
+.sw{ width:13%; height:150px; border-radius:999px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18); }
+
+/* ---- built for print ---- */
+.main{ display:grid; grid-template-columns:380px minmax(0,1fr); gap:64px; align-items:start; margin-top:48px; }
+.step{ min-height:58vh; border-top:1px solid var(--line); opacity:.34; transition:opacity .4s; } .step.on{ opacity:1; } .step:last-child{ min-height:46vh; }
+.step>button{ width:100%; min-height:72px; border:0; background:none; text-align:left; cursor:pointer; font-family:var(--serif); font-size:30px; line-height:1.15; letter-spacing:-.01em; }
+.step>button::before{ content:''; display:inline-block; width:8px; height:8px; margin-right:0; border-radius:50%; background:var(--red); vertical-align:middle; transform:scale(0); margin-left:-8px; transition:transform .3s,margin .3s; } .step.on>button::before{ transform:none; margin:0 12px 0 0; }
+.step p{ font-size:15px; max-width:340px; } .step dl{ display:grid; grid-template-columns:92px 1fr; gap:8px 12px; margin-top:16px; font-size:13px; line-height:1.5; max-width:360px; } .step dt{ color:var(--mute); } .step dd{ color:var(--soft); }
+.stage{ position:sticky; top:24px; height:min(820px,calc(100vh - 48px)); height:min(820px,calc(100svh - 48px)); border-radius:28px; background:radial-gradient(ellipse 55% 50% at 50% 46%,#303035,#141416 75%); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px; }
+.seg{ display:flex; gap:2px; padding:4px; border-radius:999px; background:#232326; }
+.seg button{ min-height:44px; padding:0 18px; border:0; border-radius:999px; background:none; color:var(--mute); font-size:13px; font-weight:500; cursor:pointer; transition:background .25s,color .25s; } .seg button[aria-pressed=true]{ background:#434348; color:#fff; }
+.hold{ width:min(410px,calc((100vh - 345px)*.714)); min-width:200px; perspective:1100px; touch-action:pan-y; }
+#card{ transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .25s ease-out; }
+.note{ min-height:40px; max-width:400px; padding:0 20px; text-align:center; font-size:13px; line-height:1.5; color:var(--soft); }
+.opts{ display:flex; gap:6px; min-height:44px; } .opts button{ width:44px; height:44px; border:0; background:none; border-radius:50%; cursor:pointer; display:grid; place-items:center; } .opts i{ width:28px; height:28px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.35); } .opts button[aria-pressed=true] i{ outline:2px solid #fff; outline-offset:3px; }
+/* step views: dim the card, keep the active layer lit */
+#card .dim{ background:#0b0b0c; opacity:0; transition:opacity .45s; }
+#card .hl,#card .file>*{ opacity:0; transition:opacity .35s; }
+#card .file{ background:#fff; opacity:0; transition:opacity .35s; } #card .file>*{ position:absolute; inset:0; width:100%; height:100%; }
+#card[data-s=white] .dim,#card[data-s=pms] .dim,#card[data-s=foil] .dim,#card[data-s=window] .dim,#card[data-s=num] .dim{ opacity:.72; }
+#card[data-s=white] .hl.w,#card[data-s=pms] .hl.p,#card[data-s=foil] .hl.f,#card[data-s=window] .hl.d,#card[data-s=num] .hl.n,#card[data-s=sig] .hl.s{ opacity:1; }
+#card .hl.w{ background:#fff; } #card .hl.f{ animation:sweep 4s ease-in-out infinite; }
+@keyframes sweep{ 0%,100%{ background-position:100% 0; } 50%{ background-position:0 0; } }
+#card .aw{ --m:url(../assets/case-study/auto-white.webp); background:#fff; } #card .sg{ position:absolute; left:25%; top:66%; width:48%; height:15%; }
+#card.prod .file{ opacity:1; } #card.prod .file .on{ opacity:1; }
+.file .k{ background:#0b0b0c; } .file .zone{ inset:auto!important; left:21%!important; top:63%!important; width:58%!important; height:18%!important; border:1.5px dashed #0b0b0c; border-radius:6px; background:repeating-linear-gradient(45deg,rgba(0,0,0,.22) 0 1.5px,transparent 1.5px 9px); }
+/* print setup shows the whole artboard, bleed included */
+#card[data-s=setup] .trim{ overflow:visible; border-radius:0; background:none; } #card[data-s=setup] .full{ box-shadow:0 0 0 1px rgba(255,255,255,.35); }
+.gd{ position:absolute; z-index:5; border:1.5px dashed; opacity:0; transition:opacity .4s; pointer-events:none; } #card[data-s=setup] .gd{ opacity:1; }
+.gd.t{ inset:0; color:var(--redtxt); } .gd.s{ inset:3.586% 5%; color:#7fd0ff; } .gd span{ position:absolute; font:500 12px/1 'Inter',sans-serif; padding:4px 6px; border-radius:4px; background:#0b0b0c; } .gd.t span{ left:10px; top:-11px; } .gd.s span{ right:10px; bottom:-11px; }
+.cutline{ position:absolute; inset:0; z-index:5; opacity:0; border:2px dashed var(--redtxt); border-radius:1.6cqw 42.6% 1.6cqw 42.6%/1.6cqw 30.4% 1.6cqw 30.4%; transition:opacity .4s; } #card[data-s=shape] .cutline{ opacity:1; }
+#card[data-s=shape].prod .trim{ border-radius:0; } #card[data-s=shape].prod .cutline{ border-color:#d8463a; }
+
+.shows{ border-top:1px solid var(--line); padding-top:40px; } .shows .three{ margin-top:32px; } .shows .three h3{ margin-top:0; }
+.cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:44px; } .cta a{ display:inline-flex; align-items:center; min-height:46px; padding:0 22px; border-radius:999px; font-size:15px; font-weight:500; text-decoration:none; background:#f7f6f4; color:#0b0b0c; transition:background .2s,color .2s; } .cta a+a{ background:#2c2c30; color:#f7f6f4; } .cta a:hover{ background:var(--red); color:#fff; }
+.legal{ margin:64px 0 72px; font-size:13px; color:var(--mute); max-width:760px; }
+
+@media (max-width:1000px){
+  .wrap{ padding:0 20px; }
+  .lineup{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; margin-left:-20px; margin-right:-20px; padding:10px 20px 34px; scroll-padding:20px; gap:20px; scrollbar-width:none; } .lineup::-webkit-scrollbar{ display:none; } .lineup button{ flex:none; width:min(56vw,230px); scroll-snap-align:start; }
+  .brief{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .brief div{ padding-right:14px; } .brief dd{ overflow-wrap:break-word; hyphens:auto; }
+  .three{ grid-template-columns:minmax(0,1fr); gap:44px; max-width:560px; }
+  .main{ grid-template-columns:minmax(0,1fr); gap:0; margin-top:32px; }
+  .stage{ order:-1; top:0; z-index:6; height:auto; margin:0 -20px; padding:14px 0 12px; gap:10px; border-radius:0 0 22px 22px; background:#161618; box-shadow:0 20px 30px -20px #000; }
+  .hold{ width:min(224px,calc((100svh - 330px)*.5)); min-width:150px; margin:8px 0; } .note{ min-height:38px; font-size:12px; }
+  .step{ min-height:46vh; } .step>button{ font-size:25px; min-height:62px; } .step p,.step dl{ max-width:560px; }
+}
+@media (prefers-reduced-motion:reduce){ *,*::before{ animation:none!important; transition:none!important; } }
+</style>
+<script>
+(function(){ try { var q = new URLSearchParams(location.search).get('notrack'); if (q === 'off') localStorage.removeItem('umami.disabled'); else if (q !== null) localStorage.setItem('umami.disabled','1'); } catch (e) {} })();
+</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="3b331429-a010-4835-90ec-5cd75bab09c0" data-domains="naomischaefer.com,www.naomischaefer.com"></script>
+</head>
+<body>
+<a class="skip" href="#print">Skip to the card layers</a>
+<header class="wrap top"><a href="../#work">← Back to Collectibles</a><a href="../">Naomi Schaefer</a></header>
+<main>
+<section class="wrap hero">
+  <h1>Inside the card.</h1>
+  <p>Designing a collectible card means balancing brand guidelines, a consistent set design and the details that bring the finished piece to life. This original concept explores how I approach all three, from initial design through print production.</p>
+  <span class="orig">Original concept project. Not a licensed or released product.</span>
+  <div class="lineup" id="lineup" role="group" aria-label="The five versions. Choose one to see it up close."></div>
+</section>
+
+<section class="wrap sec">
+  <dl class="brief">
+    <div><dt>My role</dt><dd>Graphic design, from initial concept to production-ready artwork.</dd></div>
+    <div><dt>Working with</dt><dd>Brand guidelines, product requirements and production considerations.</dd></div>
+    <div><dt>Constraints</dt><dd>Set up the way a licensed card would be: brand standards, approvals and print requirements.</dd></div>
+    <div><dt>Deliverables</dt><dd>Card design, parallel variations and production artwork.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap sec">
+  <h2>The job behind every card</h2>
+  <div class="three">
+    <article><div class="vis flow" aria-hidden="true">
+        <figure class="c"><span style="position:relative;display:block"><span data-card="gold"></span><span class="mk" style="right:8%;top:7%;width:30%;height:21%"></span><span class="mk" style="left:22%;bottom:10%;width:56%;height:12%"></span></span><figcaption>Concept</figcaption></figure>
+        <figure class="c"><span data-card="gold"></span><span class="bdg">2</span><figcaption>Revised</figcaption></figure>
+        <figure class="c"><span data-card="gold"></span><span class="bdg ok">✓</span><figcaption>Approved</figcaption></figure></div>
+      <h3>Designing within guidelines</h3><p>Every card represents a brand, team or athlete. I work within approved guidelines for logos, color and photography, while considering feedback and approvals throughout the design process.</p></article>
+    <article><div class="vis sys" aria-hidden="true"><span class="c"><span data-card="blue"></span></span><span class="c"><span data-card="gold"></span></span><span class="c"><span data-card="red"></span></span><span class="c"><span data-card="num"></span></span></div>
+      <h3>One system, many cards</h3><p>A card needs to feel individual while belonging to a larger collection. I build a visual system that carries across the set, giving each athlete room to stand out while keeping the overall design consistent.</p></article>
+    <article><div class="vis" aria-hidden="true"><div class="explode">
+        <span class="sh" style="left:0"><img src="../assets/case-study/art.webp" alt="" draggable="false"></span>
+        <span class="sh" style="left:61px;top:13px;background:rgba(30,30,34,.45)"><span class="m dots" style="--pms:var(--blue)"></span></span>
+        <span class="sh" style="left:122px;top:0;background:rgba(30,30,34,.45)"><span class="m foil" style="--metal:var(--silver)"></span></span></div></div>
+      <h3>Designed for the finished piece</h3><p>Production decisions start during design, not after it. Materials, finishes and cutouts influence how a card looks, feels and comes together.</p></article>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <h2>Why it looks the way it does</h2>
+  <div class="three">
+    <article><div class="vis crop" aria-hidden="true"><span class="c"><span data-card="red"></span><span class="guide" style="left:15%;top:11%;width:70%;height:73%"></span><span class="guide" style="left:20%;top:81%;width:60%;height:7%"></span></span></div>
+      <h3>Composition</h3><p>How the athlete, typography and supporting elements work together.</p></article>
+    <article><div class="vis" aria-hidden="true"><span class="sw" style="background:#1d1d1d"></span><span class="sw" style="background:var(--blue)"></span><span class="sw" style="background:var(--yellow)"></span><span class="sw" style="background:var(--redpms)"></span><span class="sw" style="background:var(--silver);background-size:300% 100%"></span></div>
+      <h3>Visual identity</h3><p>How color, framing and graphic details establish the card’s personality.</p></article>
+    <article><div class="vis crop" aria-hidden="true"><span class="c"><span data-card="blue"></span><span class="guide" style="left:24%;top:65.5%;width:52%;height:16%"></span></span></div>
+      <h3>Collectibility</h3><p>How the design makes room for memorabilia, signatures and alternate versions.</p></article>
+  </div>
+</section>
+
+<section class="wrap sec" id="print">
+  <h2>Built for print</h2>
+  <p style="max-width:540px;margin-top:16px;font-size:17px">Scroll through the layers. The card shows each one, and the file behind it.</p>
+  <div class="main">
+    <div id="steps"></div>
+    <div class="stage">
+      <div class="seg" role="group" aria-label="View"><button type="button" id="vPrint" aria-pressed="true">Printed</button><button type="button" id="vProd" aria-pressed="false">Production file</button></div>
+      <div class="hold" id="hold"><div class="shade"><span class="card" id="card"></span></div></div>
+      <p class="note" id="note" aria-live="polite"></p>
+      <div class="opts" id="opts" role="group" aria-label="Options"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <div class="shows"><h2>From concept to finished collectible.</h2>
+    <div class="three">
+      <div><h3>Design within guidelines</h3><p>Creative work that respects brand standards, approved assets and review requirements.</p></div>
+      <div><h3>Build a cohesive system</h3><p>Design languages that scale across a collection while giving individual pieces their own identity.</p></div>
+      <div><h3>Think beyond the mockup</h3><p>Production-aware artwork prepared with materials, finishes and the final physical piece in mind.</p></div>
+    </div>
+    <div class="cta"><a href="../#work">See released work</a><a href="../#contact">Start a conversation</a></div>
+  </div>
+  <p class="legal">Original concept project, not a licensed or released product, and not affiliated with or endorsed by any league, team or athlete. Techniques are described in general terms; no client or production specifics are shown. Photo by Sarah Stierch, retouched and cropped for this concept. The signature is a placeholder.</p>
+</section>
+</main>
+<script>
+(function(){
+  'use strict';
+  var A = '../assets/case-study/', $ = function(id){ return document.getElementById(id); };
+  var VERS = [
+    { k:'diecut', name:'Die-cut', ds:'Black, shaped edge', dot:'#000' },
+    { k:'blue', name:'Blue', ds:'Memorabilia window', dot:'var(--blue)' },
+    { k:'gold', name:'Gold', ds:'Color shift', dot:'var(--yellow)' },
+    { k:'red', name:'Red', ds:'Color shift', dot:'var(--redpms)' },
+    { k:'num', name:'Numbered', ds:'Black, 01/05', dot:'linear-gradient(135deg,#000 50%,#d9dde1 50%)' }
+  ];
+  function track(n, d){ try { if (!localStorage.getItem('umami.disabled') && window.umami) window.umami.track(n, d); } catch (e) {} }
+  function img(f, c){ return '<img src="' + A + f + '" alt="" draggable="false"' + (c ? ' class="' + c + '"' : '') + '>'; }
+  function layers(){ return img('art.webp') + '<i class="m dots"></i><i class="m foil"></i>' + img('window.webp', 'window') + '<i class="m num"></i>' + img('logo.webp'); }
+  function fill(el, v){ el.className = 'card'; el.dataset.v = v; el.innerHTML = '<span class="trim"><span class="full">' + layers() + '</span></span>'; }
+  document.querySelectorAll('[data-card]').forEach(function(el){ fill(el, el.dataset.card); });
+
+  /* the five cards at the top */
+  VERS.forEach(function(v){
+    var b = document.createElement('button'); b.type = 'button';
+    b.innerHTML = '<span class="shade" style="display:block"><span></span></span><span class="nm">' + v.name + '</span><span class="ds">' + v.ds + '</span>';
+    fill(b.querySelector('.shade > span'), v.k);
+    b.addEventListener('click', function(){ ver = v.k; go(STEPS.length - 1); track('case-version', { version: v.name }); });
+    $('lineup').appendChild(b);
+  });
+
+  /* every step is a layer that is really in her files */
+  var STEPS = [
+    { k:'setup', t:'Print setup', v:'gold', what:'The full design, sized and set up for print.', card:'Clean edges, with nothing important trimmed off.', file:'Art runs past the trim line into the bleed.', note:'Red is where the card is trimmed. Art runs past it, and blue keeps details clear of the cut.', solo:1 },
+    { k:'white', t:'White ink', v:'gold', what:'A white layer printed under selected colors.', card:'The color on top stays bright and solid.', file:'One mask for the pattern: black marks where white prints.', note:'White sits exactly under the color pattern.', pn:'White ink mask: black prints white.' },
+    { k:'pms', t:'Spot color', v:'gold', what:'One pattern, printed as its own Pantone (PMS) color.', card:'Change one ink and the whole mood of the card shifts.', file:'The pattern on its own layer, with one color per version.', note:'Pick a color. Everything else on the card stays the same.', pn:'Spot color layer: one ink at a time.', opts:'pms' },
+    { k:'foil', t:'Deco foil', v:'num', what:'Metallic foil applied to selected details.', card:'The frame and names flash as the card moves.', file:'Foil mask: one solid shape per foil area.', note:'Tilt the card to move the light. Switch between silver and gold.', pn:'Foil mask: black receives foil.', opts:'foil' },
+    { k:'shape', t:'Die-cut shape', v:'diecut', what:'Two rounded corners give the card its own outline.', card:'A silhouette you notice before the design.', file:'Die line: the cut path around the card.', note:'The dashed line is the cut.', pn:'Die line: red is the cut path.' },
+    { k:'window', t:'Memorabilia window', v:'blue', what:'A cutout that holds a piece of material.', card:'A real piece of material, framed by the design.', file:'Die line: the cut path, plus space for the insert.', note:'The foil ring frames the opening.', pn:'Die line: green is the opening, red is the space for the insert.' },
+    { k:'sig', t:'Signature area', v:'red', what:'Space reserved for a physical autograph.', card:'A soft white fade, so the signature reads clearly.', file:'A white ink area fades in behind the signature.', note:'Placeholder signature.', pn:'Reserved area: keep it calm for the autograph.' },
+    { k:'num', t:'Numbering', v:'num', what:'Individual card numbering.', card:'Shows collectors how rare their copy is.', file:'A reserved spot: same position, a new number on every copy.', note:'Copy 01 of 05.', pn:'Reserved spot: the number changes on every copy.' },
+    { k:'vers', t:'Versions', v:'diecut', what:'Alternate versions of the same card design.', card:'Color, shape, window and numbering change. The system holds.', file:'One layered file, with each version on its own artboard.', note:'', opts:'vers', solo:1 }
+  ];
+  var cur = -1, view = 'print', ver = 'diecut', pms = 'gold', gold = false;
+  var card = $('card'); fill(card, 'gold');
+  card.setAttribute('role', 'img');
+  card.querySelector('.full').insertAdjacentHTML('beforeend',
+    '<i class="dim"></i><i class="hl w m dots"></i><i class="hl p m dots"></i><i class="hl f m foil"></i>' + img('window.webp', 'hl d') + '<i class="hl n m num"></i>' +
+    '<span class="hl s"><i class="m aw" style="position:absolute;inset:0"></i><svg class="sg" viewBox="0 0 100 30" aria-hidden="true"><path d="M20 21 C24 12 29 4 31 6 C33 9 25 21 26 22 C28 23 33 13 36 14 C38 15 34 21 37 21 C40 21 41 15 44 15 C46 15 43 21 46 21 C50 21 51 9 55 7 C58 6 52 20 54 21 C57 22 59 16 62 16 C64 16 62 20 65 20 C69 20 72 17 82 15" fill="none" stroke="#104ab4" stroke-width="1" stroke-linecap="round"/></svg></span>' +
+    '<span class="file"><i data-f="white" class="m dots" style="background:#0b0b0c"></i><i data-f="pms" class="m dots"></i><i data-f="foil" class="m foil" style="background:#0b0b0c"></i>' + img('window-die.webp', 'die') + '<i data-f="num" class="m num" style="background:#0b0b0c;visibility:visible"></i><i data-f="sig" class="zone"></i></span>');
+  card.querySelector('.die').dataset.f = 'window';
+  card.querySelector('.hl.n').style.visibility = 'visible'; card.querySelector('.hl.n').style.background = '#fff';
+  card.insertAdjacentHTML('beforeend', '<i class="gd t"><span>Trim</span></i><i class="gd s"><span>Safe area</span></i><i class="cutline"></i>');
+
+  $('steps').innerHTML = STEPS.map(function(s, i){ return '<section class="step"><button type="button" data-i="' + i + '">' + s.t + '</button><p>' + s.what + '</p><dl><dt>On the card</dt><dd>' + s.card + '</dd><dt>In the file</dt><dd>' + s.file + '</dd></dl></section>'; }).join('');
+  var els = [].slice.call(document.querySelectorAll('.step'));
+
+  function render(){
+    var s = STEPS[cur], prod = view === 'prod' && !s.solo, v = s.k === 'vers' ? ver : s.k === 'pms' ? pms : s.v;
+    card.dataset.s = s.k; card.dataset.v = v;
+    card.classList.toggle('prod', prod); card.classList.toggle('goldfoil', s.k === 'foil' && gold);
+    card.querySelectorAll('[data-f]').forEach(function(e){ e.classList.toggle('on', e.dataset.f === s.k); });
+    var vo = VERS.filter(function(x){ return x.k === v; })[0] || { name:'Black', ds:'' };
+    card.setAttribute('aria-label', 'Concept trading card, ' + vo.name + ' version, showing: ' + s.t);
+    $('note').textContent = s.k === 'vers' ? vo.name + ': ' + vo.ds.toLowerCase() : prod ? s.pn : s.note;
+    $('vPrint').setAttribute('aria-pressed', String(!prod)); $('vProd').setAttribute('aria-pressed', String(prod));
+    $('vProd').disabled = !!s.solo; $('vProd').style.opacity = s.solo ? .4 : 1;
+    var o = [];
+    if (s.opts === 'pms') o = [['black','Black','#000'],['blue','Blue','var(--blue)'],['gold','Gold','var(--yellow)'],['red','Red','var(--redpms)']].map(function(x){ return [x[1], x[2], pms === x[0], function(){ pms = x[0]; }]; });
+    else if (s.opts === 'foil') o = [['Silver foil','var(--silver)',!gold,function(){ gold = false; }],['Gold foil','var(--gold)',gold,function(){ gold = true; }]];
+    else if (s.opts === 'vers') o = VERS.map(function(x){ return [x.name, x.dot, ver === x.k, function(){ ver = x.k; }]; });
+    var box = $('opts'), f = [].indexOf.call(box.children, document.activeElement); box.innerHTML = '';
+    o.forEach(function(x){ var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', x[0]); b.title = x[0]; b.setAttribute('aria-pressed', String(x[2])); b.innerHTML = '<i style="background:' + x[1] + '"></i>'; b.addEventListener('click', function(){ x[3](); render(); }); box.appendChild(b); });
+    if (f > -1 && box.children[f]) box.children[f].focus({ preventScroll:true });
+  }
+  function line(){ return innerWidth <= 1000 ? Math.min(innerHeight * .8, document.querySelector('.stage').offsetHeight + 90) : innerHeight * .45; }
+  function pick(){ var b = 0; els.forEach(function(e, i){ if (e.getBoundingClientRect().top <= line()) b = i; }); if (b !== cur) { cur = b; els.forEach(function(e, i){ e.classList.toggle('on', i === b); }); render(); } }
+  function go(i){ var y = els[i].getBoundingClientRect().top + scrollY - line() + 12; scrollTo({ top:y, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); if (i === cur) render(); }
+  $('steps').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) go(+b.dataset.i); });
+  $('vPrint').addEventListener('click', function(){ view = 'print'; render(); });
+  $('vProd').addEventListener('click', function(){ view = 'prod'; render(); track('case-production-view', { step: STEPS[cur].t }); });
+  var q = 0; function tick(){ if (!q) q = requestAnimationFrame(function(){ q = 0; pick(); }); }
+  addEventListener('scroll', tick, { passive:true }); addEventListener('resize', tick); pick();
+
+  /* tilt with a mouse or a sideways finger; the foil follows the light */
+  var hold = $('hold'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  hold.addEventListener('pointermove', function(e){ var r = hold.getBoundingClientRect(), x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)); if (!calm) { card.style.setProperty('--ry', ((x - .5) * 18) + 'deg'); card.style.setProperty('--rx', ((.5 - y) * 12) + 'deg'); } card.style.setProperty('--sx', (100 - x * 100) + '%'); });
+  function rest(){ card.style.setProperty('--ry', '0deg'); card.style.setProperty('--rx', '0deg'); }
+  hold.addEventListener('pointerleave', rest); hold.addEventListener('pointercancel', rest);
+
+  /* same picture protection as the rest of the site */
+  document.addEventListener('contextmenu', function(e){ if (e.target.closest('.card,.vis,.shade,.hold')) e.preventDefault(); });
+  document.addEventListener('dragstart', function(e){ if (e.target.closest('.card,.vis,.shade')) e.preventDefault(); });
+  /* no single word left alone on a last line */
+  document.querySelectorAll('p,dd').forEach(function(el){ if (el.children.length || el.id === 'note') return; el.textContent = el.textContent.trim().replace(/\s+(\S+)$/, '\u00a0$1'); });
+})();
+</script>
+</body>
+</html>

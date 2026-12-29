@@ -1147,6 +1147,15 @@
   .vault-foot .vault-hint, .vault-foot .view-all-link{ margin:0; }
   .vault-foot .vault-hint{ padding:0; color:var(--grey); font-size:11px; }
   .vault-foot .view-all-link{ color:var(--ink); border-color:var(--line-dark); }
+  /* one quiet door to the card case study, under the vault */
+  .case-door{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:28px; max-width:860px; margin:36px auto 0; padding:18px 24px 18px 18px; border-radius:20px; background:#fff; color:var(--ink); text-decoration:none; box-shadow:0 1px 2px rgba(0,0,0,.07); transition:transform .3s var(--ease), box-shadow .3s var(--ease); -webkit-touch-callout:none; }
+  .case-door img{ display:block; width:72px; height:auto; border-radius:3px; }
+  .cd-t{ display:block; font-family:'AmpFix','Source Serif 4','Fraunces',serif; font-weight:500; font-size:var(--fs-title-lg); line-height:1.15; letter-spacing:-.01em; }
+  .cd-d{ display:block; margin-top:6px; font-size:15px; line-height:1.5; color:var(--ink-soft); }
+  .cd-btn{ display:inline-flex; align-items:center; min-height:44px; padding:0 20px; border-radius:999px; background:var(--ink); color:#fff; font-size:13px; font-weight:500; white-space:nowrap; transition:background .2s; }
+  .case-door:focus-visible{ outline:2px solid var(--red); outline-offset:3px; }
+  @media (hover:hover){ .case-door:hover{ transform:translateY(-2px); box-shadow:var(--sh-rest); } .case-door:hover .cd-btn{ background:var(--red); } }
+  @media (max-width:700px){ .case-door{ grid-template-columns:auto minmax(0,1fr); gap:16px 18px; margin-left:20px; margin-right:20px; padding:16px; } .cd-btn{ grid-column:1/-1; justify-content:center; } }
   @media (hover:hover){ .vault-foot .view-all-link:hover{ color:#fff; border-color:var(--red); } }
   .card-wall{ margin-top:32px; }
   .card-wall[hidden]{ display:none; }
@@ -2099,6 +2108,12 @@
     <div class="cw-filter" id="cwFilter" role="group" aria-label="Filter cards by shape"></div>
     <div class="cw-grid" id="cwGrid"></div>
   </div>
+  <!-- the trading card case study has its own page -->
+  <a class="case-door" href="inside-the-card/" data-umami-event="case-study-open">
+    <img src="assets/case-study/door.webp" alt="" width="240" height="336" loading="lazy" decoding="async" draggable="false">
+    <span class="cd-txt"><span class="cd-t">Inside the card</span><span class="cd-d">One concept card, layer by layer, from print setup to numbered&nbsp;versions.</span></span>
+    <span class="cd-btn">Open case study</span>
+  </a>
 
 </section>
 
@@ -4870,6 +4885,15 @@
       el.addEventListener('click', go);
       el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
     });
+    // arriving on a link to a section (the case study page links to /#work and /#contact): go there once the loading screen lifts
+    const land = /^#(work|campaigns|branding|motion|about|contact)$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+    if (land) {
+      const jump = () => land.scrollIntoView({ behavior: 'auto', block: 'start' });
+      const start = () => { window.nsAfterVault ? window.nsAfterVault(jump, land) : jump(); };
+      const root = document.documentElement;
+      if (!root.classList.contains('is-loading')) start();
+      else { const mo = new MutationObserver(() => { if (!root.classList.contains('is-loading')) { mo.disconnect(); start(); } }); mo.observe(root, { attributes: true, attributeFilter: ['class'] }); }
+    }
   })();
 
   // Touch: "Work" toggles its dropdown instead of scrolling straight away.

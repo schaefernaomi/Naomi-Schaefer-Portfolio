@@ -1,0 +1,78 @@
+"""Cut Naomi's concept card (Illustrator + Photoshop files) into the layers the case study page stacks.
+
+  python3 tools/make_case_card.py card.ai card.psd
+
+Needs: pymupdf, psd-tools, pillow, numpy. The source files stay OUT of this public repo.
+Everything is exported on the same 2.75 x 3.75 in artboard (with bleed), so all layers line up.
+The signature layer in the Photoshop file is deliberately not exported.
+"""
+import io, os, re, sys
+import numpy as np, pymupdf
+from PIL import Image, ImageChops
+from psd_tools import PSDImage
+
+AI, PSD = sys.argv[1:3]
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'case-study')
+W, H = 978, 1334
+# layer order inside every Illustrator artboard
+ART, PATCH, FOIL, DIE, LOGO = 0, 3, 4, 6, 7
+# artboards: 0 die-cut, 1 blue with memorabilia window, 2 gold, 3 red, 4 numbered
+
+def layer(board, k, sub=None):
+    """One Illustrator layer of one artboard, on transparent."""
+    d = pymupdf.open(AI); p = d[board]; c = p.read_contents().decode('latin1')
+    st, body = [], None
+    for m in re.finditer(r'/OC */MC(\d) BDC|\bEMC\b', c):
+        if m[0] == 'EMC':
+            n, s = st.pop()
+            if n == k: body = c[s:m.start()]
+        else: st.append((int(m[1]), m.end()))
+    xs = p.get_contents(); d.update_stream(xs[0], body.encode('latin1'))
+    for x in xs[1:]: d.update_stream(x, b' ')
+    big = p.get_pixmap(matrix=pymupdf.Matrix(2 * W / p.rect.width, 2 * H / p.rect.height), alpha=True)
+    return Image.open(io.BytesIO(big.tobytes('png'))).convert('RGBA').resize((W, H), Image.LANCZOS)
+
+def canvas(l, mask=None):
+    im = Image.new('RGBA', (W, H)); im.paste(l.topil().convert('RGBA'), (l.left, l.top))
+    m = mask or (full_mask(l) if l.mask else None)
+    if m: im.putalpha(ImageChops.multiply(im.getchannel('A'), m))
+    return im
+
+def full_mask(l):
+    m = Image.new('L', (W, H), l.mask.background_color); m.paste(l.mask.topil(), (l.mask.left, l.mask.top)); return m
+
+def as_mask(alpha):
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); im.putalpha(alpha); return im
+
+def save(im, name, **kw):
+    f = os.path.join(OUT, name); im.save(f, 'WEBP', method=6, **kw); print(name, os.path.getsize(f) // 1024, 'KB')
+
+os.makedirs(OUT, exist_ok=True)
+psd = PSDImage.open(PSD); top = {l.name: l for l in psd}
+grp = top['player image area']; photo, player, opw, _sig = list(grp)
+
+# card art, with the colours matched to Photoshop's own rendering of the same layer
+art = layer(1, ART); a = np.asarray(art.convert('RGB')).astype(float)
+ref = np.asarray(canvas(top['Base (f)']).convert('RGB')).astype(float)
+box = np.zeros((H, W), bool); box[:, :70] = box[:, -70:] = box[:150] = box[-150:] = True
+X = np.c_[a[box], np.ones(box.sum())]; M = np.linalg.lstsq(X, ref[box], rcond=None)[0]
+fit = np.c_[a.reshape(-1, 3), np.ones(W * H)] @ M
+dark = (a.max(2) < 140).reshape(-1, 1)
+art = Image.fromarray(np.where(dark, fit, a.reshape(-1, 3)).clip(0, 255).astype('uint8').reshape(H, W, 3)).convert('RGBA')
+
+# photo window: the mask carries a stray hairline (an old window outline); everything inside the corners is solid
+gm = np.asarray(full_mask(grp)).copy(); gm[260:1070, 200:778] = 255; gm = Image.fromarray(gm)
+pic = Image.new('RGBA', (W, H))
+bg = canvas(photo); bg.putalpha(bg.getchannel('A').point(lambda v: v * photo.opacity // 255))
+pic = Image.alpha_composite(pic, bg); pic = Image.alpha_composite(pic, canvas(player))
+pic.putalpha(ImageChops.multiply(pic.getchannel('A'), gm))
+save(Image.alpha_composite(art, pic).convert('RGB'), 'art.webp', quality=84)
+
+save(as_mask(full_mask(top['OPW for PMS'])), 'dots.webp', lossless=True)
+save(as_mask(layer(1, FOIL).getchannel('A')), 'foil.webp', quality=80, alpha_quality=90)
+save(as_mask(ImageChops.multiply(canvas(opw).getchannel('A'), gm)), 'auto-white.webp', quality=80, alpha_quality=80)
+save(layer(1, LOGO), 'logo.webp', quality=88)
+save(layer(1, PATCH), 'window.webp', quality=84)
+save(layer(1, DIE), 'window-die.webp', lossless=True)
+num = layer(4, PATCH); print('number box', num.getchannel('A').point(lambda v: 255 * (v > 30)).getbbox())
+save(as_mask(num.getchannel('A')), 'number.webp', quality=80)
