@@ -9,7 +9,7 @@ the signature is only ever saved as part of that card, never as a separate pictu
 """
 import io, os, re, sys
 import numpy as np, pymupdf
-from PIL import Image, ImageChops, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 from psd_tools import PSDImage
 
 AI, PSD = sys.argv[1:3]
@@ -61,6 +61,17 @@ fit = np.c_[a.reshape(-1, 3), np.ones(W * H)] @ M
 dark = (a.max(2) < 140).reshape(-1, 1)
 art = Image.fromarray(np.where(dark, fit, a.reshape(-1, 3)).clip(0, 255).astype('uint8').reshape(H, W, 3)).convert('RGBA')
 
+# back texture in light gray (her request 2026-12-29, so the foilboard shows): same shapes, only outside the frame and tabs
+g = np.asarray(art.convert('L')).astype(float)
+out = Image.fromarray(np.where(g > 150, 255, 0).astype('uint8')).copy(); ImageDraw.floodfill(out, (2, 2), 128)
+print('back texture covers %d%% of the card' % (100 * (np.asarray(out) == 128).mean()))
+out = np.asarray(Image.fromarray(((np.asarray(out) == 128) * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5))) > 0
+tone = np.interp(g, [18, 30, 72, 255], [158, 172, 216, 255])[..., None] * [.992, 1., 1.012]
+near = Image.fromarray(((np.asarray(out) == 0) * 255).astype('uint8'))   # soft shadow round the frame and tabs, so they stand off the foil
+near = np.maximum(np.asarray(near.filter(ImageFilter.GaussianBlur(5))), np.asarray(near.filter(ImageFilter.GaussianBlur(12)))) / 255.
+tone = tone * np.where(g > 150, 1, 1 - .62 * near)[..., None]
+light = np.asarray(art).copy(); light[..., :3] = np.where(out[..., None], tone.clip(0, 255), light[..., :3]); art = Image.fromarray(light)
+
 # photo window: the mask carries a stray hairline (an old window outline); everything inside the corners is solid
 gm = np.asarray(full_mask(grp)).copy(); gm[260:1070, 200:778] = 255; gm = Image.fromarray(gm)
 pic = Image.new('RGBA', (W, H))
@@ -80,10 +91,10 @@ save(as_mask(Image.fromarray((plan * 255).round().astype('uint8'))), 'opw.webp',
 fade = np.asarray(canvas(opw).getchannel('A')) / 255. * back   # the black card's white fade is white ink too
 plan_black = np.maximum(plan, fade)
 deco = layer(1, FOIL).getchannel('A'); save(as_mask(deco), 'foil.webp', quality=80, alpha_quality=90)
-# live foil map, four grey pictures in one: ink (dark ink lets less foil through) | white ink plan / black card's plan | deco foil
+# live foil map, four grey pictures in one: ink (dark ink hides the foil) | white ink plan / black card's plan | deco foil
 lum = np.asarray(Image.alpha_composite(art, pic).convert('L')) / 255.
 quad = lambda x: np.asarray(Image.fromarray((np.clip(x, 0, 1) * 255).round().astype('uint8')).resize((734, 1000), Image.LANCZOS))
-atlas = np.vstack([np.hstack([quad(.42 + .58 * lum ** .6), quad(plan)]), np.hstack([quad(plan_black), quad(np.asarray(deco) / 255.)])])
+atlas = np.vstack([np.hstack([quad(lum), quad(plan)]), np.hstack([quad(plan_black), quad(np.asarray(deco) / 255.)])])
 save(Image.fromarray(atlas).convert('RGB'), 'foil-map.webp', quality=82)
 # black card: its own photo, over the clean one from above (the placed picture has the hairline)
 ai = pymupdf.open(AI); x, sm = max(ai[0].get_images(full=True), key=lambda i: i[2] * i[3])[:2]

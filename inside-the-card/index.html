@@ -65,7 +65,9 @@ p{ color:var(--soft); text-wrap:pretty; }
 
 /* ---- the card: every layer is one of her files, stacked on the same artboard ---- */
 .card{ position:relative; display:block; width:100%; aspect-ratio:180/252; container-type:inline-size; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
-.trim{ position:absolute; inset:0; overflow:hidden; border-radius:1.6cqw; background:#1d1d1d; }
+.trim{ position:absolute; inset:0; overflow:hidden; border-radius:1.6cqw 43% 1.6cqw 43%/1.6cqw 31.7% 1.6cqw 31.7%; background:#c9ccd0; }
+/* the layer steps before the die-cut show the card uncut */
+#card:is([data-s=board],[data-s=white],[data-s=pms],[data-s=foil]) .trim{ border-radius:1.6cqw; }
 .full{ position:absolute; left:-5%; top:-3.586%; width:110%; height:107.171%; }
 .full>*{ position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; }
 .m{ -webkit-mask:var(--m) 0 0/100% 100% no-repeat; mask:var(--m) 0 0/100% 100% no-repeat; }
@@ -79,7 +81,6 @@ p{ color:var(--soft); text-wrap:pretty; }
 .card[data-v=diecut]{ --pms:var(--black); } .card[data-v=blue]{ --pms:var(--blue); } .card[data-v=gold]{ --pms:var(--yellow); } .card[data-v=red]{ --pms:var(--redpms); } .card[data-v=num],.card[data-v=black]{ --pms:var(--black); }
 .card{ --metal:var(--silver); } .card.goldfoil{ --metal:var(--gold); }
 .card[data-v=blue] .window,.card[data-v=diecut] .blackonly,.card[data-v=num] .num{ visibility:visible; }
-.card[data-v=diecut] .trim{ border-radius:1.6cqw 43% 1.6cqw 43%/1.6cqw 31.7% 1.6cqw 31.7%; }
 .shade{ filter:drop-shadow(0 26px 26px rgba(0,0,0,.55)); }
 
 /* ---- opening ---- */
@@ -129,6 +130,9 @@ p{ color:var(--soft); text-wrap:pretty; }
 #card .file{ background:#fff; opacity:0; transition:opacity .35s; } #card .file>*{ position:absolute; inset:0; width:100%; height:100%; }
 #card[data-s=pms] .dim,#card[data-s=foil] .dim,#card[data-s=window] .dim,#card[data-s=num] .dim{ opacity:.72; }
 #card[data-s=pms] .hl.p,#card[data-s=foil] .hl.f,#card[data-s=window] .hl.d,#card[data-s=num] .hl.n{ opacity:1; }
+.hl.w{ background:#fff; } #card[data-s=white] .hl.w{ opacity:1; }
+/* white ink step: only the board and the white. Signature step: no window */
+#card[data-s=white] .full>img,#card[data-s=white] .full>.m:not(.hl),#card[data-s=sig] .win{ visibility:hidden; }
 #card .hl.f{ animation:sweep 4s ease-in-out infinite; }
 @keyframes sweep{ 0%,100%{ background-position:100% 0; } 50%{ background-position:0 0; } }
 #card.prod .file{ opacity:1; } #card.prod .file .on{ opacity:1; }
@@ -137,7 +141,7 @@ p{ color:var(--soft); text-wrap:pretty; }
 #card[data-s=setup] .trim{ overflow:visible; border-radius:0; background:none; } #card[data-s=setup] .full{ box-shadow:0 0 0 1px rgba(255,255,255,.35); }
 .gd{ position:absolute; z-index:5; border:1.5px dashed; opacity:0; transition:opacity .4s; pointer-events:none; } #card[data-s=setup] .gd{ opacity:1; }
 .gd.t{ inset:0; color:var(--redtxt); } .gd.s{ inset:3.586% 5%; color:#7fd0ff; } .gd span{ position:absolute; font:500 12px/1 'Inter',sans-serif; padding:4px 6px; border-radius:4px; background:#0b0b0c; } .gd.t span{ left:10px; top:-11px; } .gd.s span{ right:10px; bottom:-11px; }
-.cutline{ position:absolute; inset:0; z-index:5; opacity:0; border:2px dashed var(--redtxt); border-radius:1.6cqw 43% 1.6cqw 43%/1.6cqw 31.7% 1.6cqw 31.7%; transition:opacity .4s; } #card[data-s=shape] .cutline{ opacity:1; }
+.cutline{ position:absolute; inset:0; z-index:5; opacity:0; border:3px dashed var(--red); border-radius:1.6cqw 43% 1.6cqw 43%/1.6cqw 31.7% 1.6cqw 31.7%; transition:opacity .4s; } #card[data-s=shape] .cutline{ opacity:1; }
 #card[data-s=shape].prod .trim{ border-radius:0; } #card[data-s=shape].prod .cutline{ border-color:#d8463a; }
 
 .shows{ border-top:1px solid var(--line); padding-top:40px; } .shows .three{ margin-top:32px; } .shows .three h3{ margin-top:0; }
@@ -204,7 +208,7 @@ p{ color:var(--soft); text-wrap:pretty; }
   <div class="three">
     <article><div class="vis crop" aria-hidden="true"><span class="c"><span data-card="red"></span><span class="guide" style="left:15%;top:11%;width:70%;height:73%"></span><span class="guide" style="left:20%;top:81%;width:60%;height:7%"></span></span></div>
       <h3>Composition</h3><p>How the athlete, typography and supporting elements work together.</p></article>
-    <article><div class="vis" aria-hidden="true"><span class="sw" style="background:#1d1d1d"></span><span class="sw" style="background:var(--blue)"></span><span class="sw" style="background:var(--yellow)"></span><span class="sw" style="background:var(--redpms)"></span><span class="sw" style="background:var(--silver);background-size:300% 100%"></span></div>
+    <article><div class="vis" aria-hidden="true"><span class="sw" style="background:#c9ccd0"></span><span class="sw" style="background:var(--blue)"></span><span class="sw" style="background:var(--yellow)"></span><span class="sw" style="background:var(--redpms)"></span><span class="sw" style="background:var(--silver);background-size:300% 100%"></span></div>
       <h3>Visual identity</h3><p>How color, framing and graphic details establish the card’s personality.</p></article>
     <article><div class="vis crop" aria-hidden="true"><span class="c"><span data-card="diecut"></span><span class="guide" style="left:24%;top:53%;width:54%;height:16%"></span><span class="guide" style="left:24%;top:71%;width:54%;height:11%"></span></span></div>
       <h3>Collectibility</h3><p>How the design makes room for memorabilia, signatures and alternate versions.</p></article>
@@ -242,7 +246,7 @@ p{ color:var(--soft); text-wrap:pretty; }
   'use strict';
   var A = '../assets/case-study/', $ = function(id){ return document.getElementById(id); };
   var VERS = [
-    { k:'diecut', name:'Black', ds:'Die-cut, window and signature', dot:'#000' },
+    { k:'diecut', name:'Black', ds:'Window and signature', dot:'#000' },
     { k:'blue', name:'Blue', ds:'Memorabilia window', dot:'var(--blue)' },
     { k:'gold', name:'Gold', ds:'Color shift', dot:'var(--yellow)' },
     { k:'red', name:'Red', ds:'Color shift', dot:'var(--redpms)' },
@@ -259,7 +263,7 @@ p{ color:var(--soft); text-wrap:pretty; }
   var ON = { diecut:'rainbow', blue:'ice', gold:'speckle', red:'prism', num:'rainbow', black:'rainbow' };
   function track(n, d){ try { if (!localStorage.getItem('umami.disabled') && window.umami) window.umami.track(n, d); } catch (e) {} }
   function img(f, c){ return '<img src="' + A + f + '" alt="" draggable="false"' + (c ? ' class="' + c + '"' : '') + '>'; }
-  function layers(){ return img('art.webp') + img('art-black.webp', 'blackonly') + '<i class="m dots"></i><i class="m foil"></i><canvas class="fb"></canvas>' + img('window.webp', 'window') + img('window-black.webp', 'blackonly') + '<i class="m num"></i>' + img('logo.webp'); }
+  function layers(){ return img('art.webp') + img('art-black.webp', 'blackonly') + '<i class="m foil"></i><canvas class="fb"></canvas><i class="m dots"></i>' + img('window.webp', 'window') + img('window-black.webp', 'blackonly win') + '<i class="m num"></i>' + img('logo.webp'); }
   function fill(el, v){ el.className = 'card'; el.dataset.v = v; el.innerHTML = '<span class="trim"><span class="full">' + layers() + '</span></span>'; foils.push({ el:el, cv:el.querySelector('.fb'), seen:false, tx:0, ty:0 }); }
   var foils = [];
   document.querySelectorAll('[data-card]').forEach(function(el){ fill(el, el.dataset.card); });
@@ -276,22 +280,22 @@ p{ color:var(--soft); text-wrap:pretty; }
   /* every step is a layer that is really in her files */
   var STEPS = [
     { k:'setup', t:'Print setup', v:'gold', what:'The full design, sized and set up for print.', card:'Clean edges, with nothing important trimmed off.', file:'Art runs past the trim line into the bleed.', note:'Red is where the card is trimmed. Art runs past it, and blue keeps details clear of the cut.', solo:1 },
-    { k:'board', t:'Foilboard', v:'gold', what:'The card is printed on reflective board instead of plain white stock.', card:'Light and color move across the design as the card tilts.', file:'Nothing to draw here. The next layer decides where the board shows.', note:'No white ink yet, so the foil shines through everything, player included. Pick a board.', opts:'board', solo:1 },
-    { k:'white', t:'White ink', v:'gold', what:'Opaque white (OPW) printed under the artwork to hold the foil back.', card:'The player stays solid and true to color while the background shimmers around them.', file:'100% behind the player and pattern, 50% behind the photo background, none everywhere else.', note:'The player and pattern are now solid, the photo background keeps half its shine, and the rest stays full foil.', pn:'White ink map: black is 100% white, gray is 50%, and blank areas are bare foilboard.' },
+    { k:'board', t:'Foilboard', v:'gold', what:'The card is printed on reflective board instead of plain white stock.', card:'Light and color move across the design as the card tilts.', file:'Nothing to draw here. The white ink on the next layer decides where the board shows.', note:'Full foil in the background, half in the photo background, none on the player. Pick a board.', opts:'board', solo:1 },
+    { k:'white', t:'White ink', v:'gold', what:'Opaque white (OPW) printed under the artwork to hold the foil back.', card:'The player stays solid and true to color while the background shimmers around them.', file:'100% behind the player and pattern, 50% behind the photo background, none everywhere else.', note:'Just the board and the white ink: solid under the player and pattern, half under the photo background.', pn:'White ink map: black is 100% white, gray is 50%, and blank areas are bare foilboard.' },
     { k:'pms', t:'Spot color', v:'gold', what:'One pattern, printed as its own Pantone (PMS) color.', card:'Change one ink and the whole mood of the card shifts.', file:'The pattern on its own layer, with one color per version.', note:'Pick a color. Everything else on the card stays the same.', pn:'Spot color layer: one ink at a time.', opts:'pms' },
     { k:'foil', t:'Deco foil', v:'num', what:'Metallic foil applied to selected details.', card:'The frame and names flash as the card moves.', file:'Foil mask: one solid shape per foil area.', note:'Tilt the card to move the light. Switch between silver and gold.', pn:'Foil mask: black receives foil.', opts:'foil' },
     { k:'shape', t:'Die-cut shape', v:'diecut', what:'Two rounded corners give the card its own outline.', card:'A silhouette you notice before the design.', file:'Die line: the cut path around the card.', note:'The dashed line is the cut.', pn:'Die line: red is the cut path.' },
     { k:'window', t:'Memorabilia window', v:'diecut', what:'A cutout that holds a piece of material.', card:'A real piece of material, framed by the design.', file:'Die line: the cut path, plus space for the insert.', note:'The foil ring frames the opening.', pn:'Die line: green is the opening, red is the space for the insert.' },
     { k:'sig', t:'Signature area', v:'diecut', what:'Space reserved for a physical autograph.', card:'A soft white fade, so the signature reads clearly.', file:'A white ink area fades in behind the signature.', note:'Facsimile signature, for the mockup only.', pn:'Reserved area: keep it calm for the autograph.' },
     { k:'num', t:'Numbering', v:'num', what:'Individual card numbering.', card:'Shows collectors how rare their copy is.', file:'A reserved spot: same position, a new number on every copy.', note:'Copy 01 of 05.', pn:'Reserved spot: the number changes on every copy.' },
-    { k:'vers', t:'Versions', v:'diecut', what:'Alternate versions of the same card design.', card:'Color, foilboard, shape, window and numbering change. The system holds.', file:'One layered file, with each version on its own artboard.', note:'', opts:'vers', solo:1 }
+    { k:'vers', t:'Versions', v:'diecut', what:'Alternate versions of the same die-cut card.', card:'Color, foilboard, window and numbering change. The shape and the system hold.', file:'One layered file, with each version on its own artboard.', note:'', opts:'vers', solo:1 }
   ];
   var calm = matchMedia('(prefers-reduced-motion:reduce)').matches, foilNow = null;
   var cur = -1, view = 'print', ver = 'diecut', pms = 'gold', gold = false, board = 'rainbow';
   var card = $('card'); fill(card, 'gold');
   card.setAttribute('role', 'img');
   card.querySelector('.full').insertAdjacentHTML('beforeend',
-    '<i class="dim"></i><i class="hl p m dots"></i><i class="hl f m foil"></i>' + img('window-black.webp', 'hl d') + '<i class="hl n m num"></i>' +
+    '<i class="dim"></i><i class="hl w m opw"></i><i class="hl p m dots"></i><i class="hl f m foil"></i>' + img('window-black.webp', 'hl d') + '<i class="hl n m num"></i>' +
     '<span class="file"><i data-f="white" class="m opw" style="background:#0b0b0c"></i><i data-f="pms" class="m dots"></i><i data-f="foil" class="m foil" style="background:#0b0b0c"></i>' + img('window-die.webp', 'die') + '<i data-f="num" class="m num" style="background:#0b0b0c;visibility:visible"></i><i data-f="sig" class="zone"></i></span>');
   card.querySelector('.die').dataset.f = 'window';
   card.querySelector('.hl.n').style.visibility = 'visible'; card.querySelector('.hl.n').style.background = '#fff';
@@ -336,10 +340,10 @@ p{ color:var(--soft); text-wrap:pretty; }
   hold.addEventListener('pointerleave', rest); hold.addEventListener('pointercancel', rest);
 
   /* Live foilboard: one WebGL canvas draws the light for every card on screen, then copies it into each card's own canvas.
-     It only ever adds light on top of the print. foil-map.webp holds four grey pictures: ink, white ink plan,
+     It is colour and shine only, never a copy of the picture. foil-map.webp holds four grey pictures: ink, white ink plan,
      the black card's plan (its white fade counts too) and deco foil. No WebGL: the plain card shows. */
   (function(){
-    var FS = `precision highp float; varying vec2 v; uniform sampler2D uMap; uniform vec2 uTilt; uniform float uLook, uBlack, uWhite, uTime;
+    var FS = `precision highp float; varying vec2 v; uniform sampler2D uMap; uniform vec2 uTilt; uniform float uLook, uBlack, uBare, uTime;
       float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
       // her holo colours in a loop: pink, violet, blue, aqua, pale gold, coral (no hard green)
       vec3 spec(float t){ t=fract(t)*6.; vec3 a=vec3(1.,.44,.85), b=vec3(.62,.52,1.), c=vec3(.40,.68,1.), d=vec3(.42,.88,.93), e=vec3(1.,.89,.47), f=vec3(1.,.60,.45);
@@ -359,18 +363,23 @@ p{ color:var(--soft); text-wrap:pretty; }
         return vec3(n*.36-.14, face, 1.-smoothstep(.0,.06,e)); }
       float at(vec2 o){ return texture2D(uMap,(clamp(v,.002,.998)+o)*.5).r; }
       void main(){
-        float ink=at(vec2(0.)), white=mix(at(vec2(1.,0.)),at(vec2(0.,1.)),uBlack)*uWhite, md=at(vec2(1.,1.));
-        float mr=ink*(1.-clamp((white-.02)/.96,0.,1.))*(1.-md);
+        float ink=mix(at(vec2(0.)),1.,uBare), white=mix(at(vec2(1.,0.)),at(vec2(0.,1.)),uBlack)*(1.-uBare), md=at(vec2(1.,1.))*(1.-uBare);
+        float mr=(1.-clamp((white-.02)/.96,0.,1.))*(1.-md);
         vec2 q=(v-.5)*vec2(.733,1.), p=v*vec2(978.,1334.)/3.4;
-        float ph=dot(q,vec2(1.,.6))*1.3+uTilt.x*.8-uTilt.y*.6+.05*sin(dot(q,vec2(-.6,1.))*9.+uTilt.x*2.);
+        float ph=dot(q,vec2(1.,.6))*1.5+uTilt.x*.8-uTilt.y*.6+.05*sin(dot(q,vec2(-.6,1.))*9.+uTilt.x*2.);
         float b1=dot(q,vec2(.8,.6))-uTilt.x*.7+uTilt.y*.5, band=exp(-b1*b1*9.), turn=dot(uTilt,vec2(1.1,.8))+uTime*.012;
-        vec4 rb;
-        if(uLook<1.5){ rb=vec4(mix(vec3(1.),spec(ph),.78),1.)*(.12+.34*band);
-          if(uLook>.5){ vec2 u=v*vec2(1.,1.364); vec4 k=clamp(flecks(u,95.)*.75+flecks(u+3.7,57.)*.65,0.,1.); rb=k+rb*.75*(1.-k.a); } }
-        else { vec3 s=uLook<2.5?ice(p,turn):prism(p,turn); float a=clamp((.17+.38*band)*(1.18-s.y)+s.z*(.05+.20*band),0.,.8); rb=vec4(mix(vec3(1.),spec(ph+s.x),.74),1.)*a; }
+        // the board itself: silver that turns to colour, with bright and dark facets
+        vec3 f; float roll=.5+.5*cos(b1*11.);
+        if(uLook<.5) f=mix(vec3(.90),spec(ph),.46)*(.70+.36*roll);
+        else if(uLook<1.5){ vec2 u=v*vec2(1.,1.364); vec4 k=clamp(flecks(u,95.)+flecks(u+3.7,57.)*.9,0.,1.); f=mix(vec3(.84),spec(ph),.32)*(.70+.20*roll); f=f*(1.-k.a)+k.rgb*1.08; }
+        else { vec3 s=uLook<2.5?ice(p,turn):prism(p,turn); f=mix(vec3(.92),spec(ph+s.x),.46)*(1.10-.46*s.y)*(.88+.16*roll)+s.z*(.10+.22*band); }
+        f=clamp(f+.10*band,0.,1.);
+        // ink prints over it: light ink shows the board, black hides it
+        float show=mix(.10,.88,smoothstep(.12,.55,ink)), a=mix(show*mr,1.,uBare);
+        vec3 col=f*mix(min(1.,ink*1.12+.06),.90,uBare);
         float b2=dot(q,vec2(.75,.66))-uTilt.x*.8+uTilt.y*.6, broad=exp(-b2*b2*12.), sharp=exp(-b2*b2*160.);
         vec4 dc=vec4(clamp(.20*broad+.50*sharp,0.,.75))*md;
-        rb*=mr; gl_FragColor=dc+rb*(1.-dc.a);
+        gl_FragColor=dc+vec4(col*a,a)*(1.-dc.a);
       }`;
     var src = document.createElement('canvas'), gl = src.getContext('webgl', { alpha:true, premultipliedAlpha:true, antialias:false, powerPreference:'low-power' });
     if (!gl || !window.IntersectionObserver) return;
@@ -379,7 +388,7 @@ p{ color:var(--soft); text-wrap:pretty; }
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
     gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
     var at = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
-    var u = {}; ['uTilt','uLook','uBlack','uWhite','uTime'].forEach(function(n){ u[n] = gl.getUniformLocation(pr, n); });
+    var u = {}; ['uTilt','uLook','uBlack','uBare','uTime'].forEach(function(n){ u[n] = gl.getUniformLocation(pr, n); });
     var raf = 0, last = 0, t0 = performance.now(), ready = false, dpr = Math.min(window.devicePixelRatio || 1, 2), main;
     foils.forEach(function(f){ f.ctx = f.cv.getContext('2d'); f.big = f.el === card; if (f.big) main = f; });
     src.width = 980; src.height = 1336;
@@ -389,7 +398,7 @@ p{ color:var(--soft); text-wrap:pretty; }
       var s = f.big ? card.dataset.s : '', k = s === 'board' || s === 'white' ? board : ON[f.el.dataset.v] || 'rainbow';
       gl.viewport(0, 0, f.w, f.h);
       gl.uniform2f(u.uTilt, f.tx + .34 * Math.sin(t * .55), f.ty + .22 * Math.sin(t * .41 + .8)); gl.uniform1f(u.uTime, t);
-      gl.uniform1f(u.uLook, BOARDS.filter(function(b){ return b.k === k; })[0].n); gl.uniform1f(u.uBlack, f.el.dataset.v === 'diecut' ? 1 : 0); gl.uniform1f(u.uWhite, s === 'board' ? 0 : 1);
+      gl.uniform1f(u.uLook, BOARDS.filter(function(b){ return b.k === k; })[0].n); gl.uniform1f(u.uBlack, f.el.dataset.v === 'diecut' ? 1 : 0); gl.uniform1f(u.uBare, s === 'white' ? 1 : 0);
       gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       f.ctx.clearRect(0, 0, f.w, f.h); f.ctx.drawImage(src, 0, src.height - f.h, f.w, f.h, 0, 0, f.w, f.h);
     }
