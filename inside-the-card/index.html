@@ -139,13 +139,13 @@ p{ color:var(--soft); text-wrap:pretty; }
 .anat.lit li:not(.on){ opacity:.5; } .anat.lit .mk:not(.on){ opacity:.4; } .mk.on,.pts li.on i,.abc .on i{ background:var(--red); color:#fff; box-shadow:none; }
 
 /* ---- five versions, whole cards side by side, a little wider than the text ---- */
-.split .lead{ max-width:760px; margin-top:16px; }
+.mid-head{ text-align:center; } .mid-head h2{ font-size:clamp(36px,4.6vw,60px); } .mid-head .lead{ max-width:700px; margin:16px auto 0; font-size:17px; text-wrap:balance; }
 .vers{ list-style:none; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:28px; width:min(1360px,calc(100vw - 80px)); margin:40px 0 0 50%; transform:translateX(-50%); } .vers button{ display:block; width:100%; border:0; background:none; cursor:pointer; transition:transform .5s var(--ease); } @media (hover:hover){ .vers button:hover{ transform:translateY(-6px); } }
 .vt{ display:grid; grid-template-columns:auto 1fr; align-items:baseline; gap:4px 10px; margin-top:20px; } .vt h3{ font-size:22px; } .vt .ed{ text-align:right; font-size:14px; color:var(--mute); } .vt p{ grid-column:1/-1; font-size:14px; line-height:1.5; } .vt b{ font-weight:500; color:var(--txt); }
 
 /* ---- how the layers stack ---- */
 .no{ display:inline-block; flex:none; width:26px; height:26px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.45); font:500 13px/26px 'Inter',sans-serif; letter-spacing:0; text-align:center; color:var(--txt); transition:background .25s,box-shadow .25s; }
-.concept{ display:grid; gap:8px; margin-top:44px; } .concept p{ max-width:760px; } h4{ font:500 14px/1.4 'Inter',sans-serif; color:var(--txt); }
+.concept{ margin-top:44px; font:500 16px/1.4 'Inter',sans-serif; letter-spacing:0; text-align:center; } .fine{ max-width:640px; margin:32px auto 0; font-size:13px; color:var(--mute); text-align:center; text-wrap:balance; } h4{ font:400 14px/1.4 'Inter',sans-serif; color:var(--mute); } .say{ text-wrap:balance; }
 .link{ position:absolute; inset:0; width:100%; height:100%; z-index:5; pointer-events:none; overflow:visible; } .link path{ fill:none; stroke:var(--red); stroke-width:1.5; opacity:0; transition:opacity .25s; } .lit>.link path{ opacity:1; }
 .map{ position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.22fr); gap:16px 40px; margin-top:28px;  align-items:start; }
 .who{ display:flex; flex-direction:column; align-items:center; } .who>h4{ width:100%; }
@@ -164,7 +164,7 @@ p{ color:var(--soft); text-wrap:pretty; }
 .pl>*{ position:absolute; inset:0; width:100%; height:100%; display:block; } .pl .zn{ inset:auto; left:24%; top:68.4%; width:52%; height:9%; border:2px dashed #fff; background:rgba(255,255,255,.22); }
 .lit .ly:not(.on) .pl{ opacity:.2; } .lit .ly.on .pl{ box-shadow:0 0 0 3px var(--red); }
 .lb{ position:absolute; left:calc(var(--w)*1.643 + 8px); top:50%; right:0; min-height:48px; padding:0; border:0; background:none; display:flex; align-items:center; gap:12px; transform:translateY(-50%); font-size:15px; line-height:1.35; text-align:left; color:var(--txt); cursor:pointer; pointer-events:auto; } .lb::before{ content:''; flex:none; width:20px; height:1px; margin-right:-12px; background:rgba(255,255,255,.4); } .lb small{ display:block; font-size:13px; color:var(--mute); }
-.next{ display:flex; align-items:baseline; gap:12px 28px; margin-top:44px; } .next h3{ flex:none; } .next p{ max-width:680px; }
+.next{ margin-top:64px; text-align:center; } .next h3{ font-size:clamp(26px,2.6vw,34px); } .next p{ max-width:600px; margin:10px auto 0; text-wrap:balance; }
 
 /* ---- built for print ---- */
 .main{ position:relative; display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:28px 44px; margin-top:20px; padding:24px 36px 32px; border-radius:28px; background:radial-gradient(ellipse 60% 60% at 34% 50%,#2b2b30,#161618 80%); scroll-margin-top:20px; }
@@ -222,14 +222,20 @@ p{ color:var(--soft); text-wrap:pretty; }
 .extra{ clear:both; padding-top:10px; max-width:380px; } .side{ display:block; width:100%; height:auto; font:500 13px 'Inter',sans-serif; }
 .shows{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); grid-template-rows:auto 1fr; gap:0 64px; border-top:1px solid var(--line); padding-top:44px; } .does{ grid-area:1/2/3/3; display:grid; gap:24px; } .does>div{ display:grid; grid-template-columns:212px minmax(0,1fr); gap:4px 24px; align-items:baseline; } .does h3{ font-size:21px; }
 .cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; align-self:start; } .cta a{ display:inline-flex; align-items:center; min-height:46px; padding:0 22px; border-radius:999px; font-size:15px; font-weight:500; text-decoration:none; background:#f7f6f4; color:#0b0b0c; transition:background .2s,color .2s; } .cta a+a{ background:#2c2c30; color:#f7f6f4; } .cta a:hover{ background:var(--red); color:#fff; }
-.legal{ margin:56px 0 64px; font-size:14px; color:var(--mute); max-width:760px; }
+.legal{ margin:64px auto; font-size:13px; color:var(--mute); max-width:700px; text-align:center; text-wrap:balance; }
+/* contact: the same panel as on the home page, opened here so nobody has to leave */
+.scrim{ position:fixed; inset:0; z-index:90; background:rgba(0,0,0,.6); opacity:0; pointer-events:none; transition:opacity .35s; }
+.cp{ position:fixed; top:0; right:0; bottom:0; z-index:100; width:min(460px,100%); padding:max(28px,env(safe-area-inset-top)) clamp(24px,5vw,44px) 40px; background:#161618; overflow-y:auto; overscroll-behavior:contain; transform:translateX(102%); visibility:hidden; transition:transform .5s var(--ease),visibility 0s linear .5s; }
+.asking{ overflow:hidden; } .asking .scrim{ opacity:1; pointer-events:auto; } .asking .cp{ transform:none; visibility:visible; transition:transform .5s var(--ease),visibility 0s; }
+.cp button{ min-height:44px; padding:0 22px; border:0; border-radius:999px; background:#2c2c30; font-size:15px; font-weight:500; cursor:pointer; transition:background .2s,color .2s; } .cp #cpClose{ display:block; margin:0 0 32px auto; } .cp #cpSend{ padding:0 32px; background:#f7f6f4; color:#0b0b0c; } .cp #cpSend:disabled{ opacity:.6; cursor:default; } @media (hover:hover){ .cp button:not(:disabled):hover{ background:var(--red); color:#fff; } }
+.cp h2{ font-size:36px; margin-bottom:10px; } .cp h2+p{ margin-bottom:36px; } .cp label{ display:block; margin-bottom:28px; font-size:14px; color:var(--mute); } .cp :is(input,textarea){ display:block; width:100%; margin-top:6px; padding:8px 0; border:0; border-bottom:1px solid rgba(255,255,255,.4); border-radius:0; background:none; color:var(--txt); font:400 16px/1.5 'Inter',sans-serif; } .cp :is(input,textarea):focus{ outline:none; border-color:#fff; box-shadow:0 1px 0 #fff; } .cp textarea{ height:120px; resize:none; } .cp .trap{ position:absolute; left:-9999px; } #cpSay{ margin-top:14px; font-size:14px; min-height:1.6em; }
 
 @media (max-width:1000px){
   .wrap{ padding-left:20px; padding-right:20px; }
   .anat{ grid-template-columns:minmax(0,300px) minmax(0,1fr); grid-template-rows:auto auto auto 1fr; gap:14px 40px; align-items:start; } .pts{ display:contents; } .pts h2,.pts .lead{ grid-column:1/-1; order:-1; margin:0; } .anat .pic{ grid-row:3/5; margin-top:16px; }
   .abc{ display:block; margin-top:12px; } .abc button{ display:flex; align-items:center; gap:12px; width:100%; min-height:40px; border:0; background:none; font-weight:500; text-align:left; cursor:pointer; } .pcols{ display:block; margin:0; min-height:104px; } .pcols .all{ display:block; max-width:420px; } .anat.lit .all,.pcols h3,.pts li:not(.on){ display:none; } .pts li button{ display:none; } .pts li p{ padding:0; max-width:420px; }
   .vers{ grid-template-columns:repeat(6,minmax(0,1fr)); gap:36px 24px; width:auto; margin:32px 0 0; transform:none; } .vers li{ grid-column:span 2; } .vers li:nth-child(4){ grid-column:2/4; } .link{ display:none; }
-  .map{ grid-template-columns:minmax(0,1fr); padding:0; } .who{ width:100%; } .pic2{ width:230px; } .how{ width:100%; max-width:620px; margin:0 auto; } .next{ display:block; } .next p{ margin-top:6px; } .shows{ grid-template-columns:minmax(0,1fr); gap:24px; } .does{ grid-area:auto; } .shows{ grid-template-rows:none; } .cta{ margin-top:4px; }
+  .map{ grid-template-columns:minmax(0,1fr); padding:0; } .who{ width:100%; } .pic2{ width:230px; } .how{ width:100%; max-width:620px; margin:0 auto; } .shows{ grid-template-columns:minmax(0,1fr); gap:24px; } .does{ grid-area:auto; } .shows{ grid-template-rows:none; } .cta{ margin-top:4px; }
   .main{ grid-template-columns:minmax(0,1fr); gap:0; margin:28px -20px 0; padding:20px 0 4px; border-radius:22px; } .rail{ display:none; }
   /* phone and tablet: one layer at a time, side by side; swipe the card or the text, or tap the arrows */
   .dk{ display:none; } .ph{ display:inline; }
@@ -303,8 +309,8 @@ p{ color:var(--soft); text-wrap:pretty; }
 </section>
 
 <section class="wrap sec">
-  <div class="split"><h2>One system, five versions</h2>
-    <p class="lead">Parallels share the same underlying card design but introduce distinct colors, finishes and collectible features. The outline, frame, portrait and name positions never&nbsp;move.</p></div>
+  <div class="mid-head"><h2>One system, five versions</h2>
+    <p class="lead">Parallels share the same underlying card design but introduce distinct colors, finishes and collectible&nbsp;features.</p></div>
   <ul class="vers">
     <li><button type="button" data-v="grey" aria-label="See the Gray card up close"><span class="shade"><span data-card="grey"></span></span></button><div class="vt"><h3>Gray</h3><span class="ed">Unnumbered</span><p><b>Base card</b><br>Rainbow</p></div></li>
     <li><button type="button" data-v="blue" aria-label="See the Blue card up close"><span class="shade"><span data-card="blue"></span></span></button><div class="vt"><h3>Blue</h3><span class="ed">Unnumbered</span><p><b>Rookie</b><br>Cracked ice</p></div></li>
@@ -315,10 +321,9 @@ p{ color:var(--soft); text-wrap:pretty; }
 </section>
 
 <section class="wrap sec" id="print">
-  <h2>Built for print</h2>
-  <p class="lead">The finished card looks like one image. In production it is a stack of separate instructions: what prints, what shines, what gets cut and what is added last.</p>
-  <div class="concept"><h3>Conceptual breakdown of print-production layers</h3>
-    <p>General print principles applied to an original concept, drawn apart for clarity. Not every card uses these layers or this order. The final sequence would be set with the&nbsp;printer.</p></div>
+  <div class="mid-head"><h2>Built for print</h2>
+  <p class="lead">The finished card looks like one image. In production it is a stack of separate instructions: what prints, what shines, what gets cut and what is added last.</p></div>
+  <h3 class="concept">Conceptual breakdown of print-production layers</h3>
   <div class="map" id="map"><svg class="link" aria-hidden="true"><path/></svg>
     <div class="who"><h4>The finished card</h4>
       <div class="pic2"><div class="shade"><span data-card="goldauto" id="whole"></span></div><button type="button" class="pin " data-n="1" style="--x:5;--y:10"><span class="no">1</span></button><button type="button" class="pin " data-n="2" style="--x:5;--y:26"><span class="no">2</span></button><button type="button" class="pin " data-n="3" style="--x:44;--y:43"><span class="no">3</span></button><button type="button" class="pin " data-n="4" style="--x:5;--y:60"><span class="no">4</span></button><button type="button" class="pin " data-n="5" style="--x:14;--y:76"><span class="no">5</span></button><button type="button" class="pin r" data-n="9" style="--x:80;--y:29"><span class="no">9</span></button><button type="button" class="pin r" data-n="6" style="--x:100;--y:45"><span class="no">6</span></button><button type="button" class="pin r" data-n="7" style="--x:70;--y:60"><span class="no">7</span></button><button type="button" class="pin r" data-n="8" style="--x:68;--y:75"><span class="no">8</span></button></div>
@@ -326,6 +331,7 @@ p{ color:var(--soft); text-wrap:pretty; }
     <div class="how"><h4>Its nine layers, numbered from the bottom&nbsp;up</h4>
       <div class="stack" id="stack"></div></div>
   </div>
+  <p class="fine">General print principles applied to an original concept, drawn apart for clarity. Not every card uses these layers or this order. The final sequence would be set with the&nbsp;printer.</p>
   <div class="next"><h3>Layer by layer</h3><p><span class="dk">Pick a layer.</span><span class="ph">Swipe through the layers.</span> The numbers match the card above. Each one shows the production file next to the artwork it creates.</p></div>
   <div class="main">
     <div class="rail" id="rail" role="group" aria-label="Card layers"></div>
@@ -349,11 +355,25 @@ p{ color:var(--soft); text-wrap:pretty; }
       <div><h3>System design</h3><p>Built one adaptable layout that supports five collectible variations, with room for a signature, memorabilia and numbering.</p></div>
       <div><h3>Production planning</h3><p>Separated every ink, foil and cut into its own layer, and listed the specifications a printer still needs to confirm.</p></div>
     </div>
-    <div class="cta"><a href="../#work">See released work</a><a href="../#contact">Start a conversation</a></div>
+    <div class="cta"><a href="../#work">See released work</a><a href="../#contact" id="ask" aria-haspopup="dialog">Start a conversation</a></div>
   </div>
   <p class="legal">This is a concept card, not a licensed or released product. It has not been manufactured. The signature is a facsimile and the memorabilia is a mockup. Techniques are described in general terms; no client or production specifics are shown.</p>
 </section>
 </main>
+<div class="scrim" id="scrim"></div>
+<aside class="cp" id="cp" role="dialog" aria-modal="true" aria-labelledby="cpTitle" aria-hidden="true">
+  <button type="button" id="cpClose">Close</button>
+  <h2 id="cpTitle">Let’s build something…</h2>
+  <p>Open to freelance, full-time and&nbsp;collaboration</p>
+  <form id="cpForm" action="https://formspree.io/f/mjykygql" method="POST">
+    <label>Name<input type="text" name="name" autocomplete="name" required></label>
+    <label>Email<input type="email" name="email" autocomplete="email" required></label>
+    <label>Message<textarea name="message" required></textarea></label>
+    <div class="trap" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-label="Leave empty"></div>
+    <button type="submit" id="cpSend">Send</button>
+    <p id="cpSay" role="status" aria-live="polite"></p>
+  </form>
+</aside>
 <script>
 (function(){
   'use strict';
@@ -542,6 +562,22 @@ p{ color:var(--soft); text-wrap:pretty; }
   if (document.readyState === 'complete') open(); else { window.addEventListener('load', open); setTimeout(open, 2200); }
   /* only what is on screen moves */
   if (window.IntersectionObserver) { new IntersectionObserver(function(en){ $('fan').classList.toggle('off', !en[en.length - 1].isIntersecting); }).observe($('fan')); var io = new IntersectionObserver(function(en){ en.forEach(function(e){ e.target.classList.toggle('seen', e.isIntersecting); }); }); io.observe(card); document.querySelectorAll('.fan .card,.vers .card').forEach(function(c){ io.observe(c); }); }
+
+  /* contact panel: opens over the page, closes back to the same spot. Sends the same way as the home page */
+  var ask = $('ask'), cp = $('cp'), form = $('cpForm'), send = $('cpSend'), html = document.documentElement;
+  function contact(on){ html.classList.toggle('asking', on); cp.setAttribute('aria-hidden', String(!on)); if (on) setTimeout(function(){ form.elements.name.focus({ preventScroll:true }); }, 80); else ask.focus({ preventScroll:true }); }
+  ask.setAttribute('role', 'button');
+  ask.addEventListener('click', function(e){ if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); contact(true); track('contact-open', { location:'case-study' }); });
+  ask.addEventListener('keydown', function(e){ if (e.key === ' ') { e.preventDefault(); ask.click(); } });
+  $('cpClose').addEventListener('click', function(){ contact(false); }); $('scrim').addEventListener('click', function(){ contact(false); });
+  document.addEventListener('keydown', function(e){ if (!html.classList.contains('asking')) return;
+    if (e.key === 'Escape') contact(false);
+    else if (e.key === 'Tab') { var a = $('cpClose'), z = send.disabled ? form.elements.message : send, f = document.activeElement; if (e.shiftKey ? f === a : f === z) { e.preventDefault(); (e.shiftKey ? z : a).focus(); } } });
+  form.addEventListener('submit', function(e){ e.preventDefault(); var say = $('cpSay'); if (form.elements._gotcha.value) return;
+    send.disabled = true; send.textContent = 'Sending…'; say.textContent = '';
+    fetch(form.action, { method:'POST', body:new FormData(form), headers:{ Accept:'application/json' } }).then(function(x){ if (!x.ok) throw 0;
+      form.reset(); send.textContent = 'Sent'; say.textContent = 'Thanks! I’ll get back to you soon.'; track('contact-submit', { section:'case-study' }); setTimeout(function(){ send.disabled = false; send.textContent = 'Send'; }, 4000);
+    }).catch(function(){ send.disabled = false; send.textContent = 'Send'; say.textContent = 'Something went wrong. Please try again in a moment.'; }); });
 
   /* same picture protection as the rest of the site */
   document.addEventListener('contextmenu', function(e){ if (e.target.closest('.card,.fan,.pic,.pic2,.main,.shade')) e.preventDefault(); });
