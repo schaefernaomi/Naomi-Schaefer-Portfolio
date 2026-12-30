@@ -124,7 +124,7 @@ p{ color:var(--soft); text-wrap:pretty; }
 .slab em{ position:absolute; top:10.8%; left:14.5%; transform:translateY(-50%); font:500 3.1cqw/1 'Inter',sans-serif; letter-spacing:.05em; text-transform:uppercase; color:#707072; } .slab em+em{ left:auto; right:14.5%; font-weight:700; color:#262628; }
 
 .sec{ padding-top:clamp(64px,7.6vw,108px); } .facts{ padding-top:clamp(36px,4vw,52px); }
-.brief{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--line); }
+.brief{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line); }
 .brief div{ padding:22px 24px 0 0; } .brief dt{ font-size:14px; color:var(--mute); margin-bottom:8px; } .brief dd{ color:var(--txt); }
 
 .lead{ max-width:620px; margin-top:18px; font-size:17px; }
@@ -134,7 +134,7 @@ p{ color:var(--soft); text-wrap:pretty; }
 .anat{ display:grid; grid-template-columns:minmax(0,400px) minmax(0,1fr); gap:72px; align-items:center; } .anat .pic{ position:relative; }
 .mk{ position:absolute; z-index:4; width:28px; height:28px; margin:-14px 0 0 -14px; border:0; border-radius:50%; background:#f7f6f4; color:#0b0b0c; font:600 13px/28px 'Inter',sans-serif; text-align:center; cursor:pointer; box-shadow:0 0 0 4px rgba(11,11,12,.45); transition:background .25s,color .25s,opacity .25s; } .mk::after{ content:''; position:absolute; inset:-8px; }
 .pcols{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px 44px; margin-top:32px; } .pcols h3{ font-size:21px; margin-bottom:14px; } .all,.abc{ display:none; }
-.pts ol{ list-style:none; display:grid; gap:14px; } .pts li{ position:relative; transition:opacity .25s; } .pts li button{ display:flex; align-items:center; gap:12px; border:0; background:none; font-weight:500; color:var(--txt); text-align:left; cursor:pointer; } .pts li button::after{ content:''; position:absolute; inset:-5px 0; } .pts li p{ padding-left:38px; }
+.pts ol{ list-style:none; display:grid; gap:20px; } .pts li{ position:relative; transition:opacity .25s; } .pts li button{ display:flex; align-items:center; gap:12px; border:0; background:none; font-weight:500; color:var(--txt); text-align:left; cursor:pointer; } .pts li button::after{ content:''; position:absolute; inset:-5px 0; } .pts li p{ padding-left:38px; }
 .pts li i,.abc i{ flex:none; width:26px; height:26px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.45); font:500 13px/26px 'Inter',sans-serif; text-align:center; color:var(--txt); transition:background .25s,box-shadow .25s; }
 .anat.lit li:not(.on){ opacity:.5; } .anat.lit .mk:not(.on){ opacity:.4; } .mk.on,.pts li.on i,.abc .on i{ background:var(--red); color:#fff; box-shadow:none; }
 
@@ -172,7 +172,7 @@ p{ color:var(--soft); text-wrap:pretty; }
 .rail{ grid-column:1/-1; display:grid; grid-template-columns:4fr 3fr 2fr 1fr; gap:0 14px; } .rail>div{ min-width:0; } .rail small{ display:block; padding-bottom:8px; border-bottom:1px solid var(--line); font-size:13px; color:var(--mute); white-space:nowrap; } .rail>div>span{ display:flex; padding-top:8px; }
 .rail button{ flex:1 1 0; min-width:0; min-height:78px; padding:10px 4px 8px; border:0; border-radius:14px; background:none; color:var(--soft); font-size:13px; line-height:1.25; cursor:pointer; transition:background .3s var(--ease),color .3s,transform .2s; } .rail button .no{ display:block; margin:0 auto 7px; } .rail button:active,.nav button:active,.opts button:active{ transform:scale(.96); }
 .rail button[aria-pressed=true]{ background:rgba(255,255,255,.1); color:#fff; } .rail button[aria-pressed=true] .no{ background:var(--red); color:#fff; box-shadow:none; } @media (hover:hover){ .rail button:hover{ color:#fff; background:rgba(255,255,255,.06); } }
-#steps{ display:grid; align-items:start; padding-bottom:64px; } .step{ grid-area:1/1; visibility:hidden; opacity:0; transition:opacity .35s; } .step.on{ visibility:visible; opacity:1; }
+#steps{ display:grid; align-items:start; min-height:616px; padding-bottom:64px; } .step{ grid-area:1/1; visibility:hidden; opacity:0; transition:opacity .35s; } .step.on{ visibility:visible; opacity:1; }
 .step h3{ font-family:var(--serif); font-weight:400; font-size:30px; line-height:1.15; letter-spacing:-.01em; margin:6px 0 12px; }
 .grp{ display:block; font-size:13px; color:var(--redtxt); } .step .n{ margin-right:10px; vertical-align:4px; }
 .step p{ font-size:16px; max-width:370px; } .step dl{ display:grid; grid-template-columns:96px 1fr; gap:10px 8px; margin-top:18px; font-size:14px; line-height:1.5; max-width:380px; } .step dt{ color:var(--mute); } .step dd{ color:var(--soft); }
@@ -182,7 +182,7 @@ p{ color:var(--soft); text-wrap:pretty; }
 .tag{ font-size:14px; font-weight:500; text-align:center; color:var(--txt); } .f1{ grid-column:1; } .f2{ grid-column:2; } .duo.one .f2{ grid-column:1; } .tag{ grid-row:1; } .hold{ grid-row:2; } .hold.f1{ position:relative; z-index:1; } .note{ grid-row:3; position:relative; z-index:2; }
 @media (min-width:1001px) and (max-width:1239px){ .lb small{ display:none; } }
 /* the finished card beside each layer, with that layer lit */
-.inset{ float:right; width:76px; margin:2px 0 14px 20px; } .step dl{ clear:both; } .inset p{ margin-top:8px; font-size:13px; line-height:1.3; text-align:center; }
+.inset{ float:right; width:84px; margin:2px 0 14px 20px; } .step dl{ clear:both; } .inset p{ margin-top:8px; font-size:13px; line-height:1.3; text-align:center; }
 .hold{ perspective:1100px; }
 #card{ transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .25s ease-out; }
 .note{ min-height:42px; padding:0 4px; text-align:center; font-size:14px; line-height:1.5; color:var(--soft); }
@@ -217,34 +217,26 @@ p{ color:var(--soft); text-wrap:pretty; }
 .gd path,.cutline path{ fill:none; stroke:var(--red); stroke-width:2.5; vector-effect:non-scaling-stroke; } .gd path+path{ stroke:#1f7fc4; stroke-width:2; stroke-dasharray:6 4; } .cutline path{ stroke-width:3; stroke-dasharray:9 6; }
 
 /* ---- two closer looks ---- */
-.figs{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:40px 64px; align-items:start; margin-top:56px; } .figs h3,.ask h3{ font-size:21px; } .figs h3{ margin-bottom:18px; }
-.tiles{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:16px; } .tiles span{ position:relative; display:block; aspect-ratio:4/3; border-radius:10px; overflow:hidden; background:url(../assets/case-study/board-rainbow-a.webp) 40% 30%/260%; } .tiles span::after{ content:''; position:absolute; inset:0; } .tiles .scr::after{ background:radial-gradient(circle,#fff 0 4.8px,transparent 5.3px) 0 0/12px 12px; } .tiles .sol::after{ background:#fff; }
-.tiles b{ display:block; margin-top:10px; font-weight:500; font-size:15px; } .tiles p{ font-size:14px; line-height:1.45; }
-.wnd{ display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:28px; margin-bottom:16px; } .cut2{ position:relative; } .front{ position:relative; aspect-ratio:180/64; overflow:hidden; border-radius:8px 8px 0 0; } .front>.card{ position:absolute; left:0; top:-192.9%; }
-.front::after{ content:''; position:absolute; left:0; right:0; top:50%; border-top:1.5px dashed #fff; filter:drop-shadow(0 0 2px #000); } .sect{ display:block; width:100%; }
-.cut2 em{ position:absolute; left:10px; padding:3px 8px; border-radius:5px; background:#0b0b0c; color:var(--txt); font:500 13px/1.4 'Inter',sans-serif; } .cut2 em:first-of-type{ top:10px; }
-.lgs{ display:grid; align-content:start; gap:14px; } .lgs b{ display:block; font-weight:500; font-size:15px; } .lgs ul{ list-style:none; margin-top:4px; font-size:14px; color:var(--soft); } .lgs li{ display:flex; align-items:center; gap:10px; min-height:26px; } .lgs i{ flex:none; width:15px; height:15px; border-radius:3px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.35); } .lgs i.ln{ height:0; border-top:2.5px dashed #35b56a; box-shadow:none; border-radius:0; }
-.ask{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:24px 64px; margin-top:48px; padding-top:36px; border-top:1px solid var(--line); } .ask h3+p{ margin-top:10px; max-width:300px; }
-.ask dl{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 40px; } .ask dl>div{ display:grid; grid-template-columns:58px minmax(0,1fr); gap:2px 12px; align-content:start; } .ask dl>div:nth-child(odd){ grid-template-columns:26px minmax(0,1fr); } .ask dt{ display:contents; font-weight:500; color:var(--txt); } .ask dt>b{ font-weight:500; align-self:center; } .ask dd{ grid-column:2; color:var(--soft); } .ask .ns{ display:flex; justify-content:flex-end; gap:6px; }
-
+.tiles{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; } .tiles i{ position:relative; display:block; aspect-ratio:16/9; border-radius:8px; overflow:hidden; background:url(../assets/case-study/board-rainbow-a.webp) 40% 30%/260%; } .tiles i::after{ content:''; position:absolute; inset:0; } .tiles .scr::after{ background:radial-gradient(circle,#fff 0 3.9px,transparent 4.4px) 0 0/10px 10px; } .tiles .sol::after{ background:#fff; }
+.tiles b{ display:block; margin-top:8px; font-weight:500; font-size:14px; color:var(--txt); } .tiles span{ font-size:13px; line-height:1.4; color:var(--soft); }
+.extra{ clear:both; padding-top:10px; max-width:380px; } .side{ display:block; width:100%; height:auto; font:500 13px 'Inter',sans-serif; }
 .shows{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); grid-template-rows:auto 1fr; gap:0 64px; border-top:1px solid var(--line); padding-top:44px; } .does{ grid-area:1/2/3/3; display:grid; gap:24px; } .does>div{ display:grid; grid-template-columns:212px minmax(0,1fr); gap:4px 24px; align-items:baseline; } .does h3{ font-size:21px; }
 .cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; align-self:start; } .cta a{ display:inline-flex; align-items:center; min-height:46px; padding:0 22px; border-radius:999px; font-size:15px; font-weight:500; text-decoration:none; background:#f7f6f4; color:#0b0b0c; transition:background .2s,color .2s; } .cta a+a{ background:#2c2c30; color:#f7f6f4; } .cta a:hover{ background:var(--red); color:#fff; }
 .legal{ margin:56px 0 64px; font-size:14px; color:var(--mute); max-width:760px; }
 
 @media (max-width:1000px){
   .wrap{ padding-left:20px; padding-right:20px; }
-  .brief{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .brief div{ padding-right:14px; }
   .anat{ grid-template-columns:minmax(0,300px) minmax(0,1fr); grid-template-rows:auto auto auto 1fr; gap:14px 40px; align-items:start; } .pts{ display:contents; } .pts h2,.pts .lead{ grid-column:1/-1; order:-1; margin:0; } .anat .pic{ grid-row:3/5; margin-top:16px; }
-  .abc{ display:block; margin-top:12px; } .abc button{ display:flex; align-items:center; gap:12px; width:100%; min-height:40px; border:0; background:none; font-weight:500; text-align:left; cursor:pointer; } .pcols{ display:block; margin:0; min-height:150px; } .pcols .all{ display:block; max-width:420px; } .anat.lit .all,.pcols h3,.pts li:not(.on){ display:none; } .pts li button{ display:none; } .pts li p{ padding:0; max-width:420px; }
+  .abc{ display:block; margin-top:12px; } .abc button{ display:flex; align-items:center; gap:12px; width:100%; min-height:40px; border:0; background:none; font-weight:500; text-align:left; cursor:pointer; } .pcols{ display:block; margin:0; min-height:104px; } .pcols .all{ display:block; max-width:420px; } .anat.lit .all,.pcols h3,.pts li:not(.on){ display:none; } .pts li button{ display:none; } .pts li p{ padding:0; max-width:420px; }
   .vers{ grid-template-columns:repeat(6,minmax(0,1fr)); gap:36px 24px; width:auto; margin:32px 0 0; transform:none; } .vers li{ grid-column:span 2; } .vers li:nth-child(4){ grid-column:2/4; } .link{ display:none; }
-  .map{ grid-template-columns:minmax(0,1fr); padding:0; } .who{ width:100%; } .pic2{ width:230px; } .how{ width:100%; max-width:620px; margin:0 auto; } .next{ display:block; } .next p{ margin-top:6px; } .figs{ grid-template-columns:minmax(0,1fr); margin-top:44px; } .figs figure{ max-width:680px; } .ask,.shows{ grid-template-columns:minmax(0,1fr); gap:24px; } .does{ grid-area:auto; } .shows{ grid-template-rows:none; } .cta{ margin-top:4px; }
+  .map{ grid-template-columns:minmax(0,1fr); padding:0; } .who{ width:100%; } .pic2{ width:230px; } .how{ width:100%; max-width:620px; margin:0 auto; } .next{ display:block; } .next p{ margin-top:6px; } .shows{ grid-template-columns:minmax(0,1fr); gap:24px; } .does{ grid-area:auto; } .shows{ grid-template-rows:none; } .cta{ margin-top:4px; }
   .main{ grid-template-columns:minmax(0,1fr); gap:0; margin:28px -20px 0; padding:20px 0 4px; border-radius:22px; } .rail{ display:none; }
   /* phone and tablet: one layer at a time, side by side; swipe the card or the text, or tap the arrows */
   .dk{ display:none; } .ph{ display:inline; }
   .stage{ gap:10px; } .duo{ padding:0 20px; gap:10px 16px; } .duo.one{ grid-template-columns:min(53vw,260px); }
   .nav{ position:static; align-items:center; width:100%; max-width:500px; padding:0 20px; } .nav .bar{ display:flex; } .nav button{ width:48px; height:48px; font-size:26px; }
   .bar{ flex:1; display:flex; gap:4px; } .bar i{ flex:1; height:3px; border-radius:3px; background:rgba(255,255,255,.2); transition:background .25s; } .bar i.on{ background:var(--red); }
-  #steps{ display:flex; align-items:flex-start; padding:0; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none; } #steps::-webkit-scrollbar{ display:none; }
+  #steps{ display:flex; align-items:flex-start; min-height:0; padding:0; overflow-x:auto; overflow-y:hidden; transition:height .35s var(--ease); scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none; } #steps::-webkit-scrollbar{ display:none; }
   .step,.step:last-child{ flex:0 0 100%; visibility:visible; opacity:1; padding:16px 20px 20px; scroll-snap-align:start; scroll-snap-stop:always; } .step h3{ font-size:26px; } .step p,.step dl{ max-width:620px; } .step{ transition:none; }
 }
 @media (max-width:600px){
@@ -253,9 +245,9 @@ p{ color:var(--soft); text-wrap:pretty; }
   .fan{ width:calc(100vw - 16px); } .slab{ width:23%; margin:0 -6.7%; --far:5px!important; } .slab:nth-child(1){ --x:157%; } .slab:nth-child(2){ --x:77%; } .slab:nth-child(4){ --x:-77%; } .slab:nth-child(5){ --x:-157%; } .slab:nth-child(2),.slab:nth-child(4){ width:30%; } .slab:nth-child(3){ width:43%; }
   .anat{ grid-template-columns:minmax(0,1fr); grid-template-rows:none; } .anat .pic{ grid-row:auto; width:min(270px,76%); margin:16px auto 0; } .abc{ display:flex; justify-content:space-between; margin:10px 0 0; } .abc button{ width:44px; min-height:44px; justify-content:center; } .abc span{ display:none; } .pts li button{ display:block; margin-bottom:6px; font-size:16px; pointer-events:none; } .pts li button i{ display:none; } .inset{ display:none; }
   .vers{ display:flex; gap:22px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:20px; margin:18px -20px 0; padding:10px 20px 6px; scrollbar-width:none; } .vers::-webkit-scrollbar{ display:none; } .vers li{ flex:none; width:min(66vw,270px); scroll-snap-align:start; }
-  .wnd{ grid-template-columns:minmax(0,1fr); gap:18px; } .lgs{ grid-template-columns:1fr 1.1fr; } .ask dl{ grid-template-columns:minmax(0,1fr); gap:18px; } .ask dl>div:nth-child(n){ grid-template-columns:58px minmax(0,1fr); } .ask .ns{ justify-content:flex-start; } .does>div{ grid-template-columns:minmax(0,1fr); }
+  .does>div{ grid-template-columns:minmax(0,1fr); }
   .map{ grid-template-columns:minmax(0,1fr); padding:0; } .who{ position:sticky; top:0; z-index:5; width:auto; margin:0 -20px; padding:16px 20px 0; background:var(--ink); box-shadow:0 14px 14px -8px var(--ink); } .pic2{ width:150px; margin:18px 0 14px; } .pin{ left:-34%; width:calc((var(--x) + 34)*1%); height:32px; margin-top:-16px; } .pin.r{ right:-34%; width:calc((134 - var(--x))*1%); } .say{ min-height:90px; font-size:14px; }
-  .stack{ --w:112px; --g:46px; } .lb{ min-height:44px; font-size:14px; gap:9px; left:calc(var(--w)*1.643 + 2px); } .lb::before{ width:8px; margin-right:-9px; } .lb small{ display:none; } .tiles{ gap:12px; }
+  .stack{ --w:112px; --g:46px; } .lb{ min-height:44px; font-size:14px; gap:9px; left:calc(var(--w)*1.643 + 2px); } .lb::before{ width:8px; margin-right:-9px; } .lb small{ display:none; }
   .orig{ font-size:13px; padding:9px 13px; }
 }
 @media (prefers-reduced-motion:reduce){ *,*::before{ animation:none!important; transition:none!important; } }
@@ -278,10 +270,9 @@ p{ color:var(--soft); text-wrap:pretty; }
 
 <section class="wrap facts">
   <dl class="brief">
-    <div><dt>Project</dt><dd>An original trading card concept. The player, team and logo are placeholders.</dd></div>
+    <div><dt>Project</dt><dd>An original basketball card with a placeholder player name, team and logo.</dd></div>
     <div><dt>Challenge</dt><dd>Fit a portrait, a signature, a memorabilia window and five collectible variations into one layout that stays easy to read.</dd></div>
     <div><dt>My role</dt><dd>Card design, art direction, version system and production layers.</dd></div>
-    <div><dt>What I made</dt><dd>Five card versions, layered artwork, ink and foil separations, and two die lines.</dd></div>
   </dl>
 </section>
 
@@ -296,16 +287,16 @@ p{ color:var(--soft); text-wrap:pretty; }
       <div class="abc" role="group" aria-label="Parts of the layout"></div>
       <div class="pcols"><p class="all">Portrait, logo, names and signature hold the composition. Corners, pattern and type carry the identity. Choose a letter to see its part on the&nbsp;card.</p><div><h3>Composition</h3>
       <ol>
-        <li data-l="a"><button type="button"><i>A</i>Portrait</button><p>The athlete is in color against a black and white background, so the player reads first. Another athlete can take the spot without moving anything around it.</p></li>
-        <li data-l="b"><button type="button"><i>B</i>Logo</button><p>Branding overlaps the corner of the frame on solid black, which keeps it clear of both the photo and the pattern.</p></li>
-        <li data-l="c"><button type="button"><i>C</i>Names</button><p>Metallic lettering needs contrast, so the player name sits on a black bar. The team name takes a smaller line above it.</p></li>
-        <li data-l="d"><button type="button"><i>D</i>Signature</button><p>The photo fades to white below the hands, leaving space to sign without covering the face or the ball.</p></li>
+        <li data-l="a"><button type="button"><i>A</i>Portrait</button><p>The player is in color against black and white, so the athlete reads first.</p></li>
+        <li data-l="b"><button type="button"><i>B</i>Logo</button><p>It overlaps the frame on solid black, clear of the photo and the pattern.</p></li>
+        <li data-l="c"><button type="button"><i>C</i>Names</button><p>The player name sits on a black bar, so the metallic lettering stays easy to read.</p></li>
+        <li data-l="d"><button type="button"><i>D</i>Signature</button><p>The photo fades to white here, leaving clear space to sign.</p></li>
       </ol></div>
       <div><h3>Visual identity</h3>
       <ol>
-        <li data-l="e"><button type="button"><i>E</i>Notched corners</button><p>The frame, the memorabilia window and the outer cut all step in at the corners, so one shape ties the card together at three sizes.</p></li>
-        <li data-l="f"><button type="button"><i>F</i>Pattern and color</button><p>Diamond dots grow toward two opposite corners over angled bands of light. The version color stays in this background and leaves the portrait alone.</p></li>
-        <li data-l="g"><button type="button"><i>G</i>Type</button><p>Names and callouts share one wide, squared typeface. Edition numbers are narrow and turned sideways, so they read as a collector’s detail. A gold italic is saved for the 1&nbsp;of&nbsp;1.</p></li>
+        <li data-l="e"><button type="button"><i>E</i>Notched corners</button><p>The frame, memorabilia window and outer cut all share one notched shape.</p></li>
+        <li data-l="f"><button type="button"><i>F</i>Pattern and color</button><p>The version color stays in the background and leaves the portrait alone.</p></li>
+        <li data-l="g"><button type="button"><i>G</i>Type</button><p>Names are wide and squared. Edition numbers are narrow and turned sideways.</p></li>
       </ol></div></div>
     </div>
   </div>
@@ -349,30 +340,6 @@ p{ color:var(--soft); text-wrap:pretty; }
     <div id="steps"></div>
     <div class="inset" id="inset" hidden aria-hidden="true"><span data-card="goldauto" id="small"></span><p>On the finished card</p></div>
   </div>
-  <div class="figs">
-    <figure><h3>White ink on foilboard</h3>
-      <div class="tiles"><div><span></span><b>Exposed</b><p>No white ink. The reflective board remains visible.</p></div><div><span class="scr"></span><b>Screened</b><p>Halftone white, enlarged here. It partially masks the&nbsp;board.</p></div><div><span class="sol"></span><b>Opaque</b><p>Solid white ink blocks the reflection.</p></div></div>
-      <figcaption class="cap">The 50% screen behind the photo is a design target. The final appearance depends on the printer’s specifications and proofing.</figcaption></figure>
-    <figure><h3>Section through the window</h3>
-      <div class="wnd"><div class="cut2"><div class="front" aria-hidden="true"><span data-card="goldauto"></span></div><em>Front</em>
-      <svg class="sect" viewBox="0 0 500 158" role="img" aria-label="Conceptual side view across the card at the memorabilia window. The printed layers stop at the window cut on both sides, and the memorabilia material sits behind the opening.">
-        <defs><linearGradient id="hb" x1="0" x2="500" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff9fd8"/><stop offset=".3" stop-color="#b9a4ff"/><stop offset=".6" stop-color="#8fd0ff"/><stop offset="1" stop-color="#ffe9a0"/></linearGradient><pattern id="wv" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#a09c95" stroke-width="1.6"/></pattern></defs>
-        <path d="M0 78H129V102H0Z M371 78H500V102H371Z" fill="url(#hb)"/><path d="M85 64H129V75H85Z M371 64H415V75H371Z" fill="#fff"/><path d="M0 45H129V61H0Z M371 45H500V61H371Z" fill="#8b8f98"/><path d="M65 34H78V42H65Z M422 34H435V42H422Z M116 34H129V42H116Z M371 34H384V42H371Z" fill="#dcb352"/>
-        <rect x="115" y="115" width="270" height="30" rx="3" fill="url(#wv)" stroke="#c9c5bd" stroke-width="1.5"/>
-        <path d="M129 0V156M371 0V156" stroke="#35b56a" stroke-width="2" stroke-dasharray="5 5"/>
-      </svg><em style="bottom:6px">Side</em></div>
-      <div class="lgs"><div><b>Printed surface</b><ul><li><i style="background:#dcb352"></i>Decorative foil</li><li><i style="background:#8b8f98"></i>CMYK artwork</li><li><i style="background:#fff"></i>White ink</li><li><i style="background:linear-gradient(90deg,#ff9fd8,#8fd0ff)"></i>Foilboard</li></ul></div>
-        <div><b>Physical construction</b><ul><li><i class="ln"></i>Window cut</li><li><i style="background:repeating-linear-gradient(135deg,#a09c95 0 2px,transparent 2px 5px)"></i>Memorabilia material</li></ul></div></div></div>
-      <figcaption class="cap">Conceptual and not to scale. The white dashed line marks where the side view is taken. How the material is held, backed or protected is not specified and would be worked out with the printer.</figcaption></figure>
-  </div>
-  <div class="ask"><div><h3>What a printer would confirm</h3><p>Open items, not confirmed specifications. The numbers match the layers above.</p></div><dl>
-    <div><dt><span class="ns" aria-hidden="true"><span class="no">2</span></span><b>White ink</b></dt><dd>Density, screening and number of passes.</dd></div>
-    <div><dt><span class="ns" aria-hidden="true"><span class="no">4</span></span><b>Spot colors</b></dt><dd>Final Pantone references. The colors shown are concept values.</dd></div>
-    <div><dt><span class="ns" aria-hidden="true"><span class="no">5</span></span><b>Decorative foil</b></dt><dd>Application method and minimum line thickness.</dd></div>
-    <div><dt><span class="ns" aria-hidden="true"><span class="no">6</span></span><b>Cutting</b></dt><dd>Bleed, safe area and tolerances.</dd></div>
-    <div><dt><span class="ns" aria-hidden="true"><span class="no">7</span></span><b>Memorabilia window</b></dt><dd>Construction, thickness and insert clearance.</dd></div>
-    <div><dt><span class="ns" aria-hidden="true"><span class="no">8</span><span class="no">9</span></span><b>Signature and numbering</b></dt><dd>Signing surface and application sequence.</dd></div>
-  </dl></div>
 </section>
 
 <section class="wrap sec">
@@ -384,7 +351,7 @@ p{ color:var(--soft); text-wrap:pretty; }
     </div>
     <div class="cta"><a href="../#work">See released work</a><a href="../#contact">Start a conversation</a></div>
   </div>
-  <p class="legal">This is a concept card, not a licensed or released product. It has not been manufactured. The signature is a facsimile for the mockup. Techniques are described in general terms; no client or production specifics are shown.</p>
+  <p class="legal">This is a concept card, not a licensed or released product. It has not been manufactured. The signature is a facsimile and the memorabilia is a mockup. Techniques are described in general terms; no client or production specifics are shown.</p>
 </section>
 </main>
 <script>
@@ -419,16 +386,23 @@ p{ color:var(--soft); text-wrap:pretty; }
 
   /* every step is a layer that is really in her files. key = the color legend of the production view */
   var PR = 'Printing', FI = 'Specialty finishing', PE = 'Personalization', K = '#0b0b0c';
+  var TILES = '<div class="tiles"><div><i></i><b>Exposed</b><span>Board visible</span></div><div><i class="scr"></i><b>Screened</b><span>Partly masked</span></div><div><i class="sol"></i><b>Opaque</b><span>Fully blocked</span></div></div>';
+  /* side view across the window: the layers stop at the cut, the material sits behind */
+  var SIDE = '<svg class="side" viewBox="0 0 340 144" role="img" aria-label="Side view across the memorabilia window, not to scale. The foil, artwork, white ink and foilboard stop at the window cut on both sides, and the memorabilia sits behind the opening.">' +
+    '<defs><linearGradient id="hb" x1="0" x2="340" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff9fd8"/><stop offset=".3" stop-color="#b9a4ff"/><stop offset=".6" stop-color="#8fd0ff"/><stop offset="1" stop-color="#ffe9a0"/></linearGradient></defs>' +
+    '<path d="M46 30H56V38H46Z M84 30H94V38H84Z M246 30H256V38H246Z M284 30H294V38H284Z" fill="#dcb352"/><path d="M0 46H94V60H0Z M246 46H340V60H246Z" fill="#8b8f98"/><path d="M60 68H94V80H60Z M246 68H280V80H246Z" fill="#fff"/><path d="M0 86H94V104H0Z M246 86H340V104H246Z" fill="url(#hb)"/>' +
+    '<rect x="80" y="114" width="180" height="26" rx="3" fill="#3b3935" stroke="#a09c95"/><path d="M94 4V144M246 4V144" stroke="#35b56a" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+    '<text x="0" y="15" fill="#a3a09a">Not to scale</text><g text-anchor="middle" fill="#d6d3cd"><text x="170" y="15" fill="#5fd08f">Window cut</text><text x="170" y="38">Decorative foil</text><text x="170" y="58">CMYK artwork</text><text x="170" y="78">White ink</text><text x="170" y="99">Foilboard</text><text x="170" y="131.500">Memorabilia</text></g></svg>';
   var STEPS = [
     { k:'board', g:PR, t:'Foilboard', v:'grey', what:'The holographic stock the card is printed on: a reflective sheet underneath all the ink.', file:'No artwork to draw. The board shows wherever the white ink leaves it open.', card:'Light shifts across the background as the card tilts.', why:'It is a material, not a print layer, but it changes how every ink above it looks.', note:'Open in the background, half covered behind the photo. Pick a pattern.', left:'Bare foilboard', right:'With the white ink plan', key:[], leg:'The sheet before anything is printed on it.', opts:'board' },
-    { k:'white', g:PR, t:'White ink', v:'grey', what:'An underbase between the foilboard and the artwork. It masks the reflection.', file:'Opaque under the player and the dots, screened to 50% behind the photo, and left out of the open background.', card:'Player is solid, while the background keeps its shine.', why:'Standard inks are translucent. Without white under them, the foil would show through the player.', note:'White shows where the ink goes. Final screen would depend on the printer.', key:[[K,'Opaque white'],['#858585','50% screen'],['#fff','No white, board exposed']], opts:'white' },
+    { k:'white', g:PR, t:'White ink', v:'grey', what:'An underbase between the foilboard and the artwork. It masks the reflection.', file:'Opaque under the player and dots, 50% behind the photo, none in the open background.', card:'Player is solid, while the background keeps its shine.', why:'Inks are translucent. Without white, foil would show through the player.', ask:'Density, screening and passes. 50% is a design target.', extra:TILES, note:'White shows where the ink goes.', key:[[K,'Opaque white'],['#858585','50% screen'],['#fff','No white, board exposed']], opts:'white' },
     { k:'cmyk', g:PR, t:'CMYK artwork', v:'grey', what:'The photo, the gray background art and the black frame lines, printed in the four standard inks.', file:'Regular artwork only. Special inks, foil and cut lines are kept out of it.', card:'A complete picture before any finish is added.', why:'The design has to read on its own, and every version shares this base.', note:'The artwork on its own, without the layers under it.', key:[['var(--red)','Outer cut. Art past it is bleed','ln']] },
-    { k:'pms', g:PR, t:'Spot color', v:'blue', what:'One premixed Pantone ink with its own plate, separate from the CMYK artwork.', file:'A single plate with a fade. The dots and the photo area are knocked out, so they stay clear of ink.', card:'Blue, red, gold or black, from the same plate.', why:'Changing one ink makes a new version without touching the rest of the file.', note:'Concept colors. No Pantone numbers are assigned in this file.', key:[[K,'Full spot color, not black ink'],['#8a8a8a','Lighter tint'],['#fff','No spot color']], opts:'pms' },
-    { k:'foil', g:FI, t:'Decorative foil', v:'grey', what:'Metallic foil added on top of the print, on selected shapes only.', file:'Just the frame line and the names. The black around them is CMYK.', card:'Those details flash as one metal, against the rainbow of the board.', why:'It is a finish with its own artwork. The foilboard is the sheet below; this sits on top.', note:'Only the foil. Tilt the card to move the light, or switch the metal.', key:[['#aeb6bb','Foil area'],['#fff','No foil']], opts:'foil' },
-    { k:'shape', g:FI, t:'Outer die-cut', v:'blue', what:'The cut path that gives the card its notched outline.', file:'Background art runs past the cut as bleed. Names, logo and frame stay inside the safe area.', card:'The outside edge steps in at the corners like the frame.', why:'A cut path guides a tool. It sits on its own layer so it never prints.', note:'The dashed line is where the card is cut.', key:[['var(--red)','Outer cut','ln'],['#4aa3e0','Safe area','ln d'],['#b9cfe6','Art past the cut is bleed']] },
-    { k:'window', g:FI, t:'Window cut', v:'blackauto', what:'A second cut path, inside the card, that opens the front for a piece of memorabilia.', file:'Its own specification, apart from the outer cut.', card:'The material shows through a foil ring that echoes the frame.', why:'Only Gold and Black have it, so it can be added without changing the card’s outline.', note:'The window and its foil ring. The material shown is a mockup.', key:[['#22a45a','Window opening','ln'],['#e33','Space around it for the insert','ln']] },
-    { k:'sig', g:PE, t:'Signature area', v:'redauto', what:'A quiet space reserved for an autograph.', file:'A marked zone over a soft area of white ink. The signature itself is not artwork.', card:'Pen reads clearly against white instead of photo and foil.', why:'On a real signed card, the athlete signs by hand. This one is a facsimile, for the mockup only.', note:'Facsimile signature, for the mockup only.', key:[['repeating-linear-gradient(45deg,#777 0 2px,#fff 2px 5px)','Keep clear for the autograph']] },
-    { k:'num', g:PE, t:'Serial number', v:'redauto', what:'Each copy’s place in a limited edition. 01/20 is card one of twenty.', file:'One fixed position. The artwork behind it never changes.', card:'The smaller the edition, the harder it is to find. Only the 1 of 1 is in gold.', why:'The number is different on every copy, so it can’t be part of the shared artwork.', note:'Pick an edition.', key:[[K,'Number position']], opts:'num' },
+    { k:'pms', g:PR, t:'Spot color', v:'blue', what:'One premixed Pantone ink with its own plate, separate from the CMYK artwork.', file:'A single plate with a fade. The dots and the photo area are knocked out, so they stay clear of ink.', card:'Blue, red, gold or black, from the same plate.', why:'Changing one ink makes a new version without touching the rest of the file.', ask:'Final Pantone references. The colors shown are concept values.', note:'Pick a version color.', key:[[K,'Full spot color, not black ink'],['#8a8a8a','Lighter tint'],['#fff','No spot color']], opts:'pms' },
+    { k:'foil', g:FI, t:'Decorative foil', v:'grey', what:'Metallic foil added on top of the print, on selected shapes only.', file:'Just the frame line and the names. The black around them is CMYK.', card:'Those details flash as one metal, against the rainbow of the board.', why:'It is a finish with its own artwork. The foilboard is the sheet below; this sits on top.', ask:'Application method and minimum line thickness.', note:'Only the foil. Tilt the card to move the light, or switch the metal.', key:[['#aeb6bb','Foil area'],['#fff','No foil']], opts:'foil' },
+    { k:'shape', g:FI, t:'Outer die-cut', v:'blue', what:'The cut path that gives the card its notched outline.', file:'Background art runs past the cut as bleed. Names, logo and frame stay inside the safe area.', card:'The outside edge steps in at the corners like the frame.', why:'A cut path guides a tool. It sits on its own layer so it never prints.', ask:'Bleed, safe area and tolerances.', note:'The dashed line is where the card is cut.', key:[['var(--red)','Outer cut','ln'],['#4aa3e0','Safe area','ln d'],['#b9cfe6','Art past the cut is bleed']] },
+    { k:'window', g:FI, t:'Window cut', v:'blackauto', what:'A second cut path, inside the card, that opens the front for a piece of memorabilia.', file:'Its own path, apart from the outer cut.', card:'The material shows through a foil ring that echoes the frame.', why:'Only Gold and Black have it. The outline never changes.', ask:'Construction, thickness and insert clearance.', extra:SIDE, note:'The window and its foil ring.', key:[['#22a45a','Window opening','ln'],['#e33','Space around it for the insert','ln']] },
+    { k:'sig', g:PE, t:'Signature area', v:'redauto', what:'A quiet space reserved for an autograph.', file:'A marked zone over a soft area of white ink. The signature itself is not artwork.', card:'Pen reads clearly against white instead of photo and foil.', why:'On a real signed card, the athlete signs by hand. This one is a facsimile, for the mockup only.', ask:'The signing surface.', note:'The photo fades to white here.', key:[['repeating-linear-gradient(45deg,#777 0 2px,#fff 2px 5px)','Keep clear for the autograph']] },
+    { k:'num', g:PE, t:'Serial number', v:'redauto', what:'Each copy’s place in a limited edition. 01/20 is card one of twenty.', file:'One fixed position. The artwork behind it never changes.', card:'The smaller the edition, the harder it is to find. Only the 1 of 1 is in gold.', why:'The number is different on every copy, so it can’t be part of the shared artwork.', ask:'Where numbering falls in the sequence.', note:'Pick an edition.', key:[[K,'Number position']], opts:'num' },
     { k:'vers', g:'Assembled', t:'The finished card', v:'goldauto', what:'All nine layers back together, on the same Gold card. Choose a color to see the other four versions.', file:'Nine separate layers, each with one job.', card:'One picture, with every layer in place.', why:'A new version can change a color, a foil or a feature without touching the layout.', note:'', opts:'vers', solo:1 }
   ];
   var calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -492,7 +466,7 @@ p{ color:var(--soft); text-wrap:pretty; }
     e.addEventListener('pointerenter', function(v){ if (v.pointerType === 'mouse') part(l); }); e.addEventListener('pointerleave', function(v){ if (v.pointerType === 'mouse') part(keptL); }); });
   part('');
 
-  $('steps').innerHTML = STEPS.map(function(s, i){ return '<section class="step"><span class="grp">' + s.g + '</span><h3>' + (s.k === 'vers' ? '' : '<span class="n no">' + (i + 1) + '</span>') + s.t + '</h3><p>' + s.what + '</p><dl><dt>In the file</dt><dd>' + s.file + '</dd><dt>On the card</dt><dd>' + s.card + '</dd><dt>Why separate</dt><dd>' + s.why + '</dd></dl></section>'; }).join('');
+  $('steps').innerHTML = STEPS.map(function(s, i){ return '<section class="step"><span class="grp">' + s.g + '</span><h3>' + (s.k === 'vers' ? '' : '<span class="n no">' + (i + 1) + '</span>') + s.t + '</h3><p>' + s.what + '</p>' + (s.extra ? '<div class="extra">' + s.extra + '</div>' : '') + '<dl><dt>In the file</dt><dd>' + s.file + '</dd><dt>On the card</dt><dd>' + s.card + '</dd><dt>Why separate</dt><dd>' + s.why + '</dd>' + (s.ask ? '<dt>Printer to confirm</dt><dd>' + s.ask + '</dd>' : '') + '</dl></section>'; }).join('');
   var els = [].slice.call(document.querySelectorAll('.step'));
   [PR, FI, PE, 'Assembled'].forEach(function(g){ var d = document.createElement('div'); d.innerHTML = '<small>' + g + '</small><span>' + STEPS.map(function(s, i){ return s.g === g ? '<button type="button" data-i="' + i + '"><span class="n no">' + (s.k === 'vers' ? '✓' : i + 1) + '</span>' + (s.k === 'vers' ? 'Finished card' : s.t) + '</button>' : ''; }).join('') + '</span>'; $('rail').appendChild(d); });
   var tabs = [].slice.call($('rail').querySelectorAll('button'));
@@ -523,10 +497,11 @@ p{ color:var(--soft); text-wrap:pretty; }
   /* computer: the row of layers picks one, and nothing moves on the page. Phone and tablet: the layers sit side by side and the swipe picks it */
   var row = $('steps'), slim = matchMedia('(max-width:1000px)');
   $('bar').innerHTML = STEPS.map(function(){ return '<i></i>'; }).join('');
+  function fit(){ row.style.height = slim.matches && cur > -1 ? els[cur].offsetHeight + 'px' : ''; }
   function set(b){
     if (b === cur) return; var d = b > cur ? 1 : -1, first = cur < 0; cur = b;
     els.forEach(function(e, i){ e.classList.toggle('on', i === b); }); tabs.forEach(function(e, i){ e.setAttribute('aria-pressed', String(i === b)); });
-    [].forEach.call($('bar').children, function(e, i){ e.classList.toggle('on', i <= b); }); $('prev').disabled = !b; $('next').disabled = b === els.length - 1; render();
+    [].forEach.call($('bar').children, function(e, i){ e.classList.toggle('on', i <= b); }); $('prev').disabled = !b; $('next').disabled = b === els.length - 1; render(); fit();
     if (!first && !calm && card.animate) document.querySelectorAll('#duo .hold').forEach(function(h){ h.animate([{ opacity:.2, transform:'translateX(' + d * 14 + 'px)' }, { opacity:1, transform:'none' }], { duration:380, easing:'cubic-bezier(.2,.7,.2,1)' }); });
   }
   function pick(){ if (slim.matches) set(Math.max(0, Math.min(els.length - 1, Math.round(row.scrollLeft / row.clientWidth)))); else if (cur < 0) set(0); }
@@ -541,7 +516,7 @@ p{ color:var(--soft); text-wrap:pretty; }
   row.addEventListener('scroll', function(){ if (slim.matches) tick(); }, { passive:true });
   var q = 0; function tick(){ if (!q) q = requestAnimationFrame(function(){ q = 0; pick(); }); }
   var wide = innerWidth;
-  addEventListener('resize', function(){ if (innerWidth !== wide) { wide = innerWidth; if (slim.matches && cur > -1) row.scrollLeft = cur * row.clientWidth; } tick(); }); pick();
+  addEventListener('resize', function(){ if (innerWidth !== wide) { wide = innerWidth; if (slim.matches && cur > -1) row.scrollLeft = cur * row.clientWidth; } fit(); tick(); }); pick(); addEventListener('load', fit); if (document.fonts) document.fonts.ready.then(fit);
 
   /* tilt with a mouse or a sideways finger; the foil follows the light */
   var hold = $('hold');
@@ -569,8 +544,8 @@ p{ color:var(--soft); text-wrap:pretty; }
   if (window.IntersectionObserver) { new IntersectionObserver(function(en){ $('fan').classList.toggle('off', !en[en.length - 1].isIntersecting); }).observe($('fan')); var io = new IntersectionObserver(function(en){ en.forEach(function(e){ e.target.classList.toggle('seen', e.isIntersecting); }); }); io.observe(card); document.querySelectorAll('.fan .card,.vers .card').forEach(function(c){ io.observe(c); }); }
 
   /* same picture protection as the rest of the site */
-  document.addEventListener('contextmenu', function(e){ if (e.target.closest('.card,.fan,.pic,.pic2,.tiles,.cut2,.main,.shade')) e.preventDefault(); });
-  document.addEventListener('dragstart', function(e){ if (e.target.closest('.card,.fan,.pic,.pic2,.tiles,.cut2,.main,.shade')) e.preventDefault(); });
+  document.addEventListener('contextmenu', function(e){ if (e.target.closest('.card,.fan,.pic,.pic2,.main,.shade')) e.preventDefault(); });
+  document.addEventListener('dragstart', function(e){ if (e.target.closest('.card,.fan,.pic,.pic2,.main,.shade')) e.preventDefault(); });
   /* no single word left alone on a last line */
   document.querySelectorAll('p,dd,figcaption,li,li span').forEach(function(el){ var t = el.lastChild; if (!t || t.nodeType !== 3 || el.id === 'note' || t.data.trim().split(/\s+/).length < 4) return; t.data = t.data.replace(/\s+$/, '').replace(/\s+(\S+)$/, '\u00a0$1'); });
 })();
