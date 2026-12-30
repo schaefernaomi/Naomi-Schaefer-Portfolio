@@ -136,7 +136,7 @@ p{ color:var(--soft); text-wrap:pretty; }
 /* ---- how the layers stack ---- */
 .no{ display:inline-block; flex:none; width:26px; height:26px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.45); font:500 13px/26px 'Inter',sans-serif; letter-spacing:0; text-align:center; color:var(--txt); transition:background .25s,box-shadow .25s; }
 .map{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.22fr); gap:16px 40px; margin-top:44px; padding:36px 40px; align-items:start; }
-.who{ display:flex; flex-direction:column; align-items:center; } .who>.cap,.how>.cap{ width:100%; }
+.who{ display:flex; flex-direction:column; align-items:center; } .who>h3,.how>.cap{ width:100%; }
 .pic2{ position:relative; width:min(330px,68%); margin:40px 0 34px; }
 .spot{ opacity:0; transition:opacity .25s; } .lit .spot{ opacity:1; } [data-l="6"] .cutline{ opacity:1; }
 /* numbered pins beside the finished card; the line ends on the spot that layer creates */
@@ -165,7 +165,7 @@ p{ color:var(--soft); text-wrap:pretty; }
 .seg button{ min-height:44px; padding:0 18px; border:0; border-radius:999px; background:none; color:var(--mute); font-size:13px; font-weight:500; cursor:pointer; transition:background .25s,color .25s; } .seg button[aria-pressed=true]{ background:#434348; color:#fff; }
 @media (min-width:1001px) and (max-width:1239px){ .lb small{ display:none; } }
 /* the finished card beside each layer, with that layer lit */
-.inset{ position:absolute; right:26px; bottom:26px; width:104px; } .inset[hidden]{ display:none; } .inset p{ margin-top:10px; font-size:13px; line-height:1.35; text-align:center; } @media (min-width:1001px) and (max-width:1239px){ .inset{ display:none; } }
+.inset{ position:absolute; right:18px; bottom:24px; width:94px; } .inset[hidden]{ display:none; } .inset p{ margin-top:10px; font-size:13px; line-height:1.35; text-align:center; } @media (min-width:1001px) and (max-width:1239px){ .inset{ display:none; } }
 .hold{ width:min(410px,calc((100vh - 345px)*.714)); min-width:200px; perspective:1100px; touch-action:pan-y; }
 #card{ transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .25s ease-out; }
 .note{ min-height:42px; max-width:470px; padding:0 20px; text-align:center; font-size:14px; line-height:1.5; color:var(--soft); }
@@ -204,7 +204,8 @@ p{ color:var(--soft); text-wrap:pretty; }
 .front::after{ content:''; position:absolute; left:0; right:0; top:50%; border-top:1.5px dashed #fff; filter:drop-shadow(0 0 2px #000); } .sect{ display:block; width:100%; }
 .cut2 em{ position:absolute; left:10px; padding:3px 8px; border-radius:5px; background:#0b0b0c; color:var(--txt); font:500 13px/1.4 'Inter',sans-serif; } .cut2 em:first-of-type{ top:10px; }
 .lgs{ display:grid; grid-template-columns:1.25fr 1fr; gap:20px; margin-bottom:20px; } .lgs b{ display:block; padding-bottom:8px; border-bottom:1px solid var(--line); font-weight:500; font-size:15px; } .lgs ul{ list-style:none; margin-top:8px; font-size:14px; color:var(--soft); } .lgs li{ display:flex; align-items:center; gap:10px; min-height:28px; } .lgs i{ flex:none; width:15px; height:15px; border-radius:3px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.35); } .lgs i.ln{ height:0; border-top:2.5px dashed #35b56a; box-shadow:none; border-radius:0; }
-.ask{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:32px; margin-top:64px; padding-top:32px; border-top:1px solid var(--line); } .ask ul{ list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 32px; } .ask li{ color:var(--soft); } .ask li b{ display:block; font-weight:500; color:var(--txt); }
+.ask{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:32px; margin-top:64px; padding-top:32px; border-top:1px solid var(--line); } .ask h3+p{ margin-top:10px; max-width:300px; }
+.ask dl>div{ display:grid; grid-template-columns:294px minmax(0,1fr); align-items:center; gap:4px 12px; padding:13px 0; border-top:1px solid var(--line); } .ask dl>div:first-child{ padding-top:0; border-top:0; } .ask dl>div:last-child{ padding-bottom:0; } .ask dt{ display:grid; grid-template-columns:62px minmax(0,1fr); align-items:center; gap:12px; font-weight:500; font-size:16px; color:var(--txt); } .ask dd{ color:var(--soft); } .ask .ns{ display:flex; gap:6px; }
 
 .shows{ border-top:1px solid var(--line); padding-top:40px; } .shows .three{ margin-top:32px; }
 .cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:44px; } .cta a{ display:inline-flex; align-items:center; min-height:46px; padding:0 22px; border-radius:999px; font-size:15px; font-weight:500; text-decoration:none; background:#f7f6f4; color:#0b0b0c; transition:background .2s,color .2s; } .cta a+a{ background:#2c2c30; color:#f7f6f4; } .cta a:hover{ background:var(--red); color:#fff; }
@@ -232,7 +233,7 @@ p{ color:var(--soft); text-wrap:pretty; }
   .three{ gap:32px; } .figs figure{ padding:24px 20px; } .panel{ border-radius:22px; } .anat .pic{ width:min(250px,68%); }
   .two{ grid-template-columns:minmax(0,1fr); } .inset{ display:none; }
   .map{ grid-template-columns:minmax(0,1fr); padding:0 20px 24px; } .who{ position:sticky; top:0; z-index:5; width:auto; margin:0 -20px; padding:20px 20px 0; border-radius:22px 22px 0 0; background:#1b1b1e; box-shadow:0 14px 14px -8px #1b1b1e; } .pic2{ width:150px; margin:18px 0 14px; } .pin{ left:-34%; width:calc((var(--x) + 34)*1%); height:32px; margin-top:-16px; } .pin.r{ right:-34%; width:calc((134 - var(--x))*1%); } .say{ min-height:90px; font-size:14px; }
-  .stack{ --w:112px; --g:46px; } .lb{ min-height:44px; font-size:14px; gap:9px; left:calc(var(--w)*1.643 + 2px); } .lb::before{ width:8px; margin-right:-9px; } .lb small{ display:none; } .tiles{ gap:10px; } .tiles b{ font-size:14px; } .tiles p{ font-size:13px; } .ask ul{ grid-template-columns:minmax(0,1fr); }
+  .stack{ --w:112px; --g:46px; } .lb{ min-height:44px; font-size:14px; gap:9px; left:calc(var(--w)*1.643 + 2px); } .lb::before{ width:8px; margin-right:-9px; } .lb small{ display:none; } .tiles{ gap:10px; } .tiles b{ font-size:14px; } .tiles p{ font-size:13px; } .ask dl>div{ grid-template-columns:minmax(0,1fr); } .ask dd{ padding-left:74px; }
   /* the comparison becomes one block per version */
   .cmp,.cmp tbody,.cmp tr,.cmp td,.cmp tbody th{ display:block; width:auto; } .cmp thead{ position:absolute; left:-999px; } .cmp tbody tr{ position:relative; min-height:132px; padding:16px 0 16px 92px; } .cmp td,.cmp tbody th{ padding:0; } .cmp tbody th{ margin-bottom:6px; } .cmp tbody th>span>span:first-child{ position:absolute; left:0; top:20px; width:70px; } .cmp td{ display:grid; grid-template-columns:72px minmax(0,1fr); font-size:14px; line-height:1.55; } .cmp td::before{ content:attr(data-l); color:var(--mute); } .cmp td:nth-child(2){ width:auto; }
   .orig{ font-size:12px; padding:9px 13px; }
@@ -258,7 +259,7 @@ p{ color:var(--soft); text-wrap:pretty; }
 <section class="wrap sec">
   <dl class="brief">
     <div><dt>Project</dt><dd>An original trading card concept. The player, team and logo are placeholders.</dd></div>
-    <div><dt>Challenge</dt><dd>Fit a portrait, a signature, a memorabilia window and five levels of finish into one layout that stays easy to read.</dd></div>
+    <div><dt>Challenge</dt><dd>Fit a portrait, a signature, a memorabilia window and five collectible variations into one layout that stays easy to read.</dd></div>
     <div><dt>My role</dt><dd>Card design, art direction, version system and production layers.</dd></div>
     <div><dt>What I made</dt><dd>Five card versions, layered artwork, ink and foil separations, and two die lines.</dd></div>
   </dl>
@@ -309,10 +310,10 @@ p{ color:var(--soft); text-wrap:pretty; }
   <h2>Built for print</h2>
   <p class="lead">The finished card looks like one image. In production it is a stack of separate instructions: what prints, what shines, what gets cut and what is added last.</p>
   <div class="map panel" id="map">
-    <div class="who"><p class="cap"><b>Finished card</b></p>
+    <div class="who"><h3>The finished card</h3>
       <div class="pic2"><div class="shade"><span data-card="goldauto" id="whole"></span></div><button type="button" class="pin r" data-n="1" style="--x:62;--y:43"><span class="no">1</span></button><button type="button" class="pin " data-n="2" style="--x:5;--y:50"><span class="no">2</span></button><button type="button" class="pin " data-n="3" style="--x:5;--y:21"><span class="no">3</span></button><button type="button" class="pin r" data-n="4" style="--x:96;--y:14"><span class="no">4</span></button><button type="button" class="pin " data-n="5" style="--x:14;--y:73"><span class="no">5</span></button><button type="button" class="pin " data-n="6" style="--x:3;--y:7"><span class="no">6</span></button><button type="button" class="pin r" data-n="7" style="--x:70;--y:60"><span class="no">7</span></button><button type="button" class="pin r" data-n="8" style="--x:68;--y:75"><span class="no">8</span></button><button type="button" class="pin r" data-n="9" style="--x:80;--y:29"><span class="no">9</span></button></div>
       <div class="say" id="say" aria-live="polite"></div></div>
-    <div class="how"><p class="cap"><b>The same card, taken apart</b></p>
+    <div class="how"><h3>Its nine layers</h3>
       <div class="stack" id="stack"></div>
       <p class="cap" style="font-size:14px">Drawn apart for clarity. The final press and finishing order would be set with the printer.</p></div>
   </div>
@@ -344,17 +345,21 @@ p{ color:var(--soft); text-wrap:pretty; }
         <div><b>Physical construction</b><ul><li><i class="ln"></i>Window cut</li><li><i style="background:repeating-linear-gradient(135deg,#a09c95 0 2px,transparent 2px 5px)"></i>Memorabilia material</li></ul></div></div>
       <figcaption class="cap">Conceptual, simplified and not to scale. The white dashed line marks where the side view is taken. How the material is held, backed or protected is not specified and would be worked out with the printer.</figcaption></figure>
   </div>
-  <div class="ask"><h3>What a printer would confirm</h3><ul>
-    <li><b>White ink</b>Density, screening and how many passes.</li><li><b>Spot colors</b>Final Pantone references. The colors here are concept values.</li>
-    <li><b>Decorative foil</b>Application method and the thinnest line it can hold.</li><li><b>Cutting</b>Bleed, safe area and cutting tolerances.</li>
-    <li><b>Memorabilia window</b>Construction, thickness and the space needed around the insert.</li><li><b>Signature and number</b>Surface to sign on, and when each is applied.</li></ul></div>
+  <div class="ask"><div><h3>What a printer would confirm</h3><p>Open items, not confirmed specifications. The numbers match the layers above.</p></div><dl>
+    <div><dt><span class="ns" aria-hidden="true"><span class="no">3</span></span>White ink</dt><dd>Density, screening and number of passes.</dd></div>
+    <div><dt><span class="ns" aria-hidden="true"><span class="no">4</span></span>Spot colors</dt><dd>Final Pantone references. The colors shown are concept values.</dd></div>
+    <div><dt><span class="ns" aria-hidden="true"><span class="no">5</span></span>Decorative foil</dt><dd>Application method and minimum line thickness.</dd></div>
+    <div><dt><span class="ns" aria-hidden="true"><span class="no">6</span></span>Cutting</dt><dd>Bleed, safe area and tolerances.</dd></div>
+    <div><dt><span class="ns" aria-hidden="true"><span class="no">7</span></span>Memorabilia window</dt><dd>Construction, thickness and insert clearance.</dd></div>
+    <div><dt><span class="ns" aria-hidden="true"><span class="no">8</span><span class="no">9</span></span>Signature and numbering</dt><dd>Signing surface and application sequence.</dd></div>
+  </dl></div>
 </section>
 
 <section class="wrap sec">
   <div class="shows"><h2>What this project shows</h2>
     <div class="three">
       <div><h3>Art direction</h3><p>Set a visual hierarchy that keeps the athlete recognizable across five colors and finishes.</p></div>
-      <div><h3>System design</h3><p>Built one adaptable layout that supports five collectible versions, with room for a signature, memorabilia and numbering.</p></div>
+      <div><h3>System design</h3><p>Built one adaptable layout that supports five collectible variations, with room for a signature, memorabilia and numbering.</p></div>
       <div><h3>Production planning</h3><p>Separated every ink, foil and cut into its own layer, and listed the specifications a printer still needs to confirm.</p></div>
     </div>
     <div class="cta"><a href="../#work">See released work</a><a href="../#contact">Start a conversation</a></div>
@@ -401,19 +406,19 @@ p{ color:var(--soft); text-wrap:pretty; }
   /* every step is a layer that is really in her files. key = the color legend of the production view */
   var PR = 'Printing', FI = 'Specialty finishing', PE = 'Personalization', K = '#0b0b0c';
   var STEPS = [
-    { k:'cmyk', g:PR, t:'CMYK base artwork', v:'grey', what:'The photo, the gray background art and the black frame lines, printed in the four standard inks.', file:'Regular artwork only. Special inks, foil and cut lines are kept out of it.', card:'A complete picture before any finish is added.', why:'The design has to read on its own, and every version shares this base.', note:'Ink only. No foilboard, spot color or foil yet.', solo:1 },
-    { k:'board', g:PR, t:'Holographic foilboard', v:'grey', what:'The stock the card is printed on: a reflective sheet underneath all the ink.', file:'No artwork to draw. The board shows wherever the white ink leaves it open.', card:'Light shifts across the background as the card tilts.', why:'It is a material, not a print layer, but it changes how every ink above it looks.', note:'Open in the background, partly covered behind the photo, blocked under the player and dots. Pick a pattern.', opts:'board', solo:1 },
-    { k:'white', g:PR, t:'White ink underbase', v:'grey', what:'White ink between the foilboard and the artwork. It masks the reflection.', file:'Opaque under the player and the dots, screened to 50% behind the photo, and left out of the open background.', card:'Skin and uniform look solid, while the background keeps its shine.', why:'Standard inks are translucent. Without white under them, the foil would show through the player.', note:'White shows where the ink goes. The final screen would depend on the printer.', key:[[K,'Opaque white'],['#858585','50% screen'],['#fff','No white, board exposed']], opts:'white' },
-    { k:'pms', g:PR, t:'Pantone spot color', v:'blue', what:'One premixed ink with its own plate, separate from the CMYK artwork.', file:'A single plate with a fade. The dots and the photo area are knocked out, so they stay clear of ink.', card:'Blue, red, gold or black, from the same plate.', why:'Changing one ink makes a new version without touching the rest of the file.', note:'Concept colors. No Pantone numbers are assigned in this file.', key:[[K,'Full spot color, not black ink'],['#8a8a8a','Lighter tint'],['#fff','No spot color']], opts:'pms' },
+    { k:'cmyk', g:PR, t:'CMYK artwork', v:'grey', what:'The photo, the gray background art and the black frame lines, printed in the four standard inks.', file:'Regular artwork only. Special inks, foil and cut lines are kept out of it.', card:'A complete picture before any finish is added.', why:'The design has to read on its own, and every version shares this base.', note:'Ink only. No foilboard, spot color or foil yet.', solo:1 },
+    { k:'board', g:PR, t:'Foilboard', v:'grey', what:'The holographic stock the card is printed on: a reflective sheet underneath all the ink.', file:'No artwork to draw. The board shows wherever the white ink leaves it open.', card:'Light shifts across the background as the card tilts.', why:'It is a material, not a print layer, but it changes how every ink above it looks.', note:'Open in the background, partly covered behind the photo, blocked under the player and dots. Pick a pattern.', opts:'board', solo:1 },
+    { k:'white', g:PR, t:'White ink', v:'grey', what:'An underbase between the foilboard and the artwork. It masks the reflection.', file:'Opaque under the player and the dots, screened to 50% behind the photo, and left out of the open background.', card:'Skin and uniform look solid, while the background keeps its shine.', why:'Standard inks are translucent. Without white under them, the foil would show through the player.', note:'White shows where the ink goes. The final screen would depend on the printer.', key:[[K,'Opaque white'],['#858585','50% screen'],['#fff','No white, board exposed']], opts:'white' },
+    { k:'pms', g:PR, t:'Spot color', v:'blue', what:'One premixed Pantone ink with its own plate, separate from the CMYK artwork.', file:'A single plate with a fade. The dots and the photo area are knocked out, so they stay clear of ink.', card:'Blue, red, gold or black, from the same plate.', why:'Changing one ink makes a new version without touching the rest of the file.', note:'Concept colors. No Pantone numbers are assigned in this file.', key:[[K,'Full spot color, not black ink'],['#8a8a8a','Lighter tint'],['#fff','No spot color']], opts:'pms' },
     { k:'foil', g:FI, t:'Decorative foil', v:'grey', what:'Metallic foil added on top of the print, on selected shapes only.', file:'Just the frame line and the names. The black around them is CMYK.', card:'Those details flash as one metal, against the rainbow of the board.', why:'It is a finish with its own artwork. The foilboard is the sheet below; this sits on top.', note:'Only the foil. Tilt the card to move the light, or switch the metal.', key:[['#aeb6bb','Foil area'],['#fff','No foil']], opts:'foil' },
     { k:'shape', g:FI, t:'Outer die-cut', v:'blue', what:'The cut path that gives the card its notched outline.', file:'Background art runs past the cut as bleed. Names, logo and frame stay inside the safe area.', card:'The outside edge steps in at the corners like the frame.', why:'A cut path guides a tool. It sits on its own layer so it never prints.', note:'The dashed line is where the card is cut.', key:[['var(--red)','Outer cut','ln'],['#4aa3e0','Safe area','ln d'],['#b9cfe6','Art past the cut is bleed']] },
-    { k:'window', g:FI, t:'Memorabilia window cut', v:'blackauto', what:'A second cut path, inside the card, that opens the front for a piece of memorabilia.', file:'Its own specification, apart from the outer cut.', card:'The material shows through a foil ring that echoes the frame.', why:'Only Gold and Black have it, so it can be added without changing the card’s outline.', note:'The window and its foil ring. The material shown is a mockup.', key:[['#22a45a','Window opening','ln'],['#e33','Space around it for the insert','ln']] },
+    { k:'window', g:FI, t:'Window cut', v:'blackauto', what:'A second cut path, inside the card, that opens the front for a piece of memorabilia.', file:'Its own specification, apart from the outer cut.', card:'The material shows through a foil ring that echoes the frame.', why:'Only Gold and Black have it, so it can be added without changing the card’s outline.', note:'The window and its foil ring. The material shown is a mockup.', key:[['#22a45a','Window opening','ln'],['#e33','Space around it for the insert','ln']] },
     { k:'sig', g:PE, t:'Signature area', v:'redauto', what:'A quiet space reserved for an autograph.', file:'A marked zone over a soft area of white ink. The signature itself is not artwork.', card:'Pen reads clearly against white instead of photo and foil.', why:'On a real signed card, the athlete signs by hand. This one is a facsimile, for the mockup only.', note:'Facsimile signature, for the mockup only.', key:[['repeating-linear-gradient(45deg,#777 0 2px,#fff 2px 5px)','Keep clear for the autograph']] },
-    { k:'num', g:PE, t:'Serial numbering', v:'redauto', what:'Each copy’s place in a limited edition. 01/20 is card one of twenty.', file:'One fixed position. The artwork behind it never changes.', card:'The smaller the edition, the harder it is to find. Only the 1 of 1 is in gold.', why:'The number is different on every copy, so it can’t be part of the shared artwork.', note:'Pick an edition.', key:[[K,'Number position']], opts:'num' },
-    { k:'vers', g:'Assembled', t:'Finished card', v:'blackauto', what:'Every layer together, in all five versions.', note:'', opts:'vers', solo:1 }
+    { k:'num', g:PE, t:'Serial number', v:'redauto', what:'Each copy’s place in a limited edition. 01/20 is card one of twenty.', file:'One fixed position. The artwork behind it never changes.', card:'The smaller the edition, the harder it is to find. Only the 1 of 1 is in gold.', why:'The number is different on every copy, so it can’t be part of the shared artwork.', note:'Pick an edition.', key:[[K,'Number position']], opts:'num' },
+    { k:'vers', g:'Assembled', t:'The finished card', v:'goldauto', what:'All nine layers back together, on the same Gold card. Choose a color to see the other four versions.', note:'', opts:'vers', solo:1 }
   ];
   var calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var cur = -1, view = 'print', ver = 'grey', pms = 'blue', numb = 'redauto', white = 'grey', gold = false, board = 'rainbow';
+  var cur = -1, view = 'print', ver = 'goldauto', pms = 'blue', numb = 'redauto', white = 'grey', gold = false, board = 'rainbow';
   var card = $('card'); fill(card, 'grey');
   card.setAttribute('role', 'img');
   card.querySelector('.full').insertAdjacentHTML('beforeend',
