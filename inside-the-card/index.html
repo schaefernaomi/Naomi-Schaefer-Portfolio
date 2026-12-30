@@ -5,11 +5,11 @@
 <meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Inside the Card — Naomi Schaefer</title>
-<meta name="description" content="A trading card case study by Naomi Schaefer: one original concept card, its five collectible versions and the print layers behind them.">
+<meta name="description" content="A trading card case study by Naomi Schaefer: one original concept card, its five collectible variations, and the print layers behind them.">
 <link rel="canonical" href="https://naomischaefer.com/inside-the-card/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Inside the Card — Naomi Schaefer">
-<meta property="og:description" content="One original concept card, its five collectible versions and the print layers behind them.">
+<meta property="og:description" content="One original concept card, its five collectible variations, and the print layers behind them.">
 <meta property="og:url" content="https://naomischaefer.com/inside-the-card/">
 <meta property="og:image" content="https://naomischaefer.com/assets/share-card.jpg">
 <meta name="theme-color" content="#0b0b0c">
@@ -60,7 +60,7 @@ h2{ font-size:clamp(36px,4.4vw,60px); line-height:1.05; letter-spacing:-.02em; }
 .sub,.step h3,.does h3,.next h3{ font-size:clamp(26px,2.4vw,32px); line-height:1.15; letter-spacing:-.012em; }
 .lead{ max-width:620px; margin-top:20px; font-size:clamp(17px,1.4vw,19px); line-height:1.5; }
 .lab,.brief dt,.vt .ed,h4,.rail small,.tag,.step dt,.grp,.abc b,.inset p{ font:400 12.5px/1.45 'IBM Plex Mono',monospace; letter-spacing:0; color:var(--mute); }
-.cap,.fine,.note,.legal,.orig{ font-size:14px; line-height:1.5; color:var(--mute); }
+.cap,.fine,.note,.legal,.orig{ font-size:14px; line-height:1.5; color:var(--mute); } .cap,.note,.does p{ text-wrap:balance; }
 h1,h2,h3{ font-family:var(--serif); font-weight:400; letter-spacing:-.015em; text-wrap:balance; }
 
 h3{ font-size:24px; line-height:1.2; letter-spacing:-.01em; }
@@ -147,7 +147,7 @@ p,dd{ color:var(--soft); text-wrap:pretty; }
 
 /* ---- how the layers stack ---- */
 .no{ display:inline-block; flex:none; width:26px; height:26px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.45); font:500 13px/26px 'Inter',sans-serif; letter-spacing:0; text-align:center; color:var(--txt); transition:background .25s,box-shadow .25s; }
-.fine{ max-width:620px; margin:36px auto 0; text-align:center; text-wrap:balance; } .fine b{ display:block; margin-bottom:6px; font-weight:500; color:var(--txt); }
+.fine{ max-width:620px; margin:36px auto 0; text-align:center; text-wrap:balance; } .fine b{ font-weight:500; color:var(--txt); }
 .link{ position:absolute; inset:0; width:100%; height:100%; z-index:5; pointer-events:none; overflow:visible; } .link path{ fill:none; stroke:var(--red); stroke-width:1.5; opacity:0; transition:opacity .25s; } .lit>.link path{ opacity:1; }
 .map{ position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.22fr); gap:16px 40px; margin-top:40px; align-items:start; }
 .who{ display:flex; flex-direction:column; align-items:center; }
@@ -276,15 +276,15 @@ p,dd{ color:var(--soft); text-wrap:pretty; }
 <main>
 <section class="wrap hero">
   <h1>Inside the card.</h1>
-  <p>A basketball card designed as a system, from the first layout to every ink, foil and&nbsp;cut.</p>
+  <p>A basketball card designed as a system, from&nbsp;the&nbsp;initial layout to every print finish and&nbsp;cut.</p>
   <p class="orig">Original concept project. Not a licensed or released&nbsp;product.</p>
-  <div class="fan" id="fan" role="img" aria-label="The five versions of the card in clear display slabs, overlapping, with the Red card in front."><span class="slab"><img src="../assets/case-study/slab.webp" alt="" width="760" height="1205" draggable="false"><em>Concept</em><em>Gray</em><span class="in"><span data-card="grey"></span></span></span><span class="slab"><img src="../assets/case-study/slab.webp" alt="" width="760" height="1205" draggable="false"><em>Concept</em><em>Blue</em><span class="in"><span data-card="blue"></span></span></span><span class="slab"><img src="../assets/case-study/slab.webp" alt="" width="760" height="1205" draggable="false"><em>Concept</em><em>Red</em><span class="in"><span data-card="redauto"></span></span></span><span class="slab"><img src="../assets/case-study/slab.webp" alt="" width="760" height="1205" draggable="false"><em>Concept</em><em>Gold</em><span class="in"><span data-card="goldauto"></span></span></span><span class="slab"><img src="../assets/case-study/slab.webp" alt="" width="760" height="1205" draggable="false"><em>Concept</em><em>Black</em><span class="in"><span data-card="blackauto"></span></span></span></div>
+  <div class="fan" id="fan" role="img" aria-label="The five variations of the card in clear display slabs, overlapping, with the Red card in front."><span class="slab"><img src="../assets/case-study/slab.webp" alt="" width="760" height="1205" draggable="false"><em>Concept</em><em>Gray</em><span class="in"><span data-card="grey"></span></span></span><span class="slab"><img src="../assets/case-study/slab.webp" alt="" width="760" height="1205" draggable="false"><em>Concept</em><em>Blue</em><span class="in"><span data-card="blue"></span></span></span><span class="slab"><img src="../assets/case-study/slab.webp" alt="" width="760" height="1205" draggable="false"><em>Concept</em><em>Red</em><span class="in"><span data-card="redauto"></span></span></span><span class="slab"><img src="../assets/case-study/slab.webp" alt="" width="760" height="1205" draggable="false"><em>Concept</em><em>Gold</em><span class="in"><span data-card="goldauto"></span></span></span><span class="slab"><img src="../assets/case-study/slab.webp" alt="" width="760" height="1205" draggable="false"><em>Concept</em><em>Black</em><span class="in"><span data-card="blackauto"></span></span></span></div>
 </section>
 
 <section class="wrap facts">
   <dl class="brief">
-    <div><dt>Challenge</dt><dd>Fit a portrait, a signature, a memorabilia window and five collectible variations into one layout that stays easy to&nbsp;read.</dd></div>
-    <div><dt>My role</dt><dd>Card design, art direction, version system and production&nbsp;layers.</dd></div>
+    <div><dt>Challenge</dt><dd>Fit a portrait, signature, memorabilia window, and five collectible variations into one adaptable&nbsp;layout.</dd></div>
+    <div><dt>My role</dt><dd>Card design, art direction, variation system, and production&nbsp;planning.</dd></div>
   </dl>
 </section>
 
@@ -292,58 +292,58 @@ p,dd{ color:var(--soft); text-wrap:pretty; }
   <div class="anat" id="anat">
     <div class="pic"><div class="shade"><span data-card="redauto" id="sheet"></span></div>
       <button type="button" class="mk" data-l="a" tabindex="-1" aria-hidden="true" style="left:27%;top:36%">A</button><button type="button" class="mk" data-l="b" tabindex="-1" aria-hidden="true" style="left:96%;top:13%">B</button><button type="button" class="mk" data-l="c" tabindex="-1" aria-hidden="true" style="left:22%;top:88.5%">C</button><button type="button" class="mk" data-l="d" tabindex="-1" aria-hidden="true" style="left:21%;top:77%">D</button>
-      <button type="button" class="mk" data-l="e" tabindex="-1" aria-hidden="true" style="left:16%;top:13%">E</button><button type="button" class="mk" data-l="f" tabindex="-1" aria-hidden="true" style="left:92%;top:64%">F</button><button type="button" class="mk" data-l="g" tabindex="-1" aria-hidden="true" style="left:94%;top:29%">G</button><p class="cap dk">Choose a letter to see its part on the&nbsp;card.</p></div>
+      <button type="button" class="mk" data-l="e" tabindex="-1" aria-hidden="true" style="left:16%;top:13%">E</button><button type="button" class="mk" data-l="f" tabindex="-1" aria-hidden="true" style="left:92%;top:64%">F</button><button type="button" class="mk" data-l="g" tabindex="-1" aria-hidden="true" style="left:94%;top:29%">G</button><p class="cap dk">Choose a letter to see how it contributes to the card&nbsp;design.</p></div>
     <div class="pts">
       <h2>One layout, built to repeat</h2>
-      <p class="lead">Every element has a fixed place, so the card can change athlete, color or finish and still belong to the same set.</p>
+      <p class="lead">Every element has a fixed place, so the card can change athlete, color, or finish and still belong to the same set.</p>
       <div class="abc" role="group" aria-label="Parts of the layout"></div>
-      <div class="pcols"><p class="all">Choose a letter to see its part on the&nbsp;card.</p><div><h3 class="sub">Composition</h3>
+      <div class="pcols"><p class="all">Choose a letter to see how it contributes to the card&nbsp;design.</p><div><h3 class="sub">Composition</h3>
       <ol>
-        <li data-l="a"><button type="button"><i>A</i>Portrait</button><p>The player is in color against black and white, so the athlete reads first.</p></li>
-        <li data-l="b"><button type="button"><i>B</i>Logo</button><p>It overlaps the frame on solid black, clear of the photo and the pattern.</p></li>
-        <li data-l="c"><button type="button"><i>C</i>Names</button><p>The player name sits on black, so the decorative foil stays easy to&nbsp;read.</p></li>
-        <li data-l="d"><button type="button"><i>D</i>Signature</button><p>The photo fades to white here, leaving clear space to sign.</p></li>
+        <li data-l="a"><button type="button"><i>A</i>Portrait</button><p>The portrait stays in color against a black-and-white background, keeping the athlete the visual&nbsp;focus.</p></li>
+        <li data-l="b"><button type="button"><i>B</i>Logo</button><p>The logo sits on solid black, so it stays legible over the photo and&nbsp;frame.</p></li>
+        <li data-l="c"><button type="button"><i>C</i>Name</button><p>The player name sits on black, keeping it legible against the decorative&nbsp;foil.</p></li>
+        <li data-l="d"><button type="button"><i>D</i>Signature</button><p>The photo fades to white here, leaving clear space to&nbsp;sign.</p></li>
       </ol></div>
       <div><h3 class="sub">Visual identity</h3>
       <ol>
-        <li data-l="e"><button type="button"><i>E</i>Notched corners</button><p>The frame, memorabilia window and outer cut all share one notched shape.</p></li>
-        <li data-l="f"><button type="button"><i>F</i>Pattern and color</button><p>The version color stays in the background and leaves the portrait alone.</p></li>
-        <li data-l="g"><button type="button"><i>G</i>Type</button><p>Names are wide and squared. Edition numbers run up the side, leaving room for the player when the pose&nbsp;changes.</p></li>
+        <li data-l="e"><button type="button"><i>E</i>Notched corners</button><p>The frame, memorabilia window, and outer cut share one notched&nbsp;shape.</p></li>
+        <li data-l="f"><button type="button"><i>F</i>Pattern and color</button><p>Color changes stay in the background, leaving the portrait&nbsp;untouched.</p></li>
+        <li data-l="g"><button type="button"><i>G</i>Typography</button><p>Names use wide, squared lettering. Edition numbers run vertically along the side, staying clear of the portrait across different&nbsp;poses.</p></li>
       </ol></div></div>
     </div>
   </div>
 </section>
 
 <section class="wrap sec">
-  <div class="mid-head"><h2>One system, five versions</h2>
-    <p class="lead">Parallels share the same underlying card design but introduce distinct colors, finishes and collectible&nbsp;features.</p></div>
+  <div class="mid-head"><h2>One system, five variations</h2>
+    <p class="lead">Parallels are variations of the same base card. Each&nbsp;one&nbsp;changes the color, finish, or collectible&nbsp;feature.</p></div>
   <ul class="vers">
-    <li><button type="button" data-v="grey" aria-label="See the Gray card up close"><span class="shade"><span data-card="grey"></span></span></button><div class="vt"><h3>Gray</h3><span class="ed">Unnumbered</span><p><b>Base card</b><br>Rainbow</p></div></li>
-    <li><button type="button" data-v="blue" aria-label="See the Blue card up close"><span class="shade"><span data-card="blue"></span></span></button><div class="vt"><h3>Blue</h3><span class="ed">Unnumbered</span><p><b>Rookie</b><br>Cracked ice</p></div></li>
-    <li><button type="button" data-v="redauto" aria-label="See the Red card up close"><span class="shade"><span data-card="redauto"></span></span></button><div class="vt"><h3>Red</h3><span class="ed">01/20</span><p><b>Signature</b><br>Prism</p></div></li>
-    <li><button type="button" data-v="goldauto" aria-label="See the Gold card up close"><span class="shade"><span data-card="goldauto"></span></span></button><div class="vt"><h3>Gold</h3><span class="ed">1/5</span><p><b>Memorabilia + signature</b><br>Speckle, gold&nbsp;foil</p></div></li>
-    <li><button type="button" data-v="blackauto" aria-label="See the Black card up close"><span class="shade"><span data-card="blackauto"></span></span></button><div class="vt"><h3>Black</h3><span class="ed">1 of 1</span><p><b>Memorabilia + signature</b><br>Rainbow, gold&nbsp;number</p></div></li>
+    <li><button type="button" data-v="grey" aria-label="See the Gray card up close"><span class="shade"><span data-card="grey"></span></span></button><div class="vt"><h3>Gray</h3><span class="ed">Unnumbered</span><p><b>Base card</b><br>Rainbow, silver&nbsp;foil</p></div></li>
+    <li><button type="button" data-v="blue" aria-label="See the Blue card up close"><span class="shade"><span data-card="blue"></span></span></button><div class="vt"><h3>Blue</h3><span class="ed">Unnumbered</span><p><b>Rookie callout</b><br>Cracked ice, silver&nbsp;foil</p></div></li>
+    <li><button type="button" data-v="redauto" aria-label="See the Red card up close"><span class="shade"><span data-card="redauto"></span></span></button><div class="vt"><h3>Red</h3><span class="ed">01/20</span><p><b>Signature</b><br>Prism, silver&nbsp;foil</p></div></li>
+    <li><button type="button" data-v="goldauto" aria-label="See the Gold card up close"><span class="shade"><span data-card="goldauto"></span></span></button><div class="vt"><h3>Gold</h3><span class="ed">1/5</span><p><b>Signature + memorabilia</b><br>Speckle, gold&nbsp;foil</p></div></li>
+    <li><button type="button" data-v="blackauto" aria-label="See the Black card up close"><span class="shade"><span data-card="blackauto"></span></span></button><div class="vt"><h3>Black</h3><span class="ed">1 of 1</span><p><b>Signature + memorabilia</b><br>Rainbow, silver&nbsp;foil</p></div></li>
   </ul>
 </section>
 
 <section class="wrap sec" id="print">
   <div class="mid-head"><h2>Built for print</h2>
-  <p class="lead">The finished card looks like one image. In production it is a stack of separate instructions: what prints, what shines, what gets cut and what is added last.</p></div>
+  <p class="lead">The finished card looks like one image. In production, it becomes a set of separate instructions: what prints, what shines, what gets cut, and what gets&nbsp;assembled.</p></div>
   <div class="map" id="map"><svg class="link" aria-hidden="true"><path/></svg>
-    <div class="who"><h4>The finished card<small>Gold version,&nbsp;1/5</small></h4>
+    <div class="who"><h4>The finished card<small>Gold variation,&nbsp;1/5</small></h4>
       <div class="pic2"><div class="shade"><span data-card="goldauto" id="whole"></span></div><button type="button" class="pin " data-n="1" style="--x:5;--y:10"><span class="no">1</span></button><button type="button" class="pin " data-n="2" style="--x:5;--y:26"><span class="no">2</span></button><button type="button" class="pin " data-n="3" style="--x:44;--y:43"><span class="no">3</span></button><button type="button" class="pin " data-n="4" style="--x:5;--y:60"><span class="no">4</span></button><button type="button" class="pin " data-n="5" style="--x:14;--y:76"><span class="no">5</span></button><button type="button" class="pin r" data-n="9" style="--x:80;--y:29"><span class="no">9</span></button><button type="button" class="pin r" data-n="6" style="--x:100;--y:45"><span class="no">6</span></button><button type="button" class="pin r" data-n="7" style="--x:70;--y:60"><span class="no">7</span></button><button type="button" class="pin r" data-n="8" style="--x:68;--y:75"><span class="no">8</span></button></div>
       <div class="say" id="say" aria-live="polite"></div></div>
     <div class="how"><h4>Its nine layers<small>Numbered from the bottom&nbsp;up</small></h4>
       <div class="stack" id="stack"></div></div>
   </div>
-  <p class="fine"><b>Conceptual breakdown of print-production&nbsp;layers</b>General print principles applied to an original concept, drawn apart for clarity. Not every card uses these layers or this order. The final sequence would be set with the&nbsp;printer.</p>
-  <div class="next"><h3>Layer by layer</h3><p><span class="dk">Pick a layer</span><span class="ph">Swipe</span> to see each production file next to the artwork it creates.</p></div>
+  <p class="fine"><b>A conceptual breakdown of print-production layers,</b> based on general principles and applied to an original design. Not every card uses these layers or this sequence. Final production details would be confirmed with the&nbsp;printer.</p>
+  <div class="next"><h3>Layer by layer</h3><p><span class="dk">Select a layer to compare its</span><span class="ph">Swipe to compare each</span> production file with the artwork it&nbsp;creates.</p></div>
   <div class="main">
     <div class="rail" id="rail" role="group" aria-label="Card layers"></div>
     <div class="stage">
       <div class="duo" id="duo">
         <p class="tag f1" id="fileTag">Production file</p><div class="hold f1"><div class="shade"><span class="card prod" id="file"></span></div></div><p class="note f1" id="legend"></p>
-        <p class="tag f2" id="cardTag">Artwork preview</p><div class="hold f2" id="hold"><div class="shade"><span class="card" id="card"></span></div></div><p class="note f2" id="note" aria-live="polite"></p>
+        <p class="tag f2" id="cardTag">Resulting artwork</p><div class="hold f2" id="hold"><div class="shade"><span class="card" id="card"></span></div></div><p class="note f2" id="note" aria-live="polite"></p>
       </div>
       <div class="opts" id="opts" role="group" aria-label="Options"></div>
       <div class="nav"><button type="button" id="prev" aria-label="Previous layer">‹</button><span class="bar" id="bar" aria-hidden="true"></span><button type="button" id="next" aria-label="Next layer">›</button></div>
@@ -356,15 +356,15 @@ p,dd{ color:var(--soft); text-wrap:pretty; }
 <section class="wrap sec">
   <div class="shows"><h2>What this project shows</h2>
     <div class="does">
-      <div><h3>Art direction</h3><p>Set a visual hierarchy that keeps the athlete recognizable across five colors and finishes.</p></div>
-      <div><h3>System design</h3><p>Built one adaptable layout that supports five collectible variations, with room for a signature, memorabilia and numbering.</p></div>
-      <div><h3>Production planning</h3><p>Separated every ink, foil and cut into its own layer, and listed the specifications a printer still needs to confirm.</p></div>
+      <div><h3>Art direction</h3><p>Set a visual hierarchy that puts the athlete first across every color and&nbsp;finish.</p></div>
+      <div><h3>System design</h3><p>Designed one layout that adapts to five collectible variations, with room for a signature, memorabilia, and edition&nbsp;numbering.</p></div>
+      <div><h3>Production planning</h3><p>Organized the proposed inks, foils, and cut paths into separate production layers, identifying details that would need printer&nbsp;confirmation.</p></div>
     </div>
     <div class="cta"><a href="../#work">See released work</a><a href="../#contact" id="ask" aria-haspopup="dialog">Start a conversation</a></div>
   </div>
   <div class="legal">
     <p>This is a concept card, not a licensed or released product. It has not been&nbsp;manufactured.</p>
-    <p>The player name, team and logo are placeholders. The signature is a facsimile and the memorabilia is a&nbsp;mockup.</p>
+    <p>The player name, team, and logo are placeholders. The signature is a facsimile and the memorabilia is a&nbsp;mockup.</p>
     <p>Techniques are described in general terms; no client or production specifics are&nbsp;shown.</p>
   </div>
 </section>
@@ -388,11 +388,11 @@ p,dd{ color:var(--soft); text-wrap:pretty; }
   'use strict';
   var A = '../assets/case-study/', $ = function(id){ return document.getElementById(id); };
   var VERS = [
-    { k:'grey', name:'Gray', ds:'Base card', dot:'var(--grey)' },
-    { k:'blue', name:'Blue', ds:'Rookie callout', dot:'var(--blue)' },
-    { k:'redauto', name:'Red', ds:'Signature, 01/20', dot:'var(--redpms)' },
-    { k:'goldauto', name:'Gold', ds:'Window, signature, 1/5', dot:'var(--yellow)' },
-    { k:'blackauto', name:'Black', ds:'Window, signature, 1 of 1', dot:'var(--black)' }
+    { k:'grey', name:'Gray', ds:'unnumbered, base card', dot:'var(--grey)' },
+    { k:'blue', name:'Blue', ds:'unnumbered, rookie callout', dot:'var(--blue)' },
+    { k:'redauto', name:'Red', ds:'01/20, signature', dot:'var(--redpms)' },
+    { k:'goldauto', name:'Gold', ds:'1/5, signature\u00a0+\u00a0memorabilia', dot:'var(--yellow)' },
+    { k:'blackauto', name:'Black', ds:'1 of 1, signature\u00a0+\u00a0memorabilia', dot:'var(--black)' }
   ];
   /* the foilboards from her site: rainbow and speckle from the card vault, cracked ice and prism from the header name */
   var BOARDS = [
@@ -423,16 +423,16 @@ p,dd{ color:var(--soft); text-wrap:pretty; }
     '<rect x="80" y="114" width="180" height="26" rx="3" fill="#3b3935" stroke="#a09c95"/><path d="M94 4V144M246 4V144" stroke="#35b56a" stroke-width="1.5" stroke-dasharray="4 4"/>' +
     '<text x="0" y="15" fill="#a3a09a">Not to scale</text><g text-anchor="middle" fill="#d6d3cd"><text x="170" y="15" fill="#5fd08f">Window cut</text><text x="170" y="38">Decorative foil</text><text x="170" y="58">CMYK artwork</text><text x="170" y="78">White ink</text><text x="170" y="99">Foilboard</text><text x="170" y="131.500">Memorabilia</text></g></svg>';
   var STEPS = [
-    { k:'board', g:PR, t:'Foilboard', v:'grey', what:'The holographic stock the card is printed on: a reflective sheet underneath all the ink.', file:'No artwork to draw. The board shows wherever the white ink leaves it open.', card:'Light shifts across the background as the card tilts.', why:'It is a material, not a print layer, but it changes how every ink above it looks.', note:'Open in the background, half covered behind the photo. Pick a pattern.', left:'Bare foilboard', right:'With the white ink plan', key:[], leg:'The sheet before anything is printed on it.', opts:'board' },
-    { k:'white', g:PR, t:'White ink', v:'grey', what:'An underbase between the foilboard and the artwork. It masks the reflection.', file:'Opaque under the player and dots, 50% behind the photo, none in the open background.', card:'Player is solid, while the background keeps its shine.', why:'Inks are translucent. Without white, foil would show through the player.', ask:'Density, screening and passes. 50% is a design target.', extra:TILES, note:'White shows where the ink goes.', key:[[K,'Opaque white'],['#858585','50% screen'],['#fff','No white, board exposed']], opts:'white' },
-    { k:'cmyk', g:PR, t:'CMYK artwork', v:'grey', what:'The photo, the gray background art and the black frame lines, printed in the four standard inks.', file:'Regular artwork only. Special inks, foil and cut lines are kept out of it.', card:'A complete picture before any finish is added.', why:'The design has to read on its own, and every version shares this base.', note:'The artwork on its own, without the layers under it.', key:[['var(--red)','Outer cut. Art past it is bleed','ln']] },
-    { k:'pms', g:PR, t:'Spot color', v:'blue', what:'One premixed Pantone ink with its own plate, separate from the CMYK artwork.', file:'A single plate with a fade. The dots and the photo area are knocked out, so they stay clear of ink.', card:'Blue, red, gold or black, from the same plate.', why:'Changing one ink makes a new version without touching the rest of the file.', ask:'Final Pantone references. The colors shown are concept values.', note:'Pick a version color.', key:[[K,'Full spot color, not black ink'],['#8a8a8a','Lighter tint'],['#fff','No spot color']], opts:'pms' },
-    { k:'foil', g:FI, t:'Decorative foil', v:'grey', what:'Metallic foil added on top of the print, on selected shapes only.', file:'Just the frame line and the names. The black around them is CMYK.', card:'Those details flash as one metal, against the rainbow of the board.', why:'It is a finish with its own artwork. The foilboard is the sheet below; this sits on top.', ask:'Application method and minimum line thickness.', note:'Only the foil. Tilt the card to move the light, or switch the metal.', key:[['#aeb6bb','Foil area'],['#fff','No foil']], opts:'foil' },
-    { k:'shape', g:FI, t:'Outer die-cut', v:'blue', what:'The cut path that gives the card its notched outline.', file:'Background art runs past the cut as bleed. Names, logo and frame stay inside the safe area.', card:'The outside edge steps in at the corners like the frame.', why:'A cut path guides a tool. It sits on its own layer so it never prints.', ask:'Bleed, safe area and tolerances.', note:'The dashed line is where the card is cut.', key:[['var(--red)','Outer cut','ln'],['#4aa3e0','Safe area','ln d'],['#b9cfe6','Art past the cut is bleed']] },
-    { k:'window', g:FI, t:'Window cut', v:'blackauto', what:'A second cut path, inside the card, that opens the front for a piece of memorabilia.', file:'Its own path, apart from the outer cut.', card:'The material shows through a foil ring that echoes the frame.', why:'Only Gold and Black have it. The outline never changes.', ask:'Construction, thickness and insert clearance.', extra:SIDE, note:'The window and its foil ring.', key:[['#22a45a','Window opening','ln'],['#e33','Space around it for the insert','ln']] },
-    { k:'sig', g:PE, t:'Signature area', v:'redauto', what:'A quiet space reserved for an autograph.', file:'A marked zone over a soft area of white ink. The signature itself is not artwork.', card:'Pen reads clearly against white instead of photo and foil.', why:'On a real signed card, the athlete signs by hand. This one is a facsimile, for the mockup only.', ask:'The signing surface.', note:'The photo fades to white here.', key:[['repeating-linear-gradient(45deg,#777 0 2px,#fff 2px 5px)','Keep clear for the autograph']] },
-    { k:'num', g:PE, t:'Serial number', v:'redauto', what:'Each copy’s place in a limited edition. 01/20 is card one of twenty.', file:'One fixed position. The artwork behind it never changes.', card:'The smaller the edition, the harder it is to find. Only the 1 of 1 is in gold.', why:'The number is different on every copy, so it can’t be part of the shared artwork.', ask:'Where numbering falls in the sequence.', note:'Pick an edition.', key:[[K,'Number position']], opts:'num' },
-    { k:'vers', g:'Assembled', t:'The finished card', v:'goldauto', what:'All nine layers back together, on the same Gold card. Choose a color to see the other four versions.', file:'Nine separate layers, each with one job.', card:'One picture, with every layer in place.', why:'A new version can change a color, a foil or a feature without touching the layout.', note:'', opts:'vers', solo:1 }
+    { k:'board', g:PR, t:'Foilboard', v:'grey', what:'The holographic sheet the card is printed on, underneath all the ink.', file:'No artwork to draw. The foilboard shows wherever the white ink leaves it open.', card:'Light shifts across the background as the card tilts.', why:'It is a material, not a print layer, but it changes how every ink above it looks.', note:'Bare in the background, half covered behind the photo. Select a finish.', left:'Bare material', right:'With white ink', key:[], leg:'The sheet before anything is printed on it.', opts:'board' },
+    { k:'white', g:PR, t:'White ink', v:'grey', what:'An underbase between the foilboard and the artwork. It controls how much shine comes through.', file:'Solid under the player and dots, 50% behind the photo, and none in the open background.', card:'The player looks solid, while the background keeps its shine.', why:'CMYK inks are translucent. Without white ink, the foilboard would show through the player.', ask:'Density, screening, and passes. 50% is a design target.', extra:TILES, note:'White marks where the ink prints.', key:[[K,'Solid white ink'],['#858585','50% white ink'],['#fff','No ink, foilboard exposed']], opts:'white' },
+    { k:'cmyk', g:PR, t:'CMYK artwork', v:'grey', what:'The photo, gray background art, and black frame lines, printed in the four standard inks.', file:'Regular artwork only. Special inks, foil, and cut paths are kept out of it.', card:'A complete image before spot color or foil is added.', why:'The design has to read on its own, and every variation shares this base.', note:'The printed artwork on its own, without the other layers.', key:[['var(--red)','Cut path. Art beyond it is bleed','ln']] },
+    { k:'pms', g:PR, t:'Spot color', v:'blue', what:'One premixed Pantone ink with its own plate, separate from the CMYK artwork.', file:'A single plate with a fade. The dots and photo area are knocked out, so they carry no spot color.', card:'Blue, red, gold, or black, from the same plate.', why:'Changing one ink creates a new variation without touching the rest of the file.', ask:'Final Pantone references. The colors shown are concept values.', note:'Select a variation color.', key:[[K,'Full spot color, shown in black'],['#8a8a8a','Lighter tint'],['#fff','No spot color']], opts:'pms' },
+    { k:'foil', g:FI, t:'Decorative foil', v:'grey', what:'Metallic foil added on top of the print, on selected shapes only.', file:'Only the frame line and names. The black around them is CMYK.', card:'Those details shine as one metal against the pattern of the foilboard.', why:'It needs its own artwork. The foilboard sits below the ink; this foil sits on top.', ask:'Application method and minimum line thickness.', note:'Foil only. Tilt the card to move the light, or select a metal.', key:[['#aeb6bb','Foil area'],['#fff','No foil']], opts:'foil' },
+    { k:'shape', g:FI, t:'Outer die-cut', v:'blue', what:'The cut path that gives the card its notched outline.', file:'Background art extends past the cut path as bleed. Names, logo, and frame stay inside the safe area.', card:'The outside edge steps in at the corners, like the frame.', why:'It guides the cutting tool. It sits on its own layer so it never prints.', ask:'Bleed, safe area, and tolerances.', note:'The dashed line marks the cut path.', key:[['var(--red)','Cut path','ln'],['#4aa3e0','Safe area','ln d'],['#b9cfe6','Bleed']] },
+    { k:'window', g:FI, t:'Window cut', v:'blackauto', what:'A second cut path, inside the card, that opens the front for a piece of memorabilia.', file:'Its own path, separate from the outer die-cut.', card:'The memorabilia shows through a foil ring that echoes the frame.', why:'Only Gold and Black include it. The outer shape never changes.', ask:'Construction, thickness, and insert clearance.', extra:SIDE, note:'The window and its foil ring.', key:[['#22a45a','Window opening','ln'],['#e33','Clearance for the insert','ln']] },
+    { k:'sig', g:PE, t:'Signature area', v:'redauto', what:'A clear space reserved for the signature.', file:'A marked zone over a soft area of white ink. The signature itself is not artwork.', card:'The signature reads clearly against white instead of photo and foil.', why:'A signature would be added by hand, so it is never printed. The one shown is a facsimile.', ask:'Signing surface.', note:'The photo fades to white here.', key:[['repeating-linear-gradient(45deg,#777 0 2px,#fff 2px 5px)','Keep clear for the signature']] },
+    { k:'num', g:PE, t:'Edition number', v:'redauto', what:'Each copy’s place in a limited edition. 01/20 is the first of twenty.', file:'One fixed position. The artwork behind it never changes.', card:'The smaller the edition, the rarer the card. Only the 1 of 1 is numbered in gold.', why:'The number is different on every copy, so it can’t be part of the shared artwork.', ask:'Where numbering falls in the sequence.', note:'Select an edition.', key:[[K,'Number position']], opts:'num' },
+    { k:'vers', g:'Assembled', t:'The finished card', v:'goldauto', what:'All nine layers combined on the Gold card. Select a color to see the other four variations.', file:'Nine separate layers, each with one job.', card:'One image, with every layer in place.', why:'A new variation can change a color, finish, or feature without touching the layout.', note:'', opts:'vers', solo:1 }
   ];
   var calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   var cur = -1, ver = 'goldauto', pms = 'blue', numb = 'redauto', white = 'grey', gold = false, board = 'rainbow';
@@ -450,14 +450,14 @@ p,dd{ color:var(--soft); text-wrap:pretty; }
 
   /* exploded view: the same layers, drawn apart. Flat transforms only, so Safari draws it the same */
   var LAY = [
-    [9, 'Serial number', 'This copy in the edition|Marks this copy’s place in the edition', '<i class="m" style="--m:url(' + A + 'number-gold.webp);background:#fff"></i>'],
-    [8, 'Signature area', 'The clear space being signed|Leaves a clear space for the autograph', '<i class="zn"></i>'],
+    [9, 'Edition number', 'This copy in the edition|Marks this copy’s place in the edition', '<i class="m" style="--m:url(' + A + 'number-gold.webp);background:#fff"></i>'],
+    [8, 'Signature area', 'Clear space for signing|Leaves a clear space for the signature', '<i class="zn"></i>'],
     [7, 'Window cut', 'The opening for memorabilia|Opens the front for the memorabilia', img('window-die.webp')],
     [6, 'Outer <span style="white-space:nowrap">die-cut</span>', 'The notched outline|Gives the card its notched outline', '<svg viewBox="-9 -9.036 198 270.072" preserveAspectRatio="none"><path d="' + CUT + '" fill="none" stroke="#ff6a5c" stroke-width="2.4"/></svg>'],
-    [5, 'Decorative foil', 'Frame, names, window ring|Adds the metal frame, names and window ring', '<i class="m foil" style="--metal:var(--gold)"></i><i class="m foil fw" style="--metal:var(--gold)"></i>'],
-    [4, 'Spot color', 'The background color|Adds the version color to the background', '<i class="m pms" style="--pms:var(--yellow)"></i>'],
-    [3, 'CMYK artwork', 'The portrait and black lines|Adds the photo, gray art and black lines', img('print-base.webp') + img('player.webp') + img('frame.webp')],
-    [2, 'White ink', 'Solid dots, player, signing area|Keeps the player and dots solid, and softens the shimmer behind the photo', '<i class="m opw" style="--m:url(' + A + 'opw-auto.webp);background:#fff"></i>'],
+    [5, 'Decorative foil', 'Frame, names, window ring|Adds the metal frame, names, and window ring', '<i class="m foil" style="--metal:var(--gold)"></i><i class="m foil fw" style="--metal:var(--gold)"></i>'],
+    [4, 'Spot color', 'The background color|Adds the variation color to the background', '<i class="m pms" style="--pms:var(--yellow)"></i>'],
+    [3, 'CMYK artwork', 'The portrait and black lines|Adds the photo, gray art, and black lines', img('print-base.webp') + img('player.webp') + img('frame.webp')],
+    [2, 'White ink', 'Under dots, player, signature|Keeps the player and dots solid, and softens the shimmer behind the photo', '<i class="m opw" style="--m:url(' + A + 'opw-auto.webp);background:#fff"></i>'],
     [1, 'Foilboard', 'The background shimmer|Adds the shimmer wherever white ink leaves it open', '<i style="background:url(' + A + 'board-speckle-a.webp) 0 0/100% 100%"></i>']
   ];
   $('stack').innerHTML = LAY.map(function(x, i){ return '<div class="ly" data-n="' + x[0] + '" style="--i:' + i + '"><span class="pl" aria-hidden="true">' + x[3] + '</span><button type="button" class="lb" data-n="' + x[0] + '"><span class="no">' + x[0] + '</span><span>' + x[1] + '<small>' + x[2].split('|')[0] + '</small></span></button></div>'; }).join('');
@@ -476,7 +476,7 @@ p,dd{ color:var(--soft); text-wrap:pretty; }
     lit($('whole'), n); map.classList.toggle('lit', !!n);
     map.querySelectorAll('[data-n]').forEach(function(e){ var on = +e.dataset.n === n; e.classList.toggle('on', on); if (e.tagName === 'BUTTON') e.setAttribute('aria-pressed', String(on)); });
     var x = LAY.filter(function(l){ return l[0] === n; })[0], say = $('say');
-    say.innerHTML = x ? '<b>' + x[1] + '</b><br>' + x[2].split('|')[1].replace(/ (\S+)$/, '\u00a0$1') + '.<button type="button">See this layer in detail</button>' : 'Choose a number to see what that layer adds to the\u00a0card.';
+    say.innerHTML = x ? '<b>' + x[1] + '</b><br>' + x[2].split('|')[1].replace(/ (\S+)$/, '\u00a0$1') + '.<button type="button">See this layer in detail</button>' : 'Select a number to see what that layer adds to the\u00a0card.';
     if (x) { say.querySelector('button').addEventListener('click', function(){ go(n - 1, 1); }); join(n); }
   }
   map.querySelectorAll('button[data-n]').forEach(function(b){ var n = +b.dataset.n, x = LAY.filter(function(l){ return l[0] === n; })[0];
@@ -506,16 +506,16 @@ p,dd{ color:var(--soft); text-wrap:pretty; }
     card.classList.toggle('goldfoil', s.k === 'foil' && gold);
     card.querySelectorAll('[data-f]').forEach(function(e){ e.classList.toggle('on', e.dataset.f === s.k); }); });
     var vo = VERS.filter(function(x){ return x.k === v; })[0] || { name:'Black', ds:'' };
-    card.setAttribute('aria-label', 'Concept trading card, ' + vo.name + ' version, showing: ' + s.t);
+    card.setAttribute('aria-label', 'Concept trading card, ' + vo.name + ' variation, showing: ' + s.t);
     file.classList.add('prod'); file.setAttribute('aria-label', (s.left || 'Production file') + ': ' + s.t);
-    $('duo').classList.toggle('one', !!s.solo); $('fileTag').textContent = s.left || 'Production file'; $('cardTag').textContent = s.solo ? 'All layers together' : s.right || 'Artwork preview';
+    $('duo').classList.toggle('one', !!s.solo); $('fileTag').textContent = s.left || 'Production file'; $('cardTag').textContent = s.solo ? 'All layers together' : s.right || 'Resulting artwork';
     if (!s.solo) $('legend').innerHTML = s.leg || '<span class="key">' + s.key.map(function(x){ var bg = s.k === 'foil' && gold && x[0] === '#aeb6bb' ? '#d9a441' : x[0]; return '<span><i' + (x[2] ? ' class="' + x[2] + '"' : '') + ' style="background:' + bg + ';border-color:' + (x[2] ? bg : 'transparent') + '"></i>' + x[1] + '</span>'; }).join('') + '</span>';
-    $('note').textContent = s.k === 'vers' ? vo.name + ': ' + vo.ds.toLowerCase() : s.k === 'white' && white !== 'grey' ? 'Auto cards add a soft white area, so the signature sits on solid white.' : s.note;
+    $('note').textContent = s.k === 'vers' ? vo.name + ': ' + vo.ds : s.k === 'white' && white !== 'grey' ? 'Signature cards add a soft white area behind the signature.' : s.note;
     var ins = $('inset'); ins.hidden = !!s.solo; if (!s.solo) { lit($('small'), cur + 1); els[cur].insertBefore(ins, els[cur].firstChild); }
     var o = [];
     if (s.opts === 'pms') o = [['blue','Blue','var(--blue)'],['redauto','Red','var(--redpms)'],['goldauto','Gold','var(--yellow)'],['blackauto','Black','var(--black)']].map(function(x){ return [x[1], x[2], pms === x[0], function(){ pms = x[0]; }]; });
     else if (s.opts === 'num') o = [['redauto','01/20'],['goldauto','1/5'],['blackauto','1 of 1']].map(function(x){ return [x[1], '', numb === x[0], function(){ numb = x[0]; }]; });
-    else if (s.opts === 'white') o = [['grey','Every card'],['redauto','Auto cards']].map(function(x){ return [x[1], '', white === x[0], function(){ white = x[0]; }]; });
+    else if (s.opts === 'white') o = [['grey','Every card'],['redauto','Signature cards']].map(function(x){ return [x[1], '', white === x[0], function(){ white = x[0]; }]; });
     else if (s.opts === 'board') o = BOARDS.map(function(x){ return [x.name, x.dot, board === x.k, function(){ board = x.k; }]; });
     else if (s.opts === 'foil') o = [['Silver foil','var(--silver)',!gold,function(){ gold = false; }],['Gold foil','var(--gold)',gold,function(){ gold = true; }]];
     else if (s.opts === 'vers') o = VERS.map(function(x){ return [x.name, x.dot, ver === x.k, function(){ ver = x.k; }]; });
