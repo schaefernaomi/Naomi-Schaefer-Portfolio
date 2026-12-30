@@ -100,42 +100,38 @@ p{ color:var(--soft); text-wrap:pretty; }
 .shade{ filter:drop-shadow(0 26px 26px rgba(0,0,0,.55)); }
 
 /* ---- opening ---- */
-.hero{ padding-top:clamp(28px,5vw,64px); text-align:center; }
+.hero{ padding-top:clamp(20px,3.4vw,44px); text-align:center; }
 .hero h1{ font-size:clamp(48px,8vw,104px); line-height:1; letter-spacing:-.03em; }
-.hero p{ max-width:640px; margin:22px auto 0; font-size:clamp(16px,1.4vw,19px); }
+.hero p{ max-width:660px; margin:20px auto 0; font-size:clamp(16px,1.4vw,19px); }
 .orig{ display:inline-block; text-wrap:balance; margin-top:22px; padding:9px 15px; border-radius:999px; background:var(--panel); box-shadow:inset 0 0 0 1px var(--line); font-size:13px; line-height:1.35; color:var(--soft); }
-.lineup{ display:grid; align-items:start; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(12px,2vw,28px); margin-top:clamp(44px,6vw,76px); }
+.lineup{ display:grid; align-items:start; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(12px,2vw,28px); margin-top:clamp(36px,4.4vw,56px); }
 .lineup button{ border:0; background:none; cursor:pointer; text-align:center; transition:transform .5s var(--ease); }
-.lineup .nm{ display:block; margin-top:20px; font-size:15px; } .lineup .ds{ display:block; text-wrap:balance; line-height:1.4; margin-top:2px; font-size:13px; color:var(--mute); }
+.lineup .nm{ display:block; margin-top:18px; font-size:15px; }
 @media (hover:hover){ .lineup button:hover{ transform:translateY(-8px); } }
 
-.sec{ padding-top:clamp(56px,6.5vw,88px); }
+.sec{ padding-top:clamp(64px,7.6vw,108px); } .facts{ padding-top:clamp(36px,4vw,52px); }
 .brief{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--line); }
-.brief div{ padding:22px 24px 0 0; } .brief dt{ font-size:13px; color:var(--mute); margin-bottom:8px; } .brief dd{ color:var(--txt); }
+.brief div{ padding:22px 24px 0 0; } .brief dt{ font-size:14px; color:var(--mute); margin-bottom:8px; } .brief dd{ color:var(--txt); }
 
-.three{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px 32px; margin-top:44px; }
-.three h3{ margin:0 0 10px; }
 .lead{ max-width:620px; margin-top:18px; font-size:17px; }
 .panel{ border-radius:28px; background:radial-gradient(ellipse 60% 60% at 50% 45%,#2a2a2e,#161618 80%); }
 
 /* ---- layout, annotated ---- */
-.anat{ display:grid; grid-template-columns:minmax(0,470px) minmax(0,1fr); gap:64px; align-items:stretch; margin-top:40px; }
-.anat .panel{ display:grid; place-items:center; padding:52px 0; } .anat .pic{ position:relative; width:min(320px,72%); }
+.anat{ display:grid; grid-template-columns:minmax(0,400px) minmax(0,1fr); gap:72px; align-items:center; } .anat .pic{ position:relative; }
 .mk{ position:absolute; z-index:4; width:28px; height:28px; margin:-14px 0 0 -14px; border-radius:50%; background:#f7f6f4; color:#0b0b0c; font:600 13px/28px 'Inter',sans-serif; text-align:center; box-shadow:0 0 0 4px rgba(11,11,12,.45); }
-.pts h3+ol{ margin-top:16px; } .pts ol+h3{ margin-top:36px; }
-.pts ol{ list-style:none; } .pts li{ display:grid; grid-template-columns:28px minmax(0,1fr); gap:16px; padding:14px 0; border-top:1px solid var(--line); color:var(--soft); } .pts li b{ font-weight:500; color:var(--txt); }
-.pts li i{ width:26px; height:26px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.45); font:500 12px/26px 'Inter',sans-serif; text-align:center; color:var(--txt); }
+.pcols{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px 44px; margin-top:36px; } .pcols h3{ font-size:21px; margin-bottom:16px; }
+.pts ol{ list-style:none; display:grid; gap:16px; } .pts li{ display:grid; grid-template-columns:26px minmax(0,1fr); gap:12px; color:var(--soft); } .pts li b{ font-weight:500; color:var(--txt); }
+.pts li i{ width:26px; height:26px; margin-top:-1px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.45); font:500 13px/26px 'Inter',sans-serif; text-align:center; color:var(--txt); }
 
-/* ---- five versions, compared ---- */
-.cmp{ width:100%; margin-top:52px; border-collapse:collapse; text-align:left; font-size:15px; }
-.cmp th{ font-weight:400; } .cmp thead th{ padding:0 16px 12px 0; font-size:13px; color:var(--mute); }
-.cmp tbody tr{ border-top:1px solid var(--line); } .cmp td,.cmp tbody th{ padding:14px 16px 14px 0; vertical-align:middle; color:var(--soft); }
-.cmp tbody th{ width:210px; color:var(--txt); font-family:var(--serif); font-size:22px; } .cmp tbody th>span{ display:flex; align-items:center; gap:20px; } .cmp tbody th>span>span:first-child{ flex:none; width:62px; }
-.cmp td:nth-child(2){ width:38%; } .cmp td i{ display:inline-block; width:14px; height:14px; margin-right:9px; border-radius:50%; vertical-align:-2px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.4); } .cmp .na{ color:var(--mute); }
+/* ---- five versions: one close-up each, on the detail that sets it apart. z = zoom, x y = the spot on the card ---- */
+.split{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:20px 64px; align-items:start; } .split .lead{ margin-top:4px; } .split p+p{ max-width:620px; margin-top:10px; } .split b{ font-weight:500; color:var(--txt); }
+.vers{ list-style:none; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:24px; margin-top:40px; }
+.crop{ position:relative; aspect-ratio:4/3; overflow:hidden; border-radius:10px; background:#1b1b1e; } .crop>.card{ position:absolute; width:calc(var(--z)*100%); left:calc(50% - var(--x)*var(--z)*100%); top:calc(50% - var(--y)*var(--z)*186.667%); }
+.vt{ display:grid; grid-template-columns:auto 1fr; align-items:baseline; gap:4px 10px; margin-top:14px; } .vt h3{ font-size:22px; } .vt .ed{ text-align:right; font-size:14px; color:var(--mute); } .vt p{ grid-column:1/-1; font-size:14px; line-height:1.5; } .vt b{ font-weight:500; color:var(--txt); }
 
 /* ---- how the layers stack ---- */
 .no{ display:inline-block; flex:none; width:26px; height:26px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.45); font:500 13px/26px 'Inter',sans-serif; letter-spacing:0; text-align:center; color:var(--txt); transition:background .25s,box-shadow .25s; }
-.map{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.22fr); gap:16px 40px; margin-top:44px; padding:36px 40px; align-items:start; }
+.map{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.22fr); gap:16px 40px; margin-top:44px;  align-items:start; }
 .who{ display:flex; flex-direction:column; align-items:center; } .who>h3,.how>.cap{ width:100%; }
 .pic2{ position:relative; width:min(330px,68%); margin:40px 0 34px; }
 .spot{ opacity:0; transition:opacity .25s; } .lit .spot{ opacity:1; } [data-l="6"] .cutline{ opacity:1; }
@@ -152,10 +148,10 @@ p{ color:var(--soft); text-wrap:pretty; }
 .pl>*{ position:absolute; inset:0; width:100%; height:100%; display:block; } .pl .zn{ inset:auto; left:24%; top:68.4%; width:52%; height:9%; border:2px dashed #fff; background:rgba(255,255,255,.22); }
 .lit .ly:not(.on) .pl{ opacity:.2; } .lit .ly.on .pl{ box-shadow:0 0 0 3px var(--red); }
 .lb{ position:absolute; left:calc(var(--w)*1.643 + 8px); top:50%; right:0; min-height:48px; padding:0; border:0; background:none; display:flex; align-items:center; gap:12px; transform:translateY(-50%); font-size:15px; line-height:1.35; text-align:left; color:var(--txt); cursor:pointer; pointer-events:auto; } .lb::before{ content:''; flex:none; width:20px; height:1px; margin-right:-12px; background:rgba(255,255,255,.4); } .lb small{ display:block; font-size:13px; color:var(--mute); }
-.two{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 48px; max-width:880px; margin-top:36px; } .two h3{ margin-bottom:8px; }
+.next{ display:flex; align-items:baseline; gap:12px 28px; margin-top:44px; } .next h3{ flex:none; } .next p{ max-width:680px; }
 
 /* ---- built for print ---- */
-.main{ position:relative; display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:28px 44px; margin-top:32px; padding:24px 36px 32px; border-radius:28px; background:radial-gradient(ellipse 60% 60% at 34% 50%,#2b2b30,#161618 80%); scroll-margin-top:20px; }
+.main{ position:relative; display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:28px 44px; margin-top:20px; padding:24px 36px 32px; border-radius:28px; background:radial-gradient(ellipse 60% 60% at 34% 50%,#2b2b30,#161618 80%); scroll-margin-top:20px; }
 /* the row of layers: one tap, no scrolling */
 .rail{ grid-column:1/-1; display:grid; grid-template-columns:4fr 3fr 2fr 1fr; gap:0 14px; } .rail>div{ min-width:0; } .rail small{ display:block; padding-bottom:8px; border-bottom:1px solid var(--line); font-size:13px; color:var(--mute); white-space:nowrap; } .rail>div>span{ display:flex; padding-top:8px; }
 .rail button{ flex:1 1 0; min-width:0; min-height:78px; padding:10px 4px 8px; border:0; border-radius:14px; background:none; color:var(--soft); font-size:13px; line-height:1.25; cursor:pointer; transition:background .3s var(--ease),color .3s,transform .2s; } .rail button .no{ display:block; margin:0 auto 7px; } .rail button:active,.nav button:active,.opts button:active{ transform:scale(.96); }
@@ -205,30 +201,28 @@ p{ color:var(--soft); text-wrap:pretty; }
 .gd path,.cutline path{ fill:none; stroke:var(--red); stroke-width:2.5; vector-effect:non-scaling-stroke; } .gd path+path{ stroke:#1f7fc4; stroke-width:2; stroke-dasharray:6 4; } .cutline path{ stroke-width:3; stroke-dasharray:9 6; }
 
 /* ---- two closer looks ---- */
-.figs{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin-top:24px; } .figs figure{ padding:32px; display:flex; flex-direction:column; } .figs .tiles{ flex:1; } .tiles>div{ display:flex; flex-direction:column; } .figs .tiles span{ flex:1; } .figs h3{ margin-bottom:22px; }
-.tiles{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:22px; } .tiles span{ position:relative; display:block; min-height:150px; border-radius:10px; overflow:hidden; background:url(../assets/case-study/board-rainbow-a.webp) 40% 30%/auto 170%; } .tiles span::after{ content:''; position:absolute; inset:0; } .tiles .scr::after{ background:radial-gradient(circle,#fff 0 4.8px,transparent 5.3px) 0 0/12px 12px; } .tiles .sol::after{ background:#fff; }
-.tiles b{ display:block; margin-top:12px; font-weight:500; font-size:15px; } .tiles p{ font-size:14px; line-height:1.45; min-height:4.35em; }
-.cut2{ position:relative; margin-bottom:24px; } .front{ position:relative; aspect-ratio:180/64; overflow:hidden; border-radius:8px 8px 0 0; } .front>.card{ position:absolute; left:0; top:-192.9%; }
+.figs{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:40px 64px; align-items:start; margin-top:56px; } .figs h3,.ask h3{ font-size:21px; } .figs h3{ margin-bottom:18px; }
+.tiles{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:16px; } .tiles span{ position:relative; display:block; aspect-ratio:4/3; border-radius:10px; overflow:hidden; background:url(../assets/case-study/board-rainbow-a.webp) 40% 30%/260%; } .tiles span::after{ content:''; position:absolute; inset:0; } .tiles .scr::after{ background:radial-gradient(circle,#fff 0 4.8px,transparent 5.3px) 0 0/12px 12px; } .tiles .sol::after{ background:#fff; }
+.tiles b{ display:block; margin-top:10px; font-weight:500; font-size:15px; } .tiles p{ font-size:14px; line-height:1.45; }
+.wnd{ display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:28px; margin-bottom:16px; } .cut2{ position:relative; } .front{ position:relative; aspect-ratio:180/64; overflow:hidden; border-radius:8px 8px 0 0; } .front>.card{ position:absolute; left:0; top:-192.9%; }
 .front::after{ content:''; position:absolute; left:0; right:0; top:50%; border-top:1.5px dashed #fff; filter:drop-shadow(0 0 2px #000); } .sect{ display:block; width:100%; }
 .cut2 em{ position:absolute; left:10px; padding:3px 8px; border-radius:5px; background:#0b0b0c; color:var(--txt); font:500 13px/1.4 'Inter',sans-serif; } .cut2 em:first-of-type{ top:10px; }
-.lgs{ display:grid; grid-template-columns:1.25fr 1fr; gap:20px; margin-bottom:20px; } .lgs b{ display:block; padding-bottom:8px; border-bottom:1px solid var(--line); font-weight:500; font-size:15px; } .lgs ul{ list-style:none; margin-top:8px; font-size:14px; color:var(--soft); } .lgs li{ display:flex; align-items:center; gap:10px; min-height:28px; } .lgs i{ flex:none; width:15px; height:15px; border-radius:3px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.35); } .lgs i.ln{ height:0; border-top:2.5px dashed #35b56a; box-shadow:none; border-radius:0; }
-.ask{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:32px; margin-top:56px; padding-top:32px; border-top:1px solid var(--line); } .ask h3+p{ margin-top:10px; max-width:300px; }
-.ask dl>div{ display:grid; grid-template-columns:294px minmax(0,1fr); align-items:center; gap:4px 12px; padding:13px 0; border-top:1px solid var(--line); } .ask dl>div:first-child{ padding-top:0; border-top:0; } .ask dl>div:last-child{ padding-bottom:0; } .ask dt{ display:grid; grid-template-columns:62px minmax(0,1fr); align-items:center; gap:12px; font-weight:500; font-size:16px; color:var(--txt); } .ask dd{ color:var(--soft); } .ask .ns{ display:flex; gap:6px; }
+.lgs{ display:grid; align-content:start; gap:14px; } .lgs b{ display:block; font-weight:500; font-size:15px; } .lgs ul{ list-style:none; margin-top:4px; font-size:14px; color:var(--soft); } .lgs li{ display:flex; align-items:center; gap:10px; min-height:26px; } .lgs i{ flex:none; width:15px; height:15px; border-radius:3px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.35); } .lgs i.ln{ height:0; border-top:2.5px dashed #35b56a; box-shadow:none; border-radius:0; }
+.ask{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:24px 64px; margin-top:48px; padding-top:36px; border-top:1px solid var(--line); } .ask h3+p{ margin-top:10px; max-width:300px; }
+.ask dl{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 40px; } .ask dl>div{ display:grid; grid-template-columns:58px minmax(0,1fr); gap:2px 12px; align-content:start; } .ask dl>div:nth-child(odd){ grid-template-columns:26px minmax(0,1fr); } .ask dt{ display:contents; font-weight:500; color:var(--txt); } .ask dt>b{ font-weight:500; align-self:center; } .ask dd{ grid-column:2; color:var(--soft); } .ask .ns{ display:flex; justify-content:flex-end; gap:6px; }
 
-.shows{ border-top:1px solid var(--line); padding-top:40px; } .shows .three{ margin-top:32px; }
-.cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:44px; } .cta a{ display:inline-flex; align-items:center; min-height:46px; padding:0 22px; border-radius:999px; font-size:15px; font-weight:500; text-decoration:none; background:#f7f6f4; color:#0b0b0c; transition:background .2s,color .2s; } .cta a+a{ background:#2c2c30; color:#f7f6f4; } .cta a:hover{ background:var(--red); color:#fff; }
-.legal{ margin:64px 0 72px; font-size:13px; color:var(--mute); max-width:760px; }
+.shows{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); grid-template-rows:auto 1fr; gap:0 64px; border-top:1px solid var(--line); padding-top:44px; } .does{ grid-area:1/2/3/3; display:grid; gap:24px; } .does>div{ display:grid; grid-template-columns:212px minmax(0,1fr); gap:4px 24px; align-items:baseline; } .does h3{ font-size:21px; }
+.cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; align-self:start; } .cta a{ display:inline-flex; align-items:center; min-height:46px; padding:0 22px; border-radius:999px; font-size:15px; font-weight:500; text-decoration:none; background:#f7f6f4; color:#0b0b0c; transition:background .2s,color .2s; } .cta a+a{ background:#2c2c30; color:#f7f6f4; } .cta a:hover{ background:var(--red); color:#fff; }
+.legal{ margin:56px 0 64px; font-size:14px; color:var(--mute); max-width:760px; }
 
 @media (max-width:1000px){
   .wrap{ padding-left:20px; padding-right:20px; }
   .lineup{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; margin-left:-20px; margin-right:-20px; padding:10px 20px 34px; scroll-padding:20px; gap:20px; scrollbar-width:none; } .lineup::-webkit-scrollbar{ display:none; } .lineup button{ flex:none; width:min(56vw,230px); scroll-snap-align:start; }
-  .brief{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .brief div{ padding-right:14px; } .brief dd{ overflow-wrap:break-word; hyphens:auto; }
-  .three{ grid-template-columns:minmax(0,1fr); gap:44px; max-width:560px; }
-  .anat{ grid-template-columns:minmax(0,1fr); gap:32px; } .anat .panel{ padding:44px 0; }
-  .map{ grid-template-columns:minmax(0,1fr); padding:32px 40px; } .who{ width:100%; } .pic2{ width:230px; } .how{ width:100%; max-width:620px; margin:0 auto; } .figs{ grid-template-columns:minmax(0,1fr); } .ask{ grid-template-columns:minmax(0,1fr); gap:20px; }
+  .brief{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .brief div{ padding-right:14px; }
+  .anat{ grid-template-columns:minmax(0,1fr); gap:36px; } .anat .pic{ width:min(320px,74%); margin:0 auto; order:1; } .pts{ display:contents; } .pts .lead{ margin-top:-22px; } .pcols{ order:2; margin-top:0; } .split{ grid-template-columns:minmax(0,1fr); gap:14px; } .vers{ gap:16px; margin-top:32px; }
+  .map{ grid-template-columns:minmax(0,1fr); padding:0; } .who{ width:100%; } .pic2{ width:230px; } .how{ width:100%; max-width:620px; margin:0 auto; } .next{ display:block; } .next p{ margin-top:6px; } .figs{ grid-template-columns:minmax(0,1fr); margin-top:44px; } .figs figure{ max-width:680px; } .ask,.shows{ grid-template-columns:minmax(0,1fr); gap:24px; } .does{ grid-area:auto; } .shows{ grid-template-rows:none; } .cta{ margin-top:4px; }
   .main{ grid-template-columns:minmax(0,1fr); gap:0; margin:28px -20px 0; padding:20px 0 4px; border-radius:22px; } .rail{ display:none; }
   /* phone and tablet: one layer at a time, side by side; swipe the card or the text, or tap the arrows */
-  .tiles span{ min-height:0!important; aspect-ratio:1; }
   .dk{ display:none; } .ph{ display:inline; }
   .stage{ gap:10px; } .duo{ padding:0 20px; gap:10px 16px; } .duo.one{ grid-template-columns:min(53vw,260px); }
   .nav{ position:static; align-items:center; width:100%; max-width:500px; padding:0 20px; } .nav .bar{ display:flex; } .nav button{ width:48px; height:48px; font-size:26px; }
@@ -238,14 +232,13 @@ p{ color:var(--soft); text-wrap:pretty; }
 }
 @media (max-width:600px){
   .note{ grid-column:1/-1!important; min-height:42px; } .note.f1{ min-height:46px; display:grid; align-content:center; } .note.f2{ grid-row:4; } .duo.one .note.f2{ grid-row:3; }
-  .brief{ grid-template-columns:minmax(0,1fr); } .brief div{ display:grid; grid-template-columns:104px minmax(0,1fr); gap:12px; padding:14px 0; border-bottom:1px solid var(--line); } .brief dt{ margin:2px 0 0; } .brief dd{ hyphens:none; }
-  .three{ gap:32px; } .figs figure{ padding:24px 20px; } .panel{ border-radius:22px; } .anat .pic{ width:min(250px,68%); }
-  .two{ grid-template-columns:minmax(0,1fr); } .inset{ display:none; }
-  .map{ grid-template-columns:minmax(0,1fr); padding:0 20px 24px; } .who{ position:sticky; top:0; z-index:5; width:auto; margin:0 -20px; padding:20px 20px 0; border-radius:22px 22px 0 0; background:#1b1b1e; box-shadow:0 14px 14px -8px #1b1b1e; } .pic2{ width:150px; margin:18px 0 14px; } .pin{ left:-34%; width:calc((var(--x) + 34)*1%); height:32px; margin-top:-16px; } .pin.r{ right:-34%; width:calc((134 - var(--x))*1%); } .say{ min-height:90px; font-size:14px; }
-  .stack{ --w:112px; --g:46px; } .lb{ min-height:44px; font-size:14px; gap:9px; left:calc(var(--w)*1.643 + 2px); } .lb::before{ width:8px; margin-right:-9px; } .lb small{ display:none; } .tiles{ gap:10px; } .tiles b{ font-size:14px; } .tiles p{ font-size:13px; } .ask dl>div{ grid-template-columns:minmax(0,1fr); } .ask dd{ padding-left:74px; }
-  /* the comparison becomes one block per version */
-  .cmp,.cmp tbody,.cmp tr,.cmp td,.cmp tbody th{ display:block; width:auto; } .cmp thead{ position:absolute; left:-999px; } .cmp tbody tr{ position:relative; min-height:132px; padding:16px 0 16px 92px; } .cmp td,.cmp tbody th{ padding:0; } .cmp tbody th{ margin-bottom:6px; } .cmp tbody th>span>span:first-child{ position:absolute; left:0; top:20px; width:70px; } .cmp td{ display:grid; grid-template-columns:72px minmax(0,1fr); font-size:14px; line-height:1.55; } .cmp td::before{ content:attr(data-l); color:var(--mute); } .cmp td:nth-child(2){ width:auto; }
-  .orig{ font-size:12px; padding:9px 13px; }
+  .brief{ grid-template-columns:minmax(0,1fr); } .brief div{ display:grid; grid-template-columns:104px minmax(0,1fr); gap:12px; padding:14px 0; border-bottom:1px solid var(--line); } .brief dt{ margin:2px 0 0; }
+  .anat .pic{ width:min(270px,76%); } .pcols{ grid-template-columns:minmax(0,1fr); } .inset{ display:none; }
+  .vers{ grid-template-columns:minmax(0,1fr); gap:18px; } .vers li{ display:grid; grid-template-columns:128px minmax(0,1fr); gap:18px; align-items:center; } .vt{ margin:0; }
+  .wnd{ grid-template-columns:minmax(0,1fr); gap:18px; } .lgs{ grid-template-columns:1fr 1.1fr; } .ask dl{ grid-template-columns:minmax(0,1fr); gap:18px; } .ask dl>div:nth-child(n){ grid-template-columns:58px minmax(0,1fr); } .ask .ns{ justify-content:flex-start; } .does>div{ grid-template-columns:minmax(0,1fr); }
+  .map{ grid-template-columns:minmax(0,1fr); padding:0; } .who{ position:sticky; top:0; z-index:5; width:auto; margin:0 -20px; padding:16px 20px 0; background:var(--ink); box-shadow:0 14px 14px -8px var(--ink); } .pic2{ width:150px; margin:18px 0 14px; } .pin{ left:-34%; width:calc((var(--x) + 34)*1%); height:32px; margin-top:-16px; } .pin.r{ right:-34%; width:calc((134 - var(--x))*1%); } .say{ min-height:90px; font-size:14px; }
+  .stack{ --w:112px; --g:46px; } .lb{ min-height:44px; font-size:14px; gap:9px; left:calc(var(--w)*1.643 + 2px); } .lb::before{ width:8px; margin-right:-9px; } .lb small{ display:none; } .tiles{ gap:12px; }
+  .orig{ font-size:13px; padding:9px 13px; }
 }
 @media (prefers-reduced-motion:reduce){ *,*::before{ animation:none!important; transition:none!important; } }
 </style>
@@ -260,12 +253,12 @@ p{ color:var(--soft); text-wrap:pretty; }
 <main>
 <section class="wrap hero">
   <h1>Inside the card.</h1>
-  <p>One basketball card, designed as a system: a single layout that carries five collectible versions, with a separate production layer for every ink, foil and cut.</p>
+  <p>One basketball card designed as a system: one layout, five collectible versions, and a separate production layer for every ink, foil and cut.</p>
   <span class="orig">Original concept project. Not a licensed or released&nbsp;product.</span>
   <div class="lineup" id="lineup" role="group" aria-label="The five versions. Choose one to see it up close."></div>
 </section>
 
-<section class="wrap sec">
+<section class="wrap facts">
   <dl class="brief">
     <div><dt>Project</dt><dd>An original trading card concept. The player, team and logo are placeholders.</dd></div>
     <div><dt>Challenge</dt><dd>Fit a portrait, a signature, a memorabilia window and five collectible variations into one layout that stays easy to read.</dd></div>
@@ -275,50 +268,47 @@ p{ color:var(--soft); text-wrap:pretty; }
 </section>
 
 <section class="wrap sec">
-  <h2>One layout, built to repeat</h2>
-  <p class="lead">Every element has a fixed place, so the card can change athlete, color or finish and still belong to the same set.</p>
   <div class="anat">
-    <div class="panel" aria-hidden="true"><div class="pic shade"><span data-card="redauto"></span>
+    <div class="pic shade" aria-hidden="true"><span data-card="redauto"></span>
       <span class="mk" style="left:27%;top:36%">A</span><span class="mk" style="left:96%;top:13%">B</span><span class="mk" style="left:22%;top:88.5%">C</span><span class="mk" style="left:21%;top:77%">D</span>
-      <span class="mk" style="left:16%;top:13%">E</span><span class="mk" style="left:92%;top:64%">F</span><span class="mk" style="left:94%;top:29%">G</span></div></div>
+      <span class="mk" style="left:16%;top:13%">E</span><span class="mk" style="left:92%;top:64%">F</span><span class="mk" style="left:94%;top:29%">G</span></div>
     <div class="pts">
-      <h3>Composition</h3>
+      <h2>One layout, built to repeat</h2>
+      <p class="lead">Every element has a fixed place, so the card can change athlete, color or finish and still belong to the same set.</p>
+      <div class="pcols"><div><h3>Composition</h3>
       <ol>
-        <li><i>A</i><span><b>Portrait.</b> The athlete is in color against a black and white background, so the player reads first. The photo stays in its own panel, and another athlete can take the spot without moving anything around it.</span></li>
+        <li><i>A</i><span><b>Portrait.</b> The athlete is in color against a black and white background, so the player reads first. Another athlete can take the spot without moving anything around it.</span></li>
         <li><i>B</i><span><b>Logo.</b> Branding overlaps the corner of the frame on solid black, which keeps it clear of both the photo and the pattern.</span></li>
         <li><i>C</i><span><b>Names.</b> Metallic lettering needs contrast, so the player name sits on a black bar. The team name takes a smaller line above it.</span></li>
         <li><i>D</i><span><b>Signature.</b> The photo fades to white below the hands, leaving space to sign without covering the face or the ball.</span></li>
-      </ol>
-      <h3>Visual identity</h3>
+      </ol></div>
+      <div><h3>Visual identity</h3>
       <ol>
         <li><i>E</i><span><b>Notched corners.</b> The frame, the memorabilia window and the outer cut all step in at the corners, so one shape ties the card together at three sizes.</span></li>
         <li><i>F</i><span><b>Pattern and color.</b> Diamond dots grow toward two opposite corners over angled bands of light. The version color stays in this background and leaves the portrait alone.</span></li>
-        <li><i>G</i><span><b>Type.</b> Names and callouts share one wide, squared typeface. Edition numbers are narrow and turned sideways, so they read as a collector’s detail. A gold italic is saved for the 1 of 1.</span></li>
-      </ol>
+        <li><i>G</i><span><b>Type.</b> Names and callouts share one wide, squared typeface. Edition numbers are narrow and turned sideways, so they read as a collector’s detail. A gold italic is saved for the 1&nbsp;of&nbsp;1.</span></li>
+      </ol></div></div>
     </div>
   </div>
 </section>
 
 <section class="wrap sec">
-  <h2>One system, five versions</h2>
-  <p class="lead">Parallels share the same underlying card design but introduce distinct colors, finishes and collectible features.</p>
-  <div class="two">
-    <div><h3>What stays</h3><p>The outline, frame, portrait and name positions never move, so all five read as one set.</p></div>
-    <div><h3>What changes</h3><p>Color and surface pattern identify a version at a glance. Signatures, memorabilia and shorter editions separate the higher tiers.</p></div>
-  </div>
-  <table class="cmp"><thead><tr><th scope="col">Version</th><th scope="col">Visual treatment</th><th scope="col">Added feature</th><th scope="col">Edition</th></tr></thead><tbody>
-    <tr><th scope="row"><span><span data-card="grey"></span>Gray</span></th><td data-l="Look"><span><i style="background:var(--grey)"></i>Neutral background, rainbow pattern, silver&nbsp;foil</span></td><td data-l="Added"><span class="na">None, the base card</span></td><td data-l="Edition"><span class="na">Not numbered</span></td></tr>
-    <tr><th scope="row"><span><span data-card="blue"></span>Blue</span></th><td data-l="Look"><span><i style="background:var(--blue)"></i>Blue background, cracked ice pattern, silver&nbsp;foil</span></td><td data-l="Added"><span>Rookie callout</span></td><td data-l="Edition"><span class="na">Not numbered</span></td></tr>
-    <tr><th scope="row"><span><span data-card="redauto"></span>Red</span></th><td data-l="Look"><span><i style="background:var(--redpms)"></i>Red background, prism pattern, silver&nbsp;foil</span></td><td data-l="Added"><span>Signature</span></td><td data-l="Edition"><span>01/20</span></td></tr>
-    <tr><th scope="row"><span><span data-card="goldauto"></span>Gold</span></th><td data-l="Look"><span><i style="background:var(--yellow)"></i>Gold background, speckle pattern, gold&nbsp;foil</span></td><td data-l="Added"><span>Memorabilia window, signature</span></td><td data-l="Edition"><span>1/5</span></td></tr>
-    <tr><th scope="row"><span><span data-card="blackauto"></span>Black</span></th><td data-l="Look"><span><i style="background:var(--black)"></i>Black background, rainbow pattern, silver&nbsp;foil</span></td><td data-l="Added"><span>Memorabilia window, signature</span></td><td data-l="Edition"><span>1 of 1, numbered in gold</span></td></tr>
-  </tbody></table>
+  <div class="split"><h2>One system, five versions</h2>
+    <div><p class="lead">Parallels share the same underlying card design but introduce distinct colors, finishes and collectible features.</p>
+    <p><b>What stays:</b> the outline, frame, portrait and name positions never move, so all five read as one&nbsp;set.</p></div></div>
+  <ul class="vers">
+    <li><div class="crop" style="--z:1.6;--x:.685;--y:.765" aria-hidden="true"><span data-card="grey"></span></div><div class="vt"><h3>Gray</h3><span class="ed">Unnumbered</span><p><b>Base card</b><br>Rainbow pattern</p></div></li>
+    <li><div class="crop" style="--z:2.1;--x:.6;--y:.13" aria-hidden="true"><span data-card="blue"></span></div><div class="vt"><h3>Blue</h3><span class="ed">Unnumbered</span><p><b>Rookie callout</b><br>Cracked ice pattern</p></div></li>
+    <li><div class="crop" style="--z:1.25;--x:.47;--y:.72" aria-hidden="true"><span data-card="redauto"></span></div><div class="vt"><h3>Red</h3><span class="ed">01/20</span><p><b>Signature</b><br>Prism pattern</p></div></li>
+    <li><div class="crop" style="--z:1.25;--x:.47;--y:.63" aria-hidden="true"><span data-card="goldauto"></span></div><div class="vt"><h3>Gold</h3><span class="ed">1/5</span><p><b>Memorabilia + signature</b><br>Speckle pattern, gold&nbsp;foil</p></div></li>
+    <li><div class="crop" style="--z:2.3;--x:.77;--y:.25" aria-hidden="true"><span data-card="blackauto"></span></div><div class="vt"><h3>Black</h3><span class="ed">1 of 1</span><p><b>Memorabilia + signature</b><br>Rainbow pattern, gold&nbsp;number</p></div></li>
+  </ul>
 </section>
 
 <section class="wrap sec" id="print">
   <h2>Built for print</h2>
   <p class="lead">The finished card looks like one image. In production it is a stack of separate instructions: what prints, what shines, what gets cut and what is added last.</p>
-  <div class="map panel" id="map">
+  <div class="map" id="map">
     <div class="who"><h3>The finished card</h3>
       <div class="pic2"><div class="shade"><span data-card="goldauto" id="whole"></span></div><button type="button" class="pin r" data-n="1" style="--x:62;--y:43"><span class="no">1</span></button><button type="button" class="pin " data-n="2" style="--x:5;--y:50"><span class="no">2</span></button><button type="button" class="pin " data-n="3" style="--x:5;--y:21"><span class="no">3</span></button><button type="button" class="pin r" data-n="4" style="--x:96;--y:14"><span class="no">4</span></button><button type="button" class="pin " data-n="5" style="--x:14;--y:73"><span class="no">5</span></button><button type="button" class="pin " data-n="6" style="--x:3;--y:7"><span class="no">6</span></button><button type="button" class="pin r" data-n="7" style="--x:70;--y:60"><span class="no">7</span></button><button type="button" class="pin r" data-n="8" style="--x:68;--y:75"><span class="no">8</span></button><button type="button" class="pin r" data-n="9" style="--x:80;--y:29"><span class="no">9</span></button></div>
       <div class="say" id="say" aria-live="polite"></div></div>
@@ -326,7 +316,7 @@ p{ color:var(--soft); text-wrap:pretty; }
       <div class="stack" id="stack"></div>
       <p class="cap" style="font-size:14px">Drawn apart for clarity. The final press and finishing order would be set with the printer.</p></div>
   </div>
-  <p class="lead" style="margin-top:40px"><span class="dk">Pick a layer.</span><span class="ph">Swipe through the layers.</span> The numbers match the card above. Each one shows the production file next to the artwork it creates.</p>
+  <div class="next"><h3>Layer by layer</h3><p><span class="dk">Pick a layer.</span><span class="ph">Swipe through the layers.</span> The numbers match the card above. Each one shows the production file next to the artwork it creates.</p></div>
   <div class="main">
     <div class="rail" id="rail" role="group" aria-label="Card layers"></div>
     <div class="stage">
@@ -341,11 +331,11 @@ p{ color:var(--soft); text-wrap:pretty; }
     <div class="inset" id="inset" hidden aria-hidden="true"><span data-card="goldauto" id="small"></span><p>On the finished card</p></div>
   </div>
   <div class="figs">
-    <figure class="panel"><h3>White ink on foilboard</h3>
-      <div class="tiles"><div><span></span><b>Exposed</b><p>No white. The board reflects at full strength.</p></div><div><span class="scr"></span><b>Screened</b><p>White dots, enlarged. The board partly shows.</p></div><div><span class="sol"></span><b>Opaque</b><p>Solid white. The reflection is blocked.</p></div></div>
-      <figcaption class="cap">The 50% screen behind the photo is a design target. How reflective it looks in hand depends on the ink, the board and the printer’s screening, so it would be proofed first.</figcaption></figure>
-    <figure class="panel"><h3>Section through the window</h3>
-      <div class="cut2"><div class="front" aria-hidden="true"><span data-card="goldauto"></span></div><em>Front</em>
+    <figure><h3>White ink on foilboard</h3>
+      <div class="tiles"><div><span></span><b>Exposed</b><p>No white ink. The reflective board remains visible.</p></div><div><span class="scr"></span><b>Screened</b><p>Halftone white, enlarged here. It partially masks the&nbsp;board.</p></div><div><span class="sol"></span><b>Opaque</b><p>Solid white ink blocks the reflection.</p></div></div>
+      <figcaption class="cap">The 50% screen behind the photo is a design target. The final appearance depends on the printer’s specifications and proofing.</figcaption></figure>
+    <figure><h3>Section through the window</h3>
+      <div class="wnd"><div class="cut2"><div class="front" aria-hidden="true"><span data-card="goldauto"></span></div><em>Front</em>
       <svg class="sect" viewBox="0 0 500 158" role="img" aria-label="Conceptual side view across the card at the memorabilia window. The printed layers stop at the window cut on both sides, and the memorabilia material sits behind the opening.">
         <defs><linearGradient id="hb" x1="0" x2="500" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff9fd8"/><stop offset=".3" stop-color="#b9a4ff"/><stop offset=".6" stop-color="#8fd0ff"/><stop offset="1" stop-color="#ffe9a0"/></linearGradient><pattern id="wv" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#a09c95" stroke-width="1.6"/></pattern></defs>
         <path d="M0 78H129V102H0Z M371 78H500V102H371Z" fill="url(#hb)"/><path d="M85 64H129V75H85Z M371 64H415V75H371Z" fill="#fff"/><path d="M0 45H129V61H0Z M371 45H500V61H371Z" fill="#8b8f98"/><path d="M65 34H78V42H65Z M422 34H435V42H422Z M116 34H129V42H116Z M371 34H384V42H371Z" fill="#dcb352"/>
@@ -353,22 +343,22 @@ p{ color:var(--soft); text-wrap:pretty; }
         <path d="M129 0V156M371 0V156" stroke="#35b56a" stroke-width="2" stroke-dasharray="5 5"/>
       </svg><em style="bottom:6px">Side</em></div>
       <div class="lgs"><div><b>Printed surface</b><ul><li><i style="background:#dcb352"></i>Decorative foil</li><li><i style="background:#8b8f98"></i>CMYK artwork</li><li><i style="background:#fff"></i>White ink</li><li><i style="background:linear-gradient(90deg,#ff9fd8,#8fd0ff)"></i>Foilboard</li></ul></div>
-        <div><b>Physical construction</b><ul><li><i class="ln"></i>Window cut</li><li><i style="background:repeating-linear-gradient(135deg,#a09c95 0 2px,transparent 2px 5px)"></i>Memorabilia material</li></ul></div></div>
-      <figcaption class="cap">Conceptual, simplified and not to scale. The white dashed line marks where the side view is taken. How the material is held, backed or protected is not specified and would be worked out with the printer.</figcaption></figure>
+        <div><b>Physical construction</b><ul><li><i class="ln"></i>Window cut</li><li><i style="background:repeating-linear-gradient(135deg,#a09c95 0 2px,transparent 2px 5px)"></i>Memorabilia material</li></ul></div></div></div>
+      <figcaption class="cap">Conceptual and not to scale. The white dashed line marks where the side view is taken. How the material is held, backed or protected is not specified and would be worked out with the printer.</figcaption></figure>
   </div>
   <div class="ask"><div><h3>What a printer would confirm</h3><p>Open items, not confirmed specifications. The numbers match the layers above.</p></div><dl>
-    <div><dt><span class="ns" aria-hidden="true"><span class="no">3</span></span>White ink</dt><dd>Density, screening and number of passes.</dd></div>
-    <div><dt><span class="ns" aria-hidden="true"><span class="no">4</span></span>Spot colors</dt><dd>Final Pantone references. The colors shown are concept values.</dd></div>
-    <div><dt><span class="ns" aria-hidden="true"><span class="no">5</span></span>Decorative foil</dt><dd>Application method and minimum line thickness.</dd></div>
-    <div><dt><span class="ns" aria-hidden="true"><span class="no">6</span></span>Cutting</dt><dd>Bleed, safe area and tolerances.</dd></div>
-    <div><dt><span class="ns" aria-hidden="true"><span class="no">7</span></span>Memorabilia window</dt><dd>Construction, thickness and insert clearance.</dd></div>
-    <div><dt><span class="ns" aria-hidden="true"><span class="no">8</span><span class="no">9</span></span>Signature and numbering</dt><dd>Signing surface and application sequence.</dd></div>
+    <div><dt><span class="ns" aria-hidden="true"><span class="no">3</span></span><b>White ink</b></dt><dd>Density, screening and number of passes.</dd></div>
+    <div><dt><span class="ns" aria-hidden="true"><span class="no">4</span></span><b>Spot colors</b></dt><dd>Final Pantone references. The colors shown are concept values.</dd></div>
+    <div><dt><span class="ns" aria-hidden="true"><span class="no">5</span></span><b>Decorative foil</b></dt><dd>Application method and minimum line thickness.</dd></div>
+    <div><dt><span class="ns" aria-hidden="true"><span class="no">6</span></span><b>Cutting</b></dt><dd>Bleed, safe area and tolerances.</dd></div>
+    <div><dt><span class="ns" aria-hidden="true"><span class="no">7</span></span><b>Memorabilia window</b></dt><dd>Construction, thickness and insert clearance.</dd></div>
+    <div><dt><span class="ns" aria-hidden="true"><span class="no">8</span><span class="no">9</span></span><b>Signature and numbering</b></dt><dd>Signing surface and application sequence.</dd></div>
   </dl></div>
 </section>
 
 <section class="wrap sec">
   <div class="shows"><h2>What this project shows</h2>
-    <div class="three">
+    <div class="does">
       <div><h3>Art direction</h3><p>Set a visual hierarchy that keeps the athlete recognizable across five colors and finishes.</p></div>
       <div><h3>System design</h3><p>Built one adaptable layout that supports five collectible variations, with room for a signature, memorabilia and numbering.</p></div>
       <div><h3>Production planning</h3><p>Separated every ink, foil and cut into its own layer, and listed the specifications a printer still needs to confirm.</p></div>
@@ -408,7 +398,7 @@ p{ color:var(--soft); text-wrap:pretty; }
   /* the five cards at the top */
   VERS.forEach(function(v){
     var b = document.createElement('button'); b.type = 'button';
-    b.innerHTML = '<span class="shade" style="display:block"><span></span></span><span class="nm">' + v.name + '</span><span class="ds">' + v.ds + '</span>';
+    b.innerHTML = '<span class="shade" style="display:block"><span></span></span><span class="nm">' + v.name + '</span>';
     fill(b.querySelector('.shade > span'), v.k);
     b.addEventListener('click', function(){ ver = v.k; go(STEPS.length - 1, 1); render(); track('case-version', { version: v.name }); });
     $('lineup').appendChild(b);
@@ -546,8 +536,8 @@ p{ color:var(--soft); text-wrap:pretty; }
   if (window.IntersectionObserver) { var io = new IntersectionObserver(function(en){ en.forEach(function(e){ e.target.classList.toggle('seen', e.isIntersecting); }); }); io.observe(card); document.querySelectorAll('#lineup .card').forEach(function(c){ io.observe(c); }); }
 
   /* same picture protection as the rest of the site */
-  document.addEventListener('contextmenu', function(e){ if (e.target.closest('.card,.panel,.shade,.hold')) e.preventDefault(); });
-  document.addEventListener('dragstart', function(e){ if (e.target.closest('.card,.panel,.shade')) e.preventDefault(); });
+  document.addEventListener('contextmenu', function(e){ if (e.target.closest('.card,.crop,.tiles,.cut2,.main,.shade')) e.preventDefault(); });
+  document.addEventListener('dragstart', function(e){ if (e.target.closest('.card,.crop,.tiles,.cut2,.main,.shade')) e.preventDefault(); });
   /* no single word left alone on a last line */
   document.querySelectorAll('p,dd,figcaption,li,li span').forEach(function(el){ var t = el.lastChild; if (!t || t.nodeType !== 3 || el.id === 'note' || t.data.trim().split(/\s+/).length < 4) return; t.data = t.data.replace(/\s+$/, '').replace(/\s+(\S+)$/, '\u00a0$1'); });
 })();
