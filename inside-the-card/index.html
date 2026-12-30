@@ -89,12 +89,13 @@ p{ color:var(--soft); text-wrap:pretty; }
    The mask lets it through where her white ink plan allows. Pictures and masks only, so Safari shows it too. */
 .board{ --m:url(../assets/case-study/board-mask.webp); background:var(--ink) 0 0/100% 100%,var(--ta) 0 0/100% 100%; background-blend-mode:multiply; filter:brightness(1.2); overflow:hidden; } .card[data-v$=auto] .board{ --m:url(../assets/case-study/board-mask-auto.webp); }
 .board b,.board u{ position:absolute; inset:0; display:block; } .board b{ background:var(--ink) 0 0/100% 100%,var(--tb) 0 0/100% 100%; background-blend-mode:multiply; opacity:.4; }
-.board u{ left:-100%; right:-100%; opacity:.5; background:linear-gradient(112deg,transparent 30%,rgba(255,150,220,.5) 40%,rgba(255,240,170,.55) 46%,rgba(255,255,255,.95) 50%,rgba(150,215,255,.6) 55%,rgba(170,150,255,.5) 61%,transparent 70%); }
+.board u{ left:-60%; right:-60%; top:-30%; bottom:-30%; opacity:.6; transition:opacity .6s; background:radial-gradient(closest-side,rgba(255,255,255,.8),rgba(255,238,205,.45) 28%,rgba(255,190,232,.28) 52%,rgba(165,205,255,.16) 74%,transparent); }
+.board::after{ content:''; position:absolute; inset:0; opacity:0; transition:opacity .45s; background:radial-gradient(circle 58cqw at calc(var(--gx,.5)*100%) calc(var(--gy,.5)*100%),rgba(255,255,255,.82),rgba(255,236,206,.45) 26%,rgba(255,190,232,.26) 52%,rgba(165,205,255,.12) 76%,transparent); }
 .card[data-b=rainbow]{ --ta:url(../assets/case-study/board-rainbow-a.webp); --tb:url(../assets/case-study/board-rainbow-b.webp); } .card[data-b=speckle]{ --ta:url(../assets/case-study/board-speckle-a.webp); --tb:url(../assets/case-study/board-speckle-b.webp); }
 .card[data-b=ice]{ --ta:url(../assets/case-study/board-ice-a.webp); --tb:url(../assets/case-study/board-ice-b.webp); } .card[data-b=prism]{ --ta:url(../assets/case-study/board-prism-a.webp); --tb:url(../assets/case-study/board-prism-b.webp); }
 .card.seen .board b{ animation:glint 4.5s ease-in-out infinite alternate; } .card.seen .board u{ animation:sheen 9s ease-in-out infinite alternate; }
-@keyframes glint{ from{ opacity:0; } to{ opacity:1; } } @keyframes sheen{ from{ transform:translateX(-26%); } to{ transform:translateX(26%); } }
-.card.held .board b{ animation:none; opacity:var(--gx); } .card.held .board u{ animation:none; transform:translateX(calc(var(--gx)*60% - 30%)); }
+@keyframes glint{ from{ opacity:0; } to{ opacity:1; } } @keyframes sheen{ from{ transform:translate(-24%,-16%); } to{ transform:translate(24%,16%); } }
+.card.held .board b{ animation-play-state:paused; } .card.held .board u{ opacity:0; } .card.held .board::after{ opacity:1; }
 .auto,.win,.num,.rk,.card[data-v$=auto] .plain{ visibility:hidden; } .card[data-v$=auto] .auto,.card[data-v$=auto] .num,.card[data-v=blue] .rk,.card:is([data-v=goldauto],[data-v=blackauto]) .win{ visibility:visible; }
 .card{ --metal:var(--silver); } .card.goldfoil,.card[data-v^=gold]{ --metal:var(--gold); }
 .shade{ filter:drop-shadow(0 26px 26px rgba(0,0,0,.55)); }
@@ -109,10 +110,17 @@ p{ color:var(--soft); text-wrap:pretty; }
 .fan::before{ content:''; position:absolute; inset:-6% 4% 2%; background:radial-gradient(closest-side,rgba(214,222,236,.2),rgba(214,222,236,.07) 55%,transparent); }
 .slab{ position:relative; flex:none; width:20.5%; margin:0 -1.5%; container-type:inline-size; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; filter:drop-shadow(0 24px 24px rgba(0,0,0,.6)); } .slab img{ display:block; } .slab>img{ width:100%; height:auto; }
 .slab:nth-child(2),.slab:nth-child(4){ width:23%; z-index:1; } .slab:nth-child(3){ width:27%; z-index:2; }
-.slab:nth-child(1){ transform:perspective(1400px) rotateY(16deg); } .slab:nth-child(2){ transform:perspective(1400px) rotateY(9deg); } .slab:nth-child(4){ transform:perspective(1400px) rotateY(-9deg); } .slab:nth-child(5){ transform:perspective(1400px) rotateY(-16deg); }
+/* the middle card arrives first, then the others slide out from behind it. After that each one floats in its own time */
+.slab{ --r:0deg; --x:0%; --far:8px; transform:perspective(1400px) rotateY(var(--r)); animation:fan 1.35s cubic-bezier(.2,.75,.2,1) .75s both,bob 4.6s ease-in-out 2.4s infinite alternate; }
+.slab:nth-child(1){ --r:16deg; --x:199%; animation-delay:.9s,2.7s; animation-duration:1.45s,5.3s; } .slab:nth-child(2){ --r:9deg; --x:96%; --far:6px; animation-duration:1.35s,4.3s; } .slab:nth-child(4){ --r:-9deg; --x:-96%; --far:9px; animation-delay:.75s,3.3s; animation-duration:1.35s,5s; } .slab:nth-child(5){ --r:-16deg; --x:-199%; --far:6px; animation-delay:.9s,2.5s; animation-duration:1.45s,4.1s; }
+.slab:nth-child(3){ animation-name:first,bob; animation-delay:0s,2.9s; animation-duration:.9s,4.7s; }
+@keyframes first{ from{ opacity:0; transform:translateY(7%) scale(.93); } } @keyframes fan{ 0%{ opacity:0; transform:translateX(var(--x)) perspective(1400px) scale(.86); } 18%{ opacity:1; } } @keyframes bob{ to{ translate:0 calc(var(--far)*-1); } }
+.fan:not(.go) .slab{ animation-play-state:paused; } .fan.go .slab:hover,.fan.off .slab{ animation-play-state:running,paused; }
+.slab:nth-child(2) .board :is(b,u),.vers li:nth-child(2) .board :is(b,u){ animation-delay:-3s; } .slab:nth-child(3) .board :is(b,u),.vers li:nth-child(3) .board :is(b,u){ animation-delay:-6.5s; } .slab:nth-child(4) .board :is(b,u),.vers li:nth-child(4) .board :is(b,u){ animation-delay:-11s; } .slab:nth-child(5) .board :is(b,u),.vers li:nth-child(5) .board :is(b,u){ animation-delay:-14.5s; }
+:is(.fan,.vers):hover .board :is(b,u){ animation-play-state:paused; }
 .slab .in{ position:absolute; left:12.6%; top:22.6%; width:74.8%; filter:drop-shadow(0 3px 4px rgba(0,0,0,.5)); }
 .slab::before{ content:''; position:absolute; inset:.6%; border-radius:4.6cqw; background:rgba(13,13,15,.82); } .slab>*{ position:relative; }
-.slab::after{ content:''; position:absolute; inset:3% 4%; border-radius:4cqw; pointer-events:none; background:linear-gradient(90deg,transparent 21%,rgba(255,255,255,.17) 23%,rgba(255,255,255,.05) 26%,transparent 29%,transparent 48%,rgba(255,255,255,.11) 50%,transparent 53%),linear-gradient(115deg,rgba(255,255,255,.13),transparent 32%); }
+.slab::after{ content:''; position:absolute; inset:3% 4%; border-radius:4cqw; pointer-events:none; background:radial-gradient(ellipse 85% 48% at 18% 2%,rgba(255,255,255,.2),rgba(255,255,255,.07) 45%,transparent 75%),radial-gradient(ellipse 70% 26% at 82% 100%,rgba(255,255,255,.08),transparent 75%); }
 .slab em{ position:absolute; top:10.8%; left:14.5%; transform:translateY(-50%); font:500 3.1cqw/1 'Inter',sans-serif; letter-spacing:.05em; text-transform:uppercase; color:#707072; } .slab em+em{ left:auto; right:14.5%; font-weight:700; color:#262628; }
 
 .sec{ padding-top:clamp(64px,7.6vw,108px); } .facts{ padding-top:clamp(36px,4vw,52px); }
@@ -131,8 +139,8 @@ p{ color:var(--soft); text-wrap:pretty; }
 .anat.lit li:not(.on){ opacity:.5; } .anat.lit .mk:not(.on){ opacity:.4; } .mk.on,.pts li.on i,.abc .on i{ background:var(--red); color:#fff; box-shadow:none; }
 
 /* ---- five versions, whole cards side by side, a little wider than the text ---- */
-.split{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:20px 64px; align-items:end; } .split .lead{ margin-top:0; }
-.vers{ list-style:none; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:28px; width:min(1360px,calc(100vw - 80px)); margin:48px 0 0 50%; transform:translateX(-50%); } .vers button{ display:block; width:100%; border:0; background:none; cursor:pointer; transition:transform .5s var(--ease); } @media (hover:hover){ .vers button:hover{ transform:translateY(-6px); } }
+.split .lead{ max-width:760px; margin-top:16px; }
+.vers{ list-style:none; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:28px; width:min(1360px,calc(100vw - 80px)); margin:40px 0 0 50%; transform:translateX(-50%); } .vers button{ display:block; width:100%; border:0; background:none; cursor:pointer; transition:transform .5s var(--ease); } @media (hover:hover){ .vers button:hover{ transform:translateY(-6px); } }
 .vt{ display:grid; grid-template-columns:auto 1fr; align-items:baseline; gap:4px 10px; margin-top:20px; } .vt h3{ font-size:22px; } .vt .ed{ text-align:right; font-size:14px; color:var(--mute); } .vt p{ grid-column:1/-1; font-size:14px; line-height:1.5; } .vt b{ font-weight:500; color:var(--txt); }
 
 /* ---- how the layers stack ---- */
@@ -228,7 +236,7 @@ p{ color:var(--soft); text-wrap:pretty; }
   .brief{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .brief div{ padding-right:14px; }
   .anat{ grid-template-columns:minmax(0,300px) minmax(0,1fr); grid-template-rows:auto auto auto 1fr; gap:14px 40px; align-items:start; } .pts{ display:contents; } .pts h2,.pts .lead{ grid-column:1/-1; order:-1; margin:0; } .anat .pic{ grid-row:3/5; margin-top:16px; }
   .abc{ display:block; margin-top:12px; } .abc button{ display:flex; align-items:center; gap:12px; width:100%; min-height:40px; border:0; background:none; font-weight:500; text-align:left; cursor:pointer; } .pcols{ display:block; margin:0; min-height:150px; } .pcols .all{ display:block; max-width:420px; } .anat.lit .all,.pcols h3,.pts li:not(.on){ display:none; } .pts li button{ display:none; } .pts li p{ padding:0; max-width:420px; }
-  .split{ grid-template-columns:minmax(0,1fr); gap:14px; } .vers{ grid-template-columns:repeat(6,minmax(0,1fr)); gap:36px 24px; width:auto; margin:32px 0 0; transform:none; } .vers li{ grid-column:span 2; } .vers li:nth-child(4){ grid-column:2/4; } .link{ display:none; }
+  .vers{ grid-template-columns:repeat(6,minmax(0,1fr)); gap:36px 24px; width:auto; margin:32px 0 0; transform:none; } .vers li{ grid-column:span 2; } .vers li:nth-child(4){ grid-column:2/4; } .link{ display:none; }
   .map{ grid-template-columns:minmax(0,1fr); padding:0; } .who{ width:100%; } .pic2{ width:230px; } .how{ width:100%; max-width:620px; margin:0 auto; } .next{ display:block; } .next p{ margin-top:6px; } .figs{ grid-template-columns:minmax(0,1fr); margin-top:44px; } .figs figure{ max-width:680px; } .ask,.shows{ grid-template-columns:minmax(0,1fr); gap:24px; } .does{ grid-area:auto; } .shows{ grid-template-rows:none; } .cta{ margin-top:4px; }
   .main{ grid-template-columns:minmax(0,1fr); gap:0; margin:28px -20px 0; padding:20px 0 4px; border-radius:22px; } .rail{ display:none; }
   /* phone and tablet: one layer at a time, side by side; swipe the card or the text, or tap the arrows */
@@ -242,7 +250,7 @@ p{ color:var(--soft); text-wrap:pretty; }
 @media (max-width:600px){
   .note{ grid-column:1/-1!important; min-height:42px; } .note.f1{ min-height:46px; display:grid; align-content:center; } .note.f2{ grid-row:4; } .duo.one .note.f2{ grid-row:3; }
   .brief{ grid-template-columns:minmax(0,1fr); } .brief div{ display:grid; grid-template-columns:104px minmax(0,1fr); gap:12px; padding:14px 0; border-bottom:1px solid var(--line); } .brief dt{ margin:2px 0 0; }
-  .fan{ width:calc(100vw - 16px); } .slab{ width:23%; margin:0 -6.7%; } .slab:nth-child(2),.slab:nth-child(4){ width:30%; } .slab:nth-child(3){ width:43%; }
+  .fan{ width:calc(100vw - 16px); } .slab{ width:23%; margin:0 -6.7%; --far:5px!important; } .slab:nth-child(1){ --x:157%; } .slab:nth-child(2){ --x:77%; } .slab:nth-child(4){ --x:-77%; } .slab:nth-child(5){ --x:-157%; } .slab:nth-child(2),.slab:nth-child(4){ width:30%; } .slab:nth-child(3){ width:43%; }
   .anat{ grid-template-columns:minmax(0,1fr); grid-template-rows:none; } .anat .pic{ grid-row:auto; width:min(270px,76%); margin:16px auto 0; } .abc{ display:flex; justify-content:space-between; margin:10px 0 0; } .abc button{ width:44px; min-height:44px; justify-content:center; } .abc span{ display:none; } .pts li button{ display:block; margin-bottom:6px; font-size:16px; pointer-events:none; } .pts li button i{ display:none; } .inset{ display:none; }
   .vers{ display:flex; gap:22px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:20px; margin:18px -20px 0; padding:10px 20px 6px; scrollbar-width:none; } .vers::-webkit-scrollbar{ display:none; } .vers li{ flex:none; width:min(66vw,270px); scroll-snap-align:start; }
   .wnd{ grid-template-columns:minmax(0,1fr); gap:18px; } .lgs{ grid-template-columns:1fr 1.1fr; } .ask dl{ grid-template-columns:minmax(0,1fr); gap:18px; } .ask dl>div:nth-child(n){ grid-template-columns:58px minmax(0,1fr); } .ask .ns{ justify-content:flex-start; } .does>div{ grid-template-columns:minmax(0,1fr); }
@@ -537,7 +545,7 @@ p{ color:var(--soft); text-wrap:pretty; }
 
   /* tilt with a mouse or a sideways finger; the foil follows the light */
   var hold = $('hold');
-  hold.addEventListener('pointermove', function(e){ var r = hold.getBoundingClientRect(), x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)); if (!calm) { card.style.setProperty('--ry', ((x - .5) * 18) + 'deg'); card.style.setProperty('--rx', ((.5 - y) * 12) + 'deg'); } card.style.setProperty('--sx', (100 - x * 100) + '%'); if (!calm) light(card, x); });
+  hold.addEventListener('pointermove', function(e){ var r = hold.getBoundingClientRect(), x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)); if (!calm) { card.style.setProperty('--ry', ((x - .5) * 18) + 'deg'); card.style.setProperty('--rx', ((.5 - y) * 12) + 'deg'); } card.style.setProperty('--sx', (100 - x * 100) + '%'); if (!calm) light(card, x, y); });
   function rest(){ letGo(card); card.style.setProperty('--ry', '0deg'); card.style.setProperty('--rx', '0deg'); }
   /* a sideways swipe on the card goes to the next or previous layer */
   var sx = null, sy = 0;
@@ -548,15 +556,17 @@ p{ color:var(--soft); text-wrap:pretty; }
 
   /* Foilboard: made from pictures and masks only, the same way as the deco foil, so every browser shows it.
      It drifts by itself; under a mouse or finger it follows the tilt instead. */
-  function light(c, x){ c.classList.add('held'); c.style.setProperty('--gx', x.toFixed(3)); }
+  function light(c, x, y){ c.classList.add('held'); c.style.setProperty('--gx', x.toFixed(3)); c.style.setProperty('--gy', (y === undefined ? .5 : y).toFixed(3)); }
   function letGo(c){ c.classList.remove('held'); }
-  [].forEach.call(document.querySelectorAll('.vers li'), function(b){ var c = b.querySelector('.card');
-    b.addEventListener('pointermove', function(e){ var r = b.getBoundingClientRect(); if (!calm) light(c, Math.max(0, Math.min(1, (e.clientX - r.left) / r.width))); });
+  /* only the card under the cursor gets the glow */
+  [].forEach.call(document.querySelectorAll('.vers li,.slab'), function(b){ var c = b.querySelector('.card');
+    b.addEventListener('pointermove', function(e){ if (calm || e.pointerType !== 'mouse') return; var r = c.getBoundingClientRect(); light(c, Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))); });
     b.addEventListener('pointerleave', function(){ letGo(c); }); b.addEventListener('pointercancel', function(){ letGo(c); }); });
-  $('fan').addEventListener('pointermove', function(e){ if (calm || e.pointerType !== 'mouse') return; var r = this.getBoundingClientRect(), x = (e.clientX - r.left) / r.width; this.querySelectorAll('.card').forEach(function(c, i){ light(c, Math.max(0, Math.min(1, x + (2 - i) * .12))); }); });
-  $('fan').addEventListener('pointerleave', function(){ this.querySelectorAll('.card').forEach(letGo); });
+  /* the opening starts once the pictures are in, so nothing pops in halfway */
+  function open(){ $('fan').classList.add('go'); }
+  if (document.readyState === 'complete') open(); else { window.addEventListener('load', open); setTimeout(open, 2200); }
   /* only what is on screen moves */
-  if (window.IntersectionObserver) { var io = new IntersectionObserver(function(en){ en.forEach(function(e){ e.target.classList.toggle('seen', e.isIntersecting); }); }); io.observe(card); document.querySelectorAll('.fan .card,.vers .card').forEach(function(c){ io.observe(c); }); }
+  if (window.IntersectionObserver) { new IntersectionObserver(function(en){ $('fan').classList.toggle('off', !en[en.length - 1].isIntersecting); }).observe($('fan')); var io = new IntersectionObserver(function(en){ en.forEach(function(e){ e.target.classList.toggle('seen', e.isIntersecting); }); }); io.observe(card); document.querySelectorAll('.fan .card,.vers .card').forEach(function(c){ io.observe(c); }); }
 
   /* same picture protection as the rest of the site */
   document.addEventListener('contextmenu', function(e){ if (e.target.closest('.card,.fan,.pic,.pic2,.tiles,.cut2,.main,.shade')) e.preventDefault(); });
