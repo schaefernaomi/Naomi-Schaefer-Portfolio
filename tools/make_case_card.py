@@ -1,6 +1,6 @@
 """Cut Naomi's concept card (Illustrator + Photoshop files) into the layers the case study page stacks.
 
-  python3 tools/make_case_card.py card.ai card.psd [folder for the die line and gold foil files] [number font.ttf]
+  python3 tools/make_case_card.py card.ai card.psd [folder for the die line and gold foil files] [number font.otf]
 
 Needs: pymupdf, psd-tools, pillow, numpy. The source files stay OUT of this public repo.
 Everything is exported on the same 2.75 x 3.75 in artboard (with bleed), so all layers line up.
@@ -9,7 +9,7 @@ The signature is only ever saved as part of the card picture (player-auto), neve
 """
 import io, os, re, sys
 import numpy as np, pymupdf
-from PIL import Image, ImageChops, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageFilter
 from psd_tools import PSDImage
 
 AI, PSD = sys.argv[1:3]
@@ -99,12 +99,30 @@ fa = arr(foil.getchannel('A')); logo = arr(draw(tidy(code['League or licensor lo
 mask(fa * (1 - logo), 'foil.webp', quality=70, alpha_quality=95)      # the frame's foil stops at the logo
 team = np.zeros((H, W)); team[1056:1090, 300:690] = fa[1056:1090, 300:690] * .5   # TEAM NAME: silver foil on white, shaded so it can be read
 mask(team, 'team.webp', quality=50, alpha_quality=90); save(rook, 'rookie.webp', lossless=True)
-# numbering, where the rookie callout sits on the blue card. Her own font isn't in the file as a whole, so this is a similar free one (Michroma).
+# numbering, from her '#ing' layer: vertical, light gray condensed bold with a soft shadow; only the 1-of-1 is gold, in its own italic.
+# The file carries only the characters she typed (0 1 9 /), so 2 and 5 are drawn from FONT (Nimbus Sans Narrow Bold), fitted to her digits.
 if FONT:
-    rb = rook.getchannel('A').getbbox()
-    for n, t in (('red', '01/20'), ('gold', '1/5'), ('black', '1 of 1')):
-        im = Image.new('L', (W * 4, H * 4)); ImageDraw.Draw(im).text((rb[2] * 4, (rb[1] + rb[3]) * 2), t, font=ImageFont.truetype(FONT, 168), fill=255, anchor='rm', stroke_width=3)
-        mask(arr(im.resize((W, H), Image.LANCZOS)), 'number-%s.webp' % n, quality=50, alpha_quality=95)
+    from fontTools.ttLib import TTFont
+    from fontTools.pens.recordingPen import DecomposingRecordingPen
+    num = code['#ing'][0]; gray, one = re.findall(r'(?s)BT.*?ET', num); forms = re.findall(r'/Fm\d+ Do', num); shade = 'q 0 g /GS8 gs 0 TL %s Q' % forms[1]
+    tf = TTFont(FONT); gs = tf.getGlyphSet(); X, Y = map(float, re.search(r'0 -7.2 11.7 0 ([\d.]+) ([\d.]+) Tm', gray).groups())
+    def outline(ch):
+        pen = DecomposingRecordingPen(gs); gs[tf.getBestCmap()[ord(ch)]].draw(pen); k = tf['head'].unitsPerEm; o = []
+        for op, pts in pen.value: o.append(' '.join('%.4f %.4f' % (x / k * .48 / .456, y / k) for x, y in pts) + {'moveTo': ' m', 'lineTo': ' l', 'curveTo': ' c', 'closePath': 'h', 'endPath': 'h'}[op])
+        return '\n'.join(o) + '\nf'
+    def number(t):
+        w, at = 0, []
+        for ch in t: at.append(w); w += (.332 if ch == '/' else .48) + .335
+        up = (w - .335 - 3.592) / 2; o = ['0 0 0 0.25 k']      # centred on the spot where her 01/99 sits
+        for ch, a in zip(t, at):
+            y = Y + (up - a) * 7.2
+            o.append('BT /TT2 1 Tf 0 -7.2 11.7 0 %.4f %.4f Tm (%s)Tj ET' % (X, y, ch) if ch in '019/' else 'q 0 -7.2 11.7 0 %.4f %.4f cm\n%s Q' % (X, y, outline(ch)))
+        return draw('\n'.join(o)).getchannel('A')
+    for n, t in (('red', '01/20'), ('gold', '1/5'), ('black', None)):
+        im = number(t) if t else draw(one).getchannel('A'); mask(arr(im), 'number-%s.webp' % n, quality=50, alpha_quality=95)
+        sh = arr(ImageChops.offset(im, -1, 0).filter(ImageFilter.GaussianBlur(3.6))) * .75 if t else arr(draw(shade).getchannel('A'))
+        sh = np.minimum(sh * (1.65 if t else 2.4), .88)      # stronger than in the file: the shiny board washes it out on screen
+        mask(sh, 'number-%s-shadow.webp' % n, small=True, quality=50, alpha_quality=70)
 
 # memorabilia window: her new shape, where it sits in the Photoshop file
 patch = tidy(code['Patch'][0]); box = draw(patch).getchannel('A').point(lambda v: 255 * (v > 100)).getbbox()

@@ -76,7 +76,11 @@ p{ color:var(--soft); text-wrap:pretty; }
 .foil{ --m:url(../assets/case-study/foil.webp); background:var(--metal) var(--sx,50%) 0/240% 100%; } .foil.flat{ background:#aeb6bb; } .goldfoil .foil.flat{ background:#d9a441; } .foil.fw{ --m:url(../assets/case-study/foil-window.webp); }
 .opw{ --m:url(../assets/case-study/opw.webp); } .card[data-v$=auto] .opw{ --m:url(../assets/case-study/opw-auto.webp); }
 .mid{ --m:url(../assets/case-study/middle.webp); background:#fff; } .tm{ --m:url(../assets/case-study/team.webp); background:#000; }
-.num{ background:#f4f4f4; } .card[data-v=redauto] .num{ --m:url(../assets/case-study/number-red.webp); } .card[data-v=goldauto] .num{ --m:url(../assets/case-study/number-gold.webp); } .card[data-v=blackauto] .num{ --m:url(../assets/case-study/number-black.webp); }
+/* numbering from her layer: light gray with a soft shadow, only the 1-of-1 in gold */
+.num{ background:#c7c8ca; } .num.sh{ background:#231f20; } .card[data-v=blackauto] .num:not(.sh){ background:#e0b678; }
+.card[data-v=redauto] .num{ --m:url(../assets/case-study/number-red.webp); } .card[data-v=redauto] .num.sh{ --m:url(../assets/case-study/number-red-shadow.webp); }
+.card[data-v=goldauto] .num{ --m:url(../assets/case-study/number-gold.webp); } .card[data-v=goldauto] .num.sh{ --m:url(../assets/case-study/number-gold-shadow.webp); }
+.card[data-v=blackauto] .num{ --m:url(../assets/case-study/number-black.webp); } .card[data-v=blackauto] .num.sh{ --m:url(../assets/case-study/number-black-shadow.webp); }
 /* the flat print: gray art, PMS color and photo, one picture per version. On the foilboard the same picture is multiplied with the board. */
 .card,.card[data-v=grey]{ --ink:url(../assets/case-study/print-grey.webp); } .card[data-v=blue]{ --ink:url(../assets/case-study/print-blue.webp); } .card[data-v=redauto]{ --ink:url(../assets/case-study/print-red.webp); } .card[data-v=goldauto]{ --ink:url(../assets/case-study/print-gold.webp); } .card[data-v=blackauto]{ --ink:url(../assets/case-study/print-black.webp); }
 .card[data-v=blackauto]:not([data-s=board]):not([data-s=white]) .board{ filter:brightness(.92); }
@@ -147,7 +151,9 @@ p{ color:var(--soft); text-wrap:pretty; }
 /* base print: ink only, no board or foil. Foilboard: the bare board, held back by the white ink. White ink: the white over a darkened board.
    Spot color: only the background plate. Deco foil: only the foil shapes. */
 #card[data-s=cmyk] :is(.board,.foil,.tm),#card[data-s=board] .full>:not(.board):not(.file),#card[data-s=white] .full>:not(.board):not(.w):not(.file),#card[data-s=pms] .full>:not(.print):not(.mid):not(.file),#card[data-s=foil] .full>:not(.f):not(.file),#card:not([data-s=pms]) .mid{ visibility:hidden!important; }
-#card[data-s=cmyk]{ --ink:url(../assets/case-study/print-base.webp); } #card:is([data-s=board],[data-s=white]){ --ink:none; } #card:is([data-s=board],[data-s=white]) .board{ filter:none; }
+#card[data-s=cmyk]{ --ink:url(../assets/case-study/print-base.webp); } #card:is([data-s=board],[data-s=white]){ --ink:none; } #card[data-s=white] .board{ filter:none; }
+/* bare board, a little deeper so the 50% behind the photo reads as half strength and not as a white box */
+#card[data-s=board] .board{ filter:saturate(1.55) brightness(.8); } #card[data-s=board] .board u{ opacity:.22; }
 #card[data-s=white] .board{ -webkit-mask:none; mask:none; } #card[data-s=white] .board::after{ content:''; position:absolute; inset:0; background:rgba(12,11,22,.62); }
 #card[data-s=foil] .trim{ background:#26262a; }
 #card .hl.f{ animation:sweep 4s ease-in-out infinite; }
@@ -292,7 +298,7 @@ p{ color:var(--soft); text-wrap:pretty; }
   function track(n, d){ try { if (!localStorage.getItem('umami.disabled') && window.umami) window.umami.track(n, d); } catch (e) {} }
   function img(f, c){ return '<img src="' + A + f + '" alt="" draggable="false"' + (c ? ' class="' + c + '"' : '') + '>'; }
   /* the flat print, then the same print on foilboard where the white ink leaves the board open, then player, frame, foil and window */
-  function layers(){ return '<i class="print"></i><i class="m board"><b></b><u></u></i>' + img('player.webp', 'plain') + img('player-auto.webp', 'auto') + img('rookie.webp', 'rk') + '<i class="m num"></i>' + img('frame.webp') + '<i class="m foil"></i><i class="m tm"></i><i class="m foil fw win"></i>' + img('window.webp', 'win'); }
+  function layers(){ return '<i class="print"></i><i class="m board"><b></b><u></u></i>' + img('player.webp', 'plain') + img('player-auto.webp', 'auto') + img('rookie.webp', 'rk') + '<i class="m num sh"></i><i class="m num"></i>' + img('frame.webp') + '<i class="m foil"></i><i class="m tm"></i><i class="m foil fw win"></i>' + img('window.webp', 'win'); }
   function fill(el, v){ el.className = 'card'; el.dataset.v = v; el.dataset.b = ON[v]; el.innerHTML = '<span class="trim"><span class="full">' + layers() + '</span></span>'; }
   document.querySelectorAll('[data-card]').forEach(function(el){ fill(el, el.dataset.card); });
 
@@ -325,7 +331,7 @@ p{ color:var(--soft); text-wrap:pretty; }
   card.setAttribute('role', 'img');
   card.querySelector('.full').insertAdjacentHTML('beforeend',
     '<i class="m mid"></i><i class="dim"></i><i class="hl w m opw"></i><i class="hl f m foil"></i><i class="hl d m foil fw"></i>' + img('window.webp', 'hl d') + '<i class="hl n m num"></i>' +
-    '<span class="file"><i data-f="white" class="m opw" style="background:#0b0b0c"></i><i data-f="pms" class="m pms" style="background:#0b0b0c"></i><i data-f="pms" class="m mid" style="background:#0b0b0c"></i><i data-f="foil" class="m foil flat"></i>' + img('window-die.webp', 'die') + '<i data-f="sig" class="zone"></i><i data-f="num" class="m num" style="background:#0b0b0c"></i></span>');
+    '<span class="file"><i data-f="white" class="m opw" style="background:#0b0b0c"></i><i data-f="pms" class="m pms" style="background:#0b0b0c"></i><i data-f="pms" class="m mid" style="background:#0b0b0c"></i><i data-f="foil" class="m foil flat"></i>' + img('window-die.webp', 'die') + '<i data-f="sig" class="zone"></i><i data-f="num" class="m num" style="background:#0b0b0c!important"></i></span>');
   card.querySelector('.die').dataset.f = 'window';
   /* her die line, and the safe area an eighth of an inch inside it, on the 180 x 252 pt card */
   var CUT = 'M27 0H153.1L163.1 16H180V236H163.1L153.1 252H27L17 236H0V16H17Z', SAFE = 'M32 9H148L158 25H171V227H158L148 243H32L22 227H9V25H22Z';
