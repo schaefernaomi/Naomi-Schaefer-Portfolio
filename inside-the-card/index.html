@@ -104,10 +104,8 @@ p{ color:var(--soft); text-wrap:pretty; }
 .hero h1{ font-size:clamp(48px,8vw,104px); line-height:1; letter-spacing:-.03em; }
 .hero p{ max-width:660px; margin:20px auto 0; font-size:clamp(16px,1.4vw,19px); }
 .orig{ display:inline-block; text-wrap:balance; margin-top:22px; padding:9px 15px; border-radius:999px; background:var(--panel); box-shadow:inset 0 0 0 1px var(--line); font-size:13px; line-height:1.35; color:var(--soft); }
-.lineup{ display:grid; align-items:start; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(12px,2vw,28px); margin-top:clamp(36px,4.4vw,56px); }
-.lineup button{ border:0; background:none; cursor:pointer; text-align:center; transition:transform .5s var(--ease); }
-.lineup .nm{ display:block; margin-top:18px; font-size:15px; }
-@media (hover:hover){ .lineup button:hover{ transform:translateY(-8px); } }
+/* the five versions as a loose hand of cards; the clean line-up comes later */
+.fan{ display:flex; justify-content:center; align-items:center; width:min(940px,100%); margin:clamp(32px,4vw,52px) auto 0; } .fan>span{ position:relative; flex:none; width:22%; margin:0 -4%; } .fan>:nth-child(2),.fan>:nth-child(4){ width:27%; z-index:1; } .fan>:nth-child(3){ width:33%; z-index:2; }
 
 .sec{ padding-top:clamp(64px,7.6vw,108px); } .facts{ padding-top:clamp(36px,4vw,52px); }
 .brief{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--line); }
@@ -118,23 +116,25 @@ p{ color:var(--soft); text-wrap:pretty; }
 
 /* ---- layout, annotated ---- */
 .anat{ display:grid; grid-template-columns:minmax(0,400px) minmax(0,1fr); gap:72px; align-items:center; } .anat .pic{ position:relative; }
-.mk{ position:absolute; z-index:4; width:28px; height:28px; margin:-14px 0 0 -14px; border-radius:50%; background:#f7f6f4; color:#0b0b0c; font:600 13px/28px 'Inter',sans-serif; text-align:center; box-shadow:0 0 0 4px rgba(11,11,12,.45); }
-.pcols{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px 44px; margin-top:36px; } .pcols h3{ font-size:21px; margin-bottom:16px; }
-.pts ol{ list-style:none; display:grid; gap:16px; } .pts li{ display:grid; grid-template-columns:26px minmax(0,1fr); gap:12px; color:var(--soft); } .pts li b{ font-weight:500; color:var(--txt); }
-.pts li i{ width:26px; height:26px; margin-top:-1px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.45); font:500 13px/26px 'Inter',sans-serif; text-align:center; color:var(--txt); }
+.mk{ position:absolute; z-index:4; width:28px; height:28px; margin:-14px 0 0 -14px; border:0; border-radius:50%; background:#f7f6f4; color:#0b0b0c; font:600 13px/28px 'Inter',sans-serif; text-align:center; cursor:pointer; box-shadow:0 0 0 4px rgba(11,11,12,.45); transition:background .25s,color .25s,opacity .25s; } .mk::after{ content:''; position:absolute; inset:-8px; }
+.pcols{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px 44px; margin-top:32px; } .pcols h3{ font-size:21px; margin-bottom:14px; } .all,.abc{ display:none; }
+.pts ol{ list-style:none; display:grid; gap:14px; } .pts li{ position:relative; transition:opacity .25s; } .pts li button{ display:flex; align-items:center; gap:12px; border:0; background:none; font-weight:500; color:var(--txt); text-align:left; cursor:pointer; } .pts li button::after{ content:''; position:absolute; inset:-5px 0; } .pts li p{ padding-left:38px; }
+.pts li i,.abc i{ flex:none; width:26px; height:26px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.45); font:500 13px/26px 'Inter',sans-serif; text-align:center; color:var(--txt); transition:background .25s,box-shadow .25s; }
+.anat.lit li:not(.on){ opacity:.5; } .anat.lit .mk:not(.on){ opacity:.4; } .mk.on,.pts li.on i,.abc .on i{ background:var(--red); color:#fff; box-shadow:none; }
 
-/* ---- five versions: one close-up each, on the detail that sets it apart. z = zoom, x y = the spot on the card ---- */
-.split{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:20px 64px; align-items:start; } .split .lead{ margin-top:4px; } .split p+p{ max-width:620px; margin-top:10px; } .split b{ font-weight:500; color:var(--txt); }
-.vers{ list-style:none; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:24px; margin-top:40px; }
-.crop{ position:relative; aspect-ratio:4/3; overflow:hidden; border-radius:10px; background:#1b1b1e; } .crop>.card{ position:absolute; width:calc(var(--z)*100%); left:calc(50% - var(--x)*var(--z)*100%); top:calc(50% - var(--y)*var(--z)*186.667%); }
-.vt{ display:grid; grid-template-columns:auto 1fr; align-items:baseline; gap:4px 10px; margin-top:14px; } .vt h3{ font-size:22px; } .vt .ed{ text-align:right; font-size:14px; color:var(--mute); } .vt p{ grid-column:1/-1; font-size:14px; line-height:1.5; } .vt b{ font-weight:500; color:var(--txt); }
+/* ---- five versions, whole cards side by side, a little wider than the text ---- */
+.split{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:20px 64px; align-items:end; } .split .lead{ margin-top:0; }
+.vers{ list-style:none; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:28px; width:min(1360px,calc(100vw - 80px)); margin:48px 0 0 50%; transform:translateX(-50%); } .vers button{ display:block; width:100%; border:0; background:none; cursor:pointer; transition:transform .5s var(--ease); } @media (hover:hover){ .vers button:hover{ transform:translateY(-6px); } }
+.vt{ display:grid; grid-template-columns:auto 1fr; align-items:baseline; gap:4px 10px; margin-top:20px; } .vt h3{ font-size:22px; } .vt .ed{ text-align:right; font-size:14px; color:var(--mute); } .vt p{ grid-column:1/-1; font-size:14px; line-height:1.5; } .vt b{ font-weight:500; color:var(--txt); }
 
 /* ---- how the layers stack ---- */
 .no{ display:inline-block; flex:none; width:26px; height:26px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.45); font:500 13px/26px 'Inter',sans-serif; letter-spacing:0; text-align:center; color:var(--txt); transition:background .25s,box-shadow .25s; }
-.map{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.22fr); gap:16px 40px; margin-top:44px;  align-items:start; }
-.who{ display:flex; flex-direction:column; align-items:center; } .who>h3,.how>.cap{ width:100%; }
+.concept{ display:grid; gap:8px; margin-top:44px; } .concept p{ max-width:760px; } h4{ font:500 14px/1.4 'Inter',sans-serif; color:var(--txt); }
+.link{ position:absolute; inset:0; width:100%; height:100%; z-index:5; pointer-events:none; overflow:visible; } .link path{ fill:none; stroke:var(--red); stroke-width:1.5; opacity:0; transition:opacity .25s; } .lit>.link path{ opacity:1; }
+.map{ position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.22fr); gap:16px 40px; margin-top:28px;  align-items:start; }
+.who{ display:flex; flex-direction:column; align-items:center; } .who>h4{ width:100%; }
 .pic2{ position:relative; width:min(330px,68%); margin:40px 0 34px; }
-.spot{ opacity:0; transition:opacity .25s; } .lit .spot{ opacity:1; } [data-l="6"] .cutline{ opacity:1; }
+.spot{ opacity:0; transition:opacity .25s; } .lit .spot{ opacity:1; } [data-l="6"] .cutline,[data-l="e"] .cutline{ opacity:1; }
 /* numbered pins beside the finished card; the line ends on the spot that layer creates */
 .pin{ position:absolute; z-index:6; top:calc(var(--y)*1%); left:-19%; width:calc((var(--x) + 19)*1%); height:44px; margin-top:-22px; border:0; background:none; cursor:pointer; text-align:left; } .pin.r{ left:auto; right:-19%; width:calc((119 - var(--x))*1%); text-align:right; }
 .pin::before{ content:''; position:absolute; top:50%; left:14px; right:0; height:1px; background:#fff; box-shadow:0 0 0 1px rgba(11,11,12,.4); } .pin::after{ content:''; position:absolute; top:50%; right:-3px; width:7px; height:7px; margin-top:-3px; border-radius:50%; background:#fff; box-shadow:0 0 0 2px rgba(11,11,12,.55); } .pin.r::before{ left:0; right:14px; } .pin.r::after{ right:auto; left:-3px; }
@@ -217,9 +217,10 @@ p{ color:var(--soft); text-wrap:pretty; }
 
 @media (max-width:1000px){
   .wrap{ padding-left:20px; padding-right:20px; }
-  .lineup{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; margin-left:-20px; margin-right:-20px; padding:10px 20px 34px; scroll-padding:20px; gap:20px; scrollbar-width:none; } .lineup::-webkit-scrollbar{ display:none; } .lineup button{ flex:none; width:min(56vw,230px); scroll-snap-align:start; }
   .brief{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .brief div{ padding-right:14px; }
-  .anat{ grid-template-columns:minmax(0,1fr); gap:36px; } .anat .pic{ width:min(320px,74%); margin:0 auto; order:1; } .pts{ display:contents; } .pts .lead{ margin-top:-22px; } .pcols{ order:2; margin-top:0; } .split{ grid-template-columns:minmax(0,1fr); gap:14px; } .vers{ gap:16px; margin-top:32px; }
+  .anat{ grid-template-columns:minmax(0,300px) minmax(0,1fr); grid-template-rows:auto auto auto 1fr; gap:14px 40px; align-items:start; } .pts{ display:contents; } .pts h2,.pts .lead{ grid-column:1/-1; order:-1; margin:0; } .anat .pic{ grid-row:3/5; margin-top:16px; }
+  .abc{ display:block; margin-top:12px; } .abc button{ display:flex; align-items:center; gap:12px; width:100%; min-height:40px; border:0; background:none; font-weight:500; text-align:left; cursor:pointer; } .pcols{ display:block; margin:0; min-height:150px; } .pcols .all{ display:block; max-width:420px; } .anat.lit .all,.pcols h3,.pts li:not(.on){ display:none; } .pts li button{ display:none; } .pts li p{ padding:0; max-width:420px; }
+  .split{ grid-template-columns:minmax(0,1fr); gap:14px; } .vers{ grid-template-columns:repeat(6,minmax(0,1fr)); gap:36px 24px; width:auto; margin:32px 0 0; transform:none; } .vers li{ grid-column:span 2; } .vers li:nth-child(4){ grid-column:2/4; } .link{ display:none; }
   .map{ grid-template-columns:minmax(0,1fr); padding:0; } .who{ width:100%; } .pic2{ width:230px; } .how{ width:100%; max-width:620px; margin:0 auto; } .next{ display:block; } .next p{ margin-top:6px; } .figs{ grid-template-columns:minmax(0,1fr); margin-top:44px; } .figs figure{ max-width:680px; } .ask,.shows{ grid-template-columns:minmax(0,1fr); gap:24px; } .does{ grid-area:auto; } .shows{ grid-template-rows:none; } .cta{ margin-top:4px; }
   .main{ grid-template-columns:minmax(0,1fr); gap:0; margin:28px -20px 0; padding:20px 0 4px; border-radius:22px; } .rail{ display:none; }
   /* phone and tablet: one layer at a time, side by side; swipe the card or the text, or tap the arrows */
@@ -233,8 +234,9 @@ p{ color:var(--soft); text-wrap:pretty; }
 @media (max-width:600px){
   .note{ grid-column:1/-1!important; min-height:42px; } .note.f1{ min-height:46px; display:grid; align-content:center; } .note.f2{ grid-row:4; } .duo.one .note.f2{ grid-row:3; }
   .brief{ grid-template-columns:minmax(0,1fr); } .brief div{ display:grid; grid-template-columns:104px minmax(0,1fr); gap:12px; padding:14px 0; border-bottom:1px solid var(--line); } .brief dt{ margin:2px 0 0; }
-  .anat .pic{ width:min(270px,76%); } .pcols{ grid-template-columns:minmax(0,1fr); } .inset{ display:none; }
-  .vers{ grid-template-columns:minmax(0,1fr); gap:18px; } .vers li{ display:grid; grid-template-columns:128px minmax(0,1fr); gap:18px; align-items:center; } .vt{ margin:0; }
+  .fan{ width:auto; } .fan>span{ width:28%; margin:0 -9.5%; } .fan>:nth-child(2),.fan>:nth-child(4){ width:36%; } .fan>:nth-child(3){ width:48%; }
+  .anat{ grid-template-columns:minmax(0,1fr); grid-template-rows:none; } .anat .pic{ grid-row:auto; width:min(270px,76%); margin:16px auto 0; } .abc{ display:flex; justify-content:space-between; margin:10px 0 0; } .abc button{ width:44px; min-height:44px; justify-content:center; } .abc span{ display:none; } .pts li button{ display:block; margin-bottom:6px; font-size:16px; pointer-events:none; } .pts li button i{ display:none; } .inset{ display:none; }
+  .vers{ display:flex; gap:22px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:20px; margin:18px -20px 0; padding:10px 20px 6px; scrollbar-width:none; } .vers::-webkit-scrollbar{ display:none; } .vers li{ flex:none; width:min(66vw,270px); scroll-snap-align:start; }
   .wnd{ grid-template-columns:minmax(0,1fr); gap:18px; } .lgs{ grid-template-columns:1fr 1.1fr; } .ask dl{ grid-template-columns:minmax(0,1fr); gap:18px; } .ask dl>div:nth-child(n){ grid-template-columns:58px minmax(0,1fr); } .ask .ns{ justify-content:flex-start; } .does>div{ grid-template-columns:minmax(0,1fr); }
   .map{ grid-template-columns:minmax(0,1fr); padding:0; } .who{ position:sticky; top:0; z-index:5; width:auto; margin:0 -20px; padding:16px 20px 0; background:var(--ink); box-shadow:0 14px 14px -8px var(--ink); } .pic2{ width:150px; margin:18px 0 14px; } .pin{ left:-34%; width:calc((var(--x) + 34)*1%); height:32px; margin-top:-16px; } .pin.r{ right:-34%; width:calc((134 - var(--x))*1%); } .say{ min-height:90px; font-size:14px; }
   .stack{ --w:112px; --g:46px; } .lb{ min-height:44px; font-size:14px; gap:9px; left:calc(var(--w)*1.643 + 2px); } .lb::before{ width:8px; margin-right:-9px; } .lb small{ display:none; } .tiles{ gap:12px; }
@@ -255,7 +257,7 @@ p{ color:var(--soft); text-wrap:pretty; }
   <h1>Inside the card.</h1>
   <p>One basketball card designed as a system: one layout, five collectible versions, and a separate production layer for every ink, foil and cut.</p>
   <span class="orig">Original concept project. Not a licensed or released&nbsp;product.</span>
-  <div class="lineup" id="lineup" role="group" aria-label="The five versions. Choose one to see it up close."></div>
+  <div class="fan" role="img" aria-label="The five versions of the card, overlapping, with the Red card in front."><span class="shade"><span data-card="grey"></span></span><span class="shade"><span data-card="blue"></span></span><span class="shade"><span data-card="redauto"></span></span><span class="shade"><span data-card="goldauto"></span></span><span class="shade"><span data-card="blackauto"></span></span></div>
 </section>
 
 <section class="wrap facts">
@@ -268,25 +270,26 @@ p{ color:var(--soft); text-wrap:pretty; }
 </section>
 
 <section class="wrap sec">
-  <div class="anat">
-    <div class="pic shade" aria-hidden="true"><span data-card="redauto"></span>
-      <span class="mk" style="left:27%;top:36%">A</span><span class="mk" style="left:96%;top:13%">B</span><span class="mk" style="left:22%;top:88.5%">C</span><span class="mk" style="left:21%;top:77%">D</span>
-      <span class="mk" style="left:16%;top:13%">E</span><span class="mk" style="left:92%;top:64%">F</span><span class="mk" style="left:94%;top:29%">G</span></div>
+  <div class="anat" id="anat">
+    <div class="pic"><div class="shade"><span data-card="redauto" id="sheet"></span></div>
+      <button type="button" class="mk" data-l="a" tabindex="-1" aria-hidden="true" style="left:27%;top:36%">A</button><button type="button" class="mk" data-l="b" tabindex="-1" aria-hidden="true" style="left:96%;top:13%">B</button><button type="button" class="mk" data-l="c" tabindex="-1" aria-hidden="true" style="left:22%;top:88.5%">C</button><button type="button" class="mk" data-l="d" tabindex="-1" aria-hidden="true" style="left:21%;top:77%">D</button>
+      <button type="button" class="mk" data-l="e" tabindex="-1" aria-hidden="true" style="left:16%;top:13%">E</button><button type="button" class="mk" data-l="f" tabindex="-1" aria-hidden="true" style="left:92%;top:64%">F</button><button type="button" class="mk" data-l="g" tabindex="-1" aria-hidden="true" style="left:94%;top:29%">G</button></div>
     <div class="pts">
       <h2>One layout, built to repeat</h2>
-      <p class="lead">Every element has a fixed place, so the card can change athlete, color or finish and still belong to the same set.</p>
-      <div class="pcols"><div><h3>Composition</h3>
+      <p class="lead">Every element has a fixed place, so the card can change athlete, color or finish and still belong to the same set. <span class="dk">Choose a letter to see its part on the&nbsp;card.</span></p>
+      <div class="abc" role="group" aria-label="Parts of the layout"></div>
+      <div class="pcols"><p class="all">Portrait, logo, names and signature hold the composition. Corners, pattern and type carry the identity. Choose a letter to see its part on the&nbsp;card.</p><div><h3>Composition</h3>
       <ol>
-        <li><i>A</i><span><b>Portrait.</b> The athlete is in color against a black and white background, so the player reads first. Another athlete can take the spot without moving anything around it.</span></li>
-        <li><i>B</i><span><b>Logo.</b> Branding overlaps the corner of the frame on solid black, which keeps it clear of both the photo and the pattern.</span></li>
-        <li><i>C</i><span><b>Names.</b> Metallic lettering needs contrast, so the player name sits on a black bar. The team name takes a smaller line above it.</span></li>
-        <li><i>D</i><span><b>Signature.</b> The photo fades to white below the hands, leaving space to sign without covering the face or the ball.</span></li>
+        <li data-l="a"><button type="button"><i>A</i>Portrait</button><p>The athlete is in color against a black and white background, so the player reads first. Another athlete can take the spot without moving anything around it.</p></li>
+        <li data-l="b"><button type="button"><i>B</i>Logo</button><p>Branding overlaps the corner of the frame on solid black, which keeps it clear of both the photo and the pattern.</p></li>
+        <li data-l="c"><button type="button"><i>C</i>Names</button><p>Metallic lettering needs contrast, so the player name sits on a black bar. The team name takes a smaller line above it.</p></li>
+        <li data-l="d"><button type="button"><i>D</i>Signature</button><p>The photo fades to white below the hands, leaving space to sign without covering the face or the ball.</p></li>
       </ol></div>
       <div><h3>Visual identity</h3>
       <ol>
-        <li><i>E</i><span><b>Notched corners.</b> The frame, the memorabilia window and the outer cut all step in at the corners, so one shape ties the card together at three sizes.</span></li>
-        <li><i>F</i><span><b>Pattern and color.</b> Diamond dots grow toward two opposite corners over angled bands of light. The version color stays in this background and leaves the portrait alone.</span></li>
-        <li><i>G</i><span><b>Type.</b> Names and callouts share one wide, squared typeface. Edition numbers are narrow and turned sideways, so they read as a collector’s detail. A gold italic is saved for the 1&nbsp;of&nbsp;1.</span></li>
+        <li data-l="e"><button type="button"><i>E</i>Notched corners</button><p>The frame, the memorabilia window and the outer cut all step in at the corners, so one shape ties the card together at three sizes.</p></li>
+        <li data-l="f"><button type="button"><i>F</i>Pattern and color</button><p>Diamond dots grow toward two opposite corners over angled bands of light. The version color stays in this background and leaves the portrait alone.</p></li>
+        <li data-l="g"><button type="button"><i>G</i>Type</button><p>Names and callouts share one wide, squared typeface. Edition numbers are narrow and turned sideways, so they read as a collector’s detail. A gold italic is saved for the 1&nbsp;of&nbsp;1.</p></li>
       </ol></div></div>
     </div>
   </div>
@@ -294,27 +297,27 @@ p{ color:var(--soft); text-wrap:pretty; }
 
 <section class="wrap sec">
   <div class="split"><h2>One system, five versions</h2>
-    <div><p class="lead">Parallels share the same underlying card design but introduce distinct colors, finishes and collectible features.</p>
-    <p><b>What stays:</b> the outline, frame, portrait and name positions never move, so all five read as one&nbsp;set.</p></div></div>
+    <p class="lead">Parallels share the same underlying card design but introduce distinct colors, finishes and collectible features. The outline, frame, portrait and name positions never&nbsp;move.</p></div>
   <ul class="vers">
-    <li><div class="crop" style="--z:1.6;--x:.685;--y:.765" aria-hidden="true"><span data-card="grey"></span></div><div class="vt"><h3>Gray</h3><span class="ed">Unnumbered</span><p><b>Base card</b><br>Rainbow pattern</p></div></li>
-    <li><div class="crop" style="--z:2.1;--x:.6;--y:.13" aria-hidden="true"><span data-card="blue"></span></div><div class="vt"><h3>Blue</h3><span class="ed">Unnumbered</span><p><b>Rookie callout</b><br>Cracked ice pattern</p></div></li>
-    <li><div class="crop" style="--z:1.25;--x:.47;--y:.72" aria-hidden="true"><span data-card="redauto"></span></div><div class="vt"><h3>Red</h3><span class="ed">01/20</span><p><b>Signature</b><br>Prism pattern</p></div></li>
-    <li><div class="crop" style="--z:1.25;--x:.47;--y:.63" aria-hidden="true"><span data-card="goldauto"></span></div><div class="vt"><h3>Gold</h3><span class="ed">1/5</span><p><b>Memorabilia + signature</b><br>Speckle pattern, gold&nbsp;foil</p></div></li>
-    <li><div class="crop" style="--z:2.3;--x:.77;--y:.25" aria-hidden="true"><span data-card="blackauto"></span></div><div class="vt"><h3>Black</h3><span class="ed">1 of 1</span><p><b>Memorabilia + signature</b><br>Rainbow pattern, gold&nbsp;number</p></div></li>
+    <li><button type="button" data-v="grey" aria-label="See the Gray card up close"><span class="shade"><span data-card="grey"></span></span></button><div class="vt"><h3>Gray</h3><span class="ed">Unnumbered</span><p><b>Base card</b><br>Rainbow</p></div></li>
+    <li><button type="button" data-v="blue" aria-label="See the Blue card up close"><span class="shade"><span data-card="blue"></span></span></button><div class="vt"><h3>Blue</h3><span class="ed">Unnumbered</span><p><b>Rookie</b><br>Cracked ice</p></div></li>
+    <li><button type="button" data-v="redauto" aria-label="See the Red card up close"><span class="shade"><span data-card="redauto"></span></span></button><div class="vt"><h3>Red</h3><span class="ed">01/20</span><p><b>Signature</b><br>Prism</p></div></li>
+    <li><button type="button" data-v="goldauto" aria-label="See the Gold card up close"><span class="shade"><span data-card="goldauto"></span></span></button><div class="vt"><h3>Gold</h3><span class="ed">1/5</span><p><b>Memorabilia + signature</b><br>Speckle, gold&nbsp;foil</p></div></li>
+    <li><button type="button" data-v="blackauto" aria-label="See the Black card up close"><span class="shade"><span data-card="blackauto"></span></span></button><div class="vt"><h3>Black</h3><span class="ed">1 of 1</span><p><b>Memorabilia + signature</b><br>Rainbow, gold&nbsp;number</p></div></li>
   </ul>
 </section>
 
 <section class="wrap sec" id="print">
   <h2>Built for print</h2>
   <p class="lead">The finished card looks like one image. In production it is a stack of separate instructions: what prints, what shines, what gets cut and what is added last.</p>
-  <div class="map" id="map">
-    <div class="who"><h3>The finished card</h3>
+  <div class="concept"><h3>Conceptual breakdown of print-production layers</h3>
+    <p>General print principles applied to an original concept, drawn apart for clarity. Not every card uses these layers or this order. The final sequence would be set with the&nbsp;printer.</p></div>
+  <div class="map" id="map"><svg class="link" aria-hidden="true"><path/></svg>
+    <div class="who"><h4>The finished card</h4>
       <div class="pic2"><div class="shade"><span data-card="goldauto" id="whole"></span></div><button type="button" class="pin r" data-n="1" style="--x:62;--y:43"><span class="no">1</span></button><button type="button" class="pin " data-n="2" style="--x:5;--y:50"><span class="no">2</span></button><button type="button" class="pin " data-n="3" style="--x:5;--y:21"><span class="no">3</span></button><button type="button" class="pin r" data-n="4" style="--x:96;--y:14"><span class="no">4</span></button><button type="button" class="pin " data-n="5" style="--x:14;--y:73"><span class="no">5</span></button><button type="button" class="pin " data-n="6" style="--x:3;--y:7"><span class="no">6</span></button><button type="button" class="pin r" data-n="7" style="--x:70;--y:60"><span class="no">7</span></button><button type="button" class="pin r" data-n="8" style="--x:68;--y:75"><span class="no">8</span></button><button type="button" class="pin r" data-n="9" style="--x:80;--y:29"><span class="no">9</span></button></div>
       <div class="say" id="say" aria-live="polite"></div></div>
-    <div class="how"><h3>Its nine layers</h3>
-      <div class="stack" id="stack"></div>
-      <p class="cap" style="font-size:14px">Drawn apart for clarity. The final press and finishing order would be set with the printer.</p></div>
+    <div class="how"><h4>Its nine layers</h4>
+      <div class="stack" id="stack"></div></div>
   </div>
   <div class="next"><h3>Layer by layer</h3><p><span class="dk">Pick a layer.</span><span class="ph">Swipe through the layers.</span> The numbers match the card above. Each one shows the production file next to the artwork it creates.</p></div>
   <div class="main">
@@ -396,13 +399,7 @@ p{ color:var(--soft); text-wrap:pretty; }
   document.querySelectorAll('[data-card]').forEach(function(el){ fill(el, el.dataset.card); });
 
   /* the five cards at the top */
-  VERS.forEach(function(v){
-    var b = document.createElement('button'); b.type = 'button';
-    b.innerHTML = '<span class="shade" style="display:block"><span></span></span><span class="nm">' + v.name + '</span>';
-    fill(b.querySelector('.shade > span'), v.k);
-    b.addEventListener('click', function(){ ver = v.k; go(STEPS.length - 1, 1); render(); track('case-version', { version: v.name }); });
-    $('lineup').appendChild(b);
-  });
+  document.querySelectorAll('.vers button').forEach(function(b){ b.addEventListener('click', function(){ ver = b.dataset.v; go(STEPS.length - 1, 1); render(); track('case-version', { version: ver }); }); });
 
   /* every step is a layer that is really in her files. key = the color legend of the production view */
   var PR = 'Printing', FI = 'Specialty finishing', PE = 'Personalization', K = '#0b0b0c';
@@ -434,34 +431,50 @@ p{ color:var(--soft); text-wrap:pretty; }
 
   /* exploded view: the same layers, drawn apart. Flat transforms only, so Safari draws it the same */
   var LAY = [
-    [9, 'Serial number', 'This copy in the edition', '<i class="m" style="--m:url(' + A + 'number-gold.webp);background:#fff"></i>'],
-    [8, 'Signature area', 'The clear space being signed', '<i class="zn"></i>'],
-    [7, 'Window cut', 'The opening for memorabilia', img('window-die.webp')],
-    [6, 'Outer <span style="white-space:nowrap">die-cut</span>', 'The notched outline', '<svg viewBox="-9 -9.036 198 270.072" preserveAspectRatio="none"><path d="' + CUT + '" fill="none" stroke="#ff6a5c" stroke-width="2.4"/></svg>'],
-    [5, 'Decorative foil', 'Frame, names, window ring', '<i class="m foil" style="--metal:var(--gold)"></i><i class="m foil fw" style="--metal:var(--gold)"></i>'],
-    [4, 'Spot color', 'The background color', '<i class="m pms" style="--pms:var(--yellow)"></i>'],
-    [1, 'CMYK artwork', 'The portrait and black lines', img('print-base.webp') + img('player.webp') + img('frame.webp')],
-    [3, 'White ink', 'Solid dots, player, signing area', '<i class="m opw" style="--m:url(' + A + 'opw-auto.webp);background:#fff"></i>'],
-    [2, 'Foilboard', 'The background shimmer', '<i style="background:url(' + A + 'board-speckle-a.webp) 0 0/100% 100%"></i>']
+    [9, 'Serial number', 'This copy in the edition|Marks this copy’s place in the edition', '<i class="m" style="--m:url(' + A + 'number-gold.webp);background:#fff"></i>'],
+    [8, 'Signature area', 'The clear space being signed|Leaves a clear space for the autograph', '<i class="zn"></i>'],
+    [7, 'Window cut', 'The opening for memorabilia|Opens the front for the memorabilia', img('window-die.webp')],
+    [6, 'Outer <span style="white-space:nowrap">die-cut</span>', 'The notched outline|Gives the card its notched outline', '<svg viewBox="-9 -9.036 198 270.072" preserveAspectRatio="none"><path d="' + CUT + '" fill="none" stroke="#ff6a5c" stroke-width="2.4"/></svg>'],
+    [5, 'Decorative foil', 'Frame, names, window ring|Adds the metal frame, names and window ring', '<i class="m foil" style="--metal:var(--gold)"></i><i class="m foil fw" style="--metal:var(--gold)"></i>'],
+    [4, 'Spot color', 'The background color|Adds the version color to the background', '<i class="m pms" style="--pms:var(--yellow)"></i>'],
+    [1, 'CMYK artwork', 'The portrait and black lines|Adds the photo, gray art and black lines', img('print-base.webp') + img('player.webp') + img('frame.webp')],
+    [3, 'White ink', 'Solid dots, player, signing area|Keeps the player and dots solid, and softens the shimmer behind the photo', '<i class="m opw" style="--m:url(' + A + 'opw-auto.webp);background:#fff"></i>'],
+    [2, 'Foilboard', 'The background shimmer|Adds the shimmer wherever white ink leaves it open', '<i style="background:url(' + A + 'board-speckle-a.webp) 0 0/100% 100%"></i>']
   ];
-  $('stack').innerHTML = LAY.map(function(x, i){ return '<div class="ly" data-n="' + x[0] + '" style="--i:' + i + '"><span class="pl" aria-hidden="true">' + x[3] + '</span><button type="button" class="lb" data-n="' + x[0] + '"><span class="no">' + x[0] + '</span><span>' + x[1] + '<small>' + x[2] + '</small></span></button></div>'; }).join('');
+  $('stack').innerHTML = LAY.map(function(x, i){ return '<div class="ly" data-n="' + x[0] + '" style="--i:' + i + '"><span class="pl" aria-hidden="true">' + x[3] + '</span><button type="button" class="lb" data-n="' + x[0] + '"><span class="no">' + x[0] + '</span><span>' + x[1] + '<small>' + x[2].split('|')[0] + '</small></span></button></div>'; }).join('');
 
   /* light one layer on a finished card: a dark picture over it, open where that layer shows */
-  [$('whole'), $('small')].forEach(function(c){ c.querySelector('.full').insertAdjacentHTML('beforeend', '<img class="spot" alt="" draggable="false">'); c.insertAdjacentHTML('beforeend', lines('cutline', [CUT])); });
+  [$('whole'), $('small'), $('sheet')].forEach(function(c){ c.querySelector('.full').insertAdjacentHTML('beforeend', '<img class="spot" alt="" draggable="false">'); c.insertAdjacentHTML('beforeend', lines('cutline', [CUT])); });
   function lit(c, n){ c.classList.toggle('lit', !!n); c.dataset.l = n || ''; if (n) c.querySelector('.spot').src = A + 'lit-' + n + '.webp'; }
   var map = $('map'), kept = 0;
+  /* a thin line from the layer's sheet to the spot it creates on the card */
+  function join(n){
+    var m = map.getBoundingClientRect(), p = map.querySelector('.pin[data-n="' + n + '"]'), c = $('whole').getBoundingClientRect(), k = map.querySelector('.ly[data-n="' + n + '"]').getBoundingClientRect(), st = getComputedStyle(p);
+    var x = c.left - m.left + c.width * st.getPropertyValue('--x') / 100, y = c.top - m.top + c.height * st.getPropertyValue('--y') / 100, x2 = k.left - m.left, y2 = k.top - m.top + k.height / 2, e = c.right - m.left + 86;
+    map.querySelector('.link path').setAttribute('d', 'M' + x + ' ' + y + 'H' + e + 'L' + (x2 - 14) + ' ' + y2 + 'H' + x2);
+  }
   function show(n){
     lit($('whole'), n); map.classList.toggle('lit', !!n);
     map.querySelectorAll('[data-n]').forEach(function(e){ var on = +e.dataset.n === n; e.classList.toggle('on', on); if (e.tagName === 'BUTTON') e.setAttribute('aria-pressed', String(on)); });
     var x = LAY.filter(function(l){ return l[0] === n; })[0], say = $('say');
-    say.innerHTML = x ? '<b>' + x[1] + '</b><br>' + x[2] + '.<button type="button">See this layer in detail</button>' : 'Choose a number to see which part of the card that layer creates.';
-    if (x) say.querySelector('button').addEventListener('click', function(){ go(n - 1, 1); });
+    say.innerHTML = x ? '<b>' + x[1] + '</b><br>' + x[2].split('|')[1].replace(/ (\S+)$/, '\u00a0$1') + '.<button type="button">See this layer in detail</button>' : 'Choose a number to see what that layer adds to the\u00a0card.';
+    if (x) { say.querySelector('button').addEventListener('click', function(){ go(n - 1, 1); }); join(n); }
   }
   map.querySelectorAll('button[data-n]').forEach(function(b){ var n = +b.dataset.n, x = LAY.filter(function(l){ return l[0] === n; })[0];
     if (b.classList.contains('pin')) b.setAttribute('aria-label', n + ', ' + x[1].replace(/<[^>]+>/g, ''));
     b.addEventListener('click', function(){ kept = kept === n ? 0 : n; show(kept); if (kept) track('case-layer-map', { layer: x[1].replace(/<[^>]+>/g, '') }); });
     b.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') show(n); }); b.addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse') show(kept); }); });
   show(0);
+
+  /* one layout: choose a letter, the card lights that part. Same behavior as the numbers above */
+  var anat = $('anat'), keptL = '';
+  anat.querySelector('.abc').innerHTML = [].map.call(anat.querySelectorAll('.pts li'), function(l){ var b = l.querySelector('button'); return '<button type="button" data-l="' + l.dataset.l + '" aria-label="' + b.textContent.replace(/^./, '$&, ') + '"><i>' + l.dataset.l.toUpperCase() + '</i><span>' + b.textContent.slice(1) + '</span></button>'; }).join('');
+  function part(l){ lit($('sheet'), l); anat.classList.toggle('lit', !!l);
+    anat.querySelectorAll('.pts [data-l],.mk').forEach(function(e){ var on = e.dataset.l === l, b = e.tagName === 'LI' ? e.querySelector('button') : e; e.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); }
+  anat.querySelectorAll('.pts li,.abc button,.mk').forEach(function(e){ var l = e.dataset.l;
+    e.addEventListener('click', function(){ keptL = keptL === l ? '' : l; part(keptL); if (keptL) track('case-layout-part', { part: l }); });
+    e.addEventListener('pointerenter', function(v){ if (v.pointerType === 'mouse') part(l); }); e.addEventListener('pointerleave', function(v){ if (v.pointerType === 'mouse') part(keptL); }); });
+  part('');
 
   $('steps').innerHTML = STEPS.map(function(s, i){ return '<section class="step"><span class="grp">' + s.g + '</span><h3>' + (s.k === 'vers' ? '' : '<span class="n no">' + (i + 1) + '</span>') + s.t + '</h3><p>' + s.what + '</p><dl><dt>In the file</dt><dd>' + s.file + '</dd><dt>On the card</dt><dd>' + s.card + '</dd><dt>Why separate</dt><dd>' + s.why + '</dd></dl></section>'; }).join('');
   var els = [].slice.call(document.querySelectorAll('.step'));
@@ -529,15 +542,15 @@ p{ color:var(--soft); text-wrap:pretty; }
      It drifts by itself; under a mouse or finger it follows the tilt instead. */
   function light(c, x){ c.classList.add('held'); c.style.setProperty('--gx', x.toFixed(3)); }
   function letGo(c){ c.classList.remove('held'); }
-  [].forEach.call($('lineup').children, function(b){ var c = b.querySelector('.card');
+  [].forEach.call(document.querySelectorAll('.vers li'), function(b){ var c = b.querySelector('.card');
     b.addEventListener('pointermove', function(e){ var r = b.getBoundingClientRect(); if (!calm) light(c, Math.max(0, Math.min(1, (e.clientX - r.left) / r.width))); });
     b.addEventListener('pointerleave', function(){ letGo(c); }); b.addEventListener('pointercancel', function(){ letGo(c); }); });
   /* only what is on screen moves */
-  if (window.IntersectionObserver) { var io = new IntersectionObserver(function(en){ en.forEach(function(e){ e.target.classList.toggle('seen', e.isIntersecting); }); }); io.observe(card); document.querySelectorAll('#lineup .card').forEach(function(c){ io.observe(c); }); }
+  if (window.IntersectionObserver) { var io = new IntersectionObserver(function(en){ en.forEach(function(e){ e.target.classList.toggle('seen', e.isIntersecting); }); }); io.observe(card); document.querySelectorAll('.fan .card,.vers .card').forEach(function(c){ io.observe(c); }); }
 
   /* same picture protection as the rest of the site */
-  document.addEventListener('contextmenu', function(e){ if (e.target.closest('.card,.crop,.tiles,.cut2,.main,.shade')) e.preventDefault(); });
-  document.addEventListener('dragstart', function(e){ if (e.target.closest('.card,.crop,.tiles,.cut2,.main,.shade')) e.preventDefault(); });
+  document.addEventListener('contextmenu', function(e){ if (e.target.closest('.card,.pic,.pic2,.tiles,.cut2,.main,.shade')) e.preventDefault(); });
+  document.addEventListener('dragstart', function(e){ if (e.target.closest('.card,.pic,.pic2,.tiles,.cut2,.main,.shade')) e.preventDefault(); });
   /* no single word left alone on a last line */
   document.querySelectorAll('p,dd,figcaption,li,li span').forEach(function(el){ var t = el.lastChild; if (!t || t.nodeType !== 3 || el.id === 'note' || t.data.trim().split(/\s+/).length < 4) return; t.data = t.data.replace(/\s+$/, '').replace(/\s+(\S+)$/, '\u00a0$1'); });
 })();

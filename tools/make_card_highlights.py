@@ -1,4 +1,5 @@
-"""Case study: nine dark overlays that light up one production layer on the finished Gold card.
+"""Case study: dark overlays that light up one production layer on the finished Gold card (lit-1 to 9)
+or one part of the layout on the Red card (lit-a to g).
 Made only from the layers already in assets/case-study. Run: python3 tools/make_card_highlights.py"""
 from PIL import Image, ImageDraw, ImageFilter, ImageChops as C
 import os
@@ -26,6 +27,16 @@ lit = {
     8: box(21, 69.6, 79, 81.5),
     9: box(73.5, 24.5, 82.5, 34),
 }
+logo = Image.new('L', SIZE, 0); X, Y = (80.2 / 100 * 180 + 9) / 198 * SIZE[0], (14.3 / 100 * 252 + 9.036) / 270.072 * SIZE[1]
+ImageDraw.Draw(logo).ellipse([X - 37, Y - 37, X + 37, Y + 37], fill=255)
+names, off = box(17.5, 80.6, 82.5, 88.2), lambda *m: C.invert(both(*m))
+fade = Image.new('L', (1, SIZE[1])); fade.putdata([max(0, min(255, int((.70 - y / SIZE[1]) / .08 * 255))) for y in range(SIZE[1])]); fade = fade.resize(SIZE)
+lines = both(mask('frame'), mask('foil'))
+lit.update({
+    'a': C.multiply(C.multiply(mask('player'), fade), off(lines, logo)), 'b': logo, 'c': names, 'd': box(21, 69.6, 79, 81.5),
+    'e': C.multiply(lines, off(names, logo)), 'f': off(mask('middle'), lines, logo),
+    'g': both(names, box(73, 23, 82.5, 36.5)),
+})
 for n, m in lit.items():
     o = Image.new('RGBA', SIZE, (8, 8, 10, 0)); o.putalpha(m.point(lambda v: int((255 - v) * DIM)))
-    o.save(A + 'lit-%d.webp' % n, quality=70, alpha_quality=80, method=6)
+    o.save(A + 'lit-%s.webp' % n, quality=70, alpha_quality=80, method=6)
