@@ -5,11 +5,11 @@
 <meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Inside the Card — Naomi Schaefer</title>
-<meta name="description" content="A trading card case study by Naomi Schaefer: one original concept card, shown layer by layer from print setup to color versions.">
+<meta name="description" content="A trading card case study by Naomi Schaefer: one original concept card, its five collectible versions and the print layers behind them.">
 <link rel="canonical" href="https://naomischaefer.com/inside-the-card/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Inside the Card — Naomi Schaefer">
-<meta property="og:description" content="One original concept card, shown layer by layer from print setup to color versions.">
+<meta property="og:description" content="One original concept card, its five collectible versions and the print layers behind them.">
 <meta property="og:url" content="https://naomischaefer.com/inside-the-card/">
 <meta property="og:image" content="https://naomischaefer.com/assets/share-card.jpg">
 <meta name="theme-color" content="#0b0b0c">
@@ -114,31 +114,49 @@ p{ color:var(--soft); text-wrap:pretty; }
 .brief div{ padding:22px 24px 0 0; } .brief dt{ font-size:13px; color:var(--mute); margin-bottom:8px; } .brief dd{ color:var(--txt); }
 
 .three{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px 32px; margin-top:44px; }
-.three h3{ margin:22px 0 10px; }
-.vis{ position:relative; height:300px; border-radius:20px; background:radial-gradient(ellipse 60% 60% at 50% 45%,#2a2a2e,#161618 80%); display:flex; align-items:center; justify-content:center; gap:14px; overflow:hidden; }
-.vis .c{ position:relative; flex:none; }
-.flow .c{ width:25%; } .flow figcaption{ margin-top:10px; font-size:12px; text-align:center; color:var(--mute); }
-.flow .mk{ position:absolute; border:2px solid var(--redtxt); border-radius:50%; z-index:3; }
-.flow .bdg{ position:absolute; right:-9px; top:-9px; z-index:3; width:24px; height:24px; border-radius:50%; background:#3a3a3e; font-size:12px; display:flex; align-items:center; justify-content:center; } .flow .ok{ background:#2f8a5b; }
-.sys .c{ width:19%; }
-.explode{ position:relative; width:250px; height:230px; }
-.explode .sh{ position:absolute; top:26px; width:128px; aspect-ratio:198/270; transform:skewY(-10deg); border-radius:4px; overflow:hidden; box-shadow:0 0 0 1px rgba(255,255,255,.22),-14px 18px 24px -14px rgba(0,0,0,.7); }
-.explode .sh>*{ position:absolute; inset:0; width:100%; height:100%; }
-.crop .c{ width:176px; } .guide{ position:absolute; z-index:4; border:1.5px dashed var(--redtxt); border-radius:3px; }
-.sw{ width:13%; height:150px; border-radius:999px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18); }
+.three h3{ margin:0 0 10px; }
+.lead{ max-width:620px; margin-top:18px; font-size:17px; }
+.panel{ border-radius:28px; background:radial-gradient(ellipse 60% 60% at 50% 45%,#2a2a2e,#161618 80%); }
+
+/* ---- layout, annotated ---- */
+.anat{ display:grid; grid-template-columns:minmax(0,470px) minmax(0,1fr); gap:72px; align-items:center; margin-top:48px; }
+.anat .panel{ display:grid; place-items:center; padding:52px 0; } .anat .pic{ position:relative; width:min(320px,72%); }
+.mk{ position:absolute; z-index:4; width:28px; height:28px; margin:-14px 0 0 -14px; border-radius:50%; background:#f7f6f4; color:#0b0b0c; font:600 13px/28px 'Inter',sans-serif; text-align:center; box-shadow:0 0 0 4px rgba(11,11,12,.45); }
+.pts h3+ol{ margin-top:16px; } .pts ol+h3{ margin-top:36px; }
+.pts ol{ list-style:none; } .pts li{ display:grid; grid-template-columns:28px minmax(0,1fr); gap:16px; padding:14px 0; border-top:1px solid var(--line); color:var(--soft); } .pts li b{ font-weight:500; color:var(--txt); }
+.pts li i{ width:26px; height:26px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.45); font:500 12px/26px 'Inter',sans-serif; text-align:center; color:var(--txt); }
+
+/* ---- five versions, compared ---- */
+.cmp{ width:100%; margin-top:52px; border-collapse:collapse; text-align:left; font-size:15px; }
+.cmp th{ font-weight:400; } .cmp thead th{ padding:0 16px 12px 0; font-size:13px; color:var(--mute); }
+.cmp tbody tr{ border-top:1px solid var(--line); } .cmp td,.cmp tbody th{ padding:14px 16px 14px 0; vertical-align:middle; color:var(--soft); }
+.cmp tbody th{ width:210px; color:var(--txt); font-family:var(--serif); font-size:22px; } .cmp tbody th>span{ display:flex; align-items:center; gap:20px; } .cmp tbody th>span>span:first-child{ flex:none; width:62px; }
+.cmp td i{ display:inline-block; width:14px; height:14px; margin-right:9px; border-radius:50%; vertical-align:-2px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.4); } .cmp .no{ color:var(--mute); }
+
+/* ---- how the layers stack ---- */
+.build{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:24px; margin-top:44px; } .build figure,.figs figure{ padding:32px; }
+.build .fin{ display:flex; flex-direction:column; } .build .fin>div{ flex:1; display:grid; place-items:center; padding:24px 0; } .build .fin>div>span{ width:min(250px,70%); }
+.cap{ font-size:15px; color:var(--soft); } .cap b{ display:block; margin-bottom:4px; font-weight:500; color:var(--txt); }
+.stack{ --w:190px; --g:66px; position:relative; height:calc(var(--w)*.844 + var(--g)*5); margin:30px auto 26px; max-width:620px; }
+.ly{ position:absolute; left:0; right:0; top:calc(var(--i)*var(--g)); height:calc(var(--w)*.844); }
+.pl{ position:absolute; left:calc(var(--w)*.8215); top:50%; width:var(--w); aspect-ratio:198/270.07; transform:translate(-50%,-50%) scaleY(.5) rotate(-40deg); background:rgba(40,40,46,.55); box-shadow:0 0 0 1.5px rgba(255,255,255,.34); }
+.pl>*{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+.lb{ position:absolute; left:calc(var(--w)*1.643 + 10px); top:50%; right:0; display:flex; align-items:center; gap:12px; transform:translateY(-50%); font-size:15px; line-height:1.35; color:var(--txt); } .lb::before{ content:''; flex:none; width:34px; height:1px; background:rgba(255,255,255,.4); } .lb small{ display:block; font-size:13px; color:var(--mute); }
 
 /* ---- built for print ---- */
 .main{ display:grid; grid-template-columns:380px minmax(0,1fr); gap:64px; align-items:start; margin-top:48px; }
-.step{ min-height:58vh; border-top:1px solid var(--line); opacity:.34; transition:opacity .4s; } .step.on{ opacity:1; } .step:last-child{ min-height:46vh; }
-.step>button{ width:100%; min-height:72px; border:0; background:none; text-align:left; cursor:pointer; font-family:var(--serif); font-size:30px; line-height:1.15; letter-spacing:-.01em; }
+.step{ min-height:max(62vh,430px); border-top:1px solid var(--line); opacity:.4; transition:opacity .4s; } .step.on{ opacity:1; } .step:last-child{ min-height:46vh; }
+.step>button{ width:100%; min-height:60px; border:0; background:none; text-align:left; cursor:pointer; font-family:var(--serif); font-size:28px; line-height:1.15; letter-spacing:-.01em; }
 .step>button::before{ content:''; display:inline-block; width:8px; height:8px; margin-right:0; border-radius:50%; background:var(--red); vertical-align:middle; transform:scale(0); margin-left:-8px; transition:transform .3s,margin .3s; } .step.on>button::before{ transform:none; margin:0 12px 0 0; }
-.step p{ font-size:15px; max-width:340px; } .step dl{ display:grid; grid-template-columns:92px 1fr; gap:8px 12px; margin-top:16px; font-size:13px; line-height:1.5; max-width:360px; } .step dt{ color:var(--mute); } .step dd{ color:var(--soft); }
+.grp{ display:block; padding-top:18px; font-size:13px; color:var(--mute); } .step.first .grp{ color:var(--redtxt); } .step .n{ display:inline-block; min-width:1.15em; color:var(--mute); }
+.step p{ font-size:16px; max-width:370px; } .step dl{ display:grid; grid-template-columns:96px 1fr; gap:10px 8px; margin-top:18px; font-size:14px; line-height:1.5; max-width:380px; } .step dt{ color:var(--mute); } .step dd{ color:var(--soft); }
 .stage{ position:sticky; top:24px; height:min(820px,calc(100vh - 48px)); height:min(820px,calc(100svh - 48px)); border-radius:28px; background:radial-gradient(ellipse 55% 50% at 50% 46%,#303035,#141416 75%); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px; }
 .seg{ display:flex; gap:2px; padding:4px; border-radius:999px; background:#232326; }
 .seg button{ min-height:44px; padding:0 18px; border:0; border-radius:999px; background:none; color:var(--mute); font-size:13px; font-weight:500; cursor:pointer; transition:background .25s,color .25s; } .seg button[aria-pressed=true]{ background:#434348; color:#fff; }
 .hold{ width:min(410px,calc((100vh - 345px)*.714)); min-width:200px; perspective:1100px; touch-action:pan-y; }
 #card{ transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .25s ease-out; }
-.note{ min-height:40px; max-width:400px; padding:0 20px; text-align:center; font-size:13px; line-height:1.5; color:var(--soft); }
+.note{ min-height:42px; max-width:470px; padding:0 20px; text-align:center; font-size:14px; line-height:1.5; color:var(--soft); }
+.key{ display:flex; flex-wrap:wrap; justify-content:center; gap:4px 18px; } .key span{ display:inline-flex; align-items:center; gap:8px; } .key i{ flex:none; width:15px; height:15px; border-radius:3px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.45); } .key i.ln{ height:0; border-top:2.5px solid; border-radius:0; box-shadow:none; background:none!important; } .key i.ln.d{ border-top-style:dashed; }
 .opts{ display:flex; gap:6px; min-height:44px; } .opts button{ width:44px; height:44px; border:0; background:none; border-radius:50%; cursor:pointer; display:grid; place-items:center; } .opts button.tx{ width:auto; padding:0 16px; border-radius:999px; font-size:13px; font-weight:500; color:var(--mute); } .opts button.tx[aria-pressed=true]{ background:#434348; color:#fff; }
 .opts i{ width:28px; height:28px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.35); } .opts button[aria-pressed=true] i{ outline:2px solid #fff; outline-offset:3px; }
 .nav{ display:none; }
@@ -160,14 +178,19 @@ p{ color:var(--soft); text-wrap:pretty; }
 @keyframes sweep{ 0%,100%{ background-position:100% 0; } 50%{ background-position:0 0; } }
 #card.prod .file{ opacity:1; visibility:visible; } #card.prod .file .on{ opacity:1; }
 .file .k{ background:#0b0b0c; } .file .zone{ inset:auto!important; left:21%!important; top:69.3%!important; width:58%!important; height:9.4%!important; border:1.5px dashed #0b0b0c; border-radius:6px; background:repeating-linear-gradient(45deg,rgba(0,0,0,.22) 0 1.5px,transparent 1.5px 9px); }
-/* print setup shows the whole artboard, bleed included */
-#card[data-s=setup] .trim{ overflow:visible; -webkit-clip-path:none; clip-path:none; background:none; } #card[data-s=setup] .full{ box-shadow:0 0 0 1px rgba(255,255,255,.35); }
-.gd,.cutline{ position:absolute; inset:0; z-index:5; width:100%; height:100%; overflow:visible; opacity:0; transition:opacity .4s; pointer-events:none; } #card[data-s=setup] .gd,#card[data-s=shape] .cutline{ opacity:1; }
-.gd path,.cutline path{ fill:none; stroke:var(--redtxt); stroke-width:1.5; stroke-dasharray:6 4; vector-effect:non-scaling-stroke; } .gd path+path{ stroke:#7fd0ff; } .cutline path{ stroke:var(--red); stroke-width:3; stroke-dasharray:9 6; }
-.gl{ position:absolute; z-index:6; opacity:0; transition:opacity .4s; font:500 12px/1 'Inter',sans-serif; padding:4px 6px; border-radius:4px; background:#0b0b0c; color:var(--redtxt); left:50%; top:-10px; transform:translateX(-50%); } .gl.s{ top:auto; bottom:calc(3.57% - 10px); color:#7fd0ff; } #card[data-s=setup] .gl{ opacity:1; }
-#card[data-s=shape].prod .trim{ -webkit-clip-path:none; clip-path:none; }
+/* the die-cut file: the whole artboard, bleed included, faded back so the cut and safe lines read */
+#card[data-s=shape].prod .trim{ overflow:visible; -webkit-clip-path:none; clip-path:none; background:none; } #card[data-s=shape].prod .full{ box-shadow:0 0 0 1px rgba(255,255,255,.5); } #card[data-s=shape].prod .file{ opacity:.66; }
+.gd,.cutline{ position:absolute; inset:0; z-index:5; width:100%; height:100%; overflow:visible; opacity:0; transition:opacity .4s; pointer-events:none; } #card[data-s=shape].prod .gd,#card[data-s=shape]:not(.prod) .cutline{ opacity:1; }
+.gd path,.cutline path{ fill:none; stroke:var(--red); stroke-width:2.5; vector-effect:non-scaling-stroke; } .gd path+path{ stroke:#1f7fc4; stroke-width:2; stroke-dasharray:6 4; } .cutline path{ stroke-width:3; stroke-dasharray:9 6; }
 
-.shows{ border-top:1px solid var(--line); padding-top:40px; } .shows .three{ margin-top:32px; } .shows .three h3{ margin-top:0; }
+/* ---- two closer looks ---- */
+.figs{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin-top:72px; } .figs h3{ margin-bottom:22px; }
+.tiles{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:22px; } .tiles span{ position:relative; display:block; aspect-ratio:1; border-radius:10px; overflow:hidden; background:url(../assets/case-study/board-rainbow-a.webp) 40% 30%/260%; } .tiles span::after{ content:''; position:absolute; inset:0; } .tiles .scr::after{ background:radial-gradient(circle,#fff 0 4.8px,transparent 5.3px) 0 0/12px 12px; } .tiles .sol::after{ background:#fff; }
+.tiles b{ display:block; margin-top:12px; font-weight:500; font-size:15px; } .tiles p{ font-size:14px; line-height:1.45; }
+.sect{ display:block; width:100%; margin-bottom:20px; } .lg{ display:flex; flex-wrap:wrap; gap:8px 20px; margin-bottom:18px; list-style:none; font-size:14px; color:var(--soft); } .lg li{ display:flex; align-items:center; gap:8px; } .lg i{ width:15px; height:15px; border-radius:3px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.35); }
+.ask{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:32px; margin-top:64px; padding-top:32px; border-top:1px solid var(--line); } .ask ul{ list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 32px; } .ask li{ color:var(--soft); } .ask li b{ display:block; font-weight:500; color:var(--txt); }
+
+.shows{ border-top:1px solid var(--line); padding-top:40px; } .shows .three{ margin-top:32px; }
 .cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:44px; } .cta a{ display:inline-flex; align-items:center; min-height:46px; padding:0 22px; border-radius:999px; font-size:15px; font-weight:500; text-decoration:none; background:#f7f6f4; color:#0b0b0c; transition:background .2s,color .2s; } .cta a+a{ background:#2c2c30; color:#f7f6f4; } .cta a:hover{ background:var(--red); color:#fff; }
 .legal{ margin:64px 0 72px; font-size:13px; color:var(--mute); max-width:760px; }
 
@@ -176,6 +199,8 @@ p{ color:var(--soft); text-wrap:pretty; }
   .lineup{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; margin-left:-20px; margin-right:-20px; padding:10px 20px 34px; scroll-padding:20px; gap:20px; scrollbar-width:none; } .lineup::-webkit-scrollbar{ display:none; } .lineup button{ flex:none; width:min(56vw,230px); scroll-snap-align:start; }
   .brief{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .brief div{ padding-right:14px; } .brief dd{ overflow-wrap:break-word; hyphens:auto; }
   .three{ grid-template-columns:minmax(0,1fr); gap:44px; max-width:560px; }
+  .anat{ grid-template-columns:minmax(0,1fr); gap:32px; } .anat .panel{ padding:44px 0; }
+  .build,.figs{ grid-template-columns:minmax(0,1fr); } .ask{ grid-template-columns:minmax(0,1fr); gap:20px; }
   .main{ grid-template-columns:minmax(0,1fr); gap:0; margin-top:32px; }
   /* phone and tablet: one layer at a time, side by side; swipe the card or the text, or tap the arrows */
   .dk{ display:none; } .ph{ display:inline; }
@@ -183,12 +208,15 @@ p{ color:var(--soft); text-wrap:pretty; }
   .nav{ display:flex; align-items:center; gap:10px; width:100%; max-width:460px; padding:0 12px; } .nav button{ width:48px; height:48px; border:0; border-radius:50%; background:#2a2a2e; font-size:26px; line-height:1; padding-bottom:4px; cursor:pointer; transition:opacity .2s,background .2s; } .nav button:active{ background:#434348; } .nav button:disabled{ opacity:.3; }
   .bar{ flex:1; display:flex; gap:4px; } .bar i{ flex:1; height:3px; border-radius:3px; background:rgba(255,255,255,.2); transition:background .25s; } .bar i.on{ background:var(--red); }
   #steps{ display:flex; align-items:flex-start; margin:0 -20px; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none; } #steps::-webkit-scrollbar{ display:none; }
-  .hold{ width:min(300px,calc((100svh - 500px)*.714)); min-width:204px; margin:6px 0; } .note{ min-height:38px; font-size:12px; }
-  .step,.step:last-child{ flex:0 0 100%; min-height:0; padding:4px 20px 0; border-top:0; opacity:1; scroll-snap-align:start; scroll-snap-stop:always; } .step>button{ font-size:25px; min-height:56px; } .step p,.step dl{ max-width:560px; }
+  .hold{ width:min(300px,calc((100svh - 500px)*.714)); min-width:204px; margin:6px 0; } .note{ min-height:44px; font-size:13px; }
+  .step,.step:last-child{ flex:0 0 100%; min-height:0; padding:4px 20px 0; border-top:0; opacity:1; scroll-snap-align:start; scroll-snap-stop:always; } .step>button{ font-size:25px; min-height:52px; } .grp{ padding-top:12px; } .step p,.step dl{ max-width:560px; }
 }
 @media (max-width:600px){
   .brief{ grid-template-columns:minmax(0,1fr); } .brief div{ display:grid; grid-template-columns:104px minmax(0,1fr); gap:12px; padding:14px 0; border-bottom:1px solid var(--line); } .brief dt{ margin:2px 0 0; } .brief dd{ hyphens:none; }
-  .vis{ height:232px; } .crop .c{ width:142px; } .sw{ height:120px; } .explode{ transform:scale(.88); } .three{ gap:36px; } .three h3{ margin-top:18px; }
+  .three{ gap:32px; } .build figure,.figs figure{ padding:24px 20px; } .panel{ border-radius:22px; } .anat .pic{ width:min(250px,68%); }
+  .stack{ --w:112px; --g:56px; } .lb{ font-size:14px; gap:8px; } .lb::before{ width:12px; } .lb small{ display:none; } .tiles{ gap:10px; } .tiles b{ font-size:14px; } .tiles p{ font-size:13px; } .ask ul{ grid-template-columns:minmax(0,1fr); }
+  /* the comparison becomes one block per version */
+  .cmp,.cmp tbody,.cmp tr,.cmp td,.cmp tbody th{ display:block; width:auto; } .cmp thead{ position:absolute; left:-999px; } .cmp tbody tr{ position:relative; min-height:128px; padding:16px 0 16px 92px; } .cmp td,.cmp tbody th{ padding:0; } .cmp tbody th{ margin-bottom:6px; } .cmp tbody th>span>span:first-child{ position:absolute; left:0; top:20px; width:70px; } .cmp td{ display:grid; grid-template-columns:92px minmax(0,1fr); font-size:14px; line-height:1.6; } .cmp td::before{ content:attr(data-l); color:var(--mute); }
   .orig{ font-size:12px; padding:9px 13px; }
 }
 @media (prefers-reduced-motion:reduce){ *,*::before{ animation:none!important; transition:none!important; } }
@@ -204,75 +232,106 @@ p{ color:var(--soft); text-wrap:pretty; }
 <main>
 <section class="wrap hero">
   <h1>Inside the card.</h1>
-  <p>Designing a collectible card means balancing brand guidelines, a consistent set design and the details that bring the finished piece to life. This original concept explores how I approach all three, from initial design through print production.</p>
+  <p>One basketball card, designed as a system: a single layout that carries five collectible versions, with a separate production layer for every ink, foil and cut.</p>
   <span class="orig">Original concept project. Not a licensed or released&nbsp;product.</span>
   <div class="lineup" id="lineup" role="group" aria-label="The five versions. Choose one to see it up close."></div>
 </section>
 
 <section class="wrap sec">
   <dl class="brief">
-    <div><dt>My role</dt><dd>Graphic design, from initial concept to production-ready artwork.</dd></div>
-    <div><dt>Working with</dt><dd>Brand guidelines, product requirements and production considerations.</dd></div>
-    <div><dt>Constraints</dt><dd>Set up the way a licensed card would be: brand standards, approvals and print requirements.</dd></div>
-    <div><dt>Deliverables</dt><dd>Card design, parallel variations and production artwork.</dd></div>
+    <div><dt>Project</dt><dd>An original trading card concept. The player, team and logo are placeholders.</dd></div>
+    <div><dt>Challenge</dt><dd>Fit a portrait, a signature, a memorabilia window and five levels of finish into one layout that stays easy to read.</dd></div>
+    <div><dt>My role</dt><dd>Card design, art direction, version system and production layers.</dd></div>
+    <div><dt>What I made</dt><dd>Five card versions, layered artwork, ink and foil separations, and two die lines.</dd></div>
   </dl>
 </section>
 
 <section class="wrap sec">
-  <h2>The job behind every card</h2>
-  <div class="three">
-    <article><div class="vis flow" aria-hidden="true">
-        <figure class="c"><span style="position:relative;display:block"><span data-card="blue"></span><span class="mk" style="right:4%;top:8%;width:28%;height:20%"></span><span class="mk" style="left:20%;bottom:9%;width:60%;height:13%"></span></span><figcaption>Concept</figcaption></figure>
-        <figure class="c"><span data-card="blue"></span><span class="bdg">2</span><figcaption>Revised</figcaption></figure>
-        <figure class="c"><span data-card="blue"></span><span class="bdg ok">✓</span><figcaption>Approved</figcaption></figure></div>
-      <h3>Designing within guidelines</h3><p>Every card represents a brand, team or athlete. I work within approved guidelines for logos, color and photography, while considering feedback and approvals throughout the design process.</p></article>
-    <article><div class="vis sys" aria-hidden="true"><span class="c"><span data-card="grey"></span></span><span class="c"><span data-card="blue"></span></span><span class="c"><span data-card="redauto"></span></span><span class="c"><span data-card="goldauto"></span></span></div>
-      <h3>One system, many cards</h3><p>A card needs to feel individual while belonging to a larger collection. I build a visual system that carries across the set, giving each athlete room to stand out while keeping the overall design consistent.</p></article>
-    <article><div class="vis" aria-hidden="true"><div class="explode">
-        <span class="sh" style="left:0"><img src="../assets/case-study/print-grey.webp" alt="" draggable="false"><img src="../assets/case-study/player.webp" alt="" draggable="false"></span>
-        <span class="sh" style="left:61px;top:13px;background:rgba(30,30,34,.45)"><span class="m pms" style="--pms:var(--blue)"></span></span>
-        <span class="sh" style="left:122px;top:0;background:rgba(30,30,34,.45)"><span class="m foil" style="--metal:var(--silver)"></span></span></div></div>
-      <h3>Designed for the finished piece</h3><p>Production decisions start during design, not after it. Materials, finishes and cutouts influence how a card looks, feels and comes together.</p></article>
+  <h2>One layout, built to repeat</h2>
+  <p class="lead">Every element has a fixed place, so the card can change athlete, color or finish and still belong to the same set.</p>
+  <div class="anat">
+    <div class="panel" aria-hidden="true"><div class="pic shade"><span data-card="redauto"></span>
+      <span class="mk" style="left:27%;top:36%">A</span><span class="mk" style="left:96%;top:13%">B</span><span class="mk" style="left:22%;top:88.5%">C</span><span class="mk" style="left:21%;top:77%">D</span>
+      <span class="mk" style="left:16%;top:13%">E</span><span class="mk" style="left:92%;top:64%">F</span><span class="mk" style="left:94%;top:29%">G</span></div></div>
+    <div class="pts">
+      <h3>Composition</h3>
+      <ol>
+        <li><i>A</i><span><b>Portrait.</b> The athlete is in color against a black and white background, so the player reads first. The photo stays in its own panel, and another athlete can take the spot without moving anything around it.</span></li>
+        <li><i>B</i><span><b>Logo.</b> Branding overlaps the corner of the frame on solid black, which keeps it clear of both the photo and the pattern.</span></li>
+        <li><i>C</i><span><b>Names.</b> Metallic lettering needs contrast, so the player name sits on a black bar. The team name takes a smaller line above it.</span></li>
+        <li><i>D</i><span><b>Signature.</b> The photo fades to white below the hands, leaving space to sign without covering the face or the ball.</span></li>
+      </ol>
+      <h3>Visual identity</h3>
+      <ol>
+        <li><i>E</i><span><b>Notched corners.</b> The frame, the memorabilia window and the outer cut all step in at the corners, so one shape ties the card together at three sizes.</span></li>
+        <li><i>F</i><span><b>Pattern and color.</b> Diamond dots grow toward two opposite corners over angled bands of light. The version color stays in this background and leaves the portrait alone.</span></li>
+        <li><i>G</i><span><b>Type.</b> Names and callouts share one wide, squared typeface. Edition numbers are narrow and turned sideways, so they read as a collector’s detail. A gold italic is saved for the 1 of 1.</span></li>
+      </ol>
+    </div>
   </div>
 </section>
 
 <section class="wrap sec">
-  <h2>Why it looks the way it does</h2>
+  <h2>One system, five versions</h2>
+  <p class="lead">Collectors call these parallels: the same card, made more special with each version.</p>
+  <table class="cmp"><thead><tr><th scope="col">Version</th><th scope="col">Color</th><th scope="col">Board pattern</th><th scope="col">Decorative foil</th><th scope="col">Added feature</th><th scope="col">Edition</th></tr></thead><tbody id="cmp"></tbody></table>
   <div class="three">
-    <article><div class="vis crop" aria-hidden="true"><span class="c"><span data-card="redauto"></span><span class="guide" style="left:14%;top:9.5%;width:72%;height:69%"></span><span class="guide" style="left:18%;top:80%;width:64%;height:7.5%"></span></span></div>
-      <h3>Composition</h3><p>How the athlete, typography and supporting elements work together.</p></article>
-    <article><div class="vis" aria-hidden="true"><span class="sw" style="background:#c9ccd0"></span><span class="sw" style="background:var(--blue)"></span><span class="sw" style="background:var(--yellow)"></span><span class="sw" style="background:var(--redpms)"></span><span class="sw" style="background:var(--silver);background-size:300% 100%"></span></div>
-      <h3>Visual identity</h3><p>How color, framing and graphic details establish the card’s personality.</p></article>
-    <article><div class="vis crop" aria-hidden="true"><span class="c"><span data-card="blackauto"></span><span class="guide" style="left:22%;top:51%;width:56%;height:19%"></span><span class="guide" style="left:22%;top:71.5%;width:56%;height:8.5%"></span></span></div>
-      <h3>Collectibility</h3><p>How the design makes room for memorabilia, signatures and alternate versions.</p></article>
+    <div><h3>What stays</h3><p>The outline, frame, portrait, logo and name positions, and the diamond pattern. That is what makes all five recognizable as one card.</p></div>
+    <div><h3>What changes</h3><p>Background color and board pattern set each version apart at a glance. Foil turns gold on one version only, so it keeps its meaning.</p></div>
+    <div><h3>How it builds</h3><p>Gray and Blue rely on color and finish. Red adds a signature and a number. Gold and Black add memorabilia, and the number falls to five, then one.</p></div>
   </div>
 </section>
 
 <section class="wrap sec" id="print">
   <h2>Built for print</h2>
-  <p style="max-width:540px;margin-top:16px;font-size:17px"><span class="dk">Scroll through the layers.</span><span class="ph">Swipe through the layers.</span> The card shows each one, and the file behind it.</p>
+  <p class="lead">The finished card looks like one image. In production it is a stack of separate instructions: what prints, what shines, what gets cut and what is added last.</p>
+  <div class="build">
+    <figure class="panel"><figcaption class="cap"><b>Exploded view</b>What sits under, in and on top of the artwork.</figcaption>
+      <div class="stack" id="stack"></div>
+      <p class="cap" style="font-size:14px">Drawn apart for clarity. The final press and finishing order would be set with the printer.</p></figure>
+    <figure class="panel fin"><figcaption class="cap"><b>Assembled</b>The same layers together, with the signature and number.</figcaption><div aria-hidden="true"><span class="shade"><span data-card="goldauto"></span></span></div></figure>
+  </div>
+  <p class="lead" style="margin-top:72px"><span class="dk">Scroll through each layer.</span><span class="ph">Swipe through each layer.</span> Switch between the artwork preview and the production file behind it.</p>
   <div class="main">
     <div id="steps"></div>
     <div class="stage">
-      <div class="seg" role="group" aria-label="View"><button type="button" id="vPrint" aria-pressed="true">Printed</button><button type="button" id="vProd" aria-pressed="false">Production file</button></div>
+      <div class="seg" role="group" aria-label="View"><button type="button" id="vPrint" aria-pressed="true">Artwork preview</button><button type="button" id="vProd" aria-pressed="false">Production file</button></div>
       <div class="hold" id="hold"><div class="shade"><span class="card" id="card"></span></div></div>
       <p class="note" id="note" aria-live="polite"></p>
       <div class="opts" id="opts" role="group" aria-label="Options"></div>
       <div class="nav"><button type="button" id="prev" aria-label="Previous layer">‹</button><span class="bar" id="bar" aria-hidden="true"></span><button type="button" id="next" aria-label="Next layer">›</button></div>
     </div>
   </div>
+  <div class="figs">
+    <figure class="panel"><h3>White ink on foilboard</h3>
+      <div class="tiles"><div><span></span><b>Exposed</b><p>No white. The board reflects at full strength.</p></div><div><span class="scr"></span><b>Screened</b><p>Tiny white dots, enlarged here. Part of the board shows.</p></div><div><span class="sol"></span><b>Opaque</b><p>Solid white. The reflection is blocked.</p></div></div>
+      <figcaption class="cap">The 50% screen behind the photo is a design target. How reflective it looks in hand depends on the ink, the board and the printer’s screening, so it would be proofed first.</figcaption></figure>
+    <figure class="panel"><h3>Section through the window</h3>
+      <svg class="sect" viewBox="0 0 520 190" role="img" aria-label="Conceptual side view of the card, cut through the memorabilia window. The card layers stop at the opening and a piece of material shows through it.">
+        <defs><linearGradient id="hb" x1="0" x2="1"><stop offset="0" stop-color="#ff9fd8"/><stop offset=".3" stop-color="#b9a4ff"/><stop offset=".6" stop-color="#8fd0ff"/><stop offset="1" stop-color="#ffe9a0"/></linearGradient><pattern id="wv" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#8b8791" stroke-width="1.6"/></pattern></defs>
+        <g><path d="M10 78H170V108H10Z M350 78H510V108H350Z" fill="url(#hb)"/><path d="M10 64H170V75H10Z M350 64H510V75H350Z" fill="#fff"/><path d="M10 47H170V61H10Z M350 47H510V61H350Z" fill="#64b1ff"/><path d="M138 36H170V44H138Z M350 36H382V44H350Z" fill="#c4c8cc"/></g>
+        <rect x="132" y="122" width="256" height="34" rx="3" fill="url(#wv)" stroke="#a09c95" stroke-width="1.5" stroke-dasharray="6 5"/>
+        <path d="M170 18V170M350 18V170" stroke="#35b56a" stroke-width="2" stroke-dasharray="5 5"/>
+      </svg>
+      <ul class="lg"><li><i style="background:#c4c8cc"></i>Decorative foil</li><li><i style="background:#64b1ff"></i>Inks</li><li><i style="background:#fff"></i>White ink</li><li><i style="background:linear-gradient(90deg,#ff9fd8,#8fd0ff)"></i>Foilboard</li><li><i style="background:#35b56a"></i>Window cut</li><li><i style="background:repeating-linear-gradient(135deg,#8b8791 0 2px,transparent 2px 5px)"></i>Material</li></ul>
+      <figcaption class="cap">Illustrative and not to scale. This concept defines the opening and the space around it. How the material is held, backed or protected is not specified.</figcaption></figure>
+  </div>
+  <div class="ask"><h3>What a printer would confirm</h3><ul>
+    <li><b>White ink</b>Density, screening and how many passes.</li><li><b>Spot colors</b>Final Pantone references. The colors here are concept values.</li>
+    <li><b>Decorative foil</b>Application method and the thinnest line it can hold.</li><li><b>Cutting</b>Bleed, safe area and cutting tolerances.</li>
+    <li><b>Memorabilia window</b>Construction, thickness and the space needed around the insert.</li><li><b>Signature and number</b>Surface to sign on, and when each is applied.</li></ul></div>
 </section>
 
 <section class="wrap sec">
-  <div class="shows"><h2>From concept to finished collectible.</h2>
+  <div class="shows"><h2>What this project shows</h2>
     <div class="three">
-      <div><h3>Design within guidelines</h3><p>Creative work that respects brand standards, approved assets and review requirements.</p></div>
-      <div><h3>Build a cohesive system</h3><p>Design languages that scale across a collection while giving individual pieces their own identity.</p></div>
-      <div><h3>Think beyond the mockup</h3><p>Production-aware artwork prepared with materials, finishes and the final physical piece in mind.</p></div>
+      <div><h3>Art direction</h3><p>A portrait, a pattern and a frame that keep their order of importance under heavy finishes.</p></div>
+      <div><h3>System design</h3><p>One layout with set rules for what may change, carried through five versions.</p></div>
+      <div><h3>Production planning</h3><p>Ink, white, foil and cuts separated while designing, with open questions named before a file goes out.</p></div>
     </div>
     <div class="cta"><a href="../#work">See released work</a><a href="../#contact">Start a conversation</a></div>
   </div>
-  <p class="legal">This is a concept card, not a licensed or released product. The signature is a facsimile for the mockup. Techniques are described in general terms; no client or production specifics are shown.</p>
+  <p class="legal">This is a concept card, not a licensed or released product. It has not been manufactured. The signature is a facsimile for the mockup. Techniques are described in general terms; no client or production specifics are shown.</p>
 </section>
 </main>
 <script>
@@ -302,6 +361,11 @@ p{ color:var(--soft); text-wrap:pretty; }
   function fill(el, v){ el.className = 'card'; el.dataset.v = v; el.dataset.b = ON[v]; el.innerHTML = '<span class="trim"><span class="full">' + layers() + '</span></span>'; }
   document.querySelectorAll('[data-card]').forEach(function(el){ fill(el, el.dataset.card); });
 
+  /* the comparison: what each version changes. The boards are the ones used on this page */
+  var MORE = { grey:['Silver','None','Not numbered'], blue:['Silver','Rookie callout','Not numbered'], redauto:['Silver','Signature','01/20'], goldauto:['Gold','Signature, memorabilia window','1/5'], blackauto:['Silver','Signature, memorabilia window','1 of 1, numbered in gold'] };
+  $('cmp').innerHTML = VERS.map(function(v){ var m = MORE[v.k], b = BOARDS.filter(function(x){ return x.k === ON[v.k]; })[0]; return '<tr><th scope="row"><span><span data-mini="' + v.k + '"></span>' + v.name + '</span></th><td data-l="Color"><span><i style="background:' + v.dot + '"></i>' + v.name + '</span></td><td data-l="Board"><span>' + b.name + '</span></td><td data-l="Foil"><span>' + m[0] + '</span></td><td data-l="Added"><span' + (m[1] === 'None' ? ' class="no"' : '') + '>' + m[1] + '</span></td><td data-l="Edition"><span' + (m[2] === 'Not numbered' ? ' class="no"' : '') + '>' + m[2] + '</span></td></tr>'; }).join('');
+  document.querySelectorAll('[data-mini]').forEach(function(el){ fill(el, el.dataset.mini); });
+
   /* the five cards at the top */
   VERS.forEach(function(v){
     var b = document.createElement('button'); b.type = 'button';
@@ -311,19 +375,19 @@ p{ color:var(--soft); text-wrap:pretty; }
     $('lineup').appendChild(b);
   });
 
-  /* every step is a layer that is really in her files */
+  /* every step is a layer that is really in her files. key = the color legend of the production view */
+  var PR = 'Printing', FI = 'Specialty finishing', PE = 'Personalization', K = '#0b0b0c';
   var STEPS = [
-    { k:'setup', t:'Print setup', v:'grey', what:'The full design, sized and set up for print.', card:'Clean edges, with nothing important trimmed off.', file:'Art runs past the cut line into the bleed.', note:'Red is where the card is cut. Art runs past it, and blue keeps details clear of the cut.', solo:1 },
-    { k:'cmyk', t:'Base print', v:'grey', what:'The artwork in regular CMYK ink, before anything special is added.', card:'The photo, texture and black frame lines everything else builds on.', file:'Photo and artwork layers, set up in CMYK.', note:'Ink only. No foilboard, spot color or foil yet.', solo:1 },
-    { k:'board', t:'Foilboard', v:'grey', what:'The card is printed on reflective board instead of plain white stock.', card:'Light and color move across the design as the card tilts.', file:'Nothing to draw here. The white ink on the next layer decides where the board shows.', note:'Full foil across the background, half behind the photo, none on the dots or the player. Pick a board.', opts:'board', solo:1 },
-    { k:'white', t:'White ink', v:'grey', what:'Opaque white (OPW) printed under the artwork to hold the foil back.', card:'The player and the dots stay solid while the background shimmers around them.', file:'100% behind the player and the dots, 50% behind the photo background. Auto cards add a soft white area for the signature.', note:'White shows where the ink goes: solid under the player and dots, half under the photo.', pn:'White ink map: black is 100% white, gray is 50%, and white areas are bare foilboard.', opts:'white' },
-    { k:'pms', t:'Spot color', v:'blue', what:'One Pantone (PMS) ink across the background, with the dots knocked out.', card:'Change one ink and the whole mood of the card shifts.', file:'One plate with a fade, reused for every color.', note:'Pick a color. The fade and the dots stay the same.', pn:'Spot color plate: the white areas, dots included, stay clear of ink.', opts:'pms' },
-    { k:'foil', t:'Deco foil', v:'grey', what:'Metallic foil applied to selected details.', card:'The frame and names flash as the card moves.', file:'Its own layer with only the foil shapes. The black lines around them are CMYK print.', note:'Only the foil. Tilt the card to move the light, and switch between silver and gold.', pn:'Foil layer: only these shapes get foil.', opts:'foil' },
-    { k:'shape', t:'Die-cut shape', v:'blue', what:'Notched corners give the card its own outline.', card:'The outside edge echoes the frame inside it.', file:'Die line: the cut path around the card.', note:'The dashed line is the cut.', pn:'Die line: red is the cut path.' },
-    { k:'window', t:'Memorabilia window', v:'blackauto', what:'A cutout that holds a piece of material.', card:'A real piece of material, framed in the same notched shape.', file:'Die line: the cut path, plus space for the insert.', note:'The foil ring frames the opening.', pn:'Die line: green is the opening, red is the space for the insert.' },
-    { k:'sig', t:'Signature area', v:'redauto', what:'Space reserved for a physical autograph.', card:'A soft white fade, so the signature reads clearly.', file:'A white ink area fades in behind the signature.', note:'Facsimile signature, for the mockup only.', pn:'Reserved area: keep it calm for the autograph.' },
-    { k:'num', t:'Numbering', v:'redauto', what:'Individual card numbering.', card:'Shows collectors how rare their copy is.', file:'A reserved spot in the same place on every numbered card.', note:'Lower numbers mean a rarer card.', pn:'Reserved spot: the number changes on every copy.', opts:'num' },
-    { k:'vers', t:'Versions', v:'blackauto', what:'Alternate versions of the same die-cut card.', card:'Color, board, foil, window, signature and numbering change. The shape and the system hold.', file:'One layered file, with a saved view for each version.', note:'', opts:'vers', solo:1 }
+    { k:'cmyk', g:PR, t:'CMYK base artwork', v:'grey', what:'The photo, the gray background art and the black frame lines, printed in the four standard inks.', file:'Regular artwork only. Special inks, foil and cut lines are kept out of it.', card:'A complete picture before any finish is added.', why:'The design has to read on its own, and every version shares this base.', note:'Ink only. No foilboard, spot color or foil yet.', solo:1 },
+    { k:'board', g:PR, t:'Holographic foilboard', v:'grey', what:'The stock the card is printed on: a reflective sheet underneath all the ink.', file:'No artwork to draw. The board shows wherever the white ink leaves it open.', card:'Light shifts across the background as the card tilts.', why:'It is a material, not a print layer, but it changes how every ink above it looks.', note:'Open in the background, partly covered behind the photo, blocked under the player and dots. Pick a pattern.', opts:'board', solo:1 },
+    { k:'white', g:PR, t:'White ink underbase', v:'grey', what:'White ink between the foilboard and the artwork. It masks the reflection.', file:'Opaque under the player and the dots, screened to 50% behind the photo, and left out of the open background.', card:'Skin and uniform look solid, while the background keeps its shine.', why:'Standard inks are translucent. Without white under them, the foil would show through the player.', note:'White shows where the ink goes. The final screen would depend on the printer.', key:[[K,'Opaque white'],['#858585','50% screen'],['#fff','No white, board exposed']], opts:'white' },
+    { k:'pms', g:PR, t:'Pantone spot color', v:'blue', what:'One premixed ink with its own plate, separate from the CMYK artwork.', file:'A single plate with a fade. The dots are knocked out, so they stay clear of ink.', card:'Blue, red, gold or black, from the same plate.', why:'Changing one ink makes a new version without touching the rest of the file.', note:'Concept colors. No Pantone numbers are assigned in this file.', key:[[K,'Full spot color, not black ink'],['#8a8a8a','Lighter tint'],['#fff','No spot color']], opts:'pms' },
+    { k:'foil', g:FI, t:'Decorative foil', v:'grey', what:'Metallic foil added on top of the print, on selected shapes only.', file:'Just the frame line and the names. The black around them is CMYK.', card:'Those details flash as one metal, against the rainbow of the board.', why:'It is a finish with its own artwork. The foilboard is the sheet below; this sits on top.', note:'Only the foil. Tilt the card to move the light, or switch the metal.', key:[['#aeb6bb','Foil area'],['#fff','No foil']], opts:'foil' },
+    { k:'shape', g:FI, t:'Outer die-cut', v:'blue', what:'The cut path that gives the card its notched outline.', file:'Background art runs past the cut as bleed. Names, logo and frame stay inside the safe area.', card:'The outside edge steps in at the corners like the frame.', why:'A cut path guides a tool. It sits on its own layer so it never prints.', note:'The dashed line is where the card is cut.', key:[['var(--red)','Outer cut','ln'],['#4aa3e0','Safe area','ln d'],['#b9cfe6','Art past the cut is bleed']] },
+    { k:'window', g:FI, t:'Memorabilia window cut', v:'blackauto', what:'A second cut path, inside the card, that opens the front for a piece of memorabilia.', file:'Its own specification, apart from the outer cut.', card:'The material shows through a foil ring that echoes the frame.', why:'Only Gold and Black have it, so it can be added without changing the card’s outline.', note:'The window and its foil ring. The material shown is a mockup.', key:[['#22a45a','Window opening','ln'],['#e33','Space around it for the insert','ln']] },
+    { k:'sig', g:PE, t:'Signature area', v:'redauto', what:'A quiet space reserved for an autograph.', file:'A marked zone over a soft area of white ink. The signature itself is not artwork.', card:'Pen reads clearly against white instead of photo and foil.', why:'On a real signed card, the athlete signs by hand. This one is a facsimile, for the mockup only.', note:'Facsimile signature, for the mockup only.', key:[['repeating-linear-gradient(45deg,#777 0 2px,#fff 2px 5px)','Keep clear for the autograph']] },
+    { k:'num', g:PE, t:'Serial numbering', v:'redauto', what:'Each copy’s place in a limited edition. 01/20 is card one of twenty.', file:'One fixed position. The artwork behind it never changes.', card:'The smaller the edition, the harder it is to find. Only the 1 of 1 is in gold.', why:'The number is different on every copy, so it can’t be part of the shared artwork.', note:'Pick an edition.', key:[[K,'Number position']], opts:'num' },
+    { k:'vers', g:'Assembled', t:'Finished card', v:'blackauto', what:'Every layer together, in all five versions.', note:'', opts:'vers', solo:1 }
   ];
   var calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   var cur = -1, view = 'print', ver = 'grey', pms = 'blue', numb = 'redauto', white = 'grey', gold = false, board = 'rainbow';
@@ -336,9 +400,19 @@ p{ color:var(--soft); text-wrap:pretty; }
   /* her die line, and the safe area an eighth of an inch inside it, on the 180 x 252 pt card */
   var CUT = 'M27 0H153.1L163.1 16H180V236H163.1L153.1 252H27L17 236H0V16H17Z', SAFE = 'M32 9H148L158 25H171V227H158L148 243H32L22 227H9V25H22Z';
   function lines(c, p){ return '<svg class="' + c + '" viewBox="0 0 180 252" preserveAspectRatio="none" aria-hidden="true">' + p.map(function(d){ return '<path d="' + d + '"/>'; }).join('') + '</svg>'; }
-  card.insertAdjacentHTML('beforeend', lines('gd', [CUT, SAFE]) + '<i class="gl">Cut line</i><i class="gl s">Safe area</i>' + lines('cutline', [CUT]));
+  card.insertAdjacentHTML('beforeend', lines('gd', [CUT, SAFE]) + lines('cutline', [CUT]));
 
-  $('steps').innerHTML = STEPS.map(function(s, i){ return '<section class="step"><button type="button" data-i="' + i + '">' + s.t + '</button><p>' + s.what + '</p><dl><dt>On the card</dt><dd>' + s.card + '</dd><dt>In the file</dt><dd>' + s.file + '</dd></dl></section>'; }).join('');
+  /* exploded view: the same layers, drawn apart. Flat transforms only, so Safari draws it the same */
+  $('stack').innerHTML = [
+    ['Holographic foilboard', 'The stock', '<i style="background:url(' + A + 'board-rainbow-a.webp) 0 0/100% 100%"></i>'],
+    ['White ink', 'Masks the board', '<i class="m opw" style="background:#fff"></i>'],
+    ['CMYK artwork', 'Photo, art, black lines', img('print-base.webp') + img('player.webp') + img('frame.webp')],
+    ['Spot color', 'Version color', '<i class="m pms" style="--pms:var(--yellow)"></i>'],
+    ['Decorative foil', 'Frame, names, window ring', '<i class="m foil" style="--metal:var(--gold)"></i><i class="m foil fw" style="--metal:var(--gold)"></i>'],
+    ['Die lines', 'Outline and window', '<svg viewBox="-9 -9.036 198 270.072" preserveAspectRatio="none"><path d="' + CUT + '" fill="none" stroke="#ff6a5c" stroke-width="2.4"/></svg>' + img('window-die.webp')]
+  ].map(function(x, i){ return '<div class="ly" style="--i:' + (5 - i) + '"><span class="pl" aria-hidden="true">' + x[2] + '</span><span class="lb"><span>' + x[0] + '<small>' + x[1] + '</small></span></span></div>'; }).join('');
+
+  $('steps').innerHTML = STEPS.map(function(s, i){ var first = !i || STEPS[i - 1].g !== s.g; return '<section class="step' + (first ? ' first' : '') + '"><span class="grp">' + s.g + '</span><button type="button" data-i="' + i + '">' + (s.k === 'vers' ? '' : '<span class="n">' + (i + 1) + '</span> ') + s.t + '</button><p>' + s.what + '</p>' + (s.file ? '<dl><dt>In the file</dt><dd>' + s.file + '</dd><dt>On the card</dt><dd>' + s.card + '</dd><dt>Why separate</dt><dd>' + s.why + '</dd></dl>' : '') + '</section>'; }).join('');
   var els = [].slice.call(document.querySelectorAll('.step'));
 
   function render(){
@@ -348,7 +422,8 @@ p{ color:var(--soft); text-wrap:pretty; }
     card.querySelectorAll('[data-f]').forEach(function(e){ e.classList.toggle('on', e.dataset.f === s.k); });
     var vo = VERS.filter(function(x){ return x.k === v; })[0] || { name:'Black', ds:'' };
     card.setAttribute('aria-label', 'Concept trading card, ' + vo.name + ' version, showing: ' + s.t);
-    $('note').textContent = s.k === 'vers' ? vo.name + ': ' + vo.ds.toLowerCase() : prod ? s.pn : s.k === 'white' && white !== 'grey' ? 'Auto cards add a soft white area, so the signature sits on solid white.' : s.note;
+    if (prod) $('note').innerHTML = '<span class="key">' + s.key.map(function(x){ var bg = s.k === 'foil' && gold && x[0] === '#aeb6bb' ? '#d9a441' : x[0]; return '<span><i' + (x[2] ? ' class="' + x[2] + '"' : '') + ' style="background:' + bg + ';border-color:' + (x[2] ? bg : 'transparent') + '"></i>' + x[1] + '</span>'; }).join('') + '</span>';
+    else $('note').textContent = s.k === 'vers' ? vo.name + ': ' + vo.ds.toLowerCase() : s.k === 'white' && white !== 'grey' ? 'Auto cards add a soft white area, so the signature sits on solid white.' : s.note;
     $('vPrint').setAttribute('aria-pressed', String(!prod)); $('vProd').setAttribute('aria-pressed', String(prod));
     $('vProd').disabled = !!s.solo; $('vProd').style.opacity = s.solo ? .4 : 1;
     var o = [];
@@ -413,10 +488,10 @@ p{ color:var(--soft); text-wrap:pretty; }
   if (window.IntersectionObserver) { var io = new IntersectionObserver(function(en){ en.forEach(function(e){ e.target.classList.toggle('seen', e.isIntersecting); }); }); io.observe(card); document.querySelectorAll('#lineup .card').forEach(function(c){ io.observe(c); }); }
 
   /* same picture protection as the rest of the site */
-  document.addEventListener('contextmenu', function(e){ if (e.target.closest('.card,.vis,.shade,.hold')) e.preventDefault(); });
-  document.addEventListener('dragstart', function(e){ if (e.target.closest('.card,.vis,.shade')) e.preventDefault(); });
+  document.addEventListener('contextmenu', function(e){ if (e.target.closest('.card,.panel,.shade,.hold')) e.preventDefault(); });
+  document.addEventListener('dragstart', function(e){ if (e.target.closest('.card,.panel,.shade')) e.preventDefault(); });
   /* no single word left alone on a last line */
-  document.querySelectorAll('p,dd').forEach(function(el){ if (el.children.length || el.id === 'note') return; el.textContent = el.textContent.trim().replace(/\s+(\S+)$/, '\u00a0$1'); });
+  document.querySelectorAll('p,dd,figcaption,li,li span').forEach(function(el){ var t = el.lastChild; if (!t || t.nodeType !== 3 || el.id === 'note' || t.data.trim().split(/\s+/).length < 4) return; t.data = t.data.replace(/\s+$/, '').replace(/\s+(\S+)$/, '\u00a0$1'); });
 })();
 </script>
 </body>
