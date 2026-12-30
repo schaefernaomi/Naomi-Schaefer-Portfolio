@@ -1,6 +1,6 @@
 """Cut Naomi's concept card (Illustrator + Photoshop files) into the layers the case study page stacks.
 
-  python3 tools/make_case_card.py card.ai card.psd [folder for the die line and gold foil files]
+  python3 tools/make_case_card.py card.ai card.psd [folder for the die line and gold foil files] [number font.ttf]
 
 Needs: pymupdf, psd-tools, pillow, numpy. The source files stay OUT of this public repo.
 Everything is exported on the same 2.75 x 3.75 in artboard (with bleed), so all layers line up.
@@ -9,11 +9,11 @@ The signature is only ever saved as part of the card picture (player-auto), neve
 """
 import io, os, re, sys
 import numpy as np, pymupdf
-from PIL import Image, ImageChops, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 from psd_tools import PSDImage
 
 AI, PSD = sys.argv[1:3]
-KIT = sys.argv[3] if len(sys.argv) > 3 else None
+KIT, FONT = (sys.argv[3:5] + [None, None])[:2]
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'case-study')
 W, H = 978, 1334
 PT = 198 / W                                     # one pixel in points
@@ -64,23 +64,24 @@ def mask(a, name, small=False, **kw):
 def edge(a):                                     # the outermost rows and columns are half empty in the files: repeat the ones inside
     a = a.copy(); a[:6] = a[6]; a[-6:] = a[-7]; a[:, :3] = a[:, 3:4]; a[:, -3:] = a[:, -4:-3]; return a
 
-# PMS and white ink (OPW), straight from her labelled layers
-pms = edge(arr(full_mask(top['Grey PMS']))); pms_white = edge(arr(full_mask(rot['OPW for PMS copy'])))
-back, body = arr(full_mask(rot['OPW for foilboard'])), arr(full_mask(rot['OPW for player'])) * arr(full_mask(grp))
-half = .5                                       # her gray (123) is 50%
-white = np.maximum(np.maximum(back * half, body), pms_white)
-fade = canvas(opw); white_auto = np.maximum(white, arr(fade.getchannel('A')) * arr(full_mask(grp)))
-mask(pms, 'pms.webp', quality=70, alpha_quality=90); mask(white, 'opw.webp', quality=70, alpha_quality=90)
-mask(1 - white, 'board-mask.webp', small=True, quality=60, alpha_quality=85); mask(1 - white_auto, 'board-mask-auto.webp', small=True, quality=60, alpha_quality=85)
+# white ink (OPW), her plan of 2026-12-30: solid under the dots and the player, 50% under the photo, none anywhere else.
+# Everything left open is foilboard. Auto cards add her soft white area behind the signature.
+inphoto = arr(full_mask(grp)); back, body = arr(full_mask(rot['OPW for foilboard'])), arr(full_mask(rot['OPW for player'])) * inphoto
+dots = edge(arr(canvas(top['Vector Smart Object']).getchannel('A'))) * (1 - np.maximum(back, inphoto))
+fade = canvas(opw); white = np.maximum(np.maximum(back * .5, body * (back > .5)), dots); white_auto = np.maximum(white, arr(fade.getchannel('A')) * inphoto)
+for w, n in ((white, ''), (white_auto, '-auto')):
+    mask(w, 'opw%s.webp' % n, quality=70, alpha_quality=90); mask(1 - w, 'board-mask%s.webp' % n, small=True, quality=60, alpha_quality=85)
 
-# everything printed in gray: the background texture and the black and white photo, as a black layer (the same as multiply, in every browser)
+# PMS plate, and the flat print of every version: her gray art times the PMS colour, plus the black and white photo. Same numbers as her own exports.
+pms = edge(arr(full_mask(top['Grey PMS']))); mask(pms, 'pms.webp', quality=70, alpha_quality=90); mask(np.maximum(back, inphoto), 'middle.webp', quality=50, alpha_quality=80)
 flat = arr(psd.topil().convert('RGB')).mean(2); art = edge(np.clip(flat / (1 - pms * (1 - 215 / 255)), 0, 1))
-under = edge(arr(draw(tidy(code['art'][0])).convert('RGB')).mean(2))
 ph = arr(canvas(photo).convert('RGB')); ph = (ph.max(2) + ph.min(2)) / 2; k = photo.opacity / 255
-inphoto = arr(full_mask(grp)); art = art * (1 - inphoto) + (ph * k + under * (1 - k)) * inphoto
-if os.environ.get('CHECK'): np.save(os.environ['CHECK'], art)
-art = np.where(inphoto > .5, art ** .8, art ** .68)     # photo as bright as in her file; background a little lighter, so the PMS colour reads on screen
-mask(1 - art, 'ink.webp', quality=70, alpha_quality=78)
+gain = np.median(flat[250:500, 640:760] / np.maximum(ph[250:500, 640:760], .02)); print('photo: her file / mine %.2f' % gain)
+ph = 1 - k + k * np.clip(ph * gain, 0, 1); zone = np.maximum(back, inphoto)[..., None]
+for n in ('Base', 'Grey', 'Blue', 'Red', 'Gold', 'Black'):      # Base = CMYK only, no PMS
+    l = top.get(n + ' PMS') if isinstance(top, dict) else None; c = np.array(l.color[:3]) if l else 1; o = l.opacity / 255 if l else 0
+    ink = np.repeat(art[..., None], 3, 2) * (1 - pms[..., None] * o * (1 - c))
+    save(pic(ink * (1 - zone) + ph[..., None] * zone), 'print-%s.webp' % n.lower(), quality=82)
 
 # the player in colour, and the same with her white fade and mockup signature
 pl = canvas(player); pl.putalpha(ImageChops.multiply(pl.getchannel('A'), full_mask(grp))); save(pl, 'player.webp', quality=86)
@@ -97,7 +98,13 @@ a = np.asarray(frame).copy(); d = a[..., :3].max(2) < 60; a[d, :3] = 0; save(Ima
 fa = arr(foil.getchannel('A')); logo = arr(draw(tidy(code['League or licensor logo'][0])).getchannel('A'))
 mask(fa * (1 - logo), 'foil.webp', quality=70, alpha_quality=95)      # the frame's foil stops at the logo
 team = np.zeros((H, W)); team[1056:1090, 300:690] = fa[1056:1090, 300:690] * .5   # TEAM NAME: silver foil on white, shaded so it can be read
-t_ = Image.new('RGBA', (W, H)); t_.putalpha(pic(team)); save(Image.alpha_composite(rook, t_), 'names.webp', lossless=True)
+mask(team, 'team.webp', quality=50, alpha_quality=90); save(rook, 'rookie.webp', lossless=True)
+# numbering, where the rookie callout sits on the blue card. Her own font isn't in the file as a whole, so this is a similar free one (Michroma).
+if FONT:
+    rb = rook.getchannel('A').getbbox()
+    for n, t in (('red', '01/20'), ('gold', '1/5'), ('black', '1 of 1')):
+        im = Image.new('L', (W * 4, H * 4)); ImageDraw.Draw(im).text((rb[2] * 4, (rb[1] + rb[3]) * 2), t, font=ImageFont.truetype(FONT, 168), fill=255, anchor='rm', stroke_width=3)
+        mask(arr(im.resize((W, H), Image.LANCZOS)), 'number-%s.webp' % n, quality=50, alpha_quality=95)
 
 # memorabilia window: her new shape, where it sits in the Photoshop file
 patch = tidy(code['Patch'][0]); box = draw(patch).getchannel('A').point(lambda v: 255 * (v > 100)).getbbox()
