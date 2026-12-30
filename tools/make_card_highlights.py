@@ -17,9 +17,9 @@ window = C.invert(mask('window'))
 inner = C.multiply(window, C.invert(mask('foil-window')))
 under = C.multiply(inner, C.invert(both(mask('frame'), mask('foil'))))
 lit = {
-    1: C.multiply(C.multiply(both(mask('middle'), mask('frame')), C.invert(mask('foil'))), inner),
-    2: C.multiply(mask('board-mask-auto'), under),
-    3: C.multiply(mask('opw-auto'), under),
+    1: C.multiply(mask('board-mask-auto'), under),
+    2: C.multiply(mask('opw-auto'), under),
+    3: C.multiply(C.multiply(both(mask('middle'), mask('frame')), C.invert(mask('foil'))), inner),
     4: C.multiply(mask('pms').point(lambda v: min(255, int(v * 1.5))), under),
     5: both(mask('foil'), mask('foil-window')).filter(ImageFilter.MaxFilter(3)),
     6: Image.new('L', SIZE, 70),
