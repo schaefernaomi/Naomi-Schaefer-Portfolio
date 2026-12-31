@@ -48,6 +48,7 @@
   /* the PMS shifts, picked from her Photoshop layers */
   --grey:#d7d7d7; --blue:#64b1ff; --yellow:#eeb51d; --redpms:#ff1e1e; --black:#1c1c1e; }
 *{ margin:0; padding:0; box-sizing:border-box; }
+/* no zoom on a double tap; pinching with two fingers still works */ *{ touch-action:manipulation; }
 html{ -webkit-text-size-adjust:100%; }
 body{ background:var(--ink); color:var(--txt); font:400 16px/1.55 'Inter',sans-serif; -webkit-font-smoothing:antialiased; overflow-x:clip; }
 a{ color:inherit; } button{ font:inherit; color:inherit; }

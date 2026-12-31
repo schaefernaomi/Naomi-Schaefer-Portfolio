@@ -92,6 +92,7 @@
   .grid-tile:focus:not(:focus-visible){ outline:none; }
   .slab:focus:not(:focus-visible){ outline:none; }
   .vault-arena .slab:focus-visible{ outline:2px solid #fff; outline-offset:6px; border-radius:6px; }
+  /* no zoom on a double tap; pinching with two fingers still works */ *{ touch-action:manipulation; }
   html{scroll-behavior:smooth;}
   html.is-loading, html.is-loading body{ overflow:hidden; height:100%; }
   body{background:var(--paper); color:var(--ink); font-family:'Inter',sans-serif; overflow-x:hidden; -webkit-font-smoothing:antialiased;}

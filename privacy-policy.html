@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
+/* no zoom on a double tap; pinching with two fingers still works */ *{ touch-action:manipulation; }
   /* this site has its own fixed palette: ask browsers not to auto-darken it (Safari Adaptive Dark Mode) */
   :root{ color-scheme: light only; }
 

@@ -175,6 +175,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
+- 2026-12-31 (test branch): Double tap no longer zooms the page on phones, on every page (`touch-action:manipulation` on everything; her request). Pinch zoom stays.
 - 2026-12-31 (live): Case study shortened at her request: the five variations section is gone and its facts sit under the slabs at the top. Taking out Layer by layer was considered first; she changed her mind, it stays.
 - 2026-12-30 (live): Stats row under Specialties taken out completely, code and numbers included, at her request.
 - 2026-12-30 (live): Case study after go-live: exploded sheets now stack the right way round, and phones and tablets get tappable layer numbers. Then (live) the numbers and arrows moved together under the cards. Then (live) the window side view taken out and her new Window cut text in place. Then (live) the five slabs at the top turn by swipe or tap on phones instead of floating.
