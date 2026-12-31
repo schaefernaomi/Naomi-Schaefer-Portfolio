@@ -245,15 +245,17 @@ p,dd{ color:var(--soft); text-wrap:pretty; }
   .map{ grid-template-columns:minmax(0,1fr); padding:0; } .who{ width:100%; } .pic2{ width:230px; } .how{ width:100%; max-width:620px; margin:0 auto; } .shows{ grid-template-columns:minmax(0,1fr); gap:36px; } .does{ grid-area:auto; grid-template-columns:minmax(0,1fr); gap:26px; } .does>div{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,8fr); gap:6px 24px; align-items:baseline; } .does p{ margin:0; max-width:none; }
   .main{ grid-template-columns:minmax(0,1fr); gap:0; margin:28px -20px 0; padding:20px 0 4px; border-radius:22px; }
   /* the same row of layers, numbers only where names don't fit */
-  .rail{ gap:0 10px; padding:0 20px 16px; } .rail button{ min-height:72px; font-size:12px; }
+  .rail{ gap:0 10px; padding:12px 20px 4px; } .rail button{ min-height:72px; font-size:12px; }
   /* phone and tablet: one layer at a time, side by side; tap a number, swipe the card or the text, or tap the arrows */
-  .stage{ gap:10px; } .duo{ padding:0 20px; gap:10px 16px; } .duo.one{ grid-template-columns:min(53vw,260px); }
-  .nav{ position:static; align-items:center; width:100%; max-width:500px; padding:0 20px; justify-content:space-between; pointer-events:none; } .nav button{ pointer-events:auto; } @media (min-width:375px){ .nav{ margin-top:-56px; } .opts{ min-height:48px; align-items:center; } } .nav button{ width:48px; height:48px; font-size:26px; }
+  .stage{ gap:10px; } .duo{ padding:0 20px; gap:10px 16px; } .duo.one{ grid-template-columns:min(53vw,260px); } @media (min-width:601px){ .duo.one{ grid-template-columns:min(50vw - 28px,300px); } }
+  /* the numbers and the two arrows sit together, between the cards and the text */
+  .stage{ order:1; } .rail{ order:2; } .nav,#steps{ order:3; grid-area:3/1; } .inset{ order:4; }
+  .nav{ position:relative; z-index:2; right:auto; bottom:auto; justify-self:end; align-self:start; margin:18px 128px 0 0; gap:6px; } .nav button{ width:48px; height:48px; font-size:26px; background:#323237; } .nav button:disabled{ opacity:1; color:#77777c; background:#232326; }
   #steps{ display:flex; align-items:flex-start; min-height:0; padding:0; overflow-x:auto; overflow-y:hidden; transition:height .35s var(--ease); scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none; } #steps::-webkit-scrollbar{ display:none; }
   .step,.step:last-child{ flex:0 0 100%; visibility:visible; opacity:1; padding:16px 20px 20px; scroll-snap-align:start; scroll-snap-stop:always; } .grp{ display:block; margin-bottom:6px; } .step p,.step dl{ max-width:620px; } .step dd{ font-size:15px; } .step{ transition:none; }
 }
 @media (max-width:600px){
-  .rail{ gap:0; padding:0 12px 14px; } .rail small{ display:none; } .rail>div>span{ padding:0; } .rail button{ min-height:48px; padding:0; font-size:0; } .rail button .no{ margin:0 auto; }
+  .rail{ gap:0; padding:8px 12px 0; } .nav{ margin-right:20px; } .step .grp,.step h3{ padding-right:108px; } .rail small{ display:none; } .rail>div>span{ padding:0; } .rail button{ min-height:48px; padding:0; font-size:0; } .rail button .no{ margin:0 auto; }
   .note{ grid-column:1/-1!important; min-height:42px; } .note.f1{ min-height:46px; display:grid; align-content:center; } .note.f2{ grid-row:4; } .duo.one .note.f2{ grid-row:3; }
   .brief{ grid-template-columns:minmax(0,1fr); gap:24px; padding-top:24px; } .brief dd{ margin-top:8px; font-size:21px; } .pts li p{ min-height:4.5em; } .legal{ grid-template-columns:minmax(0,1fr); } .legal p{ max-width:none; }
   .fan{ width:calc(100vw - 16px); } .slab{ width:23%; margin:0 -6.7%; --far:5px!important; } .slab:nth-child(1){ --x:157%; } .slab:nth-child(2){ --x:77%; } .slab:nth-child(4){ --x:-77%; } .slab:nth-child(5){ --x:-157%; } .slab:nth-child(2),.slab:nth-child(4){ width:30%; } .slab:nth-child(3){ width:43%; }
@@ -348,8 +350,8 @@ p,dd{ color:var(--soft); text-wrap:pretty; }
         <p class="tag f2" id="cardTag">Resulting artwork</p><div class="hold f2" id="hold"><div class="shade"><span class="card" id="card"></span></div></div><p class="note f2" id="note" aria-live="polite"></p>
       </div>
       <div class="opts" id="opts" role="group" aria-label="Options"></div>
-      <div class="nav"><button type="button" id="prev" aria-label="Previous layer">‹</button><button type="button" id="next" aria-label="Next layer">›</button></div>
     </div>
+    <div class="nav"><button type="button" id="prev" aria-label="Previous layer">‹</button><button type="button" id="next" aria-label="Next layer">›</button></div>
     <div id="steps"></div>
     <div class="inset" id="inset" hidden aria-hidden="true"><span data-card="goldauto" id="small"></span><p>On the finished card</p></div>
   </div>
