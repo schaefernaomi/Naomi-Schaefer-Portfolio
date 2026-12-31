@@ -58,7 +58,7 @@ a{ color:inherit; } button{ font:inherit; color:inherit; }
 h2{ font-size:clamp(36px,4.4vw,60px); line-height:1.05; letter-spacing:-.02em; }
 .sub,.step h3,.does h3,.next h3{ font-size:clamp(26px,2.4vw,32px); line-height:1.15; letter-spacing:-.012em; }
 .lead{ max-width:620px; margin-top:20px; font-size:clamp(17px,1.4vw,19px); line-height:1.5; }
-.lab,.brief dt,.vt .ed,h4,.rail small,.tag,.step dt,.grp,.abc b,.inset p{ font:400 12.5px/1.45 'IBM Plex Mono',monospace; letter-spacing:0; color:var(--mute); }
+.lab,.brief dt,.five .ed,h4,.rail small,.tag,.step dt,.grp,.abc b,.inset p{ font:400 12.5px/1.45 'IBM Plex Mono',monospace; letter-spacing:0; color:var(--mute); }
 .cap,.fine,.note,.legal,.orig{ font-size:14px; line-height:1.5; color:var(--mute); } .cap,.note,.does p{ text-wrap:balance; }
 h1,h2,h3{ font-family:var(--serif); font-weight:400; letter-spacing:-.015em; text-wrap:balance; }
 
@@ -121,10 +121,13 @@ p,dd{ color:var(--soft); text-wrap:pretty; }
 @keyframes first{ from{ opacity:0; transform:translateY(7%) scale(.93); } } @keyframes fan{ 0%{ opacity:0; transform:translateX(var(--x)) perspective(1400px) scale(.86); } 18%{ opacity:1; } } @keyframes bob{ to{ translate:0 calc(var(--far)*-1); } }
 /* phone and tablet: nothing floats. A swipe or a tap turns the row and brings another card to the front (script: 'turn') */
 .fan.turn{ touch-action:pan-y; } .fan.turn .slab{ width:27%; margin:0 -13.5%; animation:none; opacity:0; transition:transform .6s var(--ease),opacity .4s; } .fan.drag .slab{ transition:none; }
-.turnhint{ display:none; } .turn+.turnhint{ display:block; margin:20px auto 0; font-size:14px; color:var(--mute); }
+.turnhint{ display:none; } .turn~.turnhint{ display:block; margin:16px auto 0; font-size:14px; color:var(--mute); }
+/* what each of the five is: one row under the slabs; on touch screens only the card in front is named */
+.five{ list-style:none; display:grid; grid-template-columns:18fr 18fr 28fr 18fr 18fr; width:min(1120px,calc(100vw - 40px)); margin:clamp(28px,3vw,40px) 0 0 50%; transform:translateX(-50%); } .five h2{ font-size:24px; line-height:1.2; letter-spacing:-.01em; } .five .ed{ display:block; margin-top:4px; } .hero .five p{ margin:8px auto 0; font-size:14px; line-height:1.5; color:var(--mute); } .five b{ font-weight:400; font-size:15px; color:var(--txt); }
+.turn~.five{ grid-template-columns:minmax(0,1fr); margin-top:20px; } .turn~.five li{ grid-area:1/1; opacity:0; transition:opacity .3s; } .turn~.five .on{ opacity:1; } .turn~.five h2,.turn~.five .ed{ display:inline; } .turn~.five .ed{ margin-left:10px; }
 .fan:not(.go) .slab{ animation-play-state:paused; } .fan.go .slab:hover,.fan.off .slab{ animation-play-state:running,paused; }
-.slab:nth-child(2) .board :is(b,u),.vers li:nth-child(2) .board :is(b,u){ animation-delay:-3s; } .slab:nth-child(3) .board :is(b,u),.vers li:nth-child(3) .board :is(b,u){ animation-delay:-6.5s; } .slab:nth-child(4) .board :is(b,u),.vers li:nth-child(4) .board :is(b,u){ animation-delay:-11s; } .slab:nth-child(5) .board :is(b,u),.vers li:nth-child(5) .board :is(b,u){ animation-delay:-14.5s; }
-:is(.fan,.vers):hover .board :is(b,u){ animation-play-state:paused; }
+.slab:nth-child(2) .board :is(b,u){ animation-delay:-3s; } .slab:nth-child(3) .board :is(b,u){ animation-delay:-6.5s; } .slab:nth-child(4) .board :is(b,u){ animation-delay:-11s; } .slab:nth-child(5) .board :is(b,u){ animation-delay:-14.5s; }
+.fan:hover .board :is(b,u){ animation-play-state:paused; }
 .slab .in{ position:absolute; left:12.6%; top:22.6%; width:74.8%; filter:drop-shadow(0 3px 4px rgba(0,0,0,.5)); }
 .slab::before{ content:''; position:absolute; inset:.6%; border-radius:4.6cqw; background:rgba(13,13,15,.82); } .slab>*{ position:relative; }
 .slab::after{ content:''; position:absolute; inset:3% 4%; border-radius:4cqw; pointer-events:none; background:radial-gradient(ellipse 85% 48% at 18% 2%,rgba(255,255,255,.2),rgba(255,255,255,.07) 45%,transparent 75%),radial-gradient(ellipse 70% 26% at 82% 100%,rgba(255,255,255,.08),transparent 75%); }
@@ -142,10 +145,8 @@ p,dd{ color:var(--soft); text-wrap:pretty; }
 .pts li i,.abc i{ flex:none; width:26px; height:26px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.45); font:500 13px/26px 'Inter',sans-serif; text-align:center; color:var(--txt); transition:background .25s,box-shadow .25s; }
 .anat.lit li:not(.on){ opacity:.5; } .anat.lit .mk:not(.on){ opacity:.4; } .mk.on,.pts li.on i,.abc .on i{ background:var(--red); color:#fff; box-shadow:none; }
 
-/* ---- five versions, whole cards side by side, a little wider than the text ---- */
+/* ---- section heads above a full-width picture ---- */
 .mid-head{ text-align:center; } .mid-head .lead{ max-width:760px; margin-left:auto; margin-right:auto; text-wrap:balance; }
-.vers{ list-style:none; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:28px; width:min(1360px,calc(100vw - 80px)); margin:44px 0 0 50%; transform:translateX(-50%); } .vers button{ display:block; width:100%; border:0; background:none; cursor:pointer; transition:transform .5s var(--ease); } @media (hover:hover){ .vers button:hover{ transform:translateY(-6px); } }
-.vt{ display:grid; grid-template-columns:auto 1fr; align-items:baseline; gap:6px 10px; margin-top:20px; } .vt h3{ font-size:26px; } .vt .ed{ text-align:right; } .vt p{ grid-column:1/-1; font-size:14px; line-height:1.5; color:var(--mute); } .vt b{ font-weight:400; font-size:15px; color:var(--txt); }
 
 /* ---- how the layers stack ---- */
 .no{ display:inline-block; flex:none; width:26px; height:26px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.45); font:500 13px/26px 'Inter',sans-serif; letter-spacing:0; text-align:center; color:var(--txt); transition:background .25s,box-shadow .25s; }
@@ -244,7 +245,7 @@ p,dd{ color:var(--soft); text-wrap:pretty; }
   .anat{ grid-template-columns:minmax(0,300px) minmax(0,1fr); grid-template-rows:auto auto auto auto 1fr; gap:14px 40px; align-items:start; } .pts{ display:contents; } .pts h2,.pts .lead{ grid-column:1/-1; order:-1; margin:0; } .anat .pic{ grid-row:3/6; margin-top:16px; } .hint{ margin-top:16px; }
   .abc{ display:grid; gap:18px; margin-top:2px; } .abc>div{ border-top:1px solid var(--line); padding-top:12px; } .abc b{ display:block; margin-bottom:4px; } .abc button{ display:flex; align-items:center; gap:12px; width:100%; min-height:40px; border:0; background:none; font-weight:500; text-align:left; cursor:pointer; } .hint+.abc+.pcols{ display:block; margin:0; } .anat.lit .pcols{ min-height:80px; } .pcols>div{ border:0; padding:0; } .pcols h3,.pts li:not(.on){ display:none; } .pts li{ display:block; } .pts li button{ display:none; } .pts li p{ font-size:16px; max-width:420px; }
   .brief{ column-gap:48px; } .legal{ column-gap:32px; }
-  .vers{ grid-template-columns:repeat(6,minmax(0,1fr)); gap:36px 24px; width:auto; margin:32px 0 0; transform:none; } .vers li{ grid-column:span 2; } .vers li:nth-child(4){ grid-column:2/4; } .link{ display:none; }
+  .link{ display:none; }
   .map{ grid-template-columns:minmax(0,1fr); padding:0; } .who{ width:100%; } .pic2{ width:230px; } .how{ width:100%; max-width:620px; margin:0 auto; } .shows{ grid-template-columns:minmax(0,1fr); gap:36px; } .does{ grid-area:auto; grid-template-columns:minmax(0,1fr); gap:26px; } .does>div{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,8fr); gap:6px 24px; align-items:baseline; } .does p{ margin:0; max-width:none; }
   .main{ grid-template-columns:minmax(0,1fr); gap:0; margin:28px -20px 0; padding:20px 0 4px; border-radius:22px; }
   /* the same row of layers, numbers only where names don't fit */
@@ -263,7 +264,6 @@ p,dd{ color:var(--soft); text-wrap:pretty; }
   .brief{ grid-template-columns:minmax(0,1fr); gap:24px; padding-top:24px; } .brief dd{ margin-top:8px; font-size:21px; } .pts li p{ min-height:4.5em; } .legal{ grid-template-columns:minmax(0,1fr); } .legal p{ max-width:none; }
   .fan{ width:calc(100vw - 16px); } .fan.turn .slab{ width:43%; margin:0 -21.5%; } .slab{ width:23%; margin:0 -6.7%; --far:5px!important; } .slab:nth-child(1){ --x:157%; } .slab:nth-child(2){ --x:77%; } .slab:nth-child(4){ --x:-77%; } .slab:nth-child(5){ --x:-157%; } .slab:nth-child(2),.slab:nth-child(4){ width:30%; } .slab:nth-child(3){ width:43%; }
   .anat{ grid-template-columns:minmax(0,1fr); grid-template-rows:none; } .anat .pic{ grid-row:auto; width:min(270px,76%); margin:16px auto 0; } .abc{ grid-template-columns:4fr 3fr; gap:20px; margin:0; } .hint{ text-align:center; } .abc>div>div{ display:flex; margin:0 -8px; } .abc button{ flex:1 1 0; width:auto; min-width:0; min-height:44px; justify-content:center; } .abc span{ display:none; } .pts li button{ display:block; margin-bottom:4px; font-size:17px; pointer-events:none; } .pts li button i{ display:none; } .inset{ display:none; }
-  .vers{ display:flex; gap:22px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:20px; margin:18px -20px 0; padding:10px 20px 6px; scrollbar-width:none; } .vers::-webkit-scrollbar{ display:none; } .vers li{ flex:none; width:min(66vw,270px); scroll-snap-align:start; }
   .does>div{ grid-template-columns:minmax(0,1fr); } .cta a{ flex:1 1 auto; justify-content:center; }
   .map{ grid-template-columns:minmax(0,1fr); padding:0; } .who{ position:sticky; top:0; z-index:5; width:auto; margin:0 -20px; padding:16px 20px 0; background:var(--ink); box-shadow:0 14px 14px -8px var(--ink); } .pic2{ width:150px; margin:18px 0 14px; } .pin{ left:-34%; width:calc((var(--x) + 34)*1%); height:32px; margin-top:-16px; } .pin.r{ right:-34%; width:calc((134 - var(--x))*1%); } .say{ min-height:90px; font-size:14px; }
   .how{ --w:112px; } .how>h4{ width:auto; } .who h4 small{ display:none; } .stack{ --g:46px; } .lb{ min-height:44px; font-size:14px; gap:9px; left:calc(var(--w)*1.643 + 2px); } .lb::before{ width:8px; margin-right:-9px; } .lb small{ display:none; }
@@ -285,6 +285,13 @@ p,dd{ color:var(--soft); text-wrap:pretty; }
   <p>A basketball card designed as a system, from&nbsp;the&nbsp;initial layout to every print finish and&nbsp;cut.</p>
   <p class="orig">Original concept project. Not a licensed or released&nbsp;product.</p>
   <div class="fan" id="fan" role="img" aria-label="The five variations of the card in clear display slabs, overlapping, with the Red card in front."><span class="slab"><img src="../assets/case-study/slab.webp" alt="" width="760" height="1205" draggable="false"><em>Concept</em><em>Gray</em><span class="in"><span data-card="grey"></span></span></span><span class="slab"><img src="../assets/case-study/slab.webp" alt="" width="760" height="1205" draggable="false"><em>Concept</em><em>Blue</em><span class="in"><span data-card="blue"></span></span></span><span class="slab"><img src="../assets/case-study/slab.webp" alt="" width="760" height="1205" draggable="false"><em>Concept</em><em>Red</em><span class="in"><span data-card="redauto"></span></span></span><span class="slab"><img src="../assets/case-study/slab.webp" alt="" width="760" height="1205" draggable="false"><em>Concept</em><em>Gold</em><span class="in"><span data-card="goldauto"></span></span></span><span class="slab"><img src="../assets/case-study/slab.webp" alt="" width="760" height="1205" draggable="false"><em>Concept</em><em>Black</em><span class="in"><span data-card="blackauto"></span></span></span></div>
+  <ul class="five" id="five" aria-label="The five variations">
+    <li><h2>Gray</h2><span class="ed">Unnumbered</span><p><b>Base card</b><br>Rainbow, silver&nbsp;foil</p></li>
+    <li><h2>Blue</h2><span class="ed">Unnumbered</span><p><b>Rookie callout</b><br>Cracked ice, silver&nbsp;foil</p></li>
+    <li class="on"><h2>Red</h2><span class="ed">01/20</span><p><b>Signature</b><br>Prism, silver&nbsp;foil</p></li>
+    <li><h2>Gold</h2><span class="ed">1/5</span><p><b>Signature + memorabilia</b><br>Speckle, gold&nbsp;foil</p></li>
+    <li><h2>Black</h2><span class="ed">1 of 1</span><p><b>Signature + memorabilia</b><br>Rainbow, silver&nbsp;foil</p></li>
+  </ul>
   <p class="turnhint">Swipe or tap to bring a card&nbsp;forward.</p>
 </section>
 
@@ -320,18 +327,6 @@ p,dd{ color:var(--soft); text-wrap:pretty; }
       </ol></div></div>
     </div>
   </div>
-</section>
-
-<section class="wrap sec">
-  <div class="mid-head"><h2>One system, five variations</h2>
-    <p class="lead">Parallels are variations of the same base card. Each&nbsp;one&nbsp;changes the color, finish, or collectible&nbsp;feature.</p></div>
-  <ul class="vers">
-    <li><button type="button" data-v="grey" aria-label="See the Gray card up close"><span class="shade"><span data-card="grey"></span></span></button><div class="vt"><h3>Gray</h3><span class="ed">Unnumbered</span><p><b>Base card</b><br>Rainbow, silver&nbsp;foil</p></div></li>
-    <li><button type="button" data-v="blue" aria-label="See the Blue card up close"><span class="shade"><span data-card="blue"></span></span></button><div class="vt"><h3>Blue</h3><span class="ed">Unnumbered</span><p><b>Rookie callout</b><br>Cracked ice, silver&nbsp;foil</p></div></li>
-    <li><button type="button" data-v="redauto" aria-label="See the Red card up close"><span class="shade"><span data-card="redauto"></span></span></button><div class="vt"><h3>Red</h3><span class="ed">01/20</span><p><b>Signature</b><br>Prism, silver&nbsp;foil</p></div></li>
-    <li><button type="button" data-v="goldauto" aria-label="See the Gold card up close"><span class="shade"><span data-card="goldauto"></span></span></button><div class="vt"><h3>Gold</h3><span class="ed">1/5</span><p><b>Signature + memorabilia</b><br>Speckle, gold&nbsp;foil</p></div></li>
-    <li><button type="button" data-v="blackauto" aria-label="See the Black card up close"><span class="shade"><span data-card="blackauto"></span></span></button><div class="vt"><h3>Black</h3><span class="ed">1 of 1</span><p><b>Signature + memorabilia</b><br>Rainbow, silver&nbsp;foil</p></div></li>
-  </ul>
 </section>
 
 <section class="wrap sec" id="print">
@@ -417,9 +412,6 @@ p,dd{ color:var(--soft); text-wrap:pretty; }
   function layers(){ return '<i class="print"></i><i class="m board"><b></b><u></u></i>' + img('player.webp', 'plain') + img('player-auto.webp', 'auto') + img('rookie.webp', 'rk') + '<i class="m num sh"></i><i class="m num"></i>' + img('frame.webp') + '<i class="m foil"></i><i class="m tm"></i><i class="m foil fw win"></i>' + img('window.webp', 'win'); }
   function fill(el, v){ el.className = 'card'; el.dataset.v = v; el.dataset.b = ON[v]; el.innerHTML = '<span class="trim"><span class="full">' + layers() + '</span></span>'; }
   document.querySelectorAll('[data-card]').forEach(function(el){ fill(el, el.dataset.card); });
-
-  /* the five cards at the top */
-  document.querySelectorAll('.vers button').forEach(function(b){ b.addEventListener('click', function(){ ver = b.dataset.v; go(STEPS.length - 1, 1); render(); track('case-version', { version: ver }); }); });
 
   /* every step is a layer that is really in her files. key = the color legend of the production view */
   var PR = 'Printing', FI = 'Specialty finishing', PE = 'Personalization', K = '#0b0b0c';
@@ -564,7 +556,7 @@ p,dd{ color:var(--soft); text-wrap:pretty; }
   function light(c, x, y){ c.classList.add('held'); c.style.setProperty('--gx', x.toFixed(3)); c.style.setProperty('--gy', (y === undefined ? .5 : y).toFixed(3)); }
   function letGo(c){ c.classList.remove('held'); }
   /* only the card under the cursor gets the glow */
-  [].forEach.call(document.querySelectorAll('.vers li,.slab'), function(b){ var c = b.querySelector('.card');
+  [].forEach.call(document.querySelectorAll('.slab'), function(b){ var c = b.querySelector('.card');
     b.addEventListener('pointermove', function(e){ if (calm || e.pointerType !== 'mouse') return; var r = c.getBoundingClientRect(); light(c, Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))); });
     b.addEventListener('pointerleave', function(){ letGo(c); }); b.addEventListener('pointercancel', function(){ letGo(c); }); });
   /* the opening starts once the pictures are in, so nothing pops in halfway */
@@ -574,6 +566,7 @@ p,dd{ color:var(--soft); text-wrap:pretty; }
     var fan = $('fan'), sl = [].slice.call(fan.children), at = 2, wide = 0, id = null, x0 = 0, y0 = 0, moved = false, run = 0; fan.classList.add('turn');
     function mix(a, o){ var i = Math.floor(o), f = o - i; return a[i] + ((a[i + 1] === undefined ? a[i] : a[i + 1]) - a[i]) * f; }
     function put(pos){ var slim = innerWidth <= 600, X = slim ? [0, 53.7, 84.2, 0] : [0, 81.5, 151, 0], Z = slim ? [1, .7, .535, .4] : [1, .852, .76, .6];
+      [].forEach.call($('five').children, function(e, i){ e.classList.toggle('on', i === ((Math.round(pos) % 5) + 5) % 5); });
       sl.forEach(function(e, i){ var o = ((i - pos + 2.5) % 5 + 5) % 5 - 2.5, a = Math.abs(o), d = o < 0 ? -1 : 1;
         e.style.zIndex = Math.round(20 - a * 4); e.style.opacity = wide || !a ? 1 : 0;
         e.style.transform = 'translateX(' + (wide * d * mix(X, a)).toFixed(2) + '%) perspective(1400px) rotateY(' + (-d * mix([0, 9, 16, 16], a)).toFixed(2) + 'deg) scale(' + mix(Z, a).toFixed(3) + ')'; }); }
@@ -593,7 +586,7 @@ p,dd{ color:var(--soft); text-wrap:pretty; }
   })();
   if (document.readyState === 'complete') open(); else { window.addEventListener('load', open); setTimeout(open, 2200); }
   /* only what is on screen moves */
-  if (window.IntersectionObserver) { new IntersectionObserver(function(en){ $('fan').classList.toggle('off', !en[en.length - 1].isIntersecting); }).observe($('fan')); var io = new IntersectionObserver(function(en){ en.forEach(function(e){ e.target.classList.toggle('seen', e.isIntersecting); }); }); io.observe(card); document.querySelectorAll('.fan .card,.vers .card').forEach(function(c){ io.observe(c); }); }
+  if (window.IntersectionObserver) { new IntersectionObserver(function(en){ $('fan').classList.toggle('off', !en[en.length - 1].isIntersecting); }).observe($('fan')); var io = new IntersectionObserver(function(en){ en.forEach(function(e){ e.target.classList.toggle('seen', e.isIntersecting); }); }); io.observe(card); document.querySelectorAll('.fan .card').forEach(function(c){ io.observe(c); }); }
 
   /* contact panel: opens over the page, closes back to the same spot. Sends the same way as the home page */
   var ask = $('ask'), cp = $('cp'), form = $('cpForm'), send = $('cpSend'), html = document.documentElement;
