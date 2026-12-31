@@ -511,14 +511,6 @@
   @font-face{ font-family:'AmpFix'; src:local('Georgia'),local('Times New Roman'),local('Times'); unicode-range:U+0026; }
   .amp{ font-family:Georgia,'Times New Roman',serif; font-weight:400; }
   @media (min-width:561px){ .sp-title{ min-height:calc(2.3em + 2px); box-sizing:content-box; width:auto; } }
-  /* Stats strip under the specialties: numbers from data/site.json, set in the serif with the label under each */
-  .stats-strip{ display:flex; justify-content:center; align-items:flex-start; gap:clamp(18px,3vw,40px); margin:40px auto 0; padding-top:36px;
-    border-top:1px solid var(--line-dark); font-family:'Inter',sans-serif; font-size:12px; line-height:1.45; letter-spacing:0; text-transform:none; color:var(--grey); text-align:center; }
-  .stats-strip[hidden]{ display:none; }
-  .stats-strip span{ flex:0 1 190px; }
-  .stats-strip b{ display:block; font-family:'AmpFix','Source Serif 4','Fraunces',serif; font-weight:500; font-size:32px; line-height:1.1; letter-spacing:-.01em; font-variant-numeric:lining-nums; color:var(--ink); margin-bottom:6px; }
-  .stats-strip b em{ font-style:normal; color:var(--red); }
-  @media (max-width:560px){ .stats-strip{ gap:14px; margin-top:24px; padding-top:28px; } .stats-strip span{ flex:1 1 0; min-width:0; text-wrap:balance; } .stats-strip b{ font-size:26px; } }
   .sp-desc{ margin:0 auto; font-size:var(--fs-body); line-height:1.6; color:var(--grey); max-width:24ch; }
   @media (max-width:1180px){
     .sp-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:34px; }
@@ -2042,7 +2034,6 @@
         </a>
       </li>
     </ul>
-    <p class="stats-strip mono" id="statsStrip" hidden></p>
   </div>
 </section>
 
@@ -2358,7 +2349,7 @@
   //   python3 -m http.server        then open http://localhost:8000
   // This works automatically once hosted on GitHub Pages or any real web host.
   let _portfolioDataPromise = null;
-  // data/site.json: Naomi's editable numbers and lines (stats strip, highlights, card sets)
+  // data/site.json: Naomi's editable lines (highlights, card sets)
   let _siteDataPromise = null;
   function fetchSiteData(){
     if (!_siteDataPromise) {
@@ -2368,15 +2359,6 @@
     }
     return _siteDataPromise;
   }
-  fetchSiteData().then((site) => {
-    const esc = (t) => String(t).replace(/[&<>"]/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[ch]));
-    const strip = document.getElementById('statsStrip');
-    const stats = (site.stats || []).filter(x => x && String(x.value || '').trim() && String(x.label || '').trim());
-    if (strip && stats.length) {
-      strip.innerHTML = stats.map(x => '<span><b>' + esc(x.value).replace(/\+$/, '<em>+</em>') + '</b> ' + esc(x.label) + '</span>').join(' ');
-      strip.hidden = false;
-    }
-  });
   // Slow float for the cards and displays. Every piece keeps its own rhythm (start point, speed, height), so
   // neighbours never rise and fall together. It rests while the pointer is on the middle piece and off screen.
   // All pieces in a group share one clock, so two layers given the same rhythm always match exactly.
@@ -2499,7 +2481,7 @@
   // No orphans: the last two words of every sentence block stay together, also in text added later
   // (project pages, captions). Headlines are left alone.
   (function noOrphans(){
-    const SEL = 'p, li, figcaption, blockquote, .foot-legal, .stats-strip span';
+    const SEL = 'p, li, figcaption, blockquote, .foot-legal';
     const tie = (el) => { if (el.querySelector('p, li, figcaption, blockquote, input, button')) return;
       if (el.textContent.trim().split(/\s+/).length < 3) return;
       const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, last = null; while ((n = w.nextNode())) if (n.data.trim()) last = n;

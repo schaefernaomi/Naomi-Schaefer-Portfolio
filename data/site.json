@@ -1,12 +1,5 @@
 {
-  "_howTo": "Naomi's editable lines and numbers. Change the words between quotes, then save. The stats row is off (2026-12-30): to bring it back, move the lines from _statsForLater into stats. Never use the words released or published in these lines.",
-
-  "stats": [],
-  "_statsForLater": [
-    { "value": "30+", "label": "trading card sets designed" },
-    { "value": "160+", "label": "UDA display designs" },
-    { "value": "7+", "label": "years of design experience" }
-  ],
+  "_howTo": "Naomi's editable lines. Change the words between quotes, then save.",
 
   "_highlightsHowTo": "The first tab of the card vault. List card ids from data/portfolio.json, in the order they should play. seconds = how long each card stays before the next one glides in (0 = no auto-play).",
   "highlights": {
