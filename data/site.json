@@ -4,7 +4,7 @@
   "stats": [
     { "value": "30+", "label": "trading card sets designed" },
     { "value": "160+", "label": "UDA display designs" },
-    { "value": "7+", "label": "years" }
+    { "value": "7+", "label": "years of design experience" }
   ],
 
   "_highlightsHowTo": "The first tab of the card vault. List card ids from data/portfolio.json, in the order they should play. seconds = how long each card stays before the next one glides in (0 = no auto-play).",
