@@ -1,7 +1,8 @@
 {
-  "_howTo": "Naomi's editable lines and numbers. Change the words between quotes, then save. A stat with an empty value is hidden. Never use the words released or published in these lines.",
+  "_howTo": "Naomi's editable lines and numbers. Change the words between quotes, then save. The stats row is off (2026-12-30): to bring it back, move the lines from _statsForLater into stats. Never use the words released or published in these lines.",
 
-  "stats": [
+  "stats": [],
+  "_statsForLater": [
     { "value": "30+", "label": "trading card sets designed" },
     { "value": "160+", "label": "UDA display designs" },
     { "value": "7+", "label": "years of design experience" }
