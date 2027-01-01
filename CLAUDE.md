@@ -175,6 +175,7 @@ Read this whole file before making any change to the site. Naomi is the owner an
 
 Add one line per session: the date and what changed.
 
+- 2026-12-31 (test branch): Case study copy in her words: new hero line, 'The nine production layers', and the closing three are Design ability, Industry knowledge and Production knowledge. Keep them word for word.
 - 2026-12-31 (live): Case study text sizes evened out at her request: card and layer names smaller, small text no longer under 13 px.
 - 2026-12-31 (live): Double tap no longer zooms the page on phones, on every page (`touch-action:manipulation` on everything; her request). Pinch zoom stays.
 - 2026-12-31 (live): Case study shortened at her request: the five variations section is gone and its facts sit under the slabs at the top. Taking out Layer by layer was considered first; she changed her mind, it stays.
